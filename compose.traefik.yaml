@@ -1,0 +1,19 @@
+# Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336.
+# Application-only overlay for an EXISTING Traefik; never deploys the proxy.
+services:
+  atlas:
+    ports: !reset []
+    networks:
+      - itil-traefik
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: "${TRAEFIK_NETWORK:?Existing Docker network required}"
+      traefik.http.routers.itil-atlas-https.rule: "Host(`${SITE_DOMAIN:?Site domain required}`)"
+      traefik.http.routers.itil-atlas-https.entrypoints: "${TRAEFIK_HTTPS_ENTRYPOINT:-websecure}"
+      traefik.http.routers.itil-atlas-https.tls: "true"
+      traefik.http.routers.itil-atlas-https.service: "itil-atlas"
+      traefik.http.services.itil-atlas.loadbalancer.server.port: "8080"
+networks:
+  itil-traefik:
+    external: true
+    name: "${TRAEFIK_NETWORK:?Existing Docker network required}"

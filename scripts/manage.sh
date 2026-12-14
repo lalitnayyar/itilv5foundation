@@ -11,7 +11,8 @@ TOOL_ROOT="$ROOT"
 if command -v cygpath >/dev/null 2>&1; then TOOL_ROOT="$(cygpath -m "$ROOT")" || exit 1; fi
 PROJECT=itilv5foundation
 YES=0; PULL=0; NO_CACHE=0; NO_MENU=0
-DEV_PORT=8000; DEV_BIND=127.0.0.1
+DEV_PORT=0; DEV_BIND=127.0.0.1
+PORT_OPTION=0; BIND_OPTION=0; OUTPUT_OPTION=0; OUTPUT_FILE=''
 COMMAND=''; ARGS=()
 trap 'printf "\nInterrupted; returning from the current action.\n" >&2' INT
 trap 'exit 143' TERM
@@ -22,13 +23,15 @@ Usage: bash scripts/manage.sh [command] [options] [arguments]
 No command: interactive numbered menu. --no-menu alone: info.
 
 help, info                  Usage / source and deployed version (Docker optional)
-develop [--port N --bind IP] Build, serve dist temporarily; Ctrl-C returns to menu
+develop [--port N|auto --bind IP] Build, serve dist temporarily; default free port
 build, validate, test        Build outputs / validate source / Python unittest suite
-install, deploy             Install/rebuild this app using deploy.sh
+install, deploy [--port N|auto] Install/rebuild this app using deploy.sh
 update                      Fetch/pull --ff-only origin/main and rebuild via deploy.sh
 status, start, stop          Inspect / start existing containers / stop ONLY atlas
 restart, logs, health       Restart ONLY atlas / follow logs / check health and HTTP
-config [PORT BIND_IP]        Safely edit only PORT and BIND_ADDRESS in local .env
+logs-export [--output FILE] Export all available retained app logs to one private file
+traefik [configure|status|disable] Existing-proxy HTTPS setup / diagnostics (menu 24)
+config [N|auto BIND_IP]      Safely edit only PORT and BIND_ADDRESS in local .env
 edit [template|CHAPTER]      Open src/atlas.html or data/chapters/chNN.json with EDITOR
 backup, backups             Private timestamped app snapshot / list snapshots
 restore [BACKUP_NAME]       Choose a snapshot; confirm exact app restore scope
@@ -39,14 +42,18 @@ rollback [COMMITTED_REF]    Guidance, or confirmed clean detached checkout (no r
 
 Options: --help, -h; --no-menu; --yes (restore/rollback/clean-redeploy only);
          --pull, --no-cache (install/deploy/update/clean-redeploy only).
-         --port, --bind (develop only; default http://127.0.0.1:8000).
+         --port N|auto (develop/install/deploy/update/clean-redeploy; 0 = auto).
+         --bind IP (develop/deployment; default development 127.0.0.1).
+         --output FILE (logs-export only).
+info shows deployed site addresses and the cached development URL without a daemon.
 Noninteractive destructive operations require an exact command/target and --yes.
 No shell input evaluation, system pruning, dependency installs or global Git changes.
 Browser progress must be exported/imported in the UI; it is not stored on the server.
 Examples:
   bash scripts/manage.sh
-  bash scripts/manage.sh update --no-cache
+  bash scripts/manage.sh update --no-cache --port auto
   bash scripts/manage.sh config 8080 127.0.0.1
+  bash scripts/manage.sh logs-export --output .logs/support.log
   bash scripts/manage.sh restore 20261214T103000Z-abc123 --yes
 HELP
 }
@@ -88,6 +95,13 @@ info() {
             done <<< "$ids"
         else printf 'not installed (or Compose status unavailable)\n'; fi
     else printf 'unknown (Docker unavailable; source operations remain usable)\n'; fi
+    if [ -f "$ROOT/scripts/deploy.sh" ]; then
+        deploy_action site-status || printf 'Site address lookup unavailable; source operations remain usable.\n'
+    else printf 'Site address lookup unavailable (scripts/deploy.sh missing).\n'; fi
+    if [ -d "$ROOT/.runtime" ] && [ ! -L "$ROOT/.runtime" ] && [ -f "$ROOT/.runtime/development-status.txt" ] && [ ! -L "$ROOT/.runtime/development-status.txt" ]; then
+        printf 'Development URL record (cached; not a current health check):\n'
+        cat "$ROOT/.runtime/development-status.txt"
+    fi
     printf 'Personal learning resource; browser progress lives on each device.\n'
 }
 # File work uses Python's stdlib, never sources .env, and refuses symbolic links.
@@ -117,8 +131,10 @@ def safe(path):
     return path
 
 def values(port, bind):
-    if not re.fullmatch(r'[0-9]{1,5}', port) or not 1 <= int(port) <= 65535:
-        raise ValueError('PORT must be an integer from 1 to 65535')
+    if port == 'auto':
+        port = '0'
+    if not re.fullmatch(r'[0-9]{1,5}', port) or not 0 <= int(port) <= 65535:
+        raise ValueError('PORT must be auto or an integer from 0 to 65535 (0 = auto)')
     if '%' in bind:
         raise ValueError('BIND_ADDRESS must be an IPv4/IPv6 literal without a zone')
     try:
@@ -128,7 +144,7 @@ def values(port, bind):
     return str(int(port)), bind
 
 def config_values():
-    result = {'PORT': '8080', 'BIND_ADDRESS': '127.0.0.1'}
+    result = {'PORT': '0', 'BIND_ADDRESS': '127.0.0.1'}
     path = safe(root / '.env')
     if path.exists():
         for line in path.read_text().splitlines():
@@ -191,6 +207,44 @@ try:
     elif op == 'check-bind':
         port, bind = values(*args)
         print(port, bind)
+    elif op == 'current-config':
+        print(*config_values())
+    elif op == 'current-mode':
+        path = safe(root / '.env')
+        mode = 'direct'
+        if path.exists():
+            for line in path.read_text().splitlines():
+                match = re.match(r'^\s*(?:export\s+)?DEPLOY_MODE\s*=\s*(.*?)\s*$', line)
+                if match:
+                    mode = match[1].strip('"\'')
+        if mode not in ('direct', 'traefik'):
+            raise ValueError('Invalid DEPLOY_MODE; expected direct or traefik')
+        print(mode)
+    elif op == 'direct-mode':
+        path = safe(root / '.env')
+        text = path.read_text() if path.exists() else ''
+        lines, seen = [], False
+        for line in text.splitlines(keepends=True):
+            if re.match(r'^\s*(?:export\s+)?DEPLOY_MODE\s*=', line):
+                lines.append('DEPLOY_MODE=direct\n')
+                seen = True
+            else:
+                lines.append(line)
+        text = ''.join(lines)
+        if text and not text.endswith('\n'):
+            text += '\n'
+        if not seen:
+            text += 'DEPLOY_MODE=direct\n'
+        fd, temporary = tempfile.mkstemp(prefix='.env-edit-', dir=root)
+        try:
+            with os.fdopen(fd, 'w') as stream:
+                stream.write(text)
+            os.chmod(temporary, 0o600)
+            os.replace(temporary, path)
+        finally:
+            if os.path.exists(temporary):
+                os.unlink(temporary)
+        print('Saved DEPLOY_MODE=direct only; existing proxy and other settings untouched.')
     elif op == 'config':
         port, bind = values(*args)
         path = safe(root / '.env')
@@ -204,7 +258,7 @@ try:
                 saved.touch(mode=0o600)
             shutil.copyfile(path, saved)
             saved.chmod(0o600)
-        stored_bind = '[' + bind + ']' if ipaddress.ip_address(bind).version == 6 else bind
+        stored_bind = bind  # Compose long-form host_ip requires a bare IP literal.
         replacements = {'PORT': port, 'BIND_ADDRESS': stored_bind}
         seen, lines = set(), []
         for line in text.splitlines(keepends=True):
@@ -288,12 +342,27 @@ try:
             print('App files/settings restored. Review source, validate/build, then install WITHOUT --pull.')
     elif op == 'health-http':
         import urllib.request
-        port, bind = config_values()
-        address = ipaddress.ip_address(bind)
-        host = ('::1' if address.version == 6 else '127.0.0.1') if address.is_unspecified else bind
-        if ':' in host:
-            host = '[' + host + ']'
-        url = 'http://' + host + ':' + port + '/healthz'
+        settings = {'DEPLOY_MODE': 'direct', 'SITE_DOMAIN': ''}
+        path = safe(root / '.env')
+        if path.exists():
+            for line in path.read_text().splitlines():
+                match = re.match(r'^\s*(?:export\s+)?(DEPLOY_MODE|SITE_DOMAIN)\s*=\s*(.*?)\s*$', line)
+                if match:
+                    settings[match[1]] = match[2].strip('"\'')
+        if settings['DEPLOY_MODE'] == 'traefik':
+            domain = settings['SITE_DOMAIN']
+            if not re.fullmatch(r'(?=.{1,253}$)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?', domain):
+                raise ValueError('Traefik health requires a valid configured SITE_DOMAIN')
+            url = 'https://' + domain + '/healthz'
+        elif settings['DEPLOY_MODE'] == 'direct':
+            port, bind = config_values()
+            address = ipaddress.ip_address(bind)
+            host = ('::1' if address.version == 6 else '127.0.0.1') if address.is_unspecified else bind
+            if ':' in host:
+                host = '[' + host + ']'
+            url = 'http://' + host + ':' + port + '/healthz'
+        else:
+            raise ValueError('Invalid DEPLOY_MODE; expected direct or traefik')
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         with opener.open(url, timeout=5) as response:
             print('HTTP health: ' + str(response.status) + ' ' + url)
@@ -310,6 +379,10 @@ deploy_action() {
     [ -f "$ROOT/scripts/deploy.sh" ] || { error 'scripts/deploy.sh missing; restore a complete checkout.'; return 1; }
     bash "$ROOT/scripts/deploy.sh" "$action" "$@"
 }
+traefik_action() {
+    [ -f "$ROOT/scripts/traefik.sh" ] || { error 'scripts/traefik.sh missing; restore a complete checkout.'; return 1; }
+    bash "$ROOT/scripts/traefik.sh" "$@"
+}
 confirm() {
     local token="$1" answer
     if [ "$YES" -eq 1 ]; then return 0; fi
@@ -322,7 +395,7 @@ config() {
     local port bind
     if [ "${#ARGS[@]}" -eq 2 ]; then port="${ARGS[0]}"; bind="${ARGS[1]}";
     elif [ "${#ARGS[@]}" -eq 0 ] && [ -t 0 ]; then
-        printf 'App port (1-65535): '; IFS= read -r port || return 1
+        printf 'App port (1-65535 or auto; 0 also means auto): '; IFS= read -r port || return 1
         printf 'Bind IP (127.0.0.1 recommended; 0.0.0.0 exposes app): '; IFS= read -r bind || return 1
     else error 'Usage: config PORT BIND_IP (or interactive config).'; return 1; fi
     files config "$port" "$bind"
@@ -436,10 +509,7 @@ run_action() {
         develop)
             files check-bind "$DEV_PORT" "$DEV_BIND" >/dev/null || return 1
             build || return 1
-            local host="$DEV_BIND"
-            if [[ "$host" == *:* ]]; then host="[$host]"; fi
-            printf 'Temporary development URL: http://%s:%s/\nCtrl-C stops this server and returns to the menu.\n' "$host" "$DEV_PORT"
-            python3 -m http.server "$DEV_PORT" --bind "$DEV_BIND" --directory "$TOOL_ROOT/dist"
+            python3 "$TOOL_ROOT/scripts/preview.py" --port "$DEV_PORT" --bind "$DEV_BIND" --directory "$TOOL_ROOT/dist" --status-file "$TOOL_ROOT/.runtime/development-status.txt"
             local code=$?
             printf 'Development server stopped.\n'
             return "$code" ;;
@@ -447,15 +517,125 @@ run_action() {
             if [ "$PULL" -eq 1 ] || [ "$action" = update ]; then deploy_args+=(--pull); fi
             if [ "$NO_CACHE" -eq 1 ]; then deploy_args+=(--no-cache); fi
             if [ "$YES" -eq 1 ]; then deploy_args+=(--yes); fi
+            if [ "$PORT_OPTION" -eq 1 ]; then deploy_args+=(--port "$DEV_PORT"); fi
+            if [ "$BIND_OPTION" -eq 1 ]; then deploy_args+=(--bind "$DEV_BIND"); fi
             if [ "$action" = deploy ]; then action=install; fi
             deploy_action "$action" "${deploy_args[@]}" ;;
         status|logs|stop) deploy_action "$action" ;;
+        traefik) traefik_action "${ARGS[0]:-status}" ;;
+        traefik-config) traefik_action configure ;;
+        traefik-status) traefik_action status ;;
+        logs-export)
+            if [ "$OUTPUT_OPTION" -eq 1 ]; then deploy_action logs-export --output "$OUTPUT_FILE";
+            else deploy_action logs-export; fi ;;
         start|restart) docker_ready && "${COMPOSE[@]}" "$action" atlas ;;
         health) health ;; config) config ;; edit) edit ;;
         backup) files backup ;; backups|list-backups) files backups ;;
         restore) restore ;; diagnostics) diagnostics ;; git-status) git_status ;; rollback) rollback ;;
         *) error "Unknown command: $action. Use --help." ;;
     esac
+}
+menu_read() {
+    printf '%s' "$1"
+    IFS= read -r REPLY || return 1
+    case "$REPLY" in c|cancel|back) printf 'Cancelled; returning to menu.\n'; return 1 ;; esac
+}
+menu_yes_no() {
+    while :; do
+        menu_read "$1 (y/n; c cancels): " || return 1
+        case "$REPLY" in y|yes) REPLY=1; return 0 ;; n|no|'') REPLY=0; return 0 ;;
+            *) printf 'Enter y, n, or c.\n' ;; esac
+    done
+}
+guided_action() {
+    local action="$1" saved saved_port saved_bind mode=direct set_direct=0 target
+    printf '\nAction: %s. Enter c/back at any prompt to return to the menu.\n' "$action"
+    case "$action" in
+        develop|install|update|clean-redeploy)
+            saved_port=0; saved_bind=127.0.0.1
+            if [ "$action" != develop ]; then
+                saved="$(files current-config)" || return 1
+                read -r saved_port saved_bind <<< "$saved"
+                mode="$(files current-mode)" || return 1
+            fi
+            while :; do
+                if [ "$action" = develop ]; then
+                    menu_read 'Preview access: 1 local, 2 public, 4 keep, 0 cancel: ' || return 1
+                else
+                    menu_read 'Deployment: 1 local direct, 2 public direct, 3 Traefik HTTPS, 4 keep existing, 0 cancel: ' || return 1
+                fi
+                case "$REPLY" in
+                    local|1|'') DEV_BIND=127.0.0.1; mode=direct; set_direct=1; break ;;
+                    public|2) DEV_BIND=0.0.0.0; mode=direct; set_direct=1; break ;;
+                    traefik|3)
+                        if [ "$action" = develop ]; then printf 'Temporary preview supports local/public only.\n'; continue; fi
+                        traefik_action configure || return 1; mode=traefik; break ;;
+                    keep|4) DEV_BIND="$saved_bind"; break ;;
+                    0) printf 'Cancelled; returning to menu.\n'; return 1 ;;
+                    *) printf 'Choose local, public, Traefik, keep, or cancel.\n' ;;
+                esac
+            done
+            if [ "$mode" = direct ]; then
+            BIND_OPTION=1
+            case "$DEV_BIND" in 127.*|::1) : ;;
+                *) printf 'WARNING: public/non-loopback deployment has NO AUTHENTICATION. Arrange firewall, HTTPS/reverse proxy and access controls; binding alone does not configure public routing or DNS.\n' ;; esac
+            while :; do
+                menu_read 'Port: auto (OS/Docker free port), manual, keep, numeric port, or c: ' || return 1
+                case "$REPLY" in
+                    auto|'') DEV_PORT=auto; break ;;
+                    keep) DEV_PORT="$saved_port"; break ;;
+                    manual) menu_read 'Manual port (1-65535; c cancels): ' || return 1 ;;
+                esac
+                if [[ "$REPLY" =~ ^[0-9]{1,5}$ ]] && [ "$((10#$REPLY))" -le 65535 ]; then DEV_PORT="$REPLY"; break; fi
+                printf 'Choose auto, keep, or a port from 0 to 65535 (0 = auto).\n'
+            done
+            PORT_OPTION=1
+            else
+                printf 'Traefik HTTPS uses the existing proxy network and internal port 8080; no host --port/--bind flags are sent.\n'
+            fi
+            if [ "$action" != develop ]; then
+                menu_yes_no 'Build without Docker cache?' || return 1; NO_CACHE="$REPLY"
+                if [ "$action" = install ]; then
+                    menu_yes_no 'Fetch/pull GitHub origin/main with fast-forward-only safety?' || return 1; PULL="$REPLY"
+                elif [ "$action" = update ]; then
+                    printf 'Update explicitly fetches/pulls GitHub origin/main fast-forward-only, then rebuilds; dirty/diverged trees are refused.\n'
+                fi
+            fi
+            printf 'Review: %s; mode=%s; bind=%s; port=%s; no-cache=%s; pull=%s.\n' "$action" "$mode" "$DEV_BIND" "$DEV_PORT" "$NO_CACHE" "$PULL"
+            if [ "$action" = clean-redeploy ]; then printf 'Core deployment still requires its fresh exact app-only cleanup confirmation.\n'; fi ;;
+        traefik)
+            while :; do
+                menu_read 'Traefik: 1 configure HTTPS, 2 status/diagnostics, 3 disable app proxy mode, 0 back: ' || return 1
+                case "$REPLY" in
+                    1|configure) traefik_action configure; return $? ;;
+                    2|status) traefik_action status; return $? ;;
+                    3|disable) traefik_action disable; return $? ;;
+                    0) printf 'Returning to menu.\n'; return 0 ;;
+                    *) printf 'Choose 1, 2, 3, or 0. Existing Traefik is never stopped or replaced.\n' ;;
+                esac
+            done ;;
+        logs-export)
+            printf 'Scope: all retained atlas application logs, one private file; no .env or unrelated system logs.\n'
+            menu_read 'Output file (Enter for .logs/timestamp.log; c cancels): ' || return 1
+            if [ -n "$REPLY" ]; then OUTPUT_OPTION=1; OUTPUT_FILE="$REPLY"; fi ;;
+        config)
+            menu_read 'App port (number/auto; c cancels): ' || return 1; ARGS=("$REPLY")
+            menu_read 'Bind IP (127.0.0.1 local / 0.0.0.0 public; c cancels): ' || return 1; ARGS+=("$REPLY") ;;
+        edit)
+            menu_read 'Edit template or chapter number 1-16 (c cancels): ' || return 1; ARGS=("$REPLY") ;;
+        restore)
+            files backups || return 1
+            menu_read 'Existing backup NAME (c cancels): ' || return 1; ARGS=("$REPLY") ;;
+        rollback)
+            menu_read 'Committed ref (Enter for guidance; c cancels): ' || return 1
+            if [ -n "$REPLY" ]; then ARGS=("$REPLY"); fi ;;
+        help) run_action help; return $? ;;
+        *) printf 'Review: run %s only for this application. No dependencies will be installed.\n' "$action" ;;
+    esac
+    menu_read 'Press Enter to continue, or c to cancel: ' || return 1
+    if [ -n "$REPLY" ]; then printf 'Cancelled; press Enter to confirm an action.\n'; return 1; fi
+    if [ "$set_direct" -eq 1 ] && [ "$action" != develop ]; then files direct-mode || return 1; fi
+    run_action "$action"
 }
 menu() {
     local choice action code
@@ -470,7 +650,8 @@ menu() {
 13 Config             14 Edit source        15 Backup
 16 List backups       17 Restore            18 Clean-redeploy
 19 Diagnostics        20 Git status         21 Rollback guidance
-22 Help                0 Quit
+22 Help               23 Export all logs     0 Quit
+24 Traefik HTTPS setup/diagnostics
 MENU
         printf 'Choose an action: '
         if ! IFS= read -r choice; then printf '\nGoodbye.\n'; return 0; fi
@@ -481,16 +662,16 @@ MENU
             9) action=stop ;; 10) action=restart ;; 11) action=logs ;; 12) action=health ;;
             13) action=config ;; 14) action=edit ;; 15) action=backup ;; 16) action=backups ;;
             17) action=restore ;; 18) action=clean-redeploy ;; 19) action=diagnostics ;;
-            20) action=git-status ;; 21) action=rollback ;; 22) action=help ;;
+            20) action=git-status ;; 21) action=rollback ;; 22) action=help ;; 23) action=logs-export ;; 24) action=traefik ;;
             *) printf 'Invalid selection; enter one menu number or q.\n'; continue ;;
         esac
         # Destructive menu actions ALWAYS require fresh confirmation, regardless of flags.
         YES=0; PULL=0; NO_CACHE=0; ARGS=()
-        run_action "$action"; code=$?
+        PORT_OPTION=0; BIND_OPTION=0; OUTPUT_OPTION=0; OUTPUT_FILE=''; DEV_PORT=0; DEV_BIND=127.0.0.1
+        guided_action "$action"; code=$?
         if [ "$code" -ne 0 ]; then printf 'Action ended with exit %s; review the message and retry.\n' "$code" >&2; fi
     done
 }
-DEV_OPTIONS=0
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --help|-h) usage; exit 0 ;;
@@ -498,8 +679,11 @@ while [ "$#" -gt 0 ]; do
         --yes) YES=1 ;; --pull) PULL=1 ;; --no-cache) NO_CACHE=1 ;;
         --port|--bind)
             [ "$#" -ge 2 ] || { error "$1 needs a value."; exit 2; }
-            DEV_OPTIONS=1
-            if [ "$1" = --port ]; then DEV_PORT="$2"; else DEV_BIND="$2"; fi
+            if [ "$1" = --port ]; then PORT_OPTION=1; DEV_PORT="$2"; else BIND_OPTION=1; DEV_BIND="$2"; fi
+            shift ;;
+        --output)
+            [ "$#" -ge 2 ] && [ -n "$2" ] && [[ "$2" != --* ]] || { error '--output needs a file path.'; exit 2; }
+            OUTPUT_OPTION=1; OUTPUT_FILE="$2"
             shift ;;
         --*) error "Unknown option: $1"; exit 2 ;;
         *) if [ -z "$COMMAND" ]; then COMMAND="$1"; else ARGS+=("$1"); fi ;;
@@ -507,7 +691,7 @@ while [ "$#" -gt 0 ]; do
     shift
 done
 if [ -z "$COMMAND" ]; then
-    if [ "$YES" -ne 0 ] || [ "$PULL" -ne 0 ] || [ "$NO_CACHE" -ne 0 ] || [ "$DEV_OPTIONS" -ne 0 ]; then error 'Options require an explicit command.'; exit 2; fi
+    if [ "$YES" -ne 0 ] || [ "$PULL" -ne 0 ] || [ "$NO_CACHE" -ne 0 ] || [ "$PORT_OPTION" -ne 0 ] || [ "$BIND_OPTION" -ne 0 ] || [ "$OUTPUT_OPTION" -ne 0 ]; then error 'Options require an explicit command.'; exit 2; fi
     if [ "$NO_MENU" -eq 1 ]; then info; exit $?; fi
     menu; exit $?
 fi
@@ -519,10 +703,25 @@ case "$COMMAND" in
     restore|rollback|clean-redeploy) ;;
     *) if [ "$YES" -ne 0 ]; then error '--yes applies only to restore, rollback or clean-redeploy.'; exit 2; fi ;;
 esac
-if [ "$DEV_OPTIONS" -ne 0 ] && [ "$COMMAND" != develop ]; then error '--port/--bind apply only to develop.'; exit 2; fi
+if [ "$BIND_OPTION" -ne 0 ]; then
+    case "$COMMAND" in
+        develop|install|deploy|update|clean-redeploy) files check-bind "$DEV_PORT" "$DEV_BIND" >/dev/null || exit 2 ;;
+        *) error '--bind applies only to develop or deployment actions.'; exit 2 ;;
+    esac
+fi
+if [ "$OUTPUT_OPTION" -ne 0 ] && [ "$COMMAND" != logs-export ]; then error '--output applies only to logs-export.'; exit 2; fi
+if [ "$PORT_OPTION" -ne 0 ]; then
+    case "$COMMAND" in
+        develop|install|deploy|update|clean-redeploy) ;;
+        *) error '--port applies only to develop or deployment actions.'; exit 2 ;;
+    esac
+    if [ "$DEV_PORT" != auto ]; then
+        [[ "$DEV_PORT" =~ ^[0-9]{1,5}$ ]] && [ "$((10#$DEV_PORT))" -le 65535 ] || { error '--port must be auto or 0-65535.'; exit 2; }
+    fi
+fi
 case "$COMMAND" in
     config) [ "${#ARGS[@]}" -eq 0 ] || [ "${#ARGS[@]}" -eq 2 ] || { error 'config needs PORT BIND_IP.'; exit 2; } ;;
-    edit|restore|rollback) [ "${#ARGS[@]}" -le 1 ] || { error 'This command takes at most one target.'; exit 2; } ;;
+    edit|restore|rollback|traefik) [ "${#ARGS[@]}" -le 1 ] || { error 'This command takes at most one target.'; exit 2; } ;;
     *) [ "${#ARGS[@]}" -eq 0 ] || { error 'Unexpected command arguments.'; exit 2; } ;;
 esac
 run_action "$COMMAND"

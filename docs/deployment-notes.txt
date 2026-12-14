@@ -38,36 +38,61 @@ Python is needed only inside the builder image, not on the deployment host.
 The Docker build runs "python3 scripts/build.py" using Python's standard library.
 It checks dist/index.html, version.json, healthz.txt and the downloads directory.
 The runtime contains static files and nginx, without Python, a database or an
-application data volume. The final image is itilv5foundation:2.0.0 for VERSION
-2.0.0. Each build carries OCI version/revision labels and an application label.
+application data volume. The final image is itilv5foundation:2.0.1 for VERSION
+2.0.1. Each build carries OCI version/revision labels and an application label.
 
 LOCALHOST AND PUBLIC ACCESS
 
-The first command copies .env.example to .env only when .env is absent. Existing
-.env is never overwritten or sourced as executable shell code. Defaults are:
+The first build copies .env.example to a private .env only if absent. Defaults:
 
+  DEPLOY_MODE=direct
   BIND_ADDRESS=127.0.0.1
-  PORT=8080
+  PORT=0
 
-Open http://127.0.0.1:8080 on the Docker host. On a VPS this binding is not
-reachable directly from a remote browser. Use an HTTPS reverse proxy connected
-to localhost, or a private SSH tunnel, for example from your own computer:
+PORT=0 means Docker chooses an available host port, without local probing or
+race-prone free-port reservation. Internal nginx stays on port 8080. After the
+Compose healthy wait succeeds, deploy retrieves "docker compose port atlas 8080"
+and requires a valid nonzero mapping. The actual host port and selected bind
+are saved to owner-only .env, with an owner-only .envbackup before changes.
+Unknown dotenv lines are retained; .env is never sourced/evaluated. A normal
+update keeps the existing concrete port. A failed build/start does not save the
+requested new port/bind. An occupied manual port fails in Docker with no hidden
+fallback. Use the printed actual URL, not an assumed :8080 address.
 
-  ssh -L 8080:127.0.0.1:8080 your-user@your-vps
+  bash scripts/deploy.sh install --port auto
+  bash scripts/deploy.sh install --port 9090 --bind 127.0.0.1
+  bash scripts/deploy.sh update --port 9091
+  bash scripts/patch.sh --port auto --bind 127.0.0.1
 
-Then open http://127.0.0.1:8080 on your computer. You may deliberately edit .env:
+--port accepts auto, 0 (alias), or 1-65535. --bind accepts literal IPv4 and
+hexadecimal IPv6, without hostnames, zones or embedded IPv4. These flags apply
+only to install/update/clean-redeploy. Interactive builds prompt for local,
+public, literal binding or Enter to keep, then port or Enter to keep. Passing
+both explicit flags avoids duplicate prompts from the manager. New installs
+without a terminal always default to localhost and an automatically chosen port.
+Selections and .env creation happen after any required safe Git pull; a refused
+pull does not change port/bind configuration.
 
-  BIND_ADDRESS=0.0.0.0
-  PORT=8080
+Loopback URLs work only on the Docker host. For a VPS, use your existing HTTPS
+reverse proxy or an authorized SSH tunnel, substituting the actual saved port:
 
-Run "bash scripts/deploy.sh install" again to recreate the port mapping. This
-exposes the complete, NO-AUTHENTICATION app and its downloads on the host's
-interfaces. Use a reverse proxy with HTTPS and access controls if access should
-be private. Review your cloud firewall and Docker-aware host firewall rules;
-Docker-published ports can bypass some uncomplicated firewall rules. Never put
-secrets in .env or the study data. The built app is static and publicly readable
-by anyone who can reach it. PWA/service-worker features require HTTPS except on
-localhost. HTTP to a public IP is not a production PWA setup.
+  ssh -L 9090:127.0.0.1:ACTUAL_PORT your-user@your-vps
+
+Then browse http://127.0.0.1:9090 on your computer. A deliberate PUBLIC choice
+or --bind 0.0.0.0 exposes the NO-AUTHENTICATION app. Review cloud/Docker-aware
+firewall rules, HTTPS and access controls. Wildcard status shows a loopback local
+URL plus guidance to use YOUR host IP/DNS remotely; scripts never discover or
+invent a public VPS IP. Optional SITE_URL=https://your-domain may be shown as an
+unverified reference. PWA service workers need HTTPS except on localhost.
+
+Existing-Traefik mode is configured by the dedicated manager/helper wizard:
+DEPLOY_MODE=traefik, SITE_DOMAIN and existing TRAEFIK_NETWORK are required.
+Core deploy appends compose.traefik.yaml, and the HTTP redirect/cert-resolver
+overlays only when configured. It verifies the existing network (never creates
+one), keeps the internal 8080 health check, publishes no host port, and records
+https://SITE_DOMAIN instead. --port/--bind are rejected in Traefik mode; use
+direct mode or the Traefik wizard. External HTTPS reachability/certificates are
+not proven by the local Docker health check. See docs/traefik-notes for details.
 
 The container runs as UID/GID 101, with a read-only root filesystem, an ephemeral
 /tmp tmpfs, no capabilities and no-new-privileges. It restarts unless stopped.
@@ -124,8 +149,30 @@ https://hub.docker.com/r/nginx/nginx-unprivileged
 STATUS, LOGS AND STOP
 
   bash scripts/deploy.sh status
+  bash scripts/deploy.sh site-status
   bash scripts/deploy.sh logs
+  bash scripts/deploy.sh logs-export
+  bash scripts/deploy.sh logs-export --output /private/path/diagnostics.log
   bash scripts/deploy.sh stop
+
+status and successful installs print actual published URLs and configured/live
+mismatches. site-status needs only Bash and basic shell utilities: no Docker,
+Git or Python is required to read saved configuration. When Docker is reachable
+it also prints actual mappings, explicitly not an HTTP health test. When it is
+unavailable, .runtime/site-status.txt is printed explicitly as CACHED historical
+last successful deployment, never current health. Cache includes UTC timestamp,
+source version/revision, actual mapping and URL; it is owner-only and never
+sourced. A saved port may describe an older deployment after a failed recreate.
+
+logs-export writes one owner-only file, default .logs/itil-atlas-UTC.log. It
+exports ALL RETAINED logs for current atlas containers in the fixed app Compose
+project, without tail or follow, plus safe source/container versions and status.
+It cannot recover logs lost through rotation or container deletion. It never
+dumps .env, full Compose config, full inspect output, or unrelated containers'
+logs; existing output files and symlink paths are rejected. The output parent
+must exist for --output. Nothing is uploaded or posted; request logs can still
+contain sensitive data, so review before sharing. Keep .logs/ and .runtime/ out
+of Git, image build contexts and public web roots.
 
 Ctrl+C exits logs. stop stops only atlas in the fixed itilv5foundation Compose
 project; it does not delete images or browser data. Restart with install. All
@@ -217,6 +264,7 @@ Local checks (Python standard library; no test dependencies):
 
   bash -n scripts/deploy.sh scripts/patch.sh
   python3 -m unittest discover -s tests -p 'test_deploy.py' -v
+  python3 -m unittest discover -s tests -p 'test_ports.py' -v
 
 Mock-command tests exercise the script behavior rather than starting Docker.
 They cover fast-forward/update ordering, post-pull version consistency, dirty
@@ -238,7 +286,7 @@ Do not include .env, credentials or secrets in CI artifacts or image layers.
 
 SANDBOX VALIDATION RECORD (14 DECEMBER 2026)
 
-The 24 deployment mock tests and Bash syntax checks passed. "docker compose
+The earlier v2.0.0 deployment mock tests and Bash syntax checks passed. "docker compose
 config --quiet" validated the real Compose specification. Docker Engine 29.1.3
 and Compose 2.40.3 were installed only in the test sandbox. A separate daemon
 used its own /tmp socket, data directory and execution directory; it did not
@@ -268,5 +316,24 @@ Both isolated test containers and their test daemon were stopped after testing.
 These checks validate the Docker package, not a deployment on Lalit's VPS.
 macOS, Windows Git Bash and WSL were not available for physical runtime tests;
 the scripts avoid GNU-only shell utilities and preserve Git Bash container
-paths. No Git commit/push or external VPS change was made by this deployment
-subtask.
+paths. No external VPS changes were made by these tests.
+
+V2.0.1 DIRECT-PORT/STATUS/LOG CONTRACT VALIDATION
+
+New mocked checks cover explicit/Docker-selected ports, post-health persistence,
+retained update settings, invalid/occupied ports, public/IPv6 URL guidance,
+cached status without Docker/Git/Python, safe scoped all-retained log export,
+patch forwarding, dangling-image tag reporting and legacy IPv6 normalization.
+The complete standard-library suite passed 107 tests, and all Bash syntax checks
+passed. Chromium, Firefox and WebKit tested the rebuilt version 2.0.1 UI; Chromium
+also verified offline service-worker reload.
+
+Real Docker Engine 29.1.3 / Compose 2.40.3 tests passed automatic allocation,
+retained port after recreation, an explicitly selected manual port, healthy
+served version metadata, and owner-only log export excluding a dotenv sentinel.
+An isolated external network and existing Traefik 3.8.2 test proxy passed HTTPS
+routing using a trusted test certificate, HTTP-to-HTTPS redirect, removal of app
+host publications, shared network/labels, and remembered HTTPS site status.
+curl used --cacert, not disabled certificate validation. Public DNS/ACME and the
+user's VPS were not tested or changed. Only isolated test containers/networks
+were cleaned. Official proxy/Compose references are in proxy-reference-notes.txt.

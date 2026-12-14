@@ -18,7 +18,7 @@ root = pathlib.Path(os.environ['MOCK_ROOT'])
 with (root / 'calls.jsonl').open('a') as stream:
     stream.write(json.dumps({'tool': name, 'args': args,
         'version': os.environ.get('APP_VERSION'), 'revision': os.environ.get('VCS_REF'),
-        'msys': os.environ.get('MSYS_NO_PATHCONV')}) + '\n')
+        'msys': os.environ.get('MSYS_NO_PATHCONV'), 'port': os.environ.get('PORT'), 'bind': os.environ.get('BIND_ADDRESS')}) + '\n')
 updated = (root / '.pulled').exists()
 head = '2222222' if updated else '1111111'
 if name == 'git':
@@ -49,6 +49,9 @@ elif name == 'docker':
     if args == ['info']:
         if os.environ.get('MOCK_DOCKER_FAIL'): sys.exit(1)
         print('mock daemon')
+    elif args[:2] == ['network', 'inspect']:
+        if os.environ.get('MOCK_NETWORK_FAIL'): sys.exit(1)
+        print('existing network')
     elif args[:1] == ['inspect']:
         version = '2.1.0' if (root / '.started').exists() and updated else '2.0.0'
         print('/itilv5foundation-atlas-1 | image=itilv5foundation:'+version+' | version='+version+' | revision='+head+' | state=running | health=healthy')
@@ -65,7 +68,7 @@ elif name == 'docker':
     elif args[:2] == ['image', 'rm']:
         pass
     elif args[:1] == ['compose']:
-        commands = ['version', 'up', 'config', 'ps', 'build', 'down', 'logs', 'stop']
+        commands = ['version', 'up', 'config', 'ps', 'build', 'down', 'logs', 'stop', 'port']
         command = next((a for a in args[1:] if a in commands), None)
         if command is None:
             print('unexpected compose call: '+repr(args), file=sys.stderr); sys.exit(91)
@@ -84,11 +87,22 @@ elif name == 'docker':
         elif command == 'build':
             if os.environ.get('MOCK_BUILD_FAIL'):
                 print('mock build failed', file=sys.stderr); sys.exit(1)
+        elif command == 'port':
+            if os.environ.get('MOCK_PORT_FAIL'): sys.exit(1)
+            port = os.environ.get('PORT')
+            if not port:
+                for line in (root / '.env').read_text().splitlines() if (root / '.env').exists() else []:
+                    if line.startswith('PORT='): port = line.split('=',1)[1]
+            print(os.environ.get('MOCK_MAPPING', os.environ.get('BIND_ADDRESS', '127.0.0.1')+':'+(port if port and port != '0' else '49152')))
         elif command == 'up':
+            if os.environ.get('MOCK_OCCUPIED'):
+                print('port is already allocated', file=sys.stderr); sys.exit(1)
             if os.environ.get('MOCK_HEALTH_FAIL'):
                 print('container unhealthy', file=sys.stderr); sys.exit(1)
             (root / '.started').write_text('true')
-        elif command in ['config', 'down', 'logs', 'stop']:
+        elif command == 'logs':
+            print('atlas | retained log entry')
+        elif command in ['config', 'down', 'stop']:
             pass
     else:
         print('unexpected docker call: '+repr(args), file=sys.stderr); sys.exit(92)
@@ -168,6 +182,16 @@ class DeployTests(unittest.TestCase):
         for path in ('.env', '.envbackup', '.env-edit-*', 'backups'):
             self.assertIn(path, excluded)
 
+    def test_image_status_does_not_join_possibly_empty_repo_tags(self):
+        result = self.run_script('status', MOCK_IMAGES=1)
+        self.assert_success(result)
+        calls = [c for c in self.calls() if c['tool'] == 'docker' and c['args'][:2] == ['image', 'inspect']]
+        self.assertTrue(calls)
+        for call in calls:
+            template = call['args'][call['args'].index('--format') + 1]
+            self.assertIn('{{json .RepoTags}}', template)
+            self.assertNotIn('join .RepoTags', template)
+
     def test_install_builds_recreates_and_waits(self):
         result = self.run_script('install')
         self.assert_success(result)
@@ -178,7 +202,8 @@ class DeployTests(unittest.TestCase):
         self.assertEqual(up['version'], '2.0.0')
         self.assertIn('No existing containers installed', result.stdout)
         self.assertFalse(any(c['args'][:1] in (['pull'], ['fetch']) for c in self.calls() if c['tool'] == 'git'))
-        self.assertEqual((self.repo / '.env').read_bytes(), (self.repo / '.env.example').read_bytes())
+        self.assertIn('PORT=49152', (self.repo / '.env').read_text())
+        self.assertEqual((self.repo / '.envbackup').read_bytes(), (self.repo / '.env.example').read_bytes())
 
     def test_update_fetches_compares_fast_forwards_and_rereads_version(self):
         result = self.run_script('update', '--no-cache', APP_VERSION='9.9.9', MOCK_INSTALLED=1)
@@ -264,7 +289,7 @@ class DeployTests(unittest.TestCase):
                                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             os.close(slave)
             slave = None
-            os.write(master, b'clean-redeploy\n')
+            os.write(master, b'\n\nclean-redeploy\n')
             output, _ = process.communicate(timeout=15)
             self.assertEqual(process.returncode, 0, output)
             self.assertIn('Type clean-redeploy to confirm', output)
@@ -283,7 +308,7 @@ class DeployTests(unittest.TestCase):
                                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             os.close(slave)
             slave = None
-            os.write(master, b'yes\n')
+            os.write(master, b'\n\nyes\n')
             output, _ = process.communicate(timeout=15)
             self.assertNotEqual(process.returncode, 0, output)
             self.assertIn('Cleanup cancelled', output)

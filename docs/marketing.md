@@ -1,7 +1,7 @@
 # ITIL 5 Study Atlas — marketing material
 
 **Product:** ITIL 5 Study Atlas<br>
-**Edition:** Lalit's learning edition, version 2.0.0<br>
+**Edition:** Lalit's learning edition, version 2.0.1<br>
 **Repository:** https://github.com/lalitnayyar/itilv5foundation
 
 The copy below is prepared for a product page, repository description, or personal launch announcement. The social post is a draft; it has not been published. The repository provides a deployment package, not a claimed live VPS address.

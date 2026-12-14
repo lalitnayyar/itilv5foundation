@@ -12,6 +12,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 
@@ -31,6 +32,7 @@ class ManageTests(unittest.TestCase):
         for folder in ('scripts', 'data/chapters', 'src', 'dist', 'artifacts'):
             (self.root / folder).mkdir(parents=True)
         shutil.copyfile(MANAGER, self.root / 'scripts/manage.sh')
+        shutil.copyfile(MANAGER.with_name('preview.py'), self.root / 'scripts/preview.py')
         (self.root / 'VERSION').write_text('2.0.0\n')
         (self.root / 'compose.yaml').write_text('services:\n  atlas:\n    image: atlas\n')
         (self.root / 'Dockerfile').write_text('FROM scratch\n')
@@ -58,7 +60,18 @@ if len(sys.argv) > 1 and sys.argv[1].endswith('/scripts/build.py'):
     (output / 'index.html').write_text('<html>built</html>\n')
     print('Mock source build succeeded')
     sys.exit(int(os.environ.get('MOCK_BUILD_EXIT', '0')))
-if sys.argv[1:3] == ['-m', 'http.server']:
+if len(sys.argv) > 1 and sys.argv[1].endswith('/scripts/preview.py'):
+    args = sys.argv[2:]
+    port = args[args.index('--port') + 1]
+    port = '43123' if port in ('0', 'auto') else port
+    host = args[args.index('--bind') + 1]
+    if ':' in host:
+        host = '[' + host + ']'
+    url = 'http://' + host + ':' + port + '/'
+    target = pathlib.Path(args[args.index('--status-file') + 1])
+    target.parent.mkdir(mode=0o700, exist_ok=True)
+    target.write_text('Development URL: ' + url + '\nRecorded state: stopped (cached; not current health)\n')
+    print('Temporary development URL: ' + url)
     print('Mock development server interrupted')
     sys.exit(130)
 if sys.argv[1:2] == ['-'] and sys.argv[3:4] == ['health-http'] and 'MOCK_HTTP_EXIT' in os.environ:
@@ -94,6 +107,8 @@ with open(os.environ['MANAGE_CALLS'], 'a') as stream:
 if sys.argv[1:2] == ['clean-redeploy'] and '--yes' not in sys.argv:
     print('Mock deploy: application-specific confirmation required', file=sys.stderr)
     sys.exit(1)
+if sys.argv[1:2] == ['site-status']:
+    print('Saved site URL: http://127.0.0.1:45678/ (cached; not current health)')
 print('Mock deployment completed')
 ''')
         (self.root / 'scripts/deploy.sh').write_text(
@@ -133,6 +148,8 @@ elif 'ps' in args and '--quiet' in args:
     def records(self, tool=None):
         lines = self.calls.read_text().splitlines() if self.calls.exists() else []
         records = [json.loads(line) for line in lines]
+        if tool == 'deploy':
+            return [row for row in records if row[0] == tool and row[1:2] != ['site-status']]
         return records if tool is None else [row for row in records if row[0] == tool]
 
     def successful(self, result):
@@ -164,12 +181,12 @@ elif 'ps' in args and '--quiet' in args:
         self.assertFalse(self.records('deploy'))
 
     def test_menu_action_redisplays_after_success_or_failure(self):
-        result = self.run_manager(input='2\n7\n0\n')
+        result = self.run_manager(input='2\n\n7\n\n0\n')
         self.successful(result)
         self.assertIn('Mock source build succeeded', result.stdout)
         self.assertEqual(result.stdout.count('Choose an action:'), 3)
         self.env['MOCK_BUILD_EXIT'] = '7'
-        result = self.run_manager(input='2\n0\n')
+        result = self.run_manager(input='2\n\n0\n')
         self.successful(result)
         self.assertIn('Action ended with exit 7', result.stderr)
 
@@ -269,19 +286,34 @@ elif 'ps' in args and '--quiet' in args:
         self.env['MOCK_HTTP_EXIT'] = '1'
         self.assertNotEqual(self.run_manager('health').returncode, 0)
 
+    def test_traefik_health_uses_https_domain_not_direct_host_port(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import MagicMock, patch
+        (self.root / '.env').write_text('DEPLOY_MODE=traefik\nSITE_DOMAIN=study.example.com\nPORT=0\nBIND_ADDRESS=127.0.0.1\n')
+        program = MANAGER.read_text().split("<<'PY'\n", 1)[1].split('\nPY\n', 1)[0]
+        response = MagicMock()
+        response.status = 200
+        opener = MagicMock()
+        opener.open.return_value.__enter__.return_value = response
+        with patch.object(sys, 'argv', ['-', str(self.root), 'health-http']), patch('urllib.request.build_opener', return_value=opener), redirect_stdout(StringIO()) as output:
+            exec(compile(program, str(MANAGER), 'exec'), {'__name__': '__main__'})
+        opener.open.assert_called_once_with('https://study.example.com/healthz', timeout=5)
+        self.assertIn('HTTP health: 200 https://study.example.com/healthz', output.getvalue())
+
     def test_development_default_bind_and_interrupt_exit(self):
         result = self.run_manager('develop')
         self.assertEqual(result.returncode, 130, result.stdout + result.stderr)
-        self.assertIn('http://127.0.0.1:8000/', result.stdout)
-        server = next(call for call in self.records('python3') if call[1:3] == ['-m', 'http.server'])
-        self.assertEqual(server[3:], ['8000', '--bind', '127.0.0.1', '--directory', str(self.root / 'dist')])
+        self.assertIn('http://127.0.0.1:43123/', result.stdout)
+        server = next(call for call in self.records('python3') if call[1].endswith('/scripts/preview.py'))
+        self.assertEqual(server[2:], ['--port', '0', '--bind', '127.0.0.1', '--directory', str(self.root / 'dist'), '--status-file', str(self.root / '.runtime/development-status.txt')])
         self.assertFalse(self.records('docker'))
 
     def test_development_explicit_bind_and_menu_returns_after_interrupt(self):
         result = self.run_manager('develop', '--port', '9001', '--bind', '::1')
         self.assertEqual(result.returncode, 130)
         self.assertIn('http://[::1]:9001/', result.stdout)
-        result = self.run_manager(input='1\n0\n')
+        result = self.run_manager(input='1\nlocal\nauto\n\n0\n')
         self.successful(result)
         self.assertEqual(result.stdout.count('Choose an action:'), 2)
         self.assertIn('Development server stopped', result.stdout)
@@ -290,7 +322,7 @@ elif 'ps' in args and '--quiet' in args:
         path = self.root / '.env'
         original = 'SECRET=never-echo-this\nPORT=8080\nBIND_ADDRESS=127.0.0.1\n'
         path.write_text(original)
-        for port, bind in (('0', '127.0.0.1'), ('65536', '127.0.0.1'),
+        for port, bind in (('-1', '127.0.0.1'), ('65536', '127.0.0.1'),
                            ('abc', '127.0.0.1'), ('8080', 'localhost'),
                            ('8080', '1.2.3.999'), ('8080', '$(touch bad)')):
             with self.subTest(port=port, bind=bind):
@@ -314,10 +346,10 @@ elif 'ps' in args and '--quiet' in args:
         self.assertIn('WARNING', result.stdout)
         self.assertFalse(self.records('deploy'))
 
-    def test_ipv6_config_uses_compose_compatible_bracketed_address(self):
+    def test_ipv6_config_uses_bare_compose_host_ip_address(self):
         result = self.run_manager('config', '8080', '::1')
         self.successful(result)
-        self.assertIn('BIND_ADDRESS=[::1]\n', (self.root / '.env').read_text())
+        self.assertIn('BIND_ADDRESS=::1\n', (self.root / '.env').read_text())
         self.assertNotIn('WARNING', result.stdout)
 
     def test_backup_is_private_scoped_and_contains_source_artifacts_and_commit(self):
@@ -421,6 +453,139 @@ with open(os.environ['MANAGE_CALLS'], 'a') as stream:
         self.assertEqual(self.records('editor')[-1][-1], str(self.root / 'data/chapters/ch01.json'))
         self.assertIn('$(touch', self.records('editor')[-1])
         self.assertNotEqual(self.run_manager('edit', '../../etc/passwd').returncode, 0)
+
+    def test_port_and_bind_forward_for_all_deployment_commands(self):
+        for command in ('install', 'deploy', 'update', 'clean-redeploy'):
+            for port in ('auto', '0', '9134'):
+                args = [command, '--port', port, '--bind', '0.0.0.0']
+                if command == 'clean-redeploy':
+                    args.append('--yes')
+                self.successful(self.run_manager(*args))
+                call = self.records('deploy')[-1]
+                self.assertEqual(call[-4:], ['--port', port, '--bind', '0.0.0.0'])
+                self.assertEqual(call[1], 'install' if command == 'deploy' else command)
+                if command == 'update':
+                    self.assertEqual(call.count('--pull'), 1)
+
+    def test_numeric_auto_config_preserves_deployment_metadata(self):
+        path = self.root / '.env'
+        for port, stored in (('auto', '0'), ('0', '0'), ('12345', '12345')):
+            path.write_text('DEPLOY_MODE=traefik\nDOMAIN=example.test\nPORT=8080\nBIND_ADDRESS=127.0.0.1\n')
+            self.successful(self.run_manager('config', port, '127.0.0.1'))
+            self.assertIn('PORT=' + stored + '\n', path.read_text())
+            self.assertIn('DEPLOY_MODE=traefik\nDOMAIN=example.test\n', path.read_text())
+
+    def test_logs_export_cli_and_menu_single_file(self):
+        self.successful(self.run_manager('logs-export'))
+        self.successful(self.run_manager('logs-export', '--output', '.logs/all logs.log'))
+        self.successful(self.run_manager(input='23\n\n\n0\n'))
+        self.assertEqual(self.records('deploy'), [
+            ['deploy', 'logs-export'], ['deploy', 'logs-export', '--output', '.logs/all logs.log'],
+            ['deploy', 'logs-export']])
+
+    def test_info_uses_optional_site_status_and_cached_development_record(self):
+        self.run_manager('develop', '--port', 'auto')
+        (self.bin / 'python3').unlink()
+        result = self.run_manager('info')
+        self.successful(result)
+        self.assertIn('http://127.0.0.1:45678/', result.stdout)
+        self.assertIn('http://127.0.0.1:43123/', result.stdout)
+        self.assertIn('cached; not current health', result.stdout)
+        self.assertIn(['deploy', 'site-status'], self.records())
+        self.assertFalse(self.records('docker'))
+
+    def test_guided_install_local_public_forward_and_preserve_metadata(self):
+        for access, bind in (('local', '127.0.0.1'), ('public', '0.0.0.0')):
+            (self.root / '.env').write_text('DEPLOY_MODE=traefik\nDOMAIN=keep.test\nPORT=8080\n')
+            result = self.run_manager(input='5\n' + access + '\nauto\ny\nn\n\n0\n')
+            self.successful(result)
+            self.assertEqual(self.records('deploy')[-1], ['deploy', 'install', '--no-cache', '--port', 'auto', '--bind', bind])
+            self.assertIn('DEPLOY_MODE=direct\nDOMAIN=keep.test\n', (self.root / '.env').read_text())
+            if access == 'public':
+                self.assertIn('NO AUTHENTICATION', result.stdout)
+
+    def test_guided_invalid_choice_reprompts_and_cancel_makes_no_changes(self):
+        result = self.run_manager(input='5\ninvalid\npublic\ninvalid\nauto\nn\nn\nc\n0\n')
+        self.successful(result)
+        self.assertIn('Choose local, public, Traefik, keep', result.stdout)
+        self.assertIn('Choose auto, keep', result.stdout)
+        self.assertFalse(self.records('deploy'))
+        self.assertFalse((self.root / '.env').exists())
+
+    def test_guided_update_keep_and_manual_development(self):
+        (self.root / '.env').write_text('DEPLOY_MODE=direct\nPORT=9100\nBIND_ADDRESS=127.0.0.1\nTOKEN=keep\n')
+        self.successful(self.run_manager(input='6\n4\nkeep\nn\n\n0\n'))
+        self.assertEqual(self.records('deploy')[-1], ['deploy', 'update', '--pull', '--port', '9100', '--bind', '127.0.0.1'])
+        result = self.run_manager(input='1\npublic\nmanual\n9123\n\n0\n')
+        self.successful(result)
+        self.assertIn('NO AUTHENTICATION', result.stdout)
+        call = next(row for row in self.records('python3') if row[1].endswith('/scripts/preview.py'))
+        self.assertEqual(call[2:6], ['--port', '9123', '--bind', '0.0.0.0'])
+        self.assertIn('TOKEN=keep', (self.root / '.env').read_text())
+
+    @unittest.skipUnless(os.name == 'posix', 'PTY tests run on POSIX hosts')
+    def test_guided_local_and_public_choices_through_terminal(self):
+        import pty
+        import select
+        for access, bind in (('1', '127.0.0.1'), ('2', '0.0.0.0')):
+            master, slave = pty.openpty()
+            process = subprocess.Popen([BASH, str(self.root / 'scripts/manage.sh')],
+                                       stdin=slave, stdout=slave, stderr=slave, env=self.env)
+            os.close(slave)
+            output = bytearray()
+            try:
+                os.write(master, ('5\n' + access + '\nauto\nn\nn\n\n0\n').encode())
+                deadline = time.monotonic() + 10
+                while time.monotonic() < deadline:
+                    if select.select([master], [], [], 0.1)[0]:
+                        try:
+                            data = os.read(master, 65536)
+                        except OSError:
+                            break
+                        if not data:
+                            break
+                        output.extend(data)
+                    if process.poll() is not None:
+                        break
+                process.wait(timeout=2)
+                self.assertEqual(process.returncode, 0, output.decode(errors='replace'))
+                self.assertEqual(self.records('deploy')[-1], ['deploy', 'install', '--port', 'auto', '--bind', bind])
+            finally:
+                if process.poll() is None:
+                    process.kill()
+                    process.wait()
+                os.close(master)
+
+    def test_menu_log_export_custom_path_and_cancel(self):
+        self.successful(self.run_manager(input='23\n.logs/my all.log\n\n0\n'))
+        self.assertEqual(self.records('deploy')[-1], ['deploy', 'logs-export', '--output', '.logs/my all.log'])
+        self.successful(self.run_manager(input='23\nc\n0\n'))
+        self.assertEqual(len(self.records('deploy')), 1)
+
+    def test_traefik_menu_and_guided_no_host_mapping_flags(self):
+        self.executable('traefik-mock', r'''
+import json, os, sys
+with open(os.environ['MANAGE_CALLS'], 'a') as stream:
+    stream.write(json.dumps(['traefik'] + sys.argv[1:]) + '\n')
+print('Mock existing Traefik setup/status')
+''')
+        (self.root / 'scripts/traefik.sh').write_text('#!/usr/bin/env bash\n"' + str(self.bin / 'traefik-mock') + '" "$@"\n')
+        self.successful(self.run_manager(input='24\n2\n0\n'))
+        self.assertEqual(self.records('traefik'), [['traefik', 'status']])
+        self.successful(self.run_manager(input='5\n3\nn\nn\n\n0\n'))
+        self.assertEqual(self.records('deploy')[-1], ['deploy', 'install'])
+        self.assertEqual(self.records('traefik')[-1], ['traefik', 'configure'])
+        self.successful(self.run_manager('traefik-status'))
+
+    def test_invalid_flag_combinations_do_not_dispatch(self):
+        for args in (('logs-export', '--port', 'auto'), ('develop', '--output', 'x'),
+                     ('status', '--bind', '127.0.0.1'), ('install', '--port', '65536'),
+                     ('update', '--port', 'bad'), ('logs-export', '--output'),
+                     ('logs-export', '--output', '--yes'), ('--output', 'x'),
+                     ('traefik', '--port', 'auto')):
+            with self.subTest(args=args):
+                self.assertNotEqual(self.run_manager(*args).returncode, 0)
+        self.assertFalse(self.records('deploy'))
 
     def test_no_force_reset_global_prune_or_shell_evaluation(self):
         source = MANAGER.read_text()

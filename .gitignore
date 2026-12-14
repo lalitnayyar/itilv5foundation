@@ -5,6 +5,8 @@
 .envbackup
 .env-edit-*
 backups/
+.runtime/
+.logs/
 dist/
 .venv/
 venv/

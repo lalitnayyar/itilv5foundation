@@ -1,0 +1,73 @@
+Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336.
+Independent personal-study resource, not an official PeopleCert publication.
+
+EXISTING TRAEFIK ONLY — integration contract
+
+Run bash scripts/traefik.sh configure from the interactive manager. The helper
+only changes selected scalar settings in .env, with review and confirmation.
+It does not deploy atlas, install/reconfigure/restart/replace Traefik, create
+Docker networks, change DNS, buy certificates, or manage proxy credentials.
+The manager calls the normal deployment core after configuration succeeds.
+Cancellation returns exit status 2; failures return 1; successful save returns 0.
+
+Core reads these .env settings without source/eval:
+DEPLOY_MODE=direct|traefik
+SITE_DOMAIN=study.example.com
+TRAEFIK_NETWORK=existing-shared-network
+TRAEFIK_HTTPS_ENTRYPOINT=websecure
+TRAEFIK_HTTP_ENTRYPOINT=web
+TRAEFIK_CERT_RESOLVER= (blank means existing default/wildcard certificate)
+TRAEFIK_REDIRECT_HTTP=true|false
+
+For traefik mode append compose.traefik.yaml to compose.yaml. Its ports: !reset []
+removes ALL base host publications; core must run Docker Compose config and
+verify this before deployment. Network itil-traefik is external, with its actual
+name taken from TRAEFIK_NETWORK. All app router/service names use itil-atlas.
+Append compose.traefik-http.yaml ONLY when TRAEFIK_REDIRECT_HTTP=true.
+The HTTP overlay intentionally has NO TLS declaration; its redirect middleware
+sends requests to HTTPS on standard public port 443.
+
+Resolver contract: compose.traefik.yaml deliberately contains no certresolver
+label. If TRAEFIK_CERT_RESOLVER is nonempty and validated, core appends
+compose.traefik-cert.yaml. This authorized separate overlay requires a nonempty
+resolver name. Do not append it for a blank resolver; never emit an empty
+resolver label. No certificate material or credentials are written here.
+
+CLI: bash scripts/traefik.sh --help | configure | disable [--yes] | status |
+diagnostics. Configure requires a terminal; every prompt accepts cancel and
+back; final review accepts save/back/cancel. Disable changes ONLY DEPLOY_MODE to
+direct, requires explicit terminal confirmation or --yes, and does NOT redeploy
+or stop any container. Redeploy through the main manager afterward.
+
+Prerequisites (operator-controlled, never changed here):
+- DNS A/AAAA records point the chosen hostname to the user's VPS. Verify each
+  published address reaches this VPS; this helper neither discovers nor edits it.
+- The existing Traefik container and atlas must share the named external Docker
+  network. The helper checks existence, not ownership or the proxy attachment.
+- The trusted existing Docker provider must discover atlas. Provider constraints
+  may filter it; traefik.enable=true opts in even with exposedByDefault=false,
+  but does not override arbitrary provider constraints. Consult the proxy owner.
+- HTTPS/HTTP entrypoint names and any named certificate resolver must exactly
+  match the existing Traefik configuration. No names are invented on the proxy.
+- Choose a resolver only if already configured and authorized for this hostname.
+  Its existing policy may request/renew certificates. Blank uses certificates
+  already available to Traefik/default entrypoint policy. Without a matching
+  trusted certificate Traefik may present its generated/self-signed fallback;
+  TLS enabled does NOT prove a publicly trusted certificate.
+- The app has no server-side authentication. Anyone with access to this hostname
+  may read it. No auth credentials or HSTS policies are added implicitly.
+
+Diagnostics show only named app settings and narrowly scoped atlas container
+state, selected routing labels, connected networks and host port bindings.
+They do not print arbitrary .env values or claim trusted public TLS. Check real
+HTTPS certificate hostname/trust/expiry externally, without disabling validation:
+  curl --fail --show-error --head https://study.example.com/
+Use a browser too; container health checks only test the app's internal HTTP.
+The release's isolated routing test used --resolve and --cacert with a trusted
+test certificate. It verified hostname/trust and app routing without disabling
+validation, but did not test public DNS, public ACME issuance or the user's VPS.
+
+Official references:
+https://doc.traefik.io/traefik/routing/providers/docker/
+https://doc.traefik.io/traefik/providers/docker/
+https://docs.docker.com/reference/compose-file/merge/

@@ -1,0 +1,37 @@
+Docker and existing-Traefik integration references
+Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336.
+Independent personal-study resource, not an official certification publication.
+
+Official Docker Compose workload specification:
+https://docs.docker.com/reference/compose-file/workload-spec/#ports
+Host/container port mappings are separate. When only the container port is specified,
+the runtime allocates an unassigned host port. The application uses a localhost
+host mapping with published port 0 for Docker allocation, then discovers and saves
+its concrete mapping. Container port 8080 remains unchanged.
+
+Official published-port discovery command:
+https://docs.docker.com/reference/cli/docker/compose/port/
+docker compose port SERVICE PRIVATE_PORT prints the public mapping; the app uses
+'docker compose port atlas 8080' after healthy direct startup.
+
+Official Compose merge/reset rules:
+https://docs.docker.com/reference/compose-file/merge/
+An override's 'ports: !reset []' removes base host publications instead of appending
+new ones. The Traefik overlay uses this so the app is reachable through its external
+Docker network, not a published application host port.
+
+Official Traefik Docker routing labels:
+https://doc.traefik.io/traefik/routing/providers/docker/
+https://doc.traefik.io/traefik/providers/docker/
+HTTPS routers use Host(domain), named entrypoints, tls=true, and an explicit
+backend service. loadbalancer.server.port selects the private application port.
+traefik.docker.network selects the correct shared Docker network. A named
+TLS certificate resolver must already exist in the proxy's configuration.
+Blank resolver settings omit the resolver label and use existing/default certificate
+policy; enabling TLS does not establish publicly trusted certificate availability.
+
+Sandbox test image evidence (14 December 2026):
+Official docker.io/library/traefik:v3 was pulled successfully.
+Observed digest: sha256:2726607832a1f9475c4b011547ccc27bba3d29bca70841696e46fd3f3cdaf267
+Its version command reported Traefik 3.8.2, built 10 December 2026, linux/arm64.
+This is an isolated testing image, not a modification of Lalit's VPS proxy.

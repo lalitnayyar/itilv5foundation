@@ -2,15 +2,18 @@
 name: itilv5foundation
 services:
   atlas:
-    image: itilv5foundation:${APP_VERSION:-2.0.0}
+    image: itilv5foundation:${APP_VERSION:-2.0.1}
     build:
       context: .
       dockerfile: Dockerfile
       args:
-        APP_VERSION: ${APP_VERSION:-2.0.0}
+        APP_VERSION: ${APP_VERSION:-2.0.1}
         VCS_REF: ${VCS_REF:-unknown}
     ports:
-      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8080}:8080"
+      - target: 8080
+        published: "${PORT:-0}"
+        host_ip: "${BIND_ADDRESS:-127.0.0.1}"
+        protocol: tcp
     user: "101:101"
     read_only: true
     tmpfs:

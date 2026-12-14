@@ -1,0 +1,6 @@
+# Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336.
+# Append ONLY for a nonempty name of an EXISTING certificate resolver.
+services:
+  atlas:
+    labels:
+      traefik.http.routers.itil-atlas-https.tls.certresolver: "${TRAEFIK_CERT_RESOLVER:?Existing resolver name required}"

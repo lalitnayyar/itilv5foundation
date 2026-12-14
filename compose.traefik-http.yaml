@@ -1,0 +1,12 @@
+# Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336.
+# Append ONLY when TRAEFIK_REDIRECT_HTTP=true. Existing Traefik remains untouched.
+services:
+  atlas:
+    labels:
+      traefik.http.routers.itil-atlas-http.rule: "Host(`${SITE_DOMAIN:?Site domain required}`)"
+      traefik.http.routers.itil-atlas-http.entrypoints: "${TRAEFIK_HTTP_ENTRYPOINT:-web}"
+      traefik.http.routers.itil-atlas-http.service: "itil-atlas"
+      traefik.http.routers.itil-atlas-http.middlewares: "itil-atlas-redirect"
+      traefik.http.middlewares.itil-atlas-redirect.redirectscheme.scheme: "https"
+      traefik.http.middlewares.itil-atlas-redirect.redirectscheme.port: "443"
+      traefik.http.middlewares.itil-atlas-redirect.redirectscheme.permanent: "true"

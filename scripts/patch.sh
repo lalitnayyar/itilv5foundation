@@ -8,8 +8,11 @@ while [ "$#" -gt 0 ]; do
     case "$1" in
         --no-cache) OPTIONS+=(--no-cache) ;;
         --yes) OPTIONS+=(--yes) ;;
+        --port|--bind)
+            [ "$#" -ge 2 ] && [ -n "$2" ] || { printf 'ERROR: %s requires a value.\n' "$1" >&2; exit 1; }
+            OPTIONS+=("$1" "$2"); shift ;;
         --help|-h)
-            printf 'Usage: bash scripts/patch.sh [--no-cache] [--yes]\nChecks source VERSION, then runs deploy.sh update --pull.\nLocal changes are never overwritten; dirty trees refuse the Git pull.\n--yes grants no broad cleanup: this wrapper never runs clean-redeploy.\n'
+            printf 'Usage: bash scripts/patch.sh [--no-cache] [--yes] [--port N|auto] [--bind IP]\nChecks source VERSION, then runs deploy.sh update --pull.\nLocal changes are never overwritten; dirty trees refuse the Git pull.\n--yes grants no broad cleanup: this wrapper never runs clean-redeploy.\n'
             exit 0 ;;
         *) printf 'ERROR: Unknown option %s. Run: bash scripts/patch.sh --help\n' "$1" >&2; exit 1 ;;
     esac

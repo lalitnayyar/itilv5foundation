@@ -1,164 +1,188 @@
 ITIL 5 FOUNDATION APPLICATION MANAGER
-Prepared for Lalit Nayyar
+Author: Lalit Nayyar
 Email: lalitnayyar@gmail.com
 Phones: +971508320336 and +919595353336
 Personal learning and revision resource, not an official PeopleCert publication.
 
 FILES AND OWNERSHIP
-scripts/manage.sh is the executable Bash manager.
-tests/test_manage.py contains independent standard-library Python subprocess tests.
-This file describes the manager contract. No generated branding is included.
-The manager uses the existing scripts/deploy.sh rather than duplicating deployment.
+scripts/manage.sh is the Bash manager. scripts/preview.py is its temporary stdlib
+HTTP preview. tests/test_manage.py and tests/test_preview.py verify their contracts.
+The manager delegates deployment to scripts/deploy.sh and existing-proxy setup to
+scripts/traefik.sh; it does not implement another Docker deployment or replace Traefik.
 
 REQUIREMENTS AND PLATFORMS
-Use Bash 3.2 or newer and Python 3.9 or newer. Source operations do not require Docker.
+Bash 3.2+ and Python 3.9+ are supported. Source operations do not require Docker.
 Git is needed for Git status, rollback and deployment updates, not help or build.
-Docker operations require Docker Engine/Desktop and Docker Compose v2. Deployment
-also requires the Compose --wait and --wait-timeout support checked by deploy.sh.
-Linux VPS: arrange authorized Docker access yourself. The manager does not run sudo,
-install packages, change permissions on the Docker socket, or configure remote SSH.
-macOS: start Docker Desktop; the system Bash is supported.
-Windows: run in WSL with Docker Desktop WSL integration, or in Git Bash with Docker
-Desktop available. Native cmd.exe/PowerShell cannot interpret this Bash script.
-Keep private backups on a filesystem with real owner-only permissions. On Windows,
-chmod may not enforce privacy on NTFS; use a protected directory/ACL or WSL's Linux
-filesystem. Do not treat numeric mode bits alone as a Windows security boundary.
-The script finds its repository through its own directory, not the caller's cwd;
-repository paths containing spaces are supported. No dependencies are installed.
-When cygpath is available, native Python/editor/Docker paths are normalized for
-Git Bash. The separate deploy.sh must likewise support native Docker paths.
+Docker actions require Docker Engine/Desktop and Docker Compose v2, including the
+Compose wait support checked by deploy.sh. No dependencies are installed, no sudo
+is run, and no Docker socket permissions or remote SSH settings are changed.
+Linux VPS: arrange authorized Docker access yourself. macOS: start Docker Desktop.
+Windows: use WSL with Docker Desktop WSL integration, or Git Bash with native
+Docker Desktop. Native cmd.exe/PowerShell cannot interpret the Bash script.
+Paths containing spaces work; cygpath normalizes native Python/editor/Docker paths
+on Git Bash. The manager finds its repository from its own location, not caller cwd.
+Tests executed on Linux do not establish physical macOS, Windows or VPS verification.
+Keep private files on a protected filesystem. chmod is not a Windows ACL guarantee;
+use protected NTFS directories/ACLs or WSL's Linux filesystem for sensitive backups.
 
 QUICK START
 bash scripts/manage.sh
 bash scripts/manage.sh --help
 bash scripts/manage.sh --no-menu
 bash scripts/manage.sh info
+bash scripts/manage.sh develop --port auto
+bash scripts/manage.sh install --port auto --bind 127.0.0.1
+bash scripts/manage.sh update --port 9090 --bind 0.0.0.0 --no-cache
+bash scripts/manage.sh config auto 127.0.0.1
+bash scripts/manage.sh logs-export --output .logs/support.log
+bash scripts/manage.sh traefik configure
 
-With no command, the numbered menu repeatedly shows source VERSION and deployed
-version/revision when Docker is available. Each completed or failed action returns
-to the menu. Invalid selections are rejected as text, never run as shell commands.
-Choose 0/q/quit or send end-of-input to quit. Ctrl-C stops a development server or
-log-follow action and returns to the menu; interruption of other commands is
-reported. Standalone commands return their exit code rather than opening a menu.
---no-menu alone shows info; a named command never opens the numbered menu.
+INTERACTIVE MENU
+No command opens a repeating numbered menu; --no-menu alone prints info. Named
+commands never open the menu and remain usable for unattended automation. Existing
+numbers 1-22 and 0 are retained. 23 exports all available logs to one file. 24 opens
+existing Traefik HTTPS setup/diagnostics: configure, status, disable app proxy mode,
+or back. Invalid choices are text, never shell input; enter c/cancel/back at guided
+prompts to cancel. Deployment access also accepts 0 to cancel. Finished/failed
+operations return to the menu. End-of-input and 0/q/quit end the manager.
+
+Install/update/clean-redeploy guide you through local direct (127.0.0.1), public
+direct (0.0.0.0), existing Traefik HTTPS, or keep existing mode/settings. Public or
+non-loopback access displays a NO AUTHENTICATION warning: arrange firewall, HTTPS,
+access controls and actual routing/DNS yourself. It is allowed, not silently refused.
+Direct deployment then asks for auto/manual/numeric/keep port, cache choice, and,
+for install, an optional safe GitHub pull. Update explicitly explains its GitHub
+fast-forward-only action. A final review requires Enter; c returns without deploying.
+An explicit local/public choice saves only DEPLOY_MODE=direct after final review,
+preserving other .env settings. Selected direct bind and port are passed to deploy.sh
+as --bind IP and --port N|auto, avoiding duplicate core port/bind prompts.
+
+Traefik mode delegates interactive configuration to scripts/traefik.sh. That helper
+owns domain, existing network, entrypoint, resolver, redirect, validation and its
+configuration review. Choosing keep while already in Traefik mode retains settings.
+The manager forwards no host port/bind flags in Traefik mode: the overlay removes
+host publication and routes the app's legitimate internal port 8080. The existing
+Traefik container/network is never replaced or stopped by the manager. Traefik
+configure may save settings before the later deployment review; canceling that final
+review prevents deployment but does not undo an already confirmed helper change.
+Disabling app proxy mode does not stop the existing proxy or automatically redeploy.
+
+Develop guides local/public binding and auto/manual/keep port, then reviews the
+choice. It does not alter .env or deployment mode. Logs export explains app-only
+retained scope and asks for an output path (Enter chooses deployment's timestamped
+default), then confirmation. Config/edit/restore/rollback ask for appropriate values
+or targets. Rollback accepts Enter for guidance. Simple actions such as build, test,
+status, start/stop/restart, backup and diagnostics have a brief review/continue/cancel
+prompt rather than unrelated questions. Help prints immediately. Restore/rollback
+and clean-redeploy retain their additional fresh destructive confirmations; menu
+flags never bypass them.
 
 COMMAND CONTRACT
-help / --help / -h: print usage without requiring Python, Git or Docker.
-info: print source VERSION, source Git commit if available, and deployed atlas
-container version/revision/state if Docker is accessible. Docker absence is not
-an error. Container lookup is scoped to the itilv5foundation project and atlas.
-develop: run python3 scripts/build.py, then a temporary stdlib HTTP server over
-dist. Default URL is http://127.0.0.1:8000/. --port N and --bind IP override only
-this development server, not .env. Both are validated. Ctrl-C stops serving.
-build: run python3 scripts/build.py from the repository root; output goes to dist
-and other app artifact directories as defined by the build script.
-validate: check chapter JSON syntax/structure and the unique __ATLAS_DATA__ template
-placeholder without changing build outputs. The build script performs the full
-content-contract validation, so run build as well before deploying edited content.
-test: run python3 -m unittest discover -s tests -p 'test_*.py'. The manager's own
-suite is independently runnable with the narrower command described below.
-install / deploy: delegate to deploy.sh install. Existing .env is preserved there.
-update: delegate to deploy.sh update --pull. Deployment fetches origin/main,
-compares commits, performs git pull --ff-only, rereads VERSION and rebuilds. Dirty
-worktrees, detached HEAD, non-main branches or divergence are refused by deploy.sh.
-No reset, forced pull, auto-stash, Git push or global Git config changes occur.
-status / logs / stop: delegate to the identically named deployment command.
-start / restart: Docker Compose start/restart ONLY the existing atlas service in
-project itilv5foundation. start does not build/create a missing installation;
-use install for that. restart does not apply a new port mapping; use install.
-health: show atlas container state/health and request the configured host's local
-/healthz URL with a five-second timeout and no proxy. Wildcard binds are probed
-through loopback. An absent container or failed HTTP request returns failure.
-An unhealthy, stopped or unconfigured-health container also returns failure.
-config PORT BIND_IP: validate and rewrite only PORT and BIND_ADDRESS in .env,
-without shell sourcing or showing other values. Unknown settings/comments are
-preserved. Existing .env is copied to .envbackup; both are owner-only files where
-supported. With no arguments, config asks for the two values in a terminal. Port
-must be 1-65535; bind must be an IPv4/IPv6 literal, not a hostname or command.
-IPv6 values are stored in brackets for Compose port-mapping syntax; enter the
-unbracketed literal when running config. The health probe reads either form.
-Non-loopback exposure produces a warning: the application has no authentication;
-use firewall, HTTPS/reverse-proxy and access controls. Redeploy to apply changes.
-edit template / edit N: open only src/atlas.html or data/chapters/chNN.json (1-16).
-No argument prompts in a terminal. EDITOR defaults to vi. A complete executable
-path works, including spaces. Otherwise EDITOR is split on whitespace into argv;
-embedded shell quoting/expansion is not interpreted. Use an editor wrapper script
-for complex arguments. No eval, arbitrary path editing or symlink editing occurs.
-backup: create an owner-only timestamped snapshot under repository backups/.
-backups / list-backups: list names of existing app snapshots, never .env contents.
-restore NAME: validate an existing snapshot, display its exact app scope, and
-require a fresh confirmation. Without a NAME, prompt to choose one in a terminal.
-Only an explicit restore NAME --yes bypasses this confirmation unattended.
-clean-redeploy: delegate to deployment's strong app-specific confirmation and
-application-labeled image cleanup. Explicit clean-redeploy --yes permits it
-unattended. This is never a Docker-wide cleanup or volume removal.
-diagnostics: show tool versions, required app-path presence, private-path Git
-tracking/ignore warnings, quiet Compose config validity and app container status.
-No environment contents, remote credentials or full Docker configuration are
-printed; diagnostics never fixes/install tools or changes the host.
-git-status: show local short Git status, HEAD, source VERSION, cached origin/main
-VERSION/commit and local-only/remote-only counts. It does not fetch. Run update
-when deliberately ready to fetch and fast-forward the GitHub main branch.
-rollback: without a target, print preservation/checkout guidance. With a committed
-Git ref, resolve it to a commit, require a clean worktree and explicit confirmation,
-then git switch --detach to the commit without forcing or resetting anything.
-Unattended use requires rollback COMMITTED_REF --yes. This does not deploy;
-install WITHOUT --pull deploys the checked-out target. Return with git switch main.
+help / --help / -h: usage without Python, Git or Docker.
+info: source VERSION, optional source commit and deployed version/revision/state;
+then deploy.sh site-status for current/saved site addresses. Docker absence is not
+an error. Site lookup failure is reported but does not disable source operations.
+If present, .runtime/development-status.txt is displayed explicitly as a cached
+record, not a current health check. Symlinked runtime directories/files are skipped.
+status / logs / stop: delegate to identically named deploy commands. status is still
+the existing Docker deployment status action; info is the daemon-optional URL view.
+logs-export [--output FILE]: delegate all available retained atlas application logs
+into a single private file. Default is deployment's .logs/timestamp.log; custom
+paths are validated by deploy.sh. Not a live follow, not all system logs, and not
+recovery of logs already rotated/deleted. No .env dump or unrelated-container scope.
+traefik [configure|status|disable]: delegate to the existing-proxy helper; default
+status. Aliases traefik-config and traefik-status are also available.
 
-FLAGS AND EXIT BEHAVIOR
---pull and --no-cache apply only to install/deploy/update/clean-redeploy; they are
-forwarded to deploy.sh. update always sends --pull once. --yes is accepted only
-for an exact restore, rollback or clean-redeploy command; it never silently applies
-to every menu action. Menu actions require fresh confirmations. --port/--bind are
-develop-only. Unknown flags, extra targets and invalid combinations exit nonzero.
-Missing dependencies/errors are explained, not silently installed or escalated.
+develop: build, then run preview.py temporarily over dist. Default bind 127.0.0.1;
+default port auto/0. The actual HTTP server binds port zero directly, allowing the
+OS to allocate an available port without probe-then-bind races. It prints the actual
+bound URL and atomically records a private .runtime/development-status.txt. Wildcard
+binds show a usable local loopback URL and their bound address, not a guaranteed
+remote/public hostname. Explicit numeric ports are honored; occupied ports fail,
+not silently replaced. IPv4/IPv6 literals are supported. Ctrl-C closes the server,
+records stopped cached state and returns 130 (or returns to the interactive menu).
+The record is future-reference metadata, never a claim of current health. This is
+not a permanent service, daemon, scheduled task or hosted production deployment.
+
+build: scripts/build.py from repository root. validate: chapter JSON structure and
+one __ATLAS_DATA__ template marker; build adds full content-contract validation.
+test: Python unittest discovery over tests/test_*.py.
+install / deploy: deploy.sh install. update: deploy.sh update --pull exactly once;
+Git fast-forward safety and deployment wait/readiness remain the core's responsibility.
+clean-redeploy: strong app-only confirmation and labeled cleanup in deploy.sh;
+explicit clean-redeploy --yes permits unattended cleanup, never system-wide pruning.
+start / restart: Compose start/restart only existing atlas in itilv5foundation;
+install creates/rebuilds containers or applies changed mappings/settings.
+health: Docker state/health plus a mode-aware /healthz request, five-second timeout
+and no environment proxy. Direct mode uses the configured binding/port; wildcard
+addresses use loopback. Traefik mode requests https://SITE_DOMAIN/healthz with normal
+certificate validation. An absent, stopped or unhealthy container, failed HTTP
+response, bad DNS or untrusted certificate fails. Status alone is not a health probe.
+
+config N|auto BIND_IP: validate and edit only PORT/BIND_ADDRESS in .env. auto and 0
+store PORT=0 for Docker allocation; numeric ports 1-65535 remain literal. Bind is
+an IPv4/IPv6 literal, not a hostname/command/zone identifier. IPv6 is stored bare
+for Compose long-form host_ip. Legacy bracketed settings are normalized by deploy.sh.
+Unknown metadata/comments remain intact and no secret values
+are shown. Existing .env is saved to private .envbackup; atomic replacement is 600
+where supported. Redeploy applies changes; automatic direct deployment's healthy
+concrete selected port persistence is owned by deploy.sh. Config with no arguments
+prompts in a terminal. --port is not a config flag; use config positional arguments.
+edit template / edit N: only src/atlas.html or data/chapters/chNN.json (1-16); EDITOR
+defaults vi. Complete executable paths, including spaces, work; otherwise arguments
+split on whitespace without shell quoting/evaluation. Use a wrapper for complexity.
+Symlinked editable paths are refused.
+git-status: local status, HEAD, VERSION and cached origin/main comparison; no fetch.
+rollback: guidance, or clean committed-ref detached checkout after confirmation;
+no reset/force/stash, deployment or browser-state restoration. Return git switch main.
+diagnostics: tool versions, app paths, private-path tracking warnings, quiet Compose
+validation and app status. No environment contents, credentials or repair actions.
+
+FLAGS AND SAFETY
+--port N|auto (0 aliases auto) and --bind IP apply only to develop/install/deploy/
+update/clean-redeploy. Deployment flags retain exact selected values when forwarded.
+--output FILE applies only to logs-export. --pull/--no-cache are deployment-only.
+--yes applies only to explicit restore/rollback/clean-redeploy, not install/update
+or an entire interactive menu. Unknown flags, extra targets and invalid combinations
+fail before running actions. No Docker-wide prune, Git force/reset, arbitrary shell
+evaluation, dependency installation, global Git change, commit or push is performed.
 
 BACKUP AND RESTORE SCOPE
-Snapshots contain existing .env, VERSION, current Git commit metadata, dist,
-data/chapters, src/atlas.html, artifacts and downloads. No .git history, system
-paths, other applications, Docker images/containers/volumes or user home files are
-copied. backups/ and snapshots are mode 700; backed-up files are mode 600. The
-manifest records the app identity, creation time, version, commit and allowed paths.
-Symlinks and nonregular files in these paths or backup paths are refused, including
-symlinked ancestors. A snapshot name cannot be an arbitrary path or contain slashes.
-The source .env is not changed by backup. Backups can contain credentials; keep
-backups/, .env, .envbackup and temporary .env-edit-* files ignored in public Git.
-The manager never stages, commits, pushes or publishes these private files.
-Restoration first validates the manifest and prints allowed paths. After the new
-confirmation, it takes a safety snapshot, then copies only named app paths/settings.
-Directory trees are merged, not globally replaced: newer files are not removed.
-Consequently this is a recoverable app-file restore, not a byte-identical checkout,
-transactional restore, Docker image rollback, complete Git restore or host recovery.
-It cannot execute scripts from a backup. A corrupt manifest or outside path is
-refused. Restore does not deploy; review/validate/build, then install without pull.
-No operation uses Docker system prune, Git force reset, arbitrary recursive shell
-deletions, curl-pipe-shell, arbitrary menu evaluation or unrelated system changes.
+Private timestamped snapshots under backups/ contain existing .env, VERSION,
+source commit metadata, dist, data/chapters, src/atlas.html, artifacts and downloads.
+No .git history, unrelated applications, system paths, home files, Docker containers/
+images/volumes or browser storage. Directories use 700, files 600 where supported.
+Manifest records app identity, creation time, version, commit and allowed scope.
+Symlinked ancestors/entries and nonregular files are refused; snapshot names are
+not arbitrary paths. backups / list-backups list names, not secret contents.
+Restore validates scope and confirms, then creates a new safety snapshot before
+copying only listed app settings/files. Directories merge; newer files are not
+removed. This is not transactional/byte-identical Git, Docker or host restoration.
+Review/validate/build, then install WITHOUT --pull after restore. No backup scripts
+are executed. Backups can contain credentials; keep all private paths out of Git.
 
-IMPORTANT APPLICATION LIMIT
-The atlas is static. Study progress is browser-local and is NOT in app backups,
-Docker, Git or the server. Progress can only be exported/imported from the UI by
-the user. The manager cannot read browser storage or synchronize progress between
-devices. Export from the UI before switching devices, clearing storage or browsers.
+APPLICATION LIMIT
+This static atlas's progress is browser-local, not in Docker, Git, server files or
+these backups. Export/import progress in the UI before switching devices/browsers
+or clearing storage. The manager cannot read or synchronize browser storage.
 
 INDEPENDENT VERIFICATION
 bash -n scripts/manage.sh
 python3 -m unittest discover -s tests -p test_manage.py -v
-The suite copies only the manager into disposable app fixtures, uses stdlib
-subprocess and executable mocks for Git/Docker/build/deploy/server, and performs
-real file operations only in those fixtures. It requires neither a Docker daemon
-nor the other agents' tests or unfinished build implementation. Checks include
-menu quit/invalid input/redisplay, no-Docker help/info/build, deployment dispatch,
-development binding/interruption, port/bind rejection, preservation of unknown
-.env lines, private scoped backups, safe confirmed restore, Docker permissions,
-service-scoped start/restart, committed rollback and absence of force reset/prune.
-A Linux mock test is not a substitute for a real Docker smoke test or macOS/Windows
-runtime verification. Review deployment agent tests for image-cleanup behavior.
+python3 -m unittest discover -s tests -p test_preview.py -v
+Manager tests use disposable paths-with-spaces fixtures and executable mocks for
+Git/Docker/build/deploy/helper. Real Bash and Python file operations are exercised,
+including PTY local/public menu choices, automatic/manual forwarding, preserved
+.env metadata, optional cached info, logs export, Traefik/no-host-flags delegation,
+confirmation and cancellation, backups/restore/rollback and invalid combinations.
+Preview tests bind real temporary loopback sockets, request the actual selected
+URL, check shutdown/private cached records and reject occupied ports and symlinks.
+No physical macOS/Windows/VPS or live existing-Traefik validation is claimed here.
 
-INTEGRATION NOTES FOR REPOSITORY OWNER
-Ensure .gitignore ignores /.env, /.envbackup, /.env-edit-*, /backups/ and Python
-cache files before committing. Only manage.sh, test_manage.py and this note were
-edited for this manager task. The deployment contract is install/update/status/
-logs/stop/clean-redeploy with --pull, --no-cache and --yes; Compose project is
-itilv5foundation and service is atlas. The manager reads VERSION rather than
-hard-coding 2.0.0. A checkout rollback requires a Git release that includes these
-scripts; an older commit may remove the manager itself. No Git push was performed.
+PUBLISHING AND ROLLBACK
+Ensure .env, .envbackup, .env-edit-*, backups/, .runtime/, .logs/
+and Python caches are ignored/protected before publishing. Core deployment owns
+mode-aware compose, healthy chosen-port persistence, site-status caching and safe
+single-file retained app log export. The Traefik helper owns its settings/network
+checks. The manager reads VERSION rather than hardcoding a release. Rollback to
+an older release may remove these scripts. No manager command commits or pushes Git.

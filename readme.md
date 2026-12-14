@@ -2,7 +2,7 @@
 
 **A personal study space for understanding the course, practising recall, and taking one clear step each day.**
 
-ITIL 5 Study Atlas brings the supplied 16-chapter video into a searchable, interactive learning application. Explore a mind map, read practical examples, answer original study questions, and keep your notes and progress in your own browser. Version **2.0.0** adds a study home, daily goals, focus sessions, saved topics, and an installable hosted experience where the browser supports it.
+ITIL 5 Study Atlas brings the supplied 16-chapter video into a searchable, interactive learning application. Explore a mind map, read practical examples, answer original study questions, and keep your notes and progress in your own browser. Version **2.0.1** adds guided deployment choices, user-selected or automatically allocated host ports, remembered site addresses, diagnostic-log export, and integration with an existing Docker Traefik HTTPS proxy. The study home, daily goals, focus sessions, and saved topics remain available.
 
 ![Study home on a desktop: progress, daily goals, focus timer, and next topic](docs/screenshots/study-home-desktop.png)
 
@@ -18,7 +18,7 @@ ITIL 5 Study Atlas brings the supplied 16-chapter video into a searchable, inter
 | Practical examples | 1,298 |
 | Original multiple-choice study questions | 1,279 |
 | Unique acronyms | 55 |
-| Contextual acronym expansion cards | 64 |
+| Global contextual acronym cards | 64 |
 | Complete enumeration sets | 477 |
 | Source-video questions and reflections | 48 |
 
@@ -45,7 +45,7 @@ The application is static. It has **no account system, authentication, backend, 
 | `src/atlas.html` | Editable application HTML, CSS, and JavaScript template |
 | `data/chapters/ch01.json` … `ch16.json` | Structured content for all 16 chapters |
 | `scripts/build.py` | Portable Python standard-library builder and content validation |
-| `VERSION` | Source release version; currently `2.0.0` |
+| `VERSION` | Source release version; currently `2.0.1` |
 | `dist/` | Built website, version/health metadata, PWA assets, and `dist/downloads/*` |
 | `downloads/` | Exported current standalone HTML, `.mm`, and ZIP downloads |
 | `artifacts/original/` | Preserved original HTML, FreeMind `.mm`, and ZIP artifacts |
@@ -53,7 +53,9 @@ The application is static. It has **no account system, authentication, backend, 
 | `docker/nginx.conf` | Runtime routes, MIME types, cache policy, and security headers |
 | `.env.example` | Localhost-first deployment settings; copied only when `.env` is absent |
 | `scripts/deploy.sh`, `scripts/patch.sh` | Installation, update, status, logs, stop, and narrow clean redeployment |
-| `scripts/manage.sh` | Interactive development, GitHub, deployment, and operator menu |
+| `scripts/manage.sh` | Guided local/public/Traefik development, deployment, and administration |
+| `scripts/traefik.sh`, `compose.traefik*.yaml` | Existing-proxy HTTPS setup, optional certificate resolver and HTTP redirect |
+| `.runtime/`, `.logs/` | Private remembered endpoints and exported diagnostics; never committed |
 | `tests/` | Content/build and deployment checks; optional browser smoke tests |
 | `requirements-dev.txt` | Pinned optional Playwright test dependency; not needed for builds or runtime |
 | `docs/ci-example.yaml` | Ready-to-enable content, shell, Docker-health, and browser-matrix CI example |
@@ -71,16 +73,25 @@ Install Git, Bash, and a current Docker Compose v2 installation. Compose must su
 ```bash
 git clone https://github.com/lalitnayyar/itilv5foundation.git
 cd itilv5foundation
-bash scripts/deploy.sh install
+bash scripts/manage.sh
+```
+
+Choose the interactive installation/deployment option, then select local-only access, public direct-port access, or your existing Traefik HTTPS proxy. The wizard asks for the applicable port, proxy, build, and update settings and lets you cancel before proceeding.
+
+For a direct localhost deployment without wizard questions:
+
+```bash
+bash scripts/deploy.sh install --bind 127.0.0.1 --port auto
 bash scripts/deploy.sh status
 ```
 
-Open **http://127.0.0.1:8080** on the Docker host. The deployment script builds from source, recreates the application, and waits for a healthy `/healthz`. It creates `.env` only if that file does not already exist.
+Open the **actual site address printed by the script**, not an assumed fixed port. Docker chooses a free host port in automatic mode; after a healthy startup, the script saves the chosen port in `.env` for later deployments. The internal nginx container port remains `8080`; that is not a rigid host-port requirement.
 
-For an interactive workflow:
+To select a specific host port instead:
 
 ```bash
-bash scripts/manage.sh
+bash scripts/manage.sh install --bind 127.0.0.1 --port 9090
+bash scripts/manage.sh status
 ```
 
 ### Run raw Docker Compose
@@ -93,9 +104,12 @@ export APP_VERSION="$(tr -d '\r\n' < VERSION)"
 export VCS_REF="$(git rev-parse --verify HEAD)"
 docker compose --project-name itilv5foundation --file compose.yaml build --pull
 docker compose --project-name itilv5foundation --file compose.yaml up --detach --wait --wait-timeout 120
+docker compose port atlas 8080
 ```
 
 Keep this Compose project name dedicated to the atlas. Do not reuse `itilv5foundation` for another application.
+
+With automatic publishing, run `docker compose port atlas 8080` to discover the host address. Raw Compose commands do not run the deployment script's port-persistence step; use the scripts when you want the chosen port remembered for later updates.
 
 ### Build without Docker
 
@@ -103,12 +117,70 @@ Local builds require **Python 3 only** and use its standard library. Node.js, np
 
 ```bash
 python3 scripts/build.py
-python3 -m http.server 8080 --directory dist --bind 127.0.0.1
+bash scripts/manage.sh develop --port auto --bind 127.0.0.1
 ```
 
-Open http://localhost:8080. The Python server is for development and local study, not public production hosting. Stop it with `Ctrl+C`.
+Open the actual development URL printed by the server. The preview is for local study, not public production hosting. Stop it with `Ctrl+C`. Its allocated port is shown and remembered as a development status summary.
 
 You can also open `downloads/Lalit-ITIL5-Interactive-Study-Atlas.html` directly. This standalone download embeds its study content and works offline. Browser storage behaviour for `file://` documents varies, so export important progress regularly.
+
+## Choose a port and retrieve the site address
+
+The scripts support **a specific host port** or **automatic allocation**. There is no mandatory host port. `--port auto` asks Docker to allocate a free port; the internal application still listens on container port `8080`. After a healthy direct deployment, the script records the concrete host port in `.env`, so a normal subsequent update reuses it. Request `--port auto` again only when you deliberately want a new allocation.
+
+```bash
+# Let Docker allocate a free localhost port.
+bash scripts/manage.sh install --bind 127.0.0.1 --port auto
+# Or deliberately choose your own port.
+bash scripts/manage.sh install --bind 127.0.0.1 --port 9090
+# Retrieve the current or remembered address later.
+bash scripts/manage.sh status
+bash scripts/deploy.sh site-status
+```
+
+An interactive installation asks for the deployment mode and the port choice. Existing settings can be retained. The wizard also prompts for applicable rebuild/update options before deployment. Numeric ports must be valid; if Docker reports a selected port is occupied, correct it or explicitly choose automatic mode rather than assuming an unnoticed fallback.
+
+Successful deployment prints its address and saves a timestamped summary under private `.runtime/site-status.txt`. Status distinguishes saved settings, live Docker mappings, and a cached last-successful deployment. A remembered URL is not evidence that an unavailable or stopped service is currently healthy. Development previews record their actual temporary address separately.
+
+**Local-only** binds to loopback. **Public direct-port** binds to the host interfaces and requires deliberate selection; anyone who can reach it can read the app. **Traefik HTTPS** routes through your existing proxy and shared Docker network without publishing an application host port. No script invents the VPS's public IP address. For remote direct access, use your real VPS address and firewall rules; loopback addresses refer to the browser's own machine.
+
+Changing ports, hostnames, or HTTP/HTTPS origins changes browser-local storage. Export progress before changing the public address. A stable HTTPS domain through Traefik avoids exposing the automatically selected internal host port as the student's browser origin.
+
+## Connect to your existing Docker Traefik proxy
+
+The interactive deployment wizard offers an existing-Traefik HTTPS mode. You can also run the dedicated configuration helper:
+
+```bash
+bash scripts/manage.sh traefik configure
+bash scripts/manage.sh install
+bash scripts/manage.sh status
+bash scripts/manage.sh traefik status
+```
+
+The helper asks for your study domain, an existing shared Docker network, the HTTPS entrypoint, and your existing certificate resolver or default/wildcard-certificate setup. Optional HTTP-to-HTTPS redirection asks for the HTTP entrypoint. Review the proposed application settings before confirming; cancellation leaves the configuration unchanged.
+
+Use **menu 24** for Traefik configuration, status/diagnostics, or disabling the app's proxy mode. The helper has its own save confirmation. If you confirm that save and then cancel the later deployment review, the saved settings remain, but no deployment runs. Disabling proxy mode changes the app setting only; reinstall to apply direct mode. Your existing Traefik stays running.
+
+The atlas joins the selected external network and adds application-specific Traefik router/service labels. TLS ends at your existing proxy; the backend uses its private container port. The Traefik overlay removes all application host-port mappings. Direct deployment remains available without modifying or removing your existing Traefik container, its other routes, or its certificate storage.
+
+Point the domain's DNS records to your VPS. Entrypoint and resolver names must match the **already running Traefik configuration**. Both containers must share the selected network, and the proxy's Docker provider must be allowed to discover the atlas. Certificate issuance and trusted public HTTPS depend on your existing resolver, DNS, challenge routing, and firewall. Selecting an existing/default certificate does not create a new public certificate.
+
+Use a current Docker Compose v2 release that accepts the overlays' `!reset` tag. The configuration check runs before deployment. The helper does not create a second Traefik instance, expose an administrative dashboard, install packages, or change public DNS. The atlas still has no student authentication; HTTPS alone does not make it private.
+
+## Export troubleshooting logs to one file
+
+Use the interactive **Export all logs** action, or:
+
+```bash
+bash scripts/manage.sh logs-export
+bash scripts/manage.sh logs-export --output .logs/support-case.log
+```
+
+The export combines safe application status/version information with all application logs currently retained by Docker. It does not follow logs indefinitely, include unrelated applications, dump `.env`, or recover logs from containers already deleted or rotated away. The script prints the saved path. Review the file before sharing: access logs may contain client addresses and request URLs.
+
+Use **menu 23** for the guided export. A custom output's parent directory must already exist; existing files and symlink paths are refused rather than overwritten.
+
+Default exports and remembered endpoint summaries are private local files under `.logs/` and `.runtime/`; both are ignored by Git and excluded from Docker build layers. The scripts never upload these diagnostics automatically.
 
 ## macOS, Windows, and mobile use
 
@@ -133,6 +205,7 @@ $env:APP_VERSION = (Get-Content VERSION -Raw).Trim()
 $env:VCS_REF = (git rev-parse --verify HEAD).Trim()
 docker compose --project-name itilv5foundation --file compose.yaml build --pull
 docker compose --project-name itilv5foundation --file compose.yaml up --detach --wait --wait-timeout 120
+docker compose port atlas 8080
 ```
 
 The responsive interface is intended for desktop and mobile browser use. This is not a claim of certification on every operating system, physical device, or browser release.
@@ -143,25 +216,25 @@ This repository is **prepared for deployment; it is not a live VPS deployment**.
 
 1. Install Docker Engine and the Compose v2 plugin using the instructions for your Linux distribution. Install Git and Bash. Check `docker info` and `docker compose version`.
 2. Clone the repository and run `bash scripts/deploy.sh install`.
-3. Keep the default `.env` values for a reverse proxy running on the host:
+3. For a host-level reverse proxy, choose a stable localhost port. The following `9090` is an example you can replace, not a requirement:
 
    ```dotenv
    BIND_ADDRESS=127.0.0.1
-   PORT=8080
+   PORT=9090
    ```
 
-4. Point your domain's DNS records to the VPS. Configure an HTTPS reverse proxy to `127.0.0.1:8080`.
+4. Point your domain's DNS records to the VPS. Configure the host-level HTTPS reverse proxy with the chosen localhost port, or use the existing Docker Traefik wizard and shared network instead.
 5. Verify `/healthz`, `/version.json`, the UI, and the downloads through the HTTPS address.
 
 **`study.example.com` below is a placeholder**, not an assigned or deployed domain. Replace it with a domain you control.
 
 ### HTTPS with Caddy
 
-For Caddy installed on the VPS host, add this to its Caddyfile:
+For Caddy installed on the VPS host, add this to its Caddyfile. Replace the example `9090` with the port saved by your deployment:
 
 ```caddyfile
 study.example.com {
-    reverse_proxy 127.0.0.1:8080
+    reverse_proxy 127.0.0.1:9090
 }
 ```
 
@@ -169,7 +242,7 @@ Use Caddy's normal service installation and reload procedure. DNS must resolve t
 
 ### HTTPS with nginx
 
-Use a host-level nginx reverse proxy and obtain a valid certificate, for example with Certbot. The following example assumes those certificate files already exist:
+Use a host-level nginx reverse proxy and obtain a valid certificate, for example with Certbot. The following example assumes those certificate files already exist; replace `9090` with your chosen port:
 
 ```nginx
 server {
@@ -185,7 +258,7 @@ server {
     ssl_certificate_key /etc/letsencrypt/live/study.example.com/privkey.pem;
 
     location / {
-        proxy_pass http://127.0.0.1:8080;
+        proxy_pass http://127.0.0.1:9090;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -208,12 +281,16 @@ Study data stays in each user's browser, not on the server. Never put credential
 The runtime uses unprivileged nginx on container port `8080`, running as UID/GID `101`. It has a read-only root filesystem, an ephemeral `/tmp`, dropped capabilities, and `no-new-privileges`. There is no database, application volume, or host-directory mount. Logs rotate, and the container restarts unless stopped.
 
 ```bash
-curl -fsS http://127.0.0.1:8080/healthz
-curl -fsS http://127.0.0.1:8080/version.json
 bash scripts/deploy.sh status
+bash scripts/deploy.sh site-status
+bash scripts/manage.sh health
+# Direct-mode mapping only; Traefik mode intentionally publishes no host port.
+docker compose port atlas 8080
 ```
 
 `VERSION` describes source code. Container/image labels describe the installed build and its Git revision. `/version.json` identifies the served release. Check all three when investigating an update.
+
+Manager health checks the container state and requests `/healthz`. Direct mode uses the configured local binding and port. Traefik mode checks `https://SITE_DOMAIN/healthz` with normal certificate validation; DNS or certificate failures are reported, not bypassed. Saved status addresses alone are not health checks.
 
 ## Manage development and deployment
 
@@ -221,15 +298,17 @@ From the checkout, run `bash scripts/manage.sh` to open the numbered menu. The s
 
 | Manager task | Direct command |
 | --- | --- |
-| Show source and deployed versions | `bash scripts/manage.sh info` |
-| Build and serve a temporary local preview | `bash scripts/manage.sh develop --port 8000 --bind 127.0.0.1` |
+| Show versions and the current/remembered site address | `bash scripts/manage.sh info` |
+| Build and serve a temporary local preview | `bash scripts/manage.sh develop --port auto --bind 127.0.0.1` |
 | Build current downloads and website | `bash scripts/manage.sh build` |
 | Validate JSON/template structure | `bash scripts/manage.sh validate` |
 | Run the Python unittest suite | `bash scripts/manage.sh test` |
 | Install/rebuild or update from GitHub main | `bash scripts/manage.sh install` / `bash scripts/manage.sh update --no-cache` |
 | Inspect or operate the existing application | `bash scripts/manage.sh status` / `start` / `stop` / `restart` |
 | Follow logs or check container/HTTP health | `bash scripts/manage.sh logs` / `bash scripts/manage.sh health` |
-| Preserve settings while changing port/bind | `bash scripts/manage.sh config 8080 127.0.0.1` |
+| Export retained application logs into one file | `bash scripts/manage.sh logs-export` |
+| Configure, inspect, or disable app Traefik mode | `bash scripts/manage.sh traefik configure` / `traefik status` / `traefik disable` |
+| Preserve settings while changing port/bind | `bash scripts/manage.sh config auto 127.0.0.1` |
 | Open the template or a chapter in `$EDITOR` | `bash scripts/manage.sh edit template` / `bash scripts/manage.sh edit 9` |
 | Create or list private app snapshots | `bash scripts/manage.sh backup` / `bash scripts/manage.sh backups` |
 | Confirm restoration of a listed snapshot | `bash scripts/manage.sh restore BACKUP_NAME` |
@@ -240,7 +319,7 @@ From the checkout, run `bash scripts/manage.sh` to open the numbered menu. The s
 | Confirm a clean detached checkout of a committed revision | `bash scripts/manage.sh rollback COMMITTED_REF` |
 | View all commands and flags | `bash scripts/manage.sh --help` |
 
-In the shorthand lifecycle row, invoke each action as its own command, for example `bash scripts/manage.sh restart`. The development preview defaults to port `8000`; `Ctrl+C` stops it and returns to the interactive menu. Editing uses `$EDITOR`, or `vi` if unset. The manager does not install dependencies or change global Git/system settings.
+In the shorthand lifecycle row, invoke each action as its own command, for example `bash scripts/manage.sh restart`. The development preview defaults to automatic port allocation; `Ctrl+C` stops it and returns to the interactive menu. Editing uses `$EDITOR`, or `vi` if unset. The manager does not install dependencies or change global Git/system settings.
 
 `git-status` compares against the **cached** `origin/main`; it does not fetch. To inspect the latest GitHub state without pulling, run `git fetch origin main`, then `bash scripts/manage.sh git-status`. `update` fetches and fast-forwards before rebuilding. There is no implicit push.
 
@@ -255,7 +334,9 @@ The deployment interface is also available directly:
 | Update from GitHub main | `bash scripts/deploy.sh update` |
 | Update without cached build layers | `bash scripts/deploy.sh update --no-cache` |
 | Update wrapper | `bash scripts/patch.sh` |
-| Compare source/deployed versions and view status | `bash scripts/deploy.sh status` |
+| Compare versions and view current/remembered site URLs | `bash scripts/deploy.sh status` |
+| Show site settings even without Docker | `bash scripts/deploy.sh site-status` |
+| Export application diagnostics and logs | `bash scripts/deploy.sh logs-export` |
 | Follow application logs | `bash scripts/deploy.sh logs` |
 | Stop this application | `bash scripts/deploy.sh stop` |
 | Confirm application-only fresh redeployment | `bash scripts/deploy.sh clean-redeploy --no-cache` |
@@ -418,10 +499,10 @@ Edit `src/atlas.html` for UI behaviour or `data/chapters/` for content. Keep sta
 ```bash
 python3 scripts/build.py
 python3 -m unittest discover -s tests -p 'test_*.py'
-bash -n scripts/deploy.sh scripts/patch.sh scripts/manage.sh
+bash -n scripts/deploy.sh scripts/patch.sh scripts/manage.sh scripts/traefik.sh
 ```
 
-The final standard-library suite passed **60 tests**, including content integrity, version-aware updates, app-scoped cleanup, private backups, restore/rollback confirmation, IPv6 configuration, and native Git Bash Docker-path handling. The real interactive manager also passed source validation, version display, help/menu redisplay, and exit checks. Shell scripts use LF line endings through `.gitattributes`.
+The version 2.0.1 standard-library suite passed **107 tests**. It covers content integrity, safe GitHub updates, app-scoped cleanup, private backups, restore/rollback confirmation, port persistence, log export, Traefik wizard/overlays, HTTPS-health selection, and legacy IPv6 normalization. Four preview tests use real sockets; other deployment tests use command mocks or real Compose configuration without a daemon. Bash syntax checks passed for all four shell scripts. Shell files use LF line endings through `.gitattributes`.
 
 For optional browser smoke coverage, run `tests/browser_smoke.py` with the pinned dependency in `requirements-dev.txt` (`playwright==1.65.3`) and the required browser binaries. These are test-only dependencies, not build or runtime requirements:
 
@@ -429,10 +510,10 @@ For optional browser smoke coverage, run `tests/browser_smoke.py` with the pinne
 # In an activated Python virtual environment:
 python3 -m pip install -r requirements-dev.txt
 python3 -m playwright install chromium firefox webkit
-# Keep the local dist/ HTTP preview running in another terminal.
-python3 tests/browser_smoke.py --url http://127.0.0.1:8080 --engine chromium
-python3 tests/browser_smoke.py --url http://127.0.0.1:8080 --engine firefox
-python3 tests/browser_smoke.py --url http://127.0.0.1:8080 --engine webkit
+# Keep the local preview running; replace YOUR_PREVIEW_PORT with its printed port.
+python3 tests/browser_smoke.py --url http://127.0.0.1:YOUR_PREVIEW_PORT --engine chromium
+python3 tests/browser_smoke.py --url http://127.0.0.1:YOUR_PREVIEW_PORT --engine firefox
+python3 tests/browser_smoke.py --url http://127.0.0.1:YOUR_PREVIEW_PORT --engine webkit
 ```
 
 Linux browser engines may also require Playwright's documented system libraries. Use `--screenshots` only when intentionally regenerating the product screenshots. The script defaults to `http://127.0.0.1:8765` if no `--url` or `ATLAS_URL` is supplied; it does not start a server itself.
@@ -445,6 +526,8 @@ For Docker verification, check Compose configuration, `/healthz`, served version
 
 The Linux sandbox verification completed a real multi-stage Docker build and started the actual Compose application. The non-root, read-only container became healthy on a localhost test port. Live checks passed for downloads, MIME types, cache/security headers, gzip, and `nginx -t`. Testing used an isolated Docker daemon; the test containers and daemon were stopped afterward. This verifies the deployment package, not a deployment on Lalit's VPS.
 
+Version 2.0.1 also passed real Docker tests for automatic allocation, remembered ports after recreation, a selected manual port, served version metadata, and private log export. An isolated existing-network setup using Traefik **3.8.2** passed HTTPS routing and HTTP-to-HTTPS redirection, with no app host-port bindings and a cached HTTPS site URL. HTTPS was verified against a trusted test certificate using `curl --cacert`; public DNS, ACME issuance, and your VPS proxy were not part of this sandbox test. The rebuilt UI passed Chromium, Firefox, and WebKit regressions; Chromium's offline reload passed again.
+
 `docs/ci-example.yaml` provides content, shell/unit, Docker-health, and Chromium/Firefox/WebKit jobs. It is deliberately stored as documentation because the uploading GitHub connector cannot create active workflows. To enable it, use your own workflow-authorised GitHub session to place the file at `.github/workflows/ci.yaml` and commit it. No GitHub Actions run is claimed; the verification above was performed in the Linux sandbox.
 
 ## Troubleshooting
@@ -455,6 +538,8 @@ The Linux sandbox verification completed a real multi-stage Docker build and sta
 | Branch diverged or not on main | Compare `HEAD` and `origin/main`. Preserve changes before resolving the history. Use `install` without `--pull` for an intentional rollback checkout. |
 | Docker permission or daemon error | Start Docker Engine/Desktop and run `docker info`. On Linux, authorised Docker-group membership is root-equivalent; grant it only to trusted operators and reconnect after membership changes. |
 | Compose lacks `--wait` | Upgrade the Compose v2 plugin or Docker Desktop. Check `docker compose up --help`. |
+| Traefik overlay rejects `!reset` | Upgrade Docker Compose v2 to a release supporting reset tags; the configuration check fails before deployment. |
+| Traefik returns 404/502 or an invalid certificate | Check the saved domain, existing entrypoints/resolver, shared network, Docker-provider discovery, DNS, and certificate policy. Run `bash scripts/manage.sh traefik status` and `bash scripts/manage.sh health`. |
 | Port already in use | Change `PORT` in `.env`, then reinstall. Update the proxy upstream too. A new port is a new browser origin: export progress first. |
 | VPS works locally but not on phone | `127.0.0.1` means the device itself. Use the VPS's hosted HTTPS domain; check DNS, proxy, and cloud/Docker-aware firewall rules. |
 | Mobile page appears blank or stale | Serve a freshly built `dist/`, verify the viewport and static asset responses, and reload after updating. Check the browser console and an old service worker before clearing data. The current responsive source addresses the earlier mobile blank-layout issue. |
@@ -464,6 +549,12 @@ The Linux sandbox verification completed a real multi-stage Docker build and sta
 | Install control is absent | Use HTTPS/localhost and a supported browser. Safari installation uses browser menus where available. Public HTTP, an already installed app, or an unsupported browser may have no prompt. |
 | Deployment is unhealthy | Run `bash scripts/deploy.sh status` and `bash scripts/deploy.sh logs`; verify `.env`, available memory/disk, port mapping, and container `/healthz`. Correct the reported failure and retry. |
 | CRLF breaks shell scripts on Windows | Keep `.sh` files in LF format; use Git Bash or WSL. Do not overwrite uncommitted changes while converting line endings. |
+
+## Version 2.0.1 changes
+
+Host ports are configurable or Docker-allocated and remembered after healthy startup. The manager guides local, public, and existing-Traefik deployment, with review and cancellation. Traefik overlays remove app host publications and support your existing resolver and optional HTTP redirect. Status records site URLs, and menu 23 exports retained app logs to one private file.
+
+This patch also fixes status reporting for untagged Docker images and normalizes legacy bracketed IPv6 settings for Compose's long-form `host_ip`. The study content, original archives, and version 2.0.0 learning features remain unchanged.
 
 ## Version 2.0.0 changes and limitations
 
