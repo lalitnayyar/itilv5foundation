@@ -8,6 +8,12 @@ ITIL 5 Study Atlas brings the supplied 16-chapter video into a searchable, inter
 
 [Source course](https://www.youtube.com/watch?v=aI6ce3dwimA) · [Current downloads](downloads/) · [Step-by-step VPS guide](docs/vps-deployment-guide.md) · [Marketing copy](docs/marketing.md) · [Deployment notes](docs/deployment-notes.txt)
 
+## Test deployment
+
+Open the study atlas at **[http://76.13.187.193:32773/](http://76.13.187.193:32773/)**.
+
+This is the test URL supplied by Lalit Nayyar. It uses public HTTP without authentication; use an HTTPS domain through your existing Traefik proxy for regular access. The address may change if a new automatic host port is requested. Export browser progress before moving to a different address.
+
 ## Content at a glance
 
 | Content | Included |
@@ -214,7 +220,7 @@ The responsive interface is intended for desktop and mobile browser use. This is
 
 ## Deploy on your own VPS
 
-This repository is **prepared for deployment; it is not a live VPS deployment**. No VPS credentials were provided. Run the following steps on your own host through your usual SSH access.
+The test deployment address is listed above. No VPS credentials were provided and no VPS deployment was performed by Manus. Run the following steps on your own host through your usual SSH access when installing or redeploying.
 
 For your existing Docker Traefik setup, follow the [step-by-step VPS deployment guide](docs/vps-deployment-guide.md). It starts with recovering the reported dirty-checkout error, then walks through the existing network, DNS/certificate settings, menu 24 configuration, installation, HTTPS checks, and logs.
 
