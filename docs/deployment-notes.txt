@@ -3,6 +3,16 @@ Prepared for Lalit Nayyar
 lalitnayyar@gmail.com | +971508320336 | +919595353336
 Independent personal study resource; not an official certification publication.
 
+CURRENT OWNER-SUPPLIED TEST ADDRESS
+
+  http://76.13.187.193:32773/
+
+This is a direct public HTTP test endpoint, not a Traefik HTTPS hostname or a
+fixed default port. No VPS deployment or proxy change was performed by Manus.
+Use the actual saved mapping if it changes, and export browser progress before
+moving to a different hostname, protocol or port. Use your existing HTTPS proxy
+for regular access; the atlas has no application authentication.
+
 FIRST DEPLOYMENT ON YOUR OWN VPS OR DESKTOP
 
 Run these commands on the Docker host. No SSH credentials are needed by the
@@ -273,9 +283,16 @@ TESTS AND GITHUB CI RECOMMENDATIONS
 
 Local checks (Python standard library; no test dependencies):
 
-  bash -n scripts/deploy.sh scripts/patch.sh
-  python3 -m unittest discover -s tests -p 'test_deploy.py' -v
-  python3 -m unittest discover -s tests -p 'test_ports.py' -v
+  bash scripts/manage.sh build
+  bash scripts/manage.sh validate
+  bash scripts/manage.sh test
+  bash -n scripts/deploy.sh scripts/patch.sh scripts/manage.sh scripts/traefik.sh scripts/fix-install.sh
+
+The build regenerates current HTML, FreeMind and ZIP files in downloads/ and
+the ignored dist/ website/PWA assets. Keep tracked downloads and intended source
+and documentation changes together in Git. Preserve artifacts/original/ as an
+archive. Do not commit local settings, logs, backups or browser-progress data.
+Syncing GitHub does not redeploy an already running VPS container.
 
 Mock-command tests exercise the script behavior rather than starting Docker.
 They cover fast-forward/update ordering, post-pull version consistency, dirty

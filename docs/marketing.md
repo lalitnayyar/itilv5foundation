@@ -2,9 +2,12 @@
 
 **Product:** ITIL 5 Study Atlas<br>
 **Edition:** Lalit's learning edition, version 2.0.2<br>
-**Repository:** https://github.com/lalitnayyar/itilv5foundation
+**Repository:** https://github.com/lalitnayyar/itilv5foundation<br>
+**Owner-supplied test URL:** http://76.13.187.193:32773/
 
-The copy below is prepared for a product page, repository description, or personal launch announcement. The social post is a draft; it has not been published. The repository provides a deployment package, not a claimed live VPS address.
+The owner-supplied address is a direct HTTP test endpoint, not production HTTPS. Manus has not verified this endpoint, deployed to the owner's VPS, or altered the VPS or existing proxy.
+
+The copy below is prepared for a product page, repository description, or personal launch announcement. The social post is a draft; it has not been published. The repository provides a deployment package.
 
 ## Product one-liner
 
@@ -187,7 +190,7 @@ Use screenshots of the shipped application. Do not replace them with aspirationa
 
 Describe the product as an independent personal study resource. State full coverage of the supplied video, not universal coverage of every current official learning outcome. Do not claim official approval, accreditation, exam guarantees, automatic cross-device sync, or universal app installation.
 
-Use the real repository and downloads. Add a VPS link only after the owner has deployed and verified it. Responsive screenshots show layout behaviour; they do not prove certification on every Mac, Windows PC, or mobile device.
+Use the real repository and downloads. Label the owner-supplied VPS link as an unverified direct HTTP test endpoint. Publish a production HTTPS link only after the owner has deployed and verified it. Responsive screenshots show layout behaviour; they do not prove certification on every Mac, Windows PC, or mobile device.
 
 Credit the primary source wherever the product is introduced: **CertCrush, “ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours”**, https://www.youtube.com/watch?v=aI6ce3dwimA. Direct learners to [PeopleCert's current Foundation page](https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154) for official certification details.
 

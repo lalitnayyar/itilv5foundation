@@ -72,6 +72,20 @@ The application is static. It has **no account system, authentication, backend, 
 
 The archived edition retains the original course content; its personal attribution was updated to the requested full name. Do not replace it with current builds. Make product changes in `src/` or `data/`, then rebuild. The current downloads and the archived originals serve different purposes.
 
+### Current study artifacts
+
+Use the [interactive standalone HTML](downloads/Lalit-ITIL5-Interactive-Study-Atlas.html), [complete FreeMind mind map](downloads/Lalit-ITIL5-Complete-Mindmap.mm), or [study ZIP containing both](downloads/Lalit-ITIL5-Study-Atlas.zip). The current HTML and hosted site identify release **2.0.2**; the mind map retains the same full course content. The VPS guide, operator notes, and marketing copy use the test URL supplied above. Archived originals remain unchanged.
+
+To regenerate and check the current artifacts from the checked-out source, use the management script:
+
+```bash
+bash scripts/manage.sh build
+bash scripts/manage.sh validate
+bash scripts/manage.sh test
+```
+
+The build refreshes `downloads/` and the local `dist/` website, including its PWA assets and copies of the downloads. Commit intended source, documentation, and `downloads/` changes together, then push to GitHub. Keep `dist/` ignored; Docker rebuilds it from source. Do not add `.env`, `.runtime/`, `.logs/`, backups, or browser-progress exports. A GitHub sync alone does not update a running VPS container; use the manager's update action on the VPS to deploy the checkout.
+
 ## Quick start
 
 ### Run with Docker
@@ -595,7 +609,7 @@ This patch also fixes status reporting for untagged Docker images and normalizes
 
 Version 2.0.0 introduces the daily study home, editable goals, completed-session focus minutes, activity-based streak, resume topic, and saved-topic revision list. It adds the hosted manifest/service worker, offline cache, and browser-supported installation. Responsive navigation, light/dark theming, map viewport painting, and portable deployment tooling support desktop and phone study. The confirmed course content counts remain unchanged, and the original deliverables are preserved.
 
-The atlas remains a personal, source-video-based learning resource. Question practice is original and unweighted, not an official mock exam. User data is local-only and can be lost if browser storage is cleared. Offline cache and installation depend on secure context and browser support. Focus timing depends on an open browser page. The VPS package requires an operator to deploy it; no live VPS endpoint or device-wide certification is claimed.
+The atlas remains a personal, source-video-based learning resource. Question practice is original and unweighted, not an official mock exam. User data is local-only and can be lost if browser storage is cleared. Offline cache and installation depend on secure context and browser support. Focus timing depends on an open browser page. The VPS package requires an operator to deploy it; the owner-supplied test URL is listed above, and physical-device certification is not claimed.
 
 ## Source attribution and official references
 

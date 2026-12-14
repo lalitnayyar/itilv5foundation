@@ -2,7 +2,11 @@
 
 Prepared for **Lalit Nayyar** — **lalitnayyar@gmail.com** — **+971508320336** — **+919595353336**.
 
-This guide uses the checkout shown in your error, `/root/itilv5foundation`, and your already running Docker Traefik HTTPS proxy. Replace example domains, container names, network names, and SSH addresses with your own values. Run the commands on your VPS; no VPS deployment has been performed for you.
+**Owner-supplied test URL:** http://76.13.187.193:32773/
+
+This is a direct HTTP test endpoint, not production HTTPS. Manus has not verified this endpoint, deployed to your VPS, or altered your VPS or existing proxy.
+
+This guide uses the checkout shown in your error, `/root/itilv5foundation`, and your already running Docker Traefik HTTPS proxy. Replace example domains, container names, network names, and SSH addresses with your own values. Run the commands on your VPS.
 
 ## 1. Connect to your VPS
 
@@ -249,4 +253,4 @@ For a deliberately public direct HTTP test, select **public direct** in the inst
 
 Repository: https://github.com/lalitnayyar/itilv5foundation. The operator README and `scripts/manage.sh --help` describe the application-specific commands. Official Traefik Docker routing documentation: https://doc.traefik.io/traefik/reference/routing-configuration/other-providers/docker/.
 
-The atlas is a personal, independent study resource, not an official PeopleCert publication or examination product. This guide prepares your deployment; it is not evidence of a deployment or public certificate issuance on your VPS.
+Prepared for **Lalit Nayyar** — **lalitnayyar@gmail.com** — **+971508320336** — **+919595353336**. The atlas is a personal, independent study resource, not an official PeopleCert publication or examination product. This guide prepares your deployment; it is not evidence of a deployment or public certificate issuance on your VPS.
