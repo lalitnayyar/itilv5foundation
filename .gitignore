@@ -1,0 +1,15 @@
+# Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336.
+.env
+.env.*
+!.env.example
+.envbackup
+.env-edit-*
+backups/
+dist/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db

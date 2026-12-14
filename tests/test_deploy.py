@@ -1,0 +1,390 @@
+"""Deployment contract tests using command mocks; no Docker daemon required.
+Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336.
+"""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+FAKE_COMMAND = r'''#!/usr/bin/env python3
+import json, os, pathlib, sys
+args = sys.argv[1:]
+name = pathlib.Path(sys.argv[0]).name
+root = pathlib.Path(os.environ['MOCK_ROOT'])
+with (root / 'calls.jsonl').open('a') as stream:
+    stream.write(json.dumps({'tool': name, 'args': args,
+        'version': os.environ.get('APP_VERSION'), 'revision': os.environ.get('VCS_REF'),
+        'msys': os.environ.get('MSYS_NO_PATHCONV')}) + '\n')
+updated = (root / '.pulled').exists()
+head = '2222222' if updated else '1111111'
+if name == 'git':
+    if args == ['rev-parse', '--is-inside-work-tree']:
+        print('true')
+    elif args[:2] == ['rev-parse', '--verify']:
+        print('2222222' if args[2] == 'origin/main' else head)
+    elif args[:2] == ['remote', 'get-url']:
+        print('https://github.com/lalitnayyar/itilv5foundation.git')
+    elif args[:1] == ['fetch']:
+        if os.environ.get('MOCK_FETCH_FAIL'):
+            print('fatal: remote unavailable', file=sys.stderr); sys.exit(1)
+    elif args[:1] == ['rev-list']:
+        print(os.environ.get('MOCK_COUNTS', '0\t1'))
+    elif args[:2] == ['status', '--porcelain']:
+        print(os.environ.get('MOCK_DIRTY', ''), end='')
+    elif args[:1] == ['symbolic-ref']:
+        print(os.environ.get('MOCK_BRANCH', 'main'))
+    elif args[:1] == ['pull']:
+        if os.environ.get('MOCK_DIVERGED'):
+            print('fatal: Not possible to fast-forward, aborting.', file=sys.stderr)
+            sys.exit(128)
+        (root / 'VERSION').write_text('2.1.0\n')
+        (root / '.pulled').write_text('true')
+    else:
+        print('unexpected git call: '+repr(args), file=sys.stderr); sys.exit(90)
+elif name == 'docker':
+    if args == ['info']:
+        if os.environ.get('MOCK_DOCKER_FAIL'): sys.exit(1)
+        print('mock daemon')
+    elif args[:1] == ['inspect']:
+        version = '2.1.0' if (root / '.started').exists() and updated else '2.0.0'
+        print('/itilv5foundation-atlas-1 | image=itilv5foundation:'+version+' | version='+version+' | revision='+head+' | state=running | health=healthy')
+    elif args[:2] == ['image', 'ls']:
+        if '--quiet' in args:
+            if os.environ.get('MOCK_IMAGES'): print('sha256:appimage')
+        elif os.environ.get('MOCK_IMAGES'):
+            print('itilv5foundation:2.0.0|sha256:appimage')
+            print('itilv5foundation:1.9.0|sha256:oldimage')
+            print('<none>:<none>|sha256:dangling')
+            print('unrelated:latest|sha256:unrelated')
+    elif args[:2] == ['image', 'inspect']:
+        print('sha256:appimage | tags=itilv5foundation:2.0.0 | version=2.0.0 | revision=1111111')
+    elif args[:2] == ['image', 'rm']:
+        pass
+    elif args[:1] == ['compose']:
+        commands = ['version', 'up', 'config', 'ps', 'build', 'down', 'logs', 'stop']
+        command = next((a for a in args[1:] if a in commands), None)
+        if command is None:
+            print('unexpected compose call: '+repr(args), file=sys.stderr); sys.exit(91)
+        i = args.index(command)
+        options = args[i+1:]
+        if command == 'version':
+            if os.environ.get('MOCK_COMPOSE_FAIL'): sys.exit(1)
+            print('Docker Compose version v2.24.0')
+        elif command == 'up' and '--help' in options:
+            if os.environ.get('MOCK_OLD_COMPOSE'): print('Usage: docker compose up')
+            else: print('  --wait Wait for services healthy\n  --wait-timeout int Timeout')
+        elif command == 'ps':
+            if '--quiet' in options:
+                if os.environ.get('MOCK_INSTALLED') or (root / '.started').exists(): print('appcontainer')
+            else: print('NAME itilv5foundation-atlas-1 STATUS healthy')
+        elif command == 'build':
+            if os.environ.get('MOCK_BUILD_FAIL'):
+                print('mock build failed', file=sys.stderr); sys.exit(1)
+        elif command == 'up':
+            if os.environ.get('MOCK_HEALTH_FAIL'):
+                print('container unhealthy', file=sys.stderr); sys.exit(1)
+            (root / '.started').write_text('true')
+        elif command in ['config', 'down', 'logs', 'stop']:
+            pass
+    else:
+        print('unexpected docker call: '+repr(args), file=sys.stderr); sys.exit(92)
+'''
+
+
+class DeployTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix='itilv5-deploy-test-')
+        self.addCleanup(self.temp.cleanup)
+        self.repo = Path(self.temp.name)
+        (self.repo / 'scripts').mkdir()
+        for name in ('deploy.sh', 'patch.sh'):
+            shutil.copy2(ROOT / 'scripts' / name, self.repo / 'scripts' / name)
+        for name in ('compose.yaml', 'Dockerfile', '.env.example'):
+            shutil.copy2(ROOT / name, self.repo / name)
+        (self.repo / 'VERSION').write_text('2.0.0\n')
+        self.bin = self.repo / 'bin'
+        self.bin.mkdir()
+        for command in ('docker', 'git'):
+            executable = self.bin / command
+            executable.write_text(FAKE_COMMAND)
+            executable.chmod(0o755)
+        self.env = dict(os.environ, PATH=str(self.bin) + os.pathsep + os.environ['PATH'], MOCK_ROOT=str(self.repo))
+        for key in list(self.env):
+            if key.startswith('MOCK_') and key != 'MOCK_ROOT':
+                del self.env[key]
+        self.env.pop('DEPLOY_WAIT_TIMEOUT', None)
+
+    def run_script(self, *args, script='deploy.sh', **mock):
+        env = dict(self.env, **{key: str(value) for key, value in mock.items()})
+        return subprocess.run(['bash', str(self.repo / 'scripts' / script), *args],
+                              cwd=self.repo, env=env, text=True, input='',
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=15)
+
+    def calls(self):
+        path = self.repo / 'calls.jsonl'
+        return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
+
+    def docker_command(self, command):
+        return [c for c in self.calls() if c['tool'] == 'docker' and
+                c['args'][:1] == ['compose'] and command in c['args'] and
+                '--help' not in c['args']]
+
+    def assert_success(self, result):
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_bash_syntax(self):
+        result = subprocess.run(['bash', '-n', str(self.repo / 'scripts' / 'deploy.sh'),
+                                 str(self.repo / 'scripts' / 'patch.sh')], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_help_needs_no_docker(self):
+        result = self.run_script('--help')
+        self.assert_success(result)
+        self.assertIn('clean-redeploy', result.stdout)
+        self.assertEqual(self.calls(), [])
+
+    def test_native_git_bash_docker_paths_are_normalized(self):
+        converter = self.bin / 'cygpath'
+        converter.write_text("#!/bin/sh\nprintf '%s\\n' 'C:/Atlas Demo'\n")
+        converter.chmod(0o755)
+        shutil.copy2(self.repo / '.env.example', self.repo / '.env')
+        result = self.run_script('status', MOCK_INSTALLED=1)
+        self.assert_success(result)
+        calls = [c for c in self.calls() if c['tool'] == 'docker' and '--project-directory' in c['args']]
+        self.assertTrue(calls)
+        for call in calls:
+            args = call['args']
+            self.assertEqual(args[args.index('--project-directory') + 1], 'C:/Atlas Demo')
+            self.assertEqual(args[args.index('--file') + 1], 'C:/Atlas Demo/compose.yaml')
+            self.assertEqual(args[args.index('--env-file') + 1], 'C:/Atlas Demo/.env')
+            self.assertEqual(call['msys'], '1')
+
+    def test_docker_context_excludes_private_manager_files(self):
+        excluded = (ROOT / '.dockerignore').read_text().splitlines()
+        for path in ('.env', '.envbackup', '.env-edit-*', 'backups'):
+            self.assertIn(path, excluded)
+
+    def test_install_builds_recreates_and_waits(self):
+        result = self.run_script('install')
+        self.assert_success(result)
+        self.assertEqual(self.docker_command('build')[0]['args'][-3:], ['build', '--pull', 'atlas'])
+        up = self.docker_command('up')[0]
+        for flag in ('--detach', '--force-recreate', '--wait', '--wait-timeout'):
+            self.assertIn(flag, up['args'])
+        self.assertEqual(up['version'], '2.0.0')
+        self.assertIn('No existing containers installed', result.stdout)
+        self.assertFalse(any(c['args'][:1] in (['pull'], ['fetch']) for c in self.calls() if c['tool'] == 'git'))
+        self.assertEqual((self.repo / '.env').read_bytes(), (self.repo / '.env.example').read_bytes())
+
+    def test_update_fetches_compares_fast_forwards_and_rereads_version(self):
+        result = self.run_script('update', '--no-cache', APP_VERSION='9.9.9', MOCK_INSTALLED=1)
+        self.assert_success(result)
+        calls = self.calls()
+        fetch = next(i for i,c in enumerate(calls) if c['tool'] == 'git' and c['args'] == ['fetch', 'origin', 'main'])
+        compare = next(i for i,c in enumerate(calls) if c['tool'] == 'git' and c['args'][:1] == ['rev-list'])
+        pull = next(i for i,c in enumerate(calls) if c['tool'] == 'git' and c['args'] == ['pull', '--ff-only', 'origin', 'main'])
+        build = self.docker_command('build')[0]
+        build_index = calls.index(build)
+        self.assertLess(fetch, compare)
+        self.assertLess(compare, pull)
+        self.assertLess(pull, build_index)
+        self.assertEqual(build['version'], '2.1.0')
+        self.assertEqual(build['revision'], '2222222')
+        self.assertIn('--no-cache', build['args'])
+        self.assertIn('--pull', build['args'])
+        self.assertEqual(self.docker_command('up')[0]['version'], '2.1.0')
+        self.assertIn('version=2.0.0', result.stdout)
+        self.assertIn('version=2.1.0', result.stdout)
+        self.assertIn('Commit difference', result.stdout)
+
+    def test_install_pull_is_explicit(self):
+        result = self.run_script('install', '--pull')
+        self.assert_success(result)
+        self.assertEqual(self.docker_command('build')[0]['version'], '2.1.0')
+        self.assertTrue(any(c['args'] == ['pull', '--ff-only', 'origin', 'main'] for c in self.calls()))
+
+    def test_dirty_tree_refuses_pull_without_force_or_rebuild(self):
+        original = (self.repo / 'VERSION').read_bytes()
+        result = self.run_script('update', '--yes', MOCK_DIRTY=' M src/atlas.html\n?? notes.txt\n')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('working tree is dirty', result.stdout)
+        self.assertEqual((self.repo / 'VERSION').read_bytes(), original)
+        self.assertEqual(self.docker_command('build'), [])
+        self.assertFalse(any(c['args'][:1] in (['pull'], ['reset'], ['stash'], ['checkout']) for c in self.calls() if c['tool'] == 'git'))
+        self.assertFalse((self.repo / '.env').exists())
+
+    def test_divergence_has_no_reset_and_no_rebuild(self):
+        result = self.run_script('update', MOCK_DIVERGED=1, MOCK_COUNTS='1\t1')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('fast-forward', result.stdout)
+        self.assertIn('bash scripts/deploy.sh logs', result.stdout)
+        self.assertEqual(self.docker_command('build'), [])
+        self.assertFalse(any('reset' in c['args'] or '--force' in c['args'] for c in self.calls()))
+
+    def test_other_branch_refuses_pull_but_install_can_rebuild(self):
+        result = self.run_script('update', MOCK_BRANCH='rollback')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('outside branch main', result.stdout)
+        self.assertEqual(self.docker_command('build'), [])
+        result = self.run_script('install', MOCK_BRANCH='rollback')
+        self.assert_success(result)
+
+    def test_existing_env_never_overwritten_even_after_pull(self):
+        content = b'BIND_ADDRESS=0.0.0.0\nPORT=9090\nAPP_VERSION=1.0.0\n# Keep my edits\n'
+        (self.repo / '.env').write_bytes(content)
+        result = self.run_script('update')
+        self.assert_success(result)
+        self.assertEqual((self.repo / '.env').read_bytes(), content)
+        self.assertIn('Preserving existing .env unchanged', result.stdout)
+        build = self.docker_command('build')[0]
+        self.assertEqual(build['version'], '2.1.0')
+        self.assertIn('--env-file', build['args'])
+        self.assertIn(str(self.repo / '.env'), build['args'])
+
+    def test_clean_requires_specific_confirmation(self):
+        result = self.run_script('clean-redeploy', MOCK_INSTALLED=1, MOCK_IMAGES=1)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('interactive confirmation or explicit --yes', result.stdout)
+        self.assertIn('progress stays in each browser', result.stdout)
+        self.assertIn('itilv5foundation:1.9.0', result.stdout)
+        self.assertEqual(self.docker_command('down'), [])
+        self.assertEqual(self.docker_command('build'), [])
+        self.assertFalse(any(c['args'][:2] == ['image', 'rm'] for c in self.calls()))
+
+    @unittest.skipUnless(hasattr(os, 'openpty'), 'A POSIX terminal is required')
+    def test_interactive_confirmation_accepts_only_exact_phrase(self):
+        master, slave = os.openpty()
+        try:
+            process = subprocess.Popen(['bash', str(self.repo / 'scripts' / 'deploy.sh'), 'clean-redeploy'],
+                                       cwd=self.repo, env=self.env, stdin=slave,
+                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            os.close(slave)
+            slave = None
+            os.write(master, b'clean-redeploy\n')
+            output, _ = process.communicate(timeout=15)
+            self.assertEqual(process.returncode, 0, output)
+            self.assertIn('Type clean-redeploy to confirm', output)
+            self.assertEqual(len(self.docker_command('down')), 1)
+        finally:
+            if slave is not None:
+                os.close(slave)
+            os.close(master)
+
+    @unittest.skipUnless(hasattr(os, 'openpty'), 'A POSIX terminal is required')
+    def test_interactive_confirmation_cancellation_is_not_destructive(self):
+        master, slave = os.openpty()
+        try:
+            process = subprocess.Popen(['bash', str(self.repo / 'scripts' / 'deploy.sh'), 'clean-redeploy'],
+                                       cwd=self.repo, env=self.env, stdin=slave,
+                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            os.close(slave)
+            slave = None
+            os.write(master, b'yes\n')
+            output, _ = process.communicate(timeout=15)
+            self.assertNotEqual(process.returncode, 0, output)
+            self.assertIn('Cleanup cancelled', output)
+            self.assertEqual(self.docker_command('down'), [])
+            self.assertEqual(self.docker_command('build'), [])
+        finally:
+            if slave is not None:
+                os.close(slave)
+            os.close(master)
+
+    def test_clean_yes_scope_is_only_application(self):
+        result = self.run_script('clean-redeploy', '--yes', '--no-cache', MOCK_INSTALLED=1, MOCK_IMAGES=1,
+                                 COMPOSE_PROJECT_NAME='unrelated')
+        self.assert_success(result)
+        down = self.docker_command('down')[0]
+        self.assertIn('--project-name', down['args'])
+        self.assertEqual(down['args'][down['args'].index('--project-name')+1], 'itilv5foundation')
+        self.assertIn('--remove-orphans', down['args'])
+        self.assertNotIn('--volumes', down['args'])
+        self.assertNotIn('--rmi', down['args'])
+        removed = [c['args'][-1] for c in self.calls() if c['args'][:2] == ['image', 'rm']]
+        self.assertEqual(removed, ['itilv5foundation:2.0.0', 'itilv5foundation:1.9.0', 'sha256:dangling'])
+        self.assertNotIn('unrelated:latest', removed)
+        self.assertTrue(all('label=io.itilv5foundation.application=itilv5foundation' in c['args'] for c in self.calls() if c['args'][:2] == ['image', 'ls']))
+        self.assertFalse(any('prune' in c['args'] or '-f' in c['args'] or '--force' in c['args'] for c in self.calls()))
+        self.assertIn('--no-cache', self.docker_command('build')[0]['args'])
+        self.assertIn('Leaving non-application tag untouched', result.stdout)
+
+    def test_clean_pull_updates_before_deletion_and_build(self):
+        result = self.run_script('clean-redeploy', '--pull', '--yes', MOCK_IMAGES=1)
+        self.assert_success(result)
+        self.assertEqual(self.docker_command('down')[0]['version'], '2.1.0')
+        self.assertEqual(self.docker_command('build')[0]['version'], '2.1.0')
+
+    def test_status_and_stop_do_not_build_or_pull(self):
+        for command in ('status', 'stop'):
+            with self.subTest(command=command):
+                result = self.run_script(command, MOCK_INSTALLED=1)
+                self.assert_success(result)
+        self.assertEqual(self.docker_command('build'), [])
+        self.assertFalse(any(c['args'][:1] == ['pull'] for c in self.calls() if c['tool'] == 'git'))
+        self.assertEqual(self.docker_command('stop')[0]['args'][-2:], ['stop', 'atlas'])
+
+    def test_logs_follow_only_atlas(self):
+        result = self.run_script('logs')
+        self.assert_success(result)
+        self.assertEqual(self.docker_command('logs')[0]['args'][-5:], ['logs', '--follow', '--tail', '100', 'atlas'])
+
+    def test_docker_access_failure_has_exact_next_step(self):
+        result = self.run_script('install', MOCK_DOCKER_FAIL=1)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Cannot access Docker', result.stdout)
+        self.assertIn('docker info', result.stdout)
+        self.assertEqual(self.docker_command('build'), [])
+
+    def test_old_compose_fails_before_build(self):
+        result = self.run_script('install', MOCK_OLD_COMPOSE=1)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Upgrade', result.stdout)
+        self.assertEqual(self.docker_command('build'), [])
+
+    def test_health_failure_is_not_reported_as_success(self):
+        result = self.run_script('install', MOCK_HEALTH_FAIL=1)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('container unhealthy', result.stdout)
+        self.assertNotIn('Deployment healthy.', result.stdout)
+
+    def test_invalid_arguments_do_not_touch_docker(self):
+        for args in (('wat',), ('status', '--pull'), ('install', 'stop')):
+            with self.subTest(args=args):
+                self.assertNotEqual(self.run_script(*args).returncode, 0)
+        self.assertEqual(self.calls(), [])
+
+    def test_invalid_source_version_refused(self):
+        (self.repo / 'VERSION').write_text('bad/tag\n')
+        result = self.run_script('install')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Docker-tag-safe version', result.stdout)
+        self.assertEqual(self.docker_command('build'), [])
+
+    def test_patch_checks_version_and_invokes_safe_update(self):
+        result = self.run_script('--no-cache', '--yes', script='patch.sh')
+        self.assert_success(result)
+        self.assertIn('current source VERSION=2.0.0', result.stdout)
+        self.assertEqual(self.docker_command('build')[0]['version'], '2.1.0')
+        self.assertIn('--no-cache', self.docker_command('build')[0]['args'])
+        self.assertEqual(self.docker_command('down'), [])
+        self.assertTrue(any(c['args'] == ['pull', '--ff-only', 'origin', 'main'] for c in self.calls()))
+
+    def test_patch_dirty_tree_and_default_options(self):
+        result = self.run_script(script='patch.sh', MOCK_DIRTY=' M local.txt\n')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.docker_command('build'), [])
+        result = self.run_script(script='patch.sh')
+        self.assert_success(result)
+
+    def test_git_bash_path_conversion_disabled(self):
+        result = self.run_script('install')
+        self.assert_success(result)
+        self.assertTrue(all(c['msys'] == '1' for c in self.calls() if c['tool'] == 'docker'))
+
+
+if __name__ == '__main__':
+    unittest.main()

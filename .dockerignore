@@ -1,0 +1,27 @@
+# Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336.
+# Independent personal-study resource; never copy private administrator snapshots.
+.git
+.github
+.env
+.env.*
+.envbackup
+.env-edit-*
+backups
+*.pem
+*.key
+**/__pycache__
+**/*.pyc
+.venv
+venv
+node_modules
+dist
+screenshots
+artifacts/screenshots
+artifacts/test-results
+docs
+tests
+README*
+readme.md
+*.log
+.DS_Store
+Thumbs.db

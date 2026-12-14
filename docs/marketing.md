@@ -1,0 +1,196 @@
+# ITIL 5 Study Atlas — marketing material
+
+**Product:** ITIL 5 Study Atlas<br>
+**Edition:** Lalit's learning edition, version 2.0.0<br>
+**Repository:** https://github.com/lalitnayyar/itilv5foundation
+
+The copy below is prepared for a product page, repository description, or personal launch announcement. The social post is a draft; it has not been published. The repository provides a deployment package, not a claimed live VPS address.
+
+## Product one-liner
+
+ITIL 5 Study Atlas is a personal study application that turns a 16-chapter source course into interactive maps, practical examples, original recall questions, and a manageable daily learning routine.
+
+## Short product description
+
+Read a topic, connect it to the wider course, and check your understanding. ITIL 5 Study Atlas combines a searchable mind map with practical examples and original study questions. Daily goals, saved topics, notes, and a focus timer help you return to the next useful step. Your study data stays in your browser, and you can export it when changing devices.
+
+The atlas covers all chapters of the supplied CertCrush video and all 34 practices presented in that course. It is an independent learning companion, not an official PeopleCert product or a claim to cover the entire current official syllabus.
+
+## Builder introduction
+
+ITIL 5 Study Atlas is Lalit Nayyar's personal learning edition. The project brings course material, source attribution, and original revision aids into one place. Its purpose is practical: make the course easier to navigate, give each topic a useful study route, and make progress visible without requiring a student account.
+
+The repository preserves the earlier HTML, mind-map, and ZIP artifacts alongside the current application. A portable Python build and Docker deployment let Lalit run the study space locally or host it on his own VPS.
+
+## Landing-page copy
+
+### Hero
+
+**One clear step today.**
+
+Understand the ITIL 5 source course with an interactive study atlas. Explore the map, read an example, answer a question, and keep your next session easy to start.
+
+**Primary action:** Start studying<br>
+**Secondary action:** Explore the mind map<br>
+**Supporting action:** Download for offline study
+
+For a deployed product page, connect those actions to the actual application views or downloads. For a repository page, use the README's quick start and current download links instead of inventing a hosted URL.
+
+![Actual desktop study home with daily goals and focus tools](screenshots/study-home-desktop.png)
+
+### A course you can navigate
+
+All 16 source-course chapters are organised into a complete logical tree. Focus on one branch, expand the map, or switch to the full outline. Search across topics, examples, questions, and abbreviations when you need a specific distinction.
+
+**Feature detail:** 1,041 topic nodes, with all 34 source-course management practices represented.
+
+### Practise the reasoning
+
+Work through 1,279 original multiple-choice study questions. Check the explanation after answering and return to incorrect answers for another attempt. Filter the bank by chapter or the topic you are reading.
+
+**Supporting copy:** The aim is understanding, not memorising an answer letter. These are learning questions, not official exam questions or a weighted mock exam.
+
+### Keep the next session small
+
+Set daily topic and question goals that fit your schedule. Resume the last topic, save a difficult concept, or start a 15-, 25-, or 45-minute focus block. Your streak reflects recorded activity, and completed sessions contribute focus minutes.
+
+**Supporting copy:** Goals guide your pace. They do not lock or limit the course content.
+
+### Take your study space with you
+
+Use the responsive application on a desktop, phone, or tablet browser. Choose light or dark mode. Download the standalone HTML for offline reading or install the hosted HTTPS application where your browser supports it.
+
+**Supporting copy:** Study state stays in the current browser and site origin. Export your progress before moving to a new device or address; automatic cloud synchronisation is not included.
+
+### See where the material comes from
+
+The Coverage view includes chapter inventories, 477 complete enumeration sets, and source corrections. Source-video examples, questions, and reflections are distinguished from added study aids. Official reference links remain available when you need to check certification guidance.
+
+**Supporting copy:** Coverage is measured against the provided video. Use the current PeopleCert syllabus and official materials for exam planning.
+
+### Closing call to action
+
+**Choose one topic. Make one distinction clearer.**
+
+Start with chapter 1, continue where you left off, or revisit a saved topic. Export your notes when you finish so your next study session is easier to begin.
+
+## Three feature-to-benefit messages
+
+| Feature | Learner benefit | Suggested short copy |
+| --- | --- | --- |
+| Complete course map with search and full outline | Find a concept and see how it relates to the chapter without relying on a shortlist | “See the connection. Then study the detail.” |
+| Original questions with explanations and incorrect-answer filtering | Turn a wrong answer into a focused revision task | “Read the reasoning. Try the distinction again.” |
+| Daily goals, resume, saved topics, and focus blocks | Begin a manageable session and return with a clear next step | “A study routine you can return to.” |
+
+## Product facts for a feature strip
+
+| Fact | Approved wording |
+| --- | --- |
+| Source coverage | All 16 chapters of the provided source video |
+| Practices | All 34 practices presented in that course |
+| Topic nodes | 1,041 navigable topic nodes |
+| Examples | 1,298 practical examples, with source and added material identified |
+| Study questions | 1,279 original multiple-choice learning questions |
+| Acronyms | 55 unique acronyms across 64 contextual expansion cards |
+| Named sets | 477 complete enumeration sets |
+| Source checks | 48 source-video questions and reflections |
+| Privacy model | No student account, backend, cloud sync, or application telemetry; study state is browser-local |
+| Offline choices | Standalone HTML download; hosted offline cache after an online visit in a supported secure context |
+| Hosting | Static Docker deployment prepared for the owner's VPS |
+
+## Social launch post — draft, not published
+
+> I've put my ITIL 5 revision material into ITIL 5 Study Atlas: a personal study application with an interactive mind map, practical examples, and original questions with explanations.
+>
+> It covers all 16 chapters of the supplied CertCrush course. The new study home adds daily goals, saved topics, a resume action, and short focus sessions, so I can start with one useful step rather than a long revision list.
+>
+> It works as a responsive browser application, includes a standalone offline HTML download, and can be hosted with Docker. Notes and progress stay in your browser; export them before changing devices.
+>
+> Source course: CertCrush, “ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours.” This is an independent personal learning resource, not an official PeopleCert publication. The original study questions are not official exam questions.
+>
+> Code and setup: https://github.com/lalitnayyar/itilv5foundation
+>
+> #ITIL #ServiceManagement #StudyTools
+
+## User onboarding copy
+
+### Welcome screen
+
+**Your next useful step starts here.**
+
+Choose a daily goal, open a topic, and check what you understand. You can explore every chapter from the start; goals are a guide, not a restriction.
+
+**Action:** Start with chapter 1<br>
+**Alternative:** Browse the full outline
+
+### First topic
+
+**Read, explain, then answer.**
+
+Read the definition and example. Try explaining the idea in your own words, then practise its question. Save the topic if you want to revisit it.
+
+**Actions:** Mark reviewed · Save topic · Practice topic
+
+### First incorrect answer
+
+**One distinction to revisit.**
+
+Read the answer reasoning and return to the topic. Retry when you are ready. The incorrect-answer filter keeps your revision list focused.
+
+**Action:** Review incorrect answers
+
+### Focus session
+
+**Choose a study block that fits today.**
+
+Start a 15-, 25-, or 45-minute timer. Keep this page open. Your focus total counts completed sessions, and you can pause whenever you need to.
+
+**Action:** Start focus
+
+### No saved topics yet
+
+**Keep a short revision list.**
+
+Open a topic and choose Save topic. It will appear here when you return to Study home.
+
+### Privacy and moving devices
+
+**Your work stays in this browser.**
+
+Reviewed topics, answers, notes, saved topics, and daily activity are stored locally. Export your study JSON before changing browser, device, domain, protocol, or port. Import it into the next browser to continue.
+
+**Actions:** Export progress & notes · Import progress
+
+### Offline or install prompt
+
+**Keep the course close at hand.**
+
+Download the standalone HTML for offline study. For a hosted application, visit over HTTPS first so a supported browser can cache it. Install using the browser's supported control; Safari may offer Add to Dock or Add to Home Screen instead.
+
+## Screenshots for a product page
+
+Use screenshots of the shipped application. Do not replace them with aspirational mockups or imply an untested physical device.
+
+| Message | Actual screenshot |
+| --- | --- |
+| Daily goals and a clear next step | [Desktop study home](screenshots/study-home-desktop.png) |
+| Navigate the source-course tree | [Desktop mind map](screenshots/mind-map-desktop.png) |
+| Read examples and keep a note | [Desktop topic detail](screenshots/topic-detail-desktop.png) |
+| Original recall questions with reasoning | [Desktop practice](screenshots/exam-practice-desktop.png) |
+| Contextual acronym recall | [Acronym cards](screenshots/abbreviations-desktop.png) |
+| Transparent coverage and attribution | [Coverage and sources](screenshots/coverage-desktop.png) |
+| A saved light/dark preference | [Dark theme](screenshots/dark-theme-desktop.png) |
+| A narrow-screen study layout | [Mobile study home](screenshots/study-home-mobile.png) |
+| Read a topic on a narrow screen | [Mobile topic detail](screenshots/topic-detail-mobile.png) |
+
+## Publication guardrails
+
+Describe the product as an independent personal study resource. State full coverage of the supplied video, not universal coverage of every current official learning outcome. Do not claim official approval, accreditation, exam guarantees, automatic cross-device sync, or universal app installation.
+
+Use the real repository and downloads. Add a VPS link only after the owner has deployed and verified it. Responsive screenshots show layout behaviour; they do not prove certification on every Mac, Windows PC, or mobile device.
+
+Credit the primary source wherever the product is introduced: **CertCrush, “ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours”**, https://www.youtube.com/watch?v=aI6ce3dwimA. Direct learners to [PeopleCert's current Foundation page](https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154) for official certification details.
+
+## Disclaimer
+
+Prepared for **Lalit Nayyar** — **lalitnayyar@gmail.com** — **+971508320336** — **+919595353336**. This is a personal, independent study resource, not an official PeopleCert publication, course, or examination product. Added examples and original study questions are learning aids, not official exam questions. Coverage relates to the provided source video, not an assumed complete current official syllabus; no exam result is guaranteed. Source-video attribution: **CertCrush, “ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours”**, https://www.youtube.com/watch?v=aI6ce3dwimA. Check current official PeopleCert materials, syllabus, and exam rules before booking an examination.

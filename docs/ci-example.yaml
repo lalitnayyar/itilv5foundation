@@ -1,0 +1,77 @@
+# Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336.
+# Independent personal-study resource, not an official PeopleCert publication.
+name: Study atlas checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  content-and-docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build portable study artifacts
+        run: python3 scripts/build.py
+      - name: Test content and administrative scripts
+        run: |
+          bash -n scripts/deploy.sh scripts/manage.sh scripts/patch.sh
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Build and run the Docker deployment
+        run: |
+          export APP_VERSION="$(cat VERSION)" VCS_REF="$GITHUB_SHA"
+          docker compose config --quiet
+          docker compose build --pull
+          docker compose up --detach --wait --wait-timeout 120
+          curl --fail --retry 5 --retry-delay 2 http://127.0.0.1:8080/healthz
+          curl --fail http://127.0.0.1:8080/version.json
+          curl --fail --output /dev/null http://127.0.0.1:8080/
+      - name: Container logs
+        if: always()
+        run: docker compose logs --tail 100
+      - name: Remove test containers
+        if: always()
+        run: docker compose down
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install test browser
+        run: |
+          pip install -r requirements-dev.txt
+          python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Build and test responsive browser behavior
+        run: |
+          python3 scripts/build.py
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > /tmp/atlas-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          for attempt in $(seq 1 20); do
+            curl --fail --silent http://127.0.0.1:8765/version.json > /dev/null && break
+            sleep 1
+          done
+          python3 tests/browser_smoke.py --engine ${{ matrix.engine }}
+      - name: Upload browser test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-${{ matrix.engine }}-results
+          path: dist/browser-*-results.json
+          if-no-files-found: ignore

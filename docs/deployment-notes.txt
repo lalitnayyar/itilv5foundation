@@ -1,0 +1,272 @@
+ITIL 5 Foundation Study Atlas: Docker deployment
+Prepared for Lalit Nayyar
+lalitnayyar@gmail.com | +971508320336 | +919595353336
+Independent personal study resource; not an official certification publication.
+
+FIRST DEPLOYMENT ON YOUR OWN VPS OR DESKTOP
+
+Run these commands on the Docker host. No SSH credentials are needed by the
+scripts, and no remote VPS action is performed automatically.
+
+  git clone https://github.com/lalitnayyar/itilv5foundation.git
+  cd itilv5foundation
+  bash scripts/deploy.sh install
+  bash scripts/deploy.sh status
+
+On Linux, install Git, Bash, Docker Engine and the Docker Compose v2 plugin.
+Follow your distribution's Docker installation instructions. Start the daemon
+and grant Docker access only to trusted administrators: Docker access is
+root-equivalent. Verify both "docker info" and "docker compose version".
+
+On macOS, install Git and Docker Desktop, then start Docker Desktop. The scripts
+support the bundled Bash as well as newer Bash. On Windows, use Git Bash with
+Docker Desktop running, or WSL with Git/Bash installed and Docker Desktop WSL
+integration enabled. Use "bash scripts/deploy.sh ...", not PowerShell directly.
+In WSL keep the checkout in its Linux filesystem for better build performance.
+If Windows checks out CRLF shell files, convert just the scripts to LF without
+force-overwriting your changes, or configure Git to retain LF before cloning.
+
+Compose must support "docker compose up --wait --wait-timeout". The script
+checks these options and reports an upgrade instruction when missing. The
+application health check runs wget against http://127.0.0.1:8080/healthz inside
+the container. A successful deploy waits for health, rather than merely starting
+an asynchronous container. The default wait limit is 120 seconds. To extend:
+
+  DEPLOY_WAIT_TIMEOUT=180 bash scripts/deploy.sh install
+
+Python is needed only inside the builder image, not on the deployment host.
+The Docker build runs "python3 scripts/build.py" using Python's standard library.
+It checks dist/index.html, version.json, healthz.txt and the downloads directory.
+The runtime contains static files and nginx, without Python, a database or an
+application data volume. The final image is itilv5foundation:2.0.0 for VERSION
+2.0.0. Each build carries OCI version/revision labels and an application label.
+
+LOCALHOST AND PUBLIC ACCESS
+
+The first command copies .env.example to .env only when .env is absent. Existing
+.env is never overwritten or sourced as executable shell code. Defaults are:
+
+  BIND_ADDRESS=127.0.0.1
+  PORT=8080
+
+Open http://127.0.0.1:8080 on the Docker host. On a VPS this binding is not
+reachable directly from a remote browser. Use an HTTPS reverse proxy connected
+to localhost, or a private SSH tunnel, for example from your own computer:
+
+  ssh -L 8080:127.0.0.1:8080 your-user@your-vps
+
+Then open http://127.0.0.1:8080 on your computer. You may deliberately edit .env:
+
+  BIND_ADDRESS=0.0.0.0
+  PORT=8080
+
+Run "bash scripts/deploy.sh install" again to recreate the port mapping. This
+exposes the complete, NO-AUTHENTICATION app and its downloads on the host's
+interfaces. Use a reverse proxy with HTTPS and access controls if access should
+be private. Review your cloud firewall and Docker-aware host firewall rules;
+Docker-published ports can bypass some uncomplicated firewall rules. Never put
+secrets in .env or the study data. The built app is static and publicly readable
+by anyone who can reach it. PWA/service-worker features require HTTPS except on
+localhost. HTTP to a public IP is not a production PWA setup.
+
+The container runs as UID/GID 101, with a read-only root filesystem, an ephemeral
+/tmp tmpfs, no capabilities and no-new-privileges. It restarts unless stopped.
+No host directory, persistent volume or database is mounted. Logs rotate at
+10 MB with three retained files. nginx denies dotfiles, returns missing assets
+as 404, compresses JSON/XML/JavaScript/SVG and serves appropriate MIME types.
+HTML, version metadata and service-worker scripts use no-store. Other static
+assets have a short five-minute cache. Security headers allow the app's inline
+scripts/styles and same-origin resources, but not external scripts or frames.
+Outbound source hyperlinks remain usable. HTTPS/HSTS belongs at the TLS proxy,
+not at this HTTP-only nginx service.
+
+VERSION AND UPDATE PROCEDURE
+
+  bash scripts/deploy.sh update
+  bash scripts/deploy.sh update --no-cache
+  bash scripts/patch.sh
+  bash scripts/patch.sh --no-cache
+
+update is an explicit request to fetch origin/main and pull --ff-only before
+building. The script prints source VERSION, source commit, deployed container
+labels, local app image labels, and HEAD versus origin/main commit differences.
+It then rereads VERSION and exports APP_VERSION and VCS_REF after the pull, so
+the tag, build arguments and OCI labels describe the updated source. A stale
+APP_VERSION environment/.env value cannot override VERSION in these scripts.
+Avoid setting APP_VERSION in .env. Direct Compose commands must export it.
+
+install does not modify the Git checkout unless --pull is explicitly supplied:
+
+  bash scripts/deploy.sh install --pull
+  bash scripts/deploy.sh install --no-cache
+
+The script refuses pulls on dirty working trees (including untracked files),
+on non-main branches, or when a fast-forward is impossible. It never runs
+reset, checkout-overwrite, stash, a force pull, or a push. Review "git status
+--short"; commit your intended changes or move local files out of the checkout
+before retrying. Keep .env ignored by Git. Local commits ahead of origin/main
+are not discarded; --ff-only may report already up to date. Compare the printed
+commit counts to understand which source you are deploying.
+
+Builds always refresh supported base images with "docker compose build --pull".
+--no-cache also disables reuse of build layers. The runtime uses the current
+upstream Docker Hub registry nginx/nginx-unprivileged:stable-alpine, not the old
+nginxinc namespace. The manifest was verified on 14 December 2026 (HTTP 200):
+
+  sha256:4d4a6da0f8f556d28219a23cf9560936a6c340575989adb5446e56847bf74829
+
+This was the observed multi-platform index, including amd64 and arm64. The tag
+is intentionally moving to receive maintained stable releases. For a controlled
+reproducible rollout, review and pin a newly verified digest yourself. Upstream:
+https://github.com/nginx/docker-nginx-unprivileged
+https://hub.docker.com/r/nginx/nginx-unprivileged
+
+STATUS, LOGS AND STOP
+
+  bash scripts/deploy.sh status
+  bash scripts/deploy.sh logs
+  bash scripts/deploy.sh stop
+
+Ctrl+C exits logs. stop stops only atlas in the fixed itilv5foundation Compose
+project; it does not delete images or browser data. Restart with install. All
+script commands explicitly select compose.yaml and the itilv5foundation project,
+so a COMPOSE_PROJECT_NAME environment value cannot redirect cleanup elsewhere.
+Do not reuse that project name for an unrelated application.
+
+If a build, Git operation or health wait fails, the script reports the error and
+prints exact diagnostic commands. Start with status/logs, docker info, git
+status --short and git fetch origin main. Correct the underlying problem and
+retry. No automatic destructive rollback occurs. A failed image build leaves
+existing running containers intact; a failed recreate needs operator review.
+
+NARROW CLEAN-REDEPLOY
+
+  bash scripts/deploy.sh clean-redeploy --no-cache
+  bash scripts/deploy.sh clean-redeploy --yes --no-cache
+  bash scripts/deploy.sh clean-redeploy --pull --yes --no-cache
+
+The command displays container names, image names/IDs and versions. Without
+--yes it requires a terminal and the exact confirmation text "clean-redeploy".
+It removes only containers in this Compose project, then removes this app's
+labeled itilv5foundation image tags and labeled dangling images. Non-application
+tags are left untouched. No volumes, global prune or forced removal is used.
+Docker may refuse to delete an image still used elsewhere; inspect it rather
+than force-delete it. Cleanup interrupts service until the fresh build is ready.
+
+Study progress is stored in the browser on each device and origin, not in the
+container. Redeploying/deleting images does not erase it. Changing hostname,
+protocol or port changes the browser origin and may make old progress appear
+absent. Browser reset/clear-site-data actions can erase progress. Back up using
+the app's progress export if available. Refresh an old offline PWA or unregister
+its service worker if needed; do not clear all browser storage just to update.
+
+MANUAL FULL APPLICATION-IMAGE DELETION AND FRESH DEPLOY
+
+Run from this checkout, after reviewing the names and versions printed by
+status. These commands operate only on this application's fixed project and
+labeled image tags. Keep .env. Do NOT substitute docker system prune, broad
+container removal, --volumes, --rmi all, or forced image deletion.
+
+  bash scripts/deploy.sh status
+  export APP_VERSION="$(tr -d '\r\n' < VERSION)"
+  export VCS_REF="$(git rev-parse --verify HEAD)"
+  docker compose --project-name itilv5foundation --file compose.yaml --env-file .env down --remove-orphans
+  docker image ls --filter label=io.itilv5foundation.application=itilv5foundation --format '{{.Repository}}:{{.Tag}}|{{.ID}}'
+
+After review, explicitly remove all the application's version tags/dangling
+images, including previous versions, without touching unrelated tags:
+
+  docker image ls --filter label=io.itilv5foundation.application=itilv5foundation --format '{{.Repository}}:{{.Tag}}|{{.ID}}' |
+  while IFS='|' read -r ref id; do
+    case "$ref" in
+      itilv5foundation:*) docker image rm "$ref" || break ;;
+      '<none>:<none>') docker image rm "$id" || break ;;
+      *) printf 'Leaving other tag untouched: %s\n' "$ref" ;;
+    esac
+  done
+  bash scripts/deploy.sh install --no-cache
+
+The loop is Bash-compatible on Linux, macOS and Git Bash/WSL. It avoids GNU-only
+xargs options. If Docker refuses a removal, stop and inspect the image/container
+references. Untagging a shared image does not delete another app's running
+container; never force removal to bypass Docker's protections.
+
+ROLLBACK WITHOUT DESTRUCTIVE GIT RESET
+
+Use a known-good Git commit or release tag in a separate worktree. This retains
+local changes in the current checkout, and source VERSION at that commit selects
+the appropriate application tag. Substitute a real tested commit/tag:
+
+  git worktree add --detach ../itilv5foundation-rollback KNOWN_GOOD_COMMIT_OR_TAG
+  test -e ../itilv5foundation-rollback/.env || cp .env ../itilv5foundation-rollback/.env
+  cd ../itilv5foundation-rollback
+  bash scripts/deploy.sh install --no-cache
+
+Use install WITHOUT --pull on a rollback checkout. The fixed Compose project
+recreates the same application instead of starting a second copy on the same
+port. Verify status, /version.json, /healthz and the UI. Return to the main
+checkout for a later update. The chosen rollback commit must contain these
+deployment files and a compatible builder; earlier original HTML artifacts
+alone do not constitute a Docker release. A same-version rebuild is identified
+by its OCI revision label as well as its VERSION label. Base tags move, so a
+source rollback may use newer base security fixes unless a digest was pinned.
+
+TESTS AND GITHUB CI RECOMMENDATIONS
+
+Local checks (Python standard library; no test dependencies):
+
+  bash -n scripts/deploy.sh scripts/patch.sh
+  python3 -m unittest discover -s tests -p 'test_deploy.py' -v
+
+Mock-command tests exercise the script behavior rather than starting Docker.
+They cover fast-forward/update ordering, post-pull version consistency, dirty
+and divergent checkout refusal, rebuild flags, existing installs, preservation
+of .env, failure messages, clean-redeploy authorization/scope and the patch
+wrapper. They do not replace a real image build or a real nginx health check.
+
+Suggested GitHub Actions checks, to be added by the repository maintainer:
+run Bash syntax checks and all Python tests on Ubuntu; run the portable builder;
+use Docker Buildx to build for linux/amd64 and linux/arm64; validate Compose;
+start the service with --wait and assert /healthz returns 200, /version.json
+matches VERSION, downloads are served and security/cache/MIME headers are
+correct. Request gzip and verify Content-Encoding on a sufficiently large
+HTML/JSON response; verify dotfiles are denied and unknown assets are 404.
+Inspect the runtime user, read-only root filesystem and dropped capabilities.
+Run shell tests on macOS; add Windows Git Bash/WSL smoke tests if available.
+Scan the image and inspect pinned/moving base tags before publishing a release.
+Do not include .env, credentials or secrets in CI artifacts or image layers.
+
+SANDBOX VALIDATION RECORD (14 DECEMBER 2026)
+
+The 24 deployment mock tests and Bash syntax checks passed. "docker compose
+config --quiet" validated the real Compose specification. Docker Engine 29.1.3
+and Compose 2.40.3 were installed only in the test sandbox. A separate daemon
+used its own /tmp socket, data directory and execution directory; it did not
+use a pre-existing host Docker daemon. The real multi-stage image built with
+the upstream stable-alpine manifest and source VERSION 2.0.0. Builder RUN
+networking is disabled because the standard-library generator needs none.
+
+A real container ran with the required non-root user, read-only root filesystem,
+/tmp tmpfs, no-new-privileges and ALL capabilities dropped. Its built-in wget
+health check became healthy. Live HTTP tests passed for /healthz, /version.json,
+HTML, sw.js, manifest.webmanifest, icon.svg, FreeMind and ZIP downloads. Tests
+confirmed security headers, no-store HTML/version/service-worker caching,
+short asset caching, gzip HTML/JavaScript/FreeMind, correct MIME types, dotfile
+403 responses and missing-asset 404 responses. The image's OCI version was
+2.0.0 and its runtime user was 101:101. The initial container smoke test used
+host networking solely to avoid changing the sandbox daemon's default bridge;
+production uses the port mapping in compose.yaml.
+
+The real compose.yaml was then started on a separate localhost test port, 8081,
+using "docker compose up --detach --force-recreate --wait --wait-timeout 90".
+The Compose network and container were created, the health wait passed and
+http://127.0.0.1:8081/healthz returned 200 with "ok". Inspection confirmed the
+actual Compose container's non-root user, read-only rootfs, dropped capabilities,
+unless-stopped policy and localhost port mapping. "nginx -t" passed inside it.
+Both isolated test containers and their test daemon were stopped after testing.
+
+These checks validate the Docker package, not a deployment on Lalit's VPS.
+macOS, Windows Git Bash and WSL were not available for physical runtime tests;
+the scripts avoid GNU-only shell utilities and preserve Git Bash container
+paths. No Git commit/push or external VPS change was made by this deployment
+subtask.

@@ -1,0 +1,3076 @@
+{
+  "id": "ch03",
+  "number": 3,
+  "title": "Four dimensions and PESTLE",
+  "summary": "The four dimensions support a holistic view of product and service management: organizations and people, information and technology, partners and suppliers, and value streams and processes. This chapter explains their scope, the source’s DIKW model, external relationship and sourcing choices, the distinction between value streams and processes, and the understand–optimize–automate sequence. Worked examples show how cloud adoption, outsourced support and AI triage affect multiple dimensions. PESTLE adds political, economic, social, technological, legal and environmental context, including the GDPR request-handling example. Prepared for Lalit for personal learning and revision. This independent study resource is not an official PeopleCert publication. Added examples and questions are study aids, not official exam questions. Check the current official syllabus and examination rules before booking.",
+  "sections": [
+    {
+      "id": "ch03-s1",
+      "title": "Why a holistic four-dimensional view matters",
+      "topics": [
+        {
+          "id": "ch03-t001",
+          "title": "Why the four dimensions exist",
+          "definition": "The four dimensions provide complementary perspectives for managing products, services and practices without neglecting the conditions needed to create value.",
+          "points": [
+            "Apply organizations and people, information and technology, partners and suppliers, and value streams and processes together.",
+            "A technology-focused team can buy powerful tools while omitting training. A process-focused team can write detailed workflows while ignoring the culture required to follow them.",
+            "A strong result in one dimension does not compensate automatically for failure in another. Assess outcomes and the surrounding management system, not only the purchase or document.",
+            "The source traces these four dimensions to ITIL 4 and carries their names into ITIL version 5. The official Foundation page also names all four.",
+            "The dimensions apply to every part of the ITIL value system and to every product, service and practice. They are perspectives, not four sequential project stages."
+          ],
+          "examples": [
+            {
+              "title": "An expensive incident tool makes results worse",
+              "scenario": "A team launches a sleek, powerful and costly incident-management tool. Six months later, resolution times are worse. The rollout focused on the tool while overlooking training and the surrounding work.",
+              "lesson": "Check the other dimensions before assuming the technology itself is defective; a successful purchase is not the same as a successful service outcome.",
+              "origin": "video"
+            },
+            {
+              "title": "Workflows without a supporting culture",
+              "scenario": "A process-focused team publishes detailed workflows, but its culture does not support people following them. Staff avoid raising issues and bypass the documented route.",
+              "lesson": "Process documentation needs compatible behavior, coordination and incentives in the organizations and people dimension.",
+              "origin": "video"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "ITIL",
+              "full": "Information Technology Infrastructure Library",
+              "meaning": "The historical expansion of the ITIL framework name; current ITIL version 5 addresses digital product and service management beyond infrastructure alone.",
+              "memory": "Study hook: the historic name identifies the framework, not a limit on its present scope."
+            }
+          ],
+          "exam": {
+            "alert": "Recognize all four named dimensions and their holistic applicability.",
+            "trap": "Do not equate a dimension with a separate department or assume that better tools alone produce better outcomes.",
+            "questions": [
+              {
+                "q": "A product team evaluates only the capabilities of a new service platform. What should the four-dimensional approach add?",
+                "options": [
+                  "Assess people, suppliers and value flows alongside information and technology.",
+                  "Finish the technology implementation before considering the remaining dimensions.",
+                  "Replace the four dimensions with a single financial-management dimension.",
+                  "Use each dimension only for the department bearing its name."
+                ],
+                "answer": 0,
+                "explanation": "The dimensions are complementary perspectives on the same service. Sequencing all nontechnical concerns after implementation is the closest trap because it makes preventable dependencies invisible.",
+                "origin": "added"
+              },
+              {
+                "q": "Where should the four dimensions be considered?",
+                "options": [
+                  "Only when selecting an external supplier.",
+                  "Across products, services, practices and all parts of the ITIL value system.",
+                  "Only during initial technology design.",
+                  "Only within the live service desk."
+                ],
+                "answer": 1,
+                "explanation": "The source gives the dimensions broad applicability. Initial design is important, but restricting them to that stage misses operation, improvement and other value-system work.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "249–263",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ch03-s2",
+      "title": "Organizations and people",
+      "topics": [
+        {
+          "id": "ch03-t008",
+          "title": "Organizations and people",
+          "definition": "Organizations and people is the dimension concerned with the human and organizational conditions needed for product and service management.",
+          "points": [
+            "Its stated scope includes structure, roles, culture, staffing and skills; the source also explains communication across service relationships.",
+            "Clear accountabilities and coordination must fit the organizational context rather than a prescribed universal structure.",
+            "Culture and communication shape behavior. Continuous development supports both technical and interpersonal capability.",
+            "Assess human readiness together with tools, supplier relationships and end-to-end work."
+          ],
+          "examples": [
+            {
+              "title": "People readiness for a new support service",
+              "scenario": "Before launching a contact-centre support service, Lalit checks team structure, decision ownership, staffing coverage, training and whether staff can report problems openly. He also defines customer-update responsibilities.",
+              "lesson": "The dimension extends beyond headcount to the conditions that allow people to deliver the service effectively.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize the human and organizational scope rather than reducing it to training alone.",
+            "trap": "Staffing, structure, roles, culture, communication and skills are related but not interchangeable.",
+            "questions": [
+              {
+                "q": "Which assessment belongs most directly to organizations and people?",
+                "options": [
+                  "Whether cloud storage supports the required encryption feature.",
+                  "Whether staff have clear responsibilities, suitable skills and a culture that supports reporting issues.",
+                  "Whether the supplier contract defines a service level.",
+                  "Whether demand-to-value elapsed time contains an avoidable queue."
+                ],
+                "answer": 1,
+                "explanation": "Roles, skills and culture are human and organizational concerns. The other options primarily concern technology, suppliers and value flow, although the dimensions interact.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "263–277",
+          "children": [
+            {
+              "id": "ch03-t002",
+              "title": "Organizational structure and coordination",
+              "definition": "Organizational structure determines how teams are arranged and how work, decisions and coordination move between them.",
+              "points": [
+                "Structure shapes service delivery, including the ease of crossing development, operations and support boundaries.",
+                "A rigid hierarchy with separate silos can slow decisions and handoffs. A cross-functional team can move faster but still needs clear coordination.",
+                "ITIL does not prescribe one universally correct structure. Choose a structure suited to organizational size, industry and the product or service being delivered.",
+                "Evaluate both vertical decision paths and horizontal handoffs; removing hierarchy without establishing coordination can introduce new confusion."
+              ],
+              "examples": [
+                {
+                  "title": "Silos versus a cross-functional team",
+                  "scenario": "The source contrasts separate development, operations and support silos in a rigid hierarchy with a cross-functional team. The former can slow delivery; the latter can move faster when coordination is clear.",
+                  "lesson": "The choice is contextual. Cross-functional work needs explicit coordination rather than an assumption that fewer boundaries solve everything.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "dev",
+                  "full": "Development",
+                  "meaning": "The development team or work responsible for building and changing software.",
+                  "memory": "Study hook: dev builds and changes; the abbreviation is informal."
+                },
+                {
+                  "term": "ops",
+                  "full": "Operations",
+                  "meaning": "The team or work responsible for operating and supporting live services.",
+                  "memory": "Study hook: ops runs the live service; the abbreviation is informal."
+                },
+                {
+                  "term": "ITIL",
+                  "full": "Information Technology Infrastructure Library",
+                  "meaning": "The historical expansion of the ITIL framework name; current ITIL version 5 addresses digital product and service management beyond infrastructure alone.",
+                  "memory": "Study hook: the historic name identifies the framework, not a limit on its present scope."
+                }
+              ],
+              "exam": {
+                "alert": "Structure is contextual, with consequences for delivery speed and coordination.",
+                "trap": "ITIL neither mandates a rigid hierarchy nor declares every cross-functional design superior.",
+                "questions": [
+                  {
+                    "q": "A small contact-centre product team reorganizes into a cross-functional team. Which accompanying action best fits this chapter?",
+                    "options": [
+                      "Assume coordination becomes unnecessary once silos disappear.",
+                      "Adopt the same structure regardless of industry or size.",
+                      "Clarify coordination and decision responsibilities for the new team.",
+                      "Retain every old handoff because ITIL prescribes a rigid hierarchy."
+                    ],
+                    "answer": 2,
+                    "explanation": "Cross-functional teams may improve flow, but they need coordination. Treating cross-functionality as self-coordinating is the closest distractor.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "264–268",
+              "children": []
+            },
+            {
+              "id": "ch03-t003",
+              "title": "Roles, responsibilities and decision ownership",
+              "definition": "Roles and responsibilities make accountability, decision authority and collaboration expectations clear for everyone involved in a service.",
+              "points": [
+                "People should know what they are accountable for, which decisions they own and whom they must collaborate with.",
+                "Clarity goes beyond formal job descriptions. Informal roles and communities of practice can also carry important knowledge and coordination responsibilities.",
+                "A community of practice brings people with a shared professional interest together to exchange experience and improve how they work; it need not be a reporting-line team.",
+                "Define decision boundaries and escalation routes so that work does not stall between people with overlapping or missing responsibilities."
+              ],
+              "examples": [
+                {
+                  "title": "Ownership of a recording defect",
+                  "scenario": "A contact-centre recording defect spans the application team and voice-platform team. The service owner assigns the incident coordinator, identifies who can approve the corrective change and involves the recording community of practice.",
+                  "lesson": "Formal and informal roles complement one another when accountability, authority and collaboration are explicit.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Accountability, decision ownership and collaboration are distinct elements of role clarity.",
+                "trap": "A job title or organizational chart alone does not explain every practical responsibility.",
+                "questions": [
+                  {
+                    "q": "An incident stalls because two teams each expect the other to approve the next action. Which improvement directly addresses the issue?",
+                    "options": [
+                      "Buy a faster incident-management database.",
+                      "Write job titles without specifying decision rights.",
+                      "Remove the informal community of practice from all discussions.",
+                      "Define who is accountable, who owns the decision and who must collaborate."
+                    ],
+                    "answer": 3,
+                    "explanation": "The immediate problem is role and decision ambiguity. Job titles alone are insufficient because responsibilities extend beyond job descriptions.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "268–270",
+              "children": []
+            },
+            {
+              "id": "ch03-t004",
+              "title": "Culture, transparency and learning",
+              "definition": "Culture consists of shared expectations and behaviors that influence whether people report issues, learn and work together effectively.",
+              "points": [
+                "The source contrasts a culture that rewards transparency and learning with one that punishes mistakes.",
+                "Fear of blame can suppress early reporting and hide useful information, weakening incident response even when tools are capable.",
+                "Encourage honest reporting, learning and constructive action while retaining appropriate accountability for conduct and obligations.",
+                "The source’s absolute phrase that one culture wins every time is motivational advice. Real outcomes also depend on context, coordination and other dimensions."
+              ],
+              "examples": [
+                {
+                  "title": "Mistakes are hidden after a tool rollout",
+                  "scenario": "A company buys a new incident tool, but its culture discourages people from reporting mistakes. Together with missing training, this leads to worse resolution times despite capable technology.",
+                  "lesson": "Culture can prevent staff from using tools and sharing evidence in the way service delivery requires.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Culture influences reporting, learning and service behavior.",
+                "trap": "A learning culture is compatible with accountability; it is not permission to disregard obligations.",
+                "questions": [
+                  {
+                    "q": "Staff hide failed deployments because their managers publicly blame anyone reporting a mistake. Which dimension issue is most directly illustrated?",
+                    "options": [
+                      "An organizations and people culture that discourages transparency and learning.",
+                      "An inherently invalid cloud-platform architecture.",
+                      "A shortage of external supplier contracts.",
+                      "A requirement to automate every incident closure."
+                    ],
+                    "answer": 0,
+                    "explanation": "The behavior is driven by culture. A technical defect may exist in a deployment, but it does not explain the reluctance to disclose it.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "270–272,275–277",
+              "children": []
+            },
+            {
+              "id": "ch03-t005",
+              "title": "Communication across service relationships",
+              "definition": "Communication ensures that relevant information and understanding move between teams, between providers and consumers, and through organizational levels.",
+              "points": [
+                "Communication should flow between teams rather than stop at departmental boundaries.",
+                "Providers and consumers need two-way communication about needs, impact, expectations and experience.",
+                "Information must also move upward and downward in the organization so that frontline conditions inform decisions and direction reaches delivery teams.",
+                "Free flow means useful, timely communication to the appropriate audience; sensitive information still requires suitable protection."
+              ],
+              "examples": [
+                {
+                  "title": "A contact-centre outage update",
+                  "scenario": "During an outage, technical support shares findings with the service desk, the service desk explains business impact to the customer, and the incident lead informs managers while bringing their decisions back to responders.",
+                  "lesson": "Team-to-team, provider-to-consumer and vertical communication each support coordinated service delivery.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize the three communication directions.",
+                "trap": "Sharing tools is not a substitute for a communication responsibility or usable message.",
+                "questions": [
+                  {
+                    "q": "Which communication design covers all three directions identified in the source?",
+                    "options": [
+                      "Manager broadcasts only, with no frontline feedback.",
+                      "Team handoffs, provider–consumer updates, and two-way communication through organizational levels.",
+                      "Supplier status messages only, with no consumer contact.",
+                      "A shared database with no expectation that teams communicate."
+                    ],
+                    "answer": 1,
+                    "explanation": "The source names horizontal team communication, provider–consumer communication and communication up and down the organization. Manager broadcasts cover only part of the last direction.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "271–273",
+              "children": []
+            },
+            {
+              "id": "ch03-t006",
+              "title": "Staffing and capacity for the work",
+              "definition": "Staffing concerns having suitable people available to perform, coordinate and sustain the work required by a product or service.",
+              "points": [
+                "Staffing is explicitly included in the source’s organizations and people dimension.",
+                "Consider who is available as well as what roles and skills are needed. A well-defined workflow cannot perform itself when required people are absent.",
+                "Sourcing decisions can change internal team size and the remaining coordination and oversight work.",
+                "Detailed workforce-planning methods are not taught in this chapter; the practical lesson is to include staffing in a balanced service assessment."
+              ],
+              "examples": [
+                {
+                  "title": "A smaller retained service team",
+                  "scenario": "After outsourcing first-line support, a business reduces its internal desk team. It retains enough people to coordinate escalations, own service quality and manage the supplier relationship.",
+                  "lesson": "Outsourcing changes staffing needs rather than removing the organizations and people dimension.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Staffing belongs in the human dimension even when technology and processes are sound.",
+                "trap": "Do not confuse having skills somewhere in the organization with having capacity available for the service.",
+                "questions": [
+                  {
+                    "q": "A service has documented roles and trained staff, but nobody is available to coordinate serious incidents overnight. What organizations and people concern is exposed?",
+                    "options": [
+                      "The order of the DIKW model.",
+                      "The definition of a supplier alliance.",
+                      "Staffing availability for the required work.",
+                      "The external technological factor alone."
+                    ],
+                    "answer": 2,
+                    "explanation": "The issue is whether suitable people are available when needed. Existing training addresses capability, not the uncovered coverage gap.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "264–265,297–300,320–321",
+              "children": []
+            },
+            {
+              "id": "ch03-t007",
+              "title": "Skills, competencies and continuous development",
+              "definition": "Skills and competencies enable people to perform service work effectively and must be developed as needs and technologies change.",
+              "points": [
+                "Technical expertise matters, but it is only one part of capability.",
+                "The source also names communication, problem solving, leadership and customer empathy.",
+                "Continuously develop people rather than treating one initial training session as sufficient forever.",
+                "Tool deployment without training neglects organizations and people, even though purchasing the tool belongs to information and technology.",
+                "Customer empathy helps staff understand the consumer’s situation and the effect of a service issue, not only its technical symptoms."
+              ],
+              "examples": [
+                {
+                  "title": "Untrained users of the new incident tool",
+                  "scenario": "A company installs a new incident-management tool but trains nobody. Along with a culture that discourages reporting mistakes, resolution times worsen. The technology itself is not the identified failure.",
+                  "lesson": "People need skills and confidence to use the technology within the service context.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Monitoring tool without operations training",
+                  "scenario": "An organization deploys a new monitoring tool but does not train its operations team. The source self-check identifies organizations and people as the neglected dimension.",
+                  "lesson": "The key clue is missing skills, training and competencies, not the presence of a monitoring tool.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "ops",
+                  "full": "Operations",
+                  "meaning": "The team or work responsible for operating and supporting live services.",
+                  "memory": "Study hook: ops runs the live service; the abbreviation is informal."
+                }
+              ],
+              "exam": {
+                "alert": "Use scenario clues about training and competency to recognize organizations and people.",
+                "trap": "An example mentioning a technology tool can still be testing the people dimension.",
+                "questions": [
+                  {
+                    "q": "A monitoring platform is working as designed, but operators cannot interpret its alerts. Which neglected dimension should be addressed first?",
+                    "options": [
+                      "Partners and suppliers, solely by renegotiating the purchase price.",
+                      "Value streams and processes, solely by closing alerts automatically.",
+                      "Information and technology, solely by increasing server capacity.",
+                      "Organizations and people, through relevant training and competency development."
+                    ],
+                    "answer": 3,
+                    "explanation": "The operators lack the capability to use the tool. More server capacity addresses technology performance rather than their skills.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which proposed skills plan best matches the source?",
+                    "options": [
+                      "Develop technical expertise together with communication, problem solving, leadership and customer empathy.",
+                      "Develop coding skills alone because all other skills are outside ITIL.",
+                      "Replace ongoing learning with a one-time job-description review.",
+                      "Train only suppliers because internal people no longer affect service quality."
+                    ],
+                    "answer": 0,
+                    "explanation": "All five named capabilities matter in the source. Technical-only development misses the human and collaborative demands of service work.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "273–277,342–345",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch03-s3",
+      "title": "Information and technology",
+      "topics": [
+        {
+          "id": "ch03-t022",
+          "title": "Information and technology",
+          "definition": "Information and technology is the dimension concerned with the knowledge, data and technical capabilities required to run products and services.",
+          "points": [
+            "Manage information so the right people receive the right information at the right time.",
+            "The source uses DIKW to distinguish raw data, contextual information, knowledge informed by experience and wisdom applied to new situations.",
+            "Information management includes purposeful collection, quality, storage and protection, data-protection compliance, and scaled use of AI and automation.",
+            "Technology includes infrastructure, applications, development tools, monitoring, service-management platforms and AI or automation.",
+            "Evaluate technology together with the other dimensions and preserve the qualification about DIKW’s source-based status."
+          ],
+          "examples": [
+            {
+              "title": "A complete operational information design",
+              "scenario": "A support team combines protected incident records, meaningful service-impact reports and a suitable monitoring platform. It ensures operators know how to use the information and that alerts connect to the response process.",
+              "lesson": "Data, knowledge and technical capability must form a usable service system.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "AI",
+              "full": "Artificial intelligence",
+              "meaning": "Systems that perform tasks such as prediction, classification or conversational assistance.",
+              "memory": "Study hook: assistance needs information, people and controls; this is not an official definition."
+            }
+          ],
+          "exam": {
+            "alert": "The dimension includes information and knowledge, not only hardware and software.",
+            "trap": "Do not reduce this dimension to buying tools.",
+            "questions": [
+              {
+                "q": "Which concern belongs most directly to information and technology?",
+                "options": [
+                  "The quality and protection of incident data and the capabilities of the platform using it.",
+                  "Whether team culture punishes mistakes.",
+                  "Whether a partner shares goals and risks.",
+                  "Whether a value stream has unnecessary handoffs."
+                ],
+                "answer": 0,
+                "explanation": "Data management and platform capability are central to this dimension. Handoffs may involve technology but are primarily a value-flow design concern.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "278–289",
+          "children": [
+            {
+              "id": "ch03-t009",
+              "title": "The right information for the right people at the right time",
+              "definition": "Useful information management connects service participants with relevant, understandable and timely information for their work and decisions.",
+              "points": [
+                "Organizations generate large volumes of information. Volume alone does not make that information useful.",
+                "Provide the right information to the right people at the right time, with enough context to support the intended action.",
+                "Consider access, timeliness and clarity as well as collecting data. The same raw observation can mean different things in different service situations.",
+                "Coordinate information flow with roles and processes so that useful evidence reaches the person able to act on it."
+              ],
+              "examples": [
+                {
+                  "title": "A contextual incident briefing",
+                  "scenario": "A monitoring system records thousands of events. The incident lead sends the service desk a short briefing identifying the affected customer journey, current impact and next update time rather than forwarding every raw event.",
+                  "lesson": "Useful information is selected and contextualized for the recipient’s decision, not measured by the amount collected.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Information usefulness depends on recipient, context and timing.",
+                "trap": "A large data store is not automatically an effective information-management capability.",
+                "questions": [
+                  {
+                    "q": "A service desk receives every raw monitoring event but cannot identify affected customers. Which improvement best meets the source’s information objective?",
+                    "options": [
+                      "Increase the number of events forwarded without changing their presentation.",
+                      "Restrict all operational information to the database administrator.",
+                      "Provide timely, contextual information about service impact to the people handling customer communication.",
+                      "Replace customer-impact information with the supplier invoice total."
+                    ],
+                    "answer": 2,
+                    "explanation": "The objective is information fit for the person and moment. More raw events do not resolve the missing context.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "278–280",
+              "children": []
+            },
+            {
+              "id": "ch03-t014",
+              "title": "DIKW progression",
+              "definition": "DIKW is the source course’s model of an ordered progression from raw facts to contextual information, experienced understanding and application in new situations.",
+              "points": [
+                "The complete order is data → information → knowledge → wisdom.",
+                "Data is raw facts. Information adds context. Knowledge combines information with experience and judgment. Wisdom applies that knowledge in new situations.",
+                "The source explicitly recommends remembering the order and uses it in its third self-check.",
+                "These distinctions help examine how operational observations support decisions; storing more data alone does not ensure better judgment.",
+                "The model is retained as source-based study content. The provided official public Foundation reference does not independently confirm that DIKW is a required named ITIL version 5 exam concept."
+              ],
+              "examples": [
+                {
+                  "title": "One observation through all four levels",
+                  "scenario": "A platform records failed calls. A report relates failures to a peak-time baseline. An engineer uses earlier experience to interpret the cause pattern. An architect applies the learning when designing a new channel.",
+                  "lesson": "The example separates raw facts, context, experience and new application without treating the levels as different storage products.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "DIKW",
+                  "full": "Data, information, knowledge and wisdom",
+                  "meaning": "The source course’s ordered model for moving from raw observations to contextual understanding and judgment.",
+                  "memory": "Study hook: facts → context → experience → application; a learning aid, not an official exam promise."
+                }
+              ],
+              "exam": {
+                "alert": "Know both the order and what each level adds, while recognizing the official-status qualification.",
+                "trap": "Do not confuse data quantity with knowledge quality or treat the source’s testability claim as an exam guarantee.",
+                "questions": [
+                  {
+                    "q": "Which sequence correctly follows the DIKW model taught in the source?",
+                    "options": [
+                      "Information → data → wisdom → knowledge.",
+                      "Data → knowledge → information → wisdom.",
+                      "Wisdom → knowledge → information → data.",
+                      "Data → information → knowledge → wisdom."
+                    ],
+                    "answer": 3,
+                    "explanation": "The source’s order starts with raw facts, adds context, adds experience and judgment, then applies knowledge. Swapping information and knowledge loses the distinction between context and experienced understanding.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which change moves a contextual incident report toward knowledge in this model?",
+                    "options": [
+                      "Combine the report with experience and judgment to understand possible causes and actions.",
+                      "Remove the context so only raw counts remain.",
+                      "Copy the same report into another storage system.",
+                      "Assume that every report is already wisdom."
+                    ],
+                    "answer": 0,
+                    "explanation": "Knowledge adds experience and judgment. Moving a report between storage systems changes its location, not its DIKW level.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "280–285,345–348",
+              "children": [
+                {
+                  "id": "ch03-t010",
+                  "title": "DIKW: data",
+                  "definition": "Data is the raw-facts level of the source’s DIKW model, before those facts are interpreted in context.",
+                  "points": [
+                    "Examples include individual timestamps, event codes, measured values and uncontextualized observations.",
+                    "Data comes first in the source’s order: data, information, knowledge, wisdom.",
+                    "Collecting data is necessary for many decisions, but raw facts alone may not show service impact or the right response."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Raw contact-centre observation",
+                      "scenario": "A monitoring record contains “09:15, node 2, 18 failed call attempts.” Before anyone relates the record to normal traffic or user impact, these are raw observations.",
+                      "lesson": "At the data level, the facts have not yet been turned into a contextual explanation.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [
+                    {
+                      "term": "DIKW",
+                      "full": "Data, information, knowledge and wisdom",
+                      "meaning": "The source course’s ordered model for moving from raw observations to contextual understanding and judgment.",
+                      "memory": "Study hook: facts → context → experience → application; a learning aid, not an official exam promise."
+                    }
+                  ],
+                  "exam": {
+                    "alert": "Data means raw facts and is the first level.",
+                    "trap": "A measured number does not become knowledge merely because it is stored digitally.",
+                    "questions": [
+                      {
+                        "q": "A file contains timestamps and individual call-failure counts with no interpretation. Which DIKW level is represented?",
+                        "options": [
+                          "Information.",
+                          "Knowledge.",
+                          "Wisdom.",
+                          "Data."
+                        ],
+                        "answer": 3,
+                        "explanation": "These are raw facts. Information is the closest distractor, but it would add relevant context such as the time period, baseline or affected service.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "280–283,346–348",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t011",
+                  "title": "DIKW: information",
+                  "definition": "Information is data with context that makes the observations meaningful for a purpose.",
+                  "points": [
+                    "Information follows data and precedes knowledge in the source model.",
+                    "Context can relate facts to a service, time period, baseline, user group or relevant event.",
+                    "The source distinguishes contextualized facts from the experience and judgment added at the knowledge level."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Call-failure data gains context",
+                      "scenario": "The raw failure records are summarized as “18 call attempts failed on node 2 during the 09:15 peak period, compared with the usual two.”",
+                      "lesson": "The time, service and baseline context turn raw observations into meaningful information.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [
+                    {
+                      "term": "DIKW",
+                      "full": "Data, information, knowledge and wisdom",
+                      "meaning": "The source course’s ordered model for moving from raw observations to contextual understanding and judgment.",
+                      "memory": "Study hook: facts → context → experience → application; a learning aid, not an official exam promise."
+                    }
+                  ],
+                  "exam": {
+                    "alert": "Information is data plus context.",
+                    "trap": "A contextual report is not automatically wisdom or a proven diagnosis.",
+                    "questions": [
+                      {
+                        "q": "An analyst states that call failures rose above the normal baseline during the morning peak. Which DIKW level is directly illustrated?",
+                        "options": [
+                          "Information.",
+                          "Data without context.",
+                          "Wisdom applied to a new situation.",
+                          "Knowledge solely because a chart is used."
+                        ],
+                        "answer": 0,
+                        "explanation": "The analyst has added context to the data. Knowledge would require experience and judgment about what that pattern means or how to respond.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "280–283,347–348",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t012",
+                  "title": "DIKW: knowledge",
+                  "definition": "Knowledge is information combined with experience and judgment, enabling a person to understand patterns and possible actions.",
+                  "points": [
+                    "Knowledge follows information and precedes wisdom in the source model.",
+                    "Experience with similar incidents and informed judgment can connect a contextual pattern to an explanation or practical response.",
+                    "The distinction is the contribution of experience and judgment, not merely a larger volume of contextualized data."
+                  ],
+                  "examples": [
+                    {
+                      "title": "An experienced engineer interprets the pattern",
+                      "scenario": "An engineer recognizes that the peak-period call failures resemble an earlier routing-capacity issue and knows which diagnostic checks distinguish it from a network fault.",
+                      "lesson": "Information becomes knowledge when experience and judgment make it usable for understanding and action.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [
+                    {
+                      "term": "DIKW",
+                      "full": "Data, information, knowledge and wisdom",
+                      "meaning": "The source course’s ordered model for moving from raw observations to contextual understanding and judgment.",
+                      "memory": "Study hook: facts → context → experience → application; a learning aid, not an official exam promise."
+                    }
+                  ],
+                  "exam": {
+                    "alert": "Knowledge adds experience and judgment to information.",
+                    "trap": "Do not classify a contextual report as knowledge unless the scenario adds understanding or judgment.",
+                    "questions": [
+                      {
+                        "q": "An engineer combines an outage report with experience from similar incidents to select useful diagnostic checks. Which DIKW level is most directly shown?",
+                        "options": [
+                          "Data.",
+                          "Knowledge.",
+                          "Information alone.",
+                          "Wisdom solely because the engineer is senior."
+                        ],
+                        "answer": 1,
+                        "explanation": "The engineer contributes experience and judgment to information. Seniority by itself does not establish wisdom or application in a new situation.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "281–283,347–348",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t013",
+                  "title": "DIKW: wisdom",
+                  "definition": "Wisdom is the source model’s highest level, applying knowledge and judgment in new situations.",
+                  "points": [
+                    "Wisdom follows knowledge in the order data, information, knowledge, wisdom.",
+                    "The source emphasizes applying what is known when circumstances are new, rather than simply recalling an earlier explanation.",
+                    "Use the model as a study distinction. This chapter does not independently establish its status as a mandatory current official Foundation model."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Applying capacity knowledge to a new service",
+                      "scenario": "Before launching a new digital contact channel, an architect uses knowledge of earlier peak-load failures to choose a different scaling approach and test the new service’s distinctive traffic pattern.",
+                      "lesson": "The architect applies existing understanding and judgment to a new situation rather than merely reporting earlier results.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [
+                    {
+                      "term": "DIKW",
+                      "full": "Data, information, knowledge and wisdom",
+                      "meaning": "The source course’s ordered model for moving from raw observations to contextual understanding and judgment.",
+                      "memory": "Study hook: facts → context → experience → application; a learning aid, not an official exam promise."
+                    }
+                  ],
+                  "exam": {
+                    "alert": "Wisdom is the application of knowledge in new situations.",
+                    "trap": "Do not make wisdom synonymous with any automation, prediction or senior job role.",
+                    "questions": [
+                      {
+                        "q": "An architect adapts lessons from voice-service incidents to design safe capacity controls for a new digital channel. Which DIKW level best fits the source’s description?",
+                        "options": [
+                          "Data collection.",
+                          "Information without experience.",
+                          "Wisdom.",
+                          "Knowledge limited to recalling the old incidents."
+                        ],
+                        "answer": 2,
+                        "explanation": "The architect applies knowledge in a new situation. Recalling previous incidents is the closest distractor and represents knowledge without the new application.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "281–283,346–348",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ch03-t015",
+              "title": "Information collection, quality, protection and scale",
+              "definition": "Information management establishes what information a service needs and how that information is kept useful, secure, compliant and usable at scale.",
+              "points": [
+                "Decide what to collect rather than gathering everything without a purpose.",
+                "Ensure information quality so that decisions are not based on incomplete, inaccurate or outdated records.",
+                "Decide how to store and protect information, including appropriate access and handling of sensitive service data.",
+                "Comply with applicable data-protection laws; a technology choice alone does not resolve the associated obligations.",
+                "Consider how to use AI and automation at scale, including the information they require and how their results will be used by people and processes."
+              ],
+              "examples": [
+                {
+                  "title": "Preparing incident data for triage assistance",
+                  "scenario": "A contact-centre team wants AI-assisted incident triage. It collects the fields needed for routing, corrects inconsistent service identifiers, limits access to customer information and checks applicable privacy obligations before scaling the use.",
+                  "lesson": "Collection, quality, protection, compliance and scaled use are information-management decisions, not merely a model-selection exercise.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "AI",
+                  "full": "Artificial intelligence",
+                  "meaning": "Systems that perform tasks such as prediction, classification or conversational assistance.",
+                  "memory": "Study hook: assistance needs information, people and controls; this is not an official definition."
+                }
+              ],
+              "exam": {
+                "alert": "Information management includes quality and protection as well as collection and use.",
+                "trap": "AI does not eliminate the need for reliable information or data-protection compliance.",
+                "questions": [
+                  {
+                    "q": "Before scaling AI-assisted triage, which information-management plan best fits the chapter?",
+                    "options": [
+                      "Collect all customer data indefinitely because automation makes privacy irrelevant.",
+                      "Define necessary data, improve its quality, protect and store it appropriately, and check applicable data-protection obligations.",
+                      "Choose a chatbot and defer all information-quality questions until after rollout.",
+                      "Treat supplier service levels as a replacement for internal data-protection decisions."
+                    ],
+                    "answer": 1,
+                    "explanation": "The source explicitly includes collection, quality, storage and protection, legal compliance and scaled AI or automation use. Picking a chatbot first is the closest technology-only trap.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "284–285",
+              "children": []
+            },
+            {
+              "id": "ch03-t021",
+              "title": "Technology as an enabler and contextual choice",
+              "definition": "Technology supplies the technical capabilities that enable a service, while its suitability depends on service needs and the surrounding dimensions.",
+              "points": [
+                "The source’s complete technology grouping is infrastructure such as servers and cloud platforms; applications and mobile apps; development tools and pipelines; monitoring and ITSM platforms; AI and automation such as machine learning and chatbots.",
+                "ITIL does not prescribe specific technologies in this chapter. Choose capabilities appropriate to the organization and service.",
+                "Include the effects on people, partners and suppliers, and value streams and processes in a technology decision.",
+                "A technically capable tool can still fail to improve outcomes if its organizational and process context is neglected."
+              ],
+              "examples": [
+                {
+                  "title": "Selecting incident-management software",
+                  "scenario": "Lalit compares incident platforms against required service information and workflow needs. He also estimates training effort, supplier support requirements and how the chosen platform will support escalation and closure.",
+                  "lesson": "Contextual selection asks whether a technology can work in the complete service system, not only whether it has more features.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "ITSM",
+                  "full": "IT service management",
+                  "meaning": "Managing IT services to meet consumer needs, including the tools that support that work.",
+                  "memory": "Study hook: manage the service, not just the technology."
+                },
+                {
+                  "term": "AI",
+                  "full": "Artificial intelligence",
+                  "meaning": "Systems that perform tasks such as prediction, classification or conversational assistance.",
+                  "memory": "Study hook: assistance needs information, people and controls; this is not an official definition."
+                },
+                {
+                  "term": "ITIL",
+                  "full": "Information Technology Infrastructure Library",
+                  "meaning": "The historical expansion of the ITIL framework name; current ITIL version 5 addresses digital product and service management beyond infrastructure alone.",
+                  "memory": "Study hook: the historic name identifies the framework, not a limit on its present scope."
+                }
+              ],
+              "exam": {
+                "alert": "Technology enables service work; ITIL does not mandate a specific tool or platform.",
+                "trap": "Avoid technology-first selection that defers training, relationships and process needs.",
+                "questions": [
+                  {
+                    "q": "Which statement best matches the source’s position on technology selection?",
+                    "options": [
+                      "ITIL prescribes one preferred cloud platform for every service.",
+                      "The platform with the most features is always the best choice.",
+                      "Supplier and people issues should be ignored until the technology is selected.",
+                      "Choose technology for service needs and its fit with the other three dimensions."
+                    ],
+                    "answer": 3,
+                    "explanation": "The source explicitly rejects prescribing specific technologies. Feature count may inform a comparison, but does not establish contextual fit.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "286–289",
+              "children": [
+                {
+                  "id": "ch03-t016",
+                  "title": "Infrastructure: servers and cloud platforms",
+                  "definition": "Infrastructure provides the computing and hosting foundation on which services and their applications operate.",
+                  "points": [
+                    "The source names servers and cloud platforms as infrastructure examples in information and technology.",
+                    "Choose infrastructure according to service needs and the other three dimensions rather than technical novelty alone.",
+                    "A cloud platform also changes people’s skill requirements, vendor relationships and deployment workflows, so its effects are not confined to technology."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Moving a contact-centre service to cloud hosting",
+                      "scenario": "Lalit evaluates a cloud platform against service capacity and availability needs. He also plans operator training, the provider relationship and the revised deployment route.",
+                      "lesson": "Infrastructure is a technology enabler whose selection must fit the full service context.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Servers and cloud platforms belong to information and technology.",
+                    "trap": "Hosting a service externally introduces supplier concerns as well as a technology component.",
+                    "questions": [
+                      {
+                        "q": "Which item is an infrastructure example named in the source?",
+                        "options": [
+                          "A community of practice exchanging troubleshooting experience.",
+                          "An agreement to share business risks with a partner.",
+                          "A cloud platform used to host service applications.",
+                          "A sequence of steps from user demand to restored service."
+                        ],
+                        "answer": 2,
+                        "explanation": "Servers and cloud platforms are infrastructure. A value stream may depend on that platform, but the end-to-end sequence is a different concept.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "286–289,318–320",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t017",
+                  "title": "Applications and mobile apps",
+                  "definition": "Applications, including mobile apps, provide software capabilities through which users and service teams perform work or obtain service outcomes.",
+                  "points": [
+                    "The source explicitly includes applications and mobile apps in the technology scope.",
+                    "Evaluate application capabilities against user and service needs rather than assuming that a newer application guarantees more value.",
+                    "Application adoption depends on user skills, supplier arrangements and the processes and value streams in which it is used."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A mobile incident-reporting app",
+                      "scenario": "A business introduces a mobile app for reporting contact-centre issues. It tests whether users can submit useful impact information and whether reports reach the existing incident workflow.",
+                      "lesson": "An application is useful when it fits the people and flow of the service, not just when its screens are attractive.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Applications and mobile apps are named technology enablers.",
+                    "trap": "Product design quality and service-management readiness must be assessed together.",
+                    "questions": [
+                      {
+                        "q": "A mobile app has attractive screens but sends incomplete incident reports to an unstaffed queue. Which assessment is most appropriate?",
+                        "options": [
+                          "Judge success solely by the app’s visual appearance.",
+                          "Classify the mobile app as an external environmental factor.",
+                          "Assume application installation itself completes the value stream.",
+                          "Assess application design together with user capability, staffing and the incident workflow."
+                        ],
+                        "answer": 3,
+                        "explanation": "Applications are technology enablers within all four dimensions. Good presentation does not compensate for incomplete information and an unusable work route.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "286–289",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t018",
+                  "title": "Development tools and pipelines",
+                  "definition": "Development tools and pipelines support building, checking and moving software changes through the work required to deliver a service.",
+                  "points": [
+                    "The source includes development tools and pipelines in information and technology.",
+                    "Pipeline choices must fit team capabilities, supplier dependencies and deployment workflows.",
+                    "A pipeline is a technical enabler rather than the complete demand-to-value stream.",
+                    "Automation does not by itself establish that a change is standard, authorized or safe; those controls remain part of the service context."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A pipeline for a routing-service change",
+                      "scenario": "A developer adds automated checks to a routing-service pipeline. The team still clarifies who reviews change risk, how the service is validated and how operators are prepared for the release.",
+                      "lesson": "Technical automation supports delivery but does not replace people, value-flow design or appropriate controls.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Development tools and pipelines are included in technology, not a separate fifth dimension.",
+                    "trap": "Do not infer change authorization or standard-change status from automation alone.",
+                    "questions": [
+                      {
+                        "q": "A development pipeline deploys changes automatically. Which conclusion is justified by this chapter’s balanced approach?",
+                        "options": [
+                          "The pipeline remains a technology enabler whose people, process and supplier dependencies must be assessed.",
+                          "Every automated change is automatically a pre-authorized standard change.",
+                          "The pipeline removes the need to understand the surrounding process.",
+                          "The pipeline alone represents all four dimensions."
+                        ],
+                        "answer": 0,
+                        "explanation": "A pipeline belongs to technology but interacts with the other dimensions. Automation alone is insufficient to establish standard-change status or replace process understanding.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "286–289,319–320",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t019",
+                  "title": "Monitoring and ITSM platforms",
+                  "definition": "Monitoring and IT service management platforms help observe services, organize records and support management activities.",
+                  "points": [
+                    "Monitoring and ITSM platforms are explicitly named technology examples.",
+                    "The usefulness of monitoring depends on the information presented and the people and workflow able to respond.",
+                    "A service-management tool does not itself ensure successful incident resolution, trained users or a learning culture."
+                  ],
+                  "examples": [
+                    {
+                      "title": "An alert dashboard needs a response path",
+                      "scenario": "A monitoring dashboard detects call-setup failures correctly. The team defines who interprets the alert, how it becomes an incident record and how the service desk updates affected customers.",
+                      "lesson": "Detection technology needs appropriate human capability and a connected service workflow.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [
+                    {
+                      "term": "ITSM",
+                      "full": "IT service management",
+                      "meaning": "Managing IT services to meet consumer needs, including the tools that support that work.",
+                      "memory": "Study hook: manage the service, not just the technology."
+                    }
+                  ],
+                  "exam": {
+                    "alert": "Monitoring tools are technology; missing training or ownership points to people and work design.",
+                    "trap": "Do not classify every monitoring-tool scenario as a technology failure.",
+                    "questions": [
+                      {
+                        "q": "A platform detects an outage correctly, but the alert remains unowned. Which response follows the chapter?",
+                        "options": [
+                          "Assume correct detection means the service outcome has already been achieved.",
+                          "Keep the useful technology and address ownership, skills and the response workflow.",
+                          "Replace every supplier contract with a dashboard.",
+                          "Treat monitoring as outside product and service management."
+                        ],
+                        "answer": 1,
+                        "explanation": "Detection is an enabling capability rather than completed value delivery. Correct detection alone does not restore the consumer’s service.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "275–277,286–289,342–345",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t020",
+                  "title": "AI and automation: machine learning and chatbots",
+                  "definition": "AI and automation provide technical capabilities such as pattern-based classification, prediction and conversational assistance within a managed service.",
+                  "points": [
+                    "The source names machine learning and chatbots as examples of AI and automation.",
+                    "Their selection should be based on service needs and the other dimensions, not the assumption that a newer technology is inherently suitable.",
+                    "Operational adoption needs appropriate information, training and process design; the chapter later illustrates this through AI-assisted triage.",
+                    "Understanding and optimizing the work should precede automating it."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A chatbot for routine support",
+                      "scenario": "A contact-centre support team introduces a chatbot for routine questions. It prepares reliable answers, trains staff to handle escalations and defines when the bot must hand work to a person.",
+                      "lesson": "A chatbot is one technology capability within a wider service design, not a replacement for all human and process responsibilities.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [
+                    {
+                      "term": "AI",
+                      "full": "Artificial intelligence",
+                      "meaning": "Systems that perform tasks such as prediction, classification or conversational assistance.",
+                      "memory": "Study hook: assistance needs information, people and controls; this is not an official definition."
+                    }
+                  ],
+                  "exam": {
+                    "alert": "Recognize machine learning and chatbots as technology examples and assess their wider dependencies.",
+                    "trap": "AI is not a fifth dimension and does not eliminate accountability for the service.",
+                    "questions": [
+                      {
+                        "q": "Which proposed chatbot rollout best follows the chapter?",
+                        "options": [
+                          "Assume a chatbot removes the need for staff training.",
+                          "Automate the current broken escalation path unchanged.",
+                          "Prepare suitable information, train the team and design escalation steps before scaling the chatbot.",
+                          "Choose the newest model without assessing service needs."
+                        ],
+                        "answer": 2,
+                        "explanation": "AI adoption depends on information, people and processes. Automating a broken route unchanged is the closest trap because it can reproduce its defects at greater speed.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "285–289,315–317,321–322",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch03-s4",
+      "title": "Partners, suppliers and sourcing",
+      "topics": [
+        {
+          "id": "ch03-t034",
+          "title": "Partners and suppliers",
+          "definition": "Partners and suppliers is the dimension concerned with the external organizations, relationships and sourcing arrangements needed to deliver products and services.",
+          "points": [
+            "No organization works alone; external capabilities and contributions are part of service delivery.",
+            "Consider the relationship spectrum of suppliers, partners and alliances.",
+            "Choose among insourcing, outsourcing, co-sourcing and multi-sourcing for the work concerned.",
+            "Manage supplier selection, contracts, performance, risk and coordination as a connected ecosystem.",
+            "Consider effects on all dimensions and retain accountability for service quality when work is performed externally."
+          ],
+          "examples": [
+            {
+              "title": "An external ecosystem for a contact-centre product",
+              "scenario": "A product depends on a carrier, cloud host, software vendor and specialist support partner. Lalit maps each contribution, the sourcing arrangement, agreed expectations and the route for resolving a cross-provider issue.",
+              "lesson": "The dimension is about an actively managed ecosystem, not just a vendor list.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize external relationships, sourcing choices and retained accountability.",
+            "trap": "Do not reduce supplier management to signing a contract.",
+            "questions": [
+              {
+                "q": "Which concern is most directly within partners and suppliers?",
+                "options": [
+                  "Whether data is raw or contextualized in DIKW.",
+                  "How external providers are selected, contracted, monitored and coordinated for a service.",
+                  "Whether internal culture supports learning.",
+                  "Whether a process removes a redundant approval queue."
+                ],
+                "answer": 1,
+                "explanation": "External relationship and sourcing management define this dimension. A redundant queue is primarily a work-flow issue, although supplier handoffs may be involved.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "290–303",
+          "children": [
+            {
+              "id": "ch03-t026",
+              "title": "The supplier–partner–alliance relationship spectrum",
+              "definition": "The source describes a spectrum of external relationships from contracted supply through shared partnership to deeper alliances combining capabilities.",
+              "points": [
+                "Suppliers provide goods and services under contracts, terms and SLAs.",
+                "Partners work more closely and share goals, risks and rewards.",
+                "Alliances combine capabilities to achieve something neither party can deliver alone.",
+                "Relationship type and sourcing model answer different questions: how closely parties relate versus who performs the work.",
+                "These are useful study distinctions rather than three mutually exclusive legal categories."
+              ],
+              "examples": [
+                {
+                  "title": "Three external relationships in one service",
+                  "scenario": "A digital contact-centre service buys connectivity from a contracted supplier, develops an analytics feature with a risk-sharing partner and joins an alliance combining network and platform capabilities.",
+                  "lesson": "A service ecosystem may contain several relationship forms; the depth and purpose of each relationship matter.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "SLA",
+                  "full": "Service level agreement",
+                  "meaning": "An agreement documenting expected service levels and responsibilities between relevant parties.",
+                  "memory": "Study hook: agree the level before measuring it."
+                }
+              ],
+              "exam": {
+                "alert": "Distinguish relationship depth from the sourcing choice.",
+                "trap": "Do not substitute insourcing, outsourcing or multi-sourcing for supplier, partner and alliance.",
+                "questions": [
+                  {
+                    "q": "Which comparison correctly describes the source’s relationship spectrum?",
+                    "options": [
+                      "Supplier: contracted provision; partner: shared goals, risks and rewards; alliance: combined capabilities neither party could deliver alone.",
+                      "Supplier: internal work; partner: outsourced work; alliance: multiple providers.",
+                      "Supplier: consumer feedback; partner: data storage; alliance: raw facts.",
+                      "Supplier: always risk-sharing; partner: never collaborative; alliance: only invoice processing."
+                    ],
+                    "answer": 0,
+                    "explanation": "The correct comparison preserves all three definitions. The first distractor confuses relationship types with sourcing arrangements.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "290–294",
+              "children": [
+                {
+                  "id": "ch03-t023",
+                  "title": "Suppliers: contracted goods and services",
+                  "definition": "A supplier provides goods or services under a formal contractual relationship, with agreed terms and service expectations.",
+                  "points": [
+                    "The source describes supplier relationships as primarily transactional, governed by contracts, terms and SLAs.",
+                    "Define the expected contribution and monitor performance instead of assuming a contract guarantees the desired outcome.",
+                    "This description identifies a relationship type; it does not mean a supplier can never collaborate closely or evolve into a partnership."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A contracted voice-carrier service",
+                      "scenario": "A business purchases voice connectivity from a carrier under a contract and service level agreement. It checks agreed availability and incident-response performance.",
+                      "lesson": "The relationship is characterized by contracted provision and agreed service expectations rather than shared strategic rewards.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [
+                    {
+                      "term": "SLA",
+                      "full": "Service level agreement",
+                      "meaning": "An agreement documenting expected service levels and responsibilities between relevant parties.",
+                      "memory": "Study hook: agree the level before measuring it."
+                    }
+                  ],
+                  "exam": {
+                    "alert": "Contracted provision, terms and SLAs are supplier clues.",
+                    "trap": "The existence of a contract alone does not prove that a closer partnership is impossible.",
+                    "questions": [
+                      {
+                        "q": "A provider sells connectivity under a formal contract with agreed service levels. Which relationship type best matches the source?",
+                        "options": [
+                          "Alliance built around combined unique capabilities.",
+                          "Supplier.",
+                          "Internal insourcing team.",
+                          "Partner defined primarily by shared strategic risks and rewards."
+                        ],
+                        "answer": 1,
+                        "explanation": "Formal contracted provision fits the source’s supplier description. A partner may also have contracts, but shared goals, risks and rewards are the distinguishing clue there.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "290–293",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t024",
+                  "title": "Partners: shared goals, risks and rewards",
+                  "definition": "A partner works more closely with an organization around shared goals, risks and rewards rather than only a transactional purchase.",
+                  "points": [
+                    "The source distinguishes partnership by deeper collaboration and shared interests.",
+                    "Shared goals align the desired outcome; shared risks and rewards link the parties’ interests in its achievement.",
+                    "The relationship needs clear responsibilities even when cooperation is close. Collaboration does not erase service accountability."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Joint development of a contact-centre capability",
+                      "scenario": "A software business and a specialist analytics company jointly develop a contact-centre feature. They agree a shared customer outcome and a commercial model that shares delivery risk and the resulting rewards.",
+                      "lesson": "Shared goals, risks and rewards distinguish the partnership from simply buying a finished product.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Shared goals, risks and rewards identify the source’s partner relationship.",
+                    "trap": "Do not treat every external organization as only a transactional supplier.",
+                    "questions": [
+                      {
+                        "q": "Two organizations jointly pursue a customer outcome and share the delivery risks and commercial rewards. Which relationship is most directly described?",
+                        "options": [
+                          "A purely transactional supplier purchase.",
+                          "Insourcing with no external involvement.",
+                          "Partnership.",
+                          "A single internal process."
+                        ],
+                        "answer": 2,
+                        "explanation": "Shared goals, risks and rewards are the source’s partnership markers. A transactional supplier purchase does not by itself imply this level of shared interest.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "292–294",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t025",
+                  "title": "Alliances: combining capabilities",
+                  "definition": "An alliance is the source’s deeper relationship in which organizations combine capabilities to deliver something neither could provide alone.",
+                  "points": [
+                    "The source places alliances beyond the closer cooperation described for partners.",
+                    "The key distinguishing idea is complementary capabilities producing a result unavailable to either party independently.",
+                    "Treat this as the source’s relationship spectrum, not a legal taxonomy with universally fixed boundaries."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Combining specialist capabilities for a new service",
+                      "scenario": "A telecom operator contributes carrier-network capability while a software company contributes a digital contact-centre platform. Together they deliver an integrated offering neither can independently provide in full.",
+                      "lesson": "Complementary capabilities enabling a new joint offering illustrate the source’s alliance description.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Combined capabilities that neither party alone could deliver are the alliance clue.",
+                    "trap": "Closer collaboration alone is not enough to demonstrate the source’s distinctive alliance example.",
+                    "questions": [
+                      {
+                        "q": "Which scenario best illustrates an alliance as described in this chapter?",
+                        "options": [
+                          "A business buys a standard server under a one-off purchase contract.",
+                          "An internal team completes all work without external participation.",
+                          "A supplier sends an invoice for an unchanged service.",
+                          "Two organizations combine different capabilities to deliver an offering neither could deliver alone."
+                        ],
+                        "answer": 3,
+                        "explanation": "The unique clue is combined capabilities beyond either party’s independent ability. An ordinary purchase can support a service, but does not alone establish an alliance.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "293–294",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ch03-t031",
+              "title": "Choosing the sourcing model",
+              "definition": "A sourcing model determines whether work is performed internally, externally, jointly or by multiple providers.",
+              "points": [
+                "The complete source set is insourcing, outsourcing, co-sourcing and multi-sourcing.",
+                "Insourcing means internal work; outsourcing contracts it out; co-sourcing shares work; multi-sourcing uses several providers.",
+                "The choice affects skills, information flows and processes for managing work and relationships, as well as contracts and other supplier concerns.",
+                "Decide for the capability and service context. A service can use different models for different kinds of work."
+              ],
+              "examples": [
+                {
+                  "title": "Different sourcing choices within a product",
+                  "scenario": "A business builds its core application internally, contracts first-line support externally, shares specialist diagnosis with a partner and uses several infrastructure providers.",
+                  "lesson": "Sourcing is about how each capability’s work is performed, with consequences across all four dimensions.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Learn all four models and the cross-dimensional impact of choosing one.",
+                "trap": "A sourcing choice is neither a fifth dimension nor only a purchasing decision.",
+                "questions": [
+                  {
+                    "q": "Which list contains all four sourcing models taught in the chapter?",
+                    "options": [
+                      "Suppliers, partners, alliances and communities of practice.",
+                      "Insourcing, outsourcing, co-sourcing and multi-sourcing.",
+                      "Data, information, knowledge and wisdom.",
+                      "Political, economic, social and legal."
+                    ],
+                    "answer": 1,
+                    "explanation": "These four describe who performs work. Suppliers, partners and alliances instead describe external relationship types.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Why should an outsourcing decision be reviewed across all four dimensions?",
+                    "options": [
+                      "It concerns contracts only, so the other dimensions cannot change.",
+                      "It automatically removes the need for any internal team.",
+                      "It changes skills, information flows, relationship arrangements and work processes.",
+                      "It converts all operational processes into external PESTLE factors."
+                    ],
+                    "answer": 2,
+                    "explanation": "The source expressly describes cross-dimensional consequences. Contracts are one part of the decision, not its entire effect.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "294–300",
+              "children": [
+                {
+                  "id": "ch03-t027",
+                  "title": "Insourcing",
+                  "definition": "Insourcing means performing the work internally rather than contracting its execution to an external provider.",
+                  "points": [
+                    "The source identifies insourcing as one of four sourcing choices.",
+                    "An internal delivery choice requires suitable internal skills, staffing, information and processes.",
+                    "Doing a capability internally does not mean that the wider service has no suppliers; internal work may still use externally supplied technology or connectivity."
+                  ],
+                  "examples": [
+                    {
+                      "title": "An internal service desk",
+                      "scenario": "A business employs and manages its own service-desk staff, providing training, tools and escalation processes internally. It still purchases a telecom service from a carrier.",
+                      "lesson": "The service-desk work is insourced even though another part of the service depends on an external supplier.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Identify where the specified work is performed, not whether any supplier exists anywhere.",
+                    "trap": "Internal service execution can coexist with externally supplied tools and other services.",
+                    "questions": [
+                      {
+                        "q": "A business uses its own employees to run the service desk. What is the sourcing model for that work?",
+                        "options": [
+                          "Outsourcing.",
+                          "Insourcing.",
+                          "Co-sourcing solely because a software licence is purchased.",
+                          "Multi-sourcing solely because several internal staff members participate."
+                        ],
+                        "answer": 1,
+                        "explanation": "Insourcing is internal execution. Buying a supporting licence does not itself mean that another provider shares execution of the service-desk work.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "294–296",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t028",
+                  "title": "Outsourcing",
+                  "definition": "Outsourcing means contracting work to an external provider while retaining the organization’s responsibility for the resulting service quality.",
+                  "points": [
+                    "The source contrasts outsourced execution with doing the work internally.",
+                    "Outsourcing changes required internal skills, information flows and processes for managing the relationship.",
+                    "The service desk example also shows effects on contracts, internal team size and escalation paths.",
+                    "Contracting execution externally is not equivalent to abandoning oversight or service accountability."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A contracted first-line service desk",
+                      "scenario": "A business contracts first-line support to a provider. Its retained team manages the contract, receives service information and owns escalations to internal technical specialists.",
+                      "lesson": "Outsourcing changes who performs work and introduces relationship-management needs; it does not erase the business’s service responsibility.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Outsourcing contracts out work, not all responsibility for service outcomes.",
+                    "trap": "Do not confuse transferring execution with relinquishing organizational accountability.",
+                    "questions": [
+                      {
+                        "q": "A business outsources first-line support. Which retained capability is still needed?",
+                        "options": [
+                          "No internal service knowledge, because all responsibility has transferred.",
+                          "Only the ability to pay invoices, with no need to monitor service outcomes.",
+                          "Supplier oversight, service-quality accountability and coordinated escalation.",
+                          "A declaration that the provider is now the consumer of every internal service."
+                        ],
+                        "answer": 2,
+                        "explanation": "Execution can be outsourced, but the organization must still manage service quality and the relationship. Invoice processing alone is insufficient oversight.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "294–303,320–321",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t029",
+                  "title": "Co-sourcing",
+                  "definition": "Co-sourcing means sharing the work between the organization and an external provider.",
+                  "points": [
+                    "The source’s central definition is shared work rather than wholly internal or wholly contracted execution.",
+                    "Specify the division of work, collaboration points, information exchanges and escalation responsibilities.",
+                    "The arrangement affects the people skills and processes required on both sides."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Shared specialist support",
+                      "scenario": "Internal engineers handle contact-centre incident diagnosis while an external specialist shares troubleshooting and resolves carrier-specific faults. Both participate in agreed support work.",
+                      "lesson": "The work is shared between internal and external capabilities, illustrating co-sourcing rather than simple internal execution.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "The defining clue is sharing the work.",
+                    "trap": "Co-sourcing is a sourcing arrangement, not automatically a partnership or alliance.",
+                    "questions": [
+                      {
+                        "q": "Internal engineers and an external specialist deliberately share ongoing diagnostic work. Which sourcing model best fits?",
+                        "options": [
+                          "Insourcing with all work internal.",
+                          "Outsourcing with all specified work assigned externally.",
+                          "An alliance solely because two parties are present.",
+                          "Co-sourcing."
+                        ],
+                        "answer": 3,
+                        "explanation": "Shared execution fits co-sourcing. The presence of two parties does not by itself establish an alliance’s combined-capability relationship.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "294–296",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t030",
+                  "title": "Multi-sourcing and service integration",
+                  "definition": "Multi-sourcing means using multiple providers for the work, often with a service integrator coordinating their contributions.",
+                  "points": [
+                    "The source names multiple providers as the defining feature.",
+                    "A service integrator may coordinate providers so their separate contributions form a coherent consumer experience.",
+                    "The source says integration is often used; it does not make a separate integrator mandatory in every arrangement.",
+                    "Define cross-provider responsibilities, information exchange and escalation paths to avoid fragmented service handling."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Several providers support one contact-centre service",
+                      "scenario": "A carrier, cloud host and application-support provider contribute to the same service. A service integrator coordinates incident handoffs so the customer has one understandable response route.",
+                      "lesson": "Multi-sourcing needs coordination of the whole service experience rather than isolated provider performance.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Multiple providers define multi-sourcing; a service integrator is a common coordinating arrangement.",
+                    "trap": "Do not assume every multi-sourced service has a separate integrator or is automatically an alliance.",
+                    "questions": [
+                      {
+                        "q": "A service uses three external providers coordinated by a service integrator. Which sourcing model is most directly illustrated?",
+                        "options": [
+                          "Multi-sourcing.",
+                          "Insourcing.",
+                          "Co-sourcing defined only by multiple internal departments.",
+                          "A mandatory alliance in which each provider shares all rewards."
+                        ],
+                        "answer": 0,
+                        "explanation": "Multiple external providers identify multi-sourcing. Shared risks and rewards are not required simply because several providers contribute.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "295–301",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ch03-t032",
+              "title": "Managing the supplier ecosystem",
+              "definition": "Supplier-ecosystem management coordinates external contributions so that they support the quality and continuity of the complete service.",
+              "points": [
+                "Select suitable suppliers for the required contribution and context.",
+                "Negotiate balanced contracts that set workable expectations and responsibilities.",
+                "Monitor performance against the agreed service needs and arrangements.",
+                "Manage risks introduced by dependencies and provider relationships.",
+                "Coordinate multiple providers into a coherent consumer experience rather than expecting the consumer to reconcile separate handoffs.",
+                "These activities are especially important when several providers contribute to the same service."
+              ],
+              "examples": [
+                {
+                  "title": "Avoiding provider-to-provider blame during an outage",
+                  "scenario": "A contact-centre incident spans a carrier, cloud host and application vendor. The retained service team uses agreed contracts, performance evidence and shared escalation arrangements to coordinate a response instead of sending the customer from provider to provider.",
+                  "lesson": "Selecting, agreeing, monitoring, managing risk and coordinating providers support the whole service experience.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize all five ecosystem-management activities and the need for integration.",
+                "trap": "Separate provider success does not necessarily equal a successful consumer experience.",
+                "questions": [
+                  {
+                    "q": "Each provider meets its local target, but customers experience unresolved cross-provider incidents. What management action best addresses the gap?",
+                    "options": [
+                      "Stop monitoring performance because local targets are met.",
+                      "Ask the customer to manage all supplier handoffs alone.",
+                      "Replace balanced contracts with no documented responsibilities.",
+                      "Coordinate the providers around the end-to-end consumer experience and cross-provider responsibilities."
+                    ],
+                    "answer": 3,
+                    "explanation": "Local performance can coexist with a poor overall service. End-to-end coordination addresses the gap; abandoning performance monitoring would remove useful evidence.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "298–301",
+              "children": []
+            },
+            {
+              "id": "ch03-t033",
+              "title": "Service accountability remains with the organization",
+              "definition": "Delegating work to a supplier does not remove the organization’s accountability for the quality of the service it provides to its consumers.",
+              "points": [
+                "The source explicitly warns against assuming that outsourcing transfers responsibility.",
+                "Suppliers remain responsible for their contracted obligations, while the organization retains service ownership and oversight toward its consumers.",
+                "Define obligations clearly in contracts and working arrangements; the study point concerns retained service accountability, not a universal legal ruling about every liability.",
+                "The source calls this a frequently tested trap, but no verified exam-frequency claim is made here."
+              ],
+              "examples": [
+                {
+                  "title": "An outsourced desk fails the customer",
+                  "scenario": "An outsourced service desk repeatedly misses agreed response expectations. The business reviews performance, works with the provider on corrective action and maintains accountable communication with its consumers.",
+                  "lesson": "The business cannot dismiss service quality as irrelevant merely because another organization performs the desk work.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Separate delegated execution from retained service-quality accountability.",
+                "trap": "Avoid presenting this principle as an absolute statement about all legal liability in every contract.",
+                "questions": [
+                  {
+                    "q": "An outsourced desk provides poor service. The service owner says, “The supplier does the work, so we are no longer accountable to our users.” What is the best response?",
+                    "options": [
+                      "The organization retains accountability for service quality and must manage the supplier’s contribution.",
+                      "Agree, because every contractual obligation eliminates organizational accountability.",
+                      "Agree if the supplier uses a modern incident platform.",
+                      "Disagree only when the supplier is also an alliance member."
+                    ],
+                    "answer": 0,
+                    "explanation": "Outsourcing execution does not remove service accountability. A supplier contract assigns duties but does not justify abandoning responsibility toward consumers.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "301–303",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch03-s5",
+      "title": "Value streams, processes and automation readiness",
+      "topics": [
+        {
+          "id": "ch03-t043",
+          "title": "Value streams and processes",
+          "definition": "Value streams and processes is the dimension concerned with organizing activities so that they create and deliver value through coherent end-to-end work.",
+          "points": [
+            "Value streams connect demand to delivered value and can cross organizational boundaries.",
+            "Processes are interrelated input-to-output activities used as building blocks of value streams.",
+            "Design effective streams from the consumer’s perspective with reduced waste, feedback, flexibility and clear measures.",
+            "Measure flow, quality and time, and understand and optimize processes before automating them."
+          ],
+          "examples": [
+            {
+              "title": "Redesigning incident work for the consumer outcome",
+              "scenario": "Lalit maps an incident from the user’s request to confirmed restoration, identifies the contributing processes and teams, removes a redundant handoff and measures both time and restoration quality.",
+              "lesson": "This dimension connects organized work to delivered value rather than judging success by documents or local task counts.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize the work-organization perspective and distinguish value streams from processes.",
+            "trap": "A value stream is not the same as a tool, department or individual activity.",
+            "questions": [
+              {
+                "q": "Which concern belongs most directly to value streams and processes?",
+                "options": [
+                  "How activities, handoffs and process outputs combine to deliver the consumer’s outcome.",
+                  "Which server model has the largest memory capacity.",
+                  "Whether a partner shares commercial rewards.",
+                  "Whether government policy changes the market."
+                ],
+                "answer": 0,
+                "explanation": "The organization of activities into value delivery defines this dimension. Technology, relationship design and external political context are different primary perspectives.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "304–317",
+          "children": [
+            {
+              "id": "ch03-t035",
+              "title": "Value streams: demand to delivered value",
+              "definition": "A value stream is a series of steps that begins with demand and ends with delivered value, giving an end-to-end view of how an outcome is achieved.",
+              "points": [
+                "Value streams cut across organizational boundaries rather than necessarily following one team’s structure.",
+                "The source’s incident-resolution value stream involves the service desk, technical support, application development and infrastructure working together.",
+                "Use the consumer’s required outcome to identify where the stream starts and ends.",
+                "A value stream uses multiple processes as building blocks; its focus is the whole flow of value rather than one local task."
+              ],
+              "examples": [
+                {
+                  "title": "Restoring a user’s service",
+                  "scenario": "A user reports an incident. The service desk receives the demand, technical support investigates, application development or infrastructure contributes a fix, and the user receives restored service.",
+                  "lesson": "The combined work across four groups is an end-to-end value stream, not merely the service desk’s local workflow.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "A value stream connects demand with delivered value across the relevant work.",
+                "trap": "Do not define the stream’s end as a team handoff if the consumer’s value has not yet been delivered.",
+                "questions": [
+                  {
+                    "q": "A map follows a user’s incident from the initial request through several teams to restored service. What does it most directly represent?",
+                    "options": [
+                      "A raw data record.",
+                      "A supplier contract only.",
+                      "A value stream.",
+                      "A single local task solely because an incident is involved."
+                    ],
+                    "answer": 2,
+                    "explanation": "The map follows demand to delivered value across boundaries. A local task or process component would not by itself represent the complete consumer outcome.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "304–312",
+              "children": []
+            },
+            {
+              "id": "ch03-t036",
+              "title": "Processes: interrelated activities turning inputs into outputs",
+              "definition": "A process is a set of interrelated activities that converts inputs into outputs and can serve as a building block within a value stream.",
+              "points": [
+                "Processes provide organized ways of performing parts of the work required by a service.",
+                "The source’s incident example names logging, diagnosis, escalation, resolution and closure as process building blocks.",
+                "Logging records the issue; diagnosis investigates it; escalation moves it to suitable authority or expertise; resolution restores service; closure completes the record and confirms the relevant completion criteria. These brief explanations are study clarifications.",
+                "A single value stream can use multiple processes. A process can also support more than one value stream and can cross team boundaries.",
+                "Inputs and outputs help identify process scope; an activity label alone does not prove that the entire consumer value stream has been represented."
+              ],
+              "examples": [
+                {
+                  "title": "The incident stream’s process building blocks",
+                  "scenario": "The source’s incident-resolution flow uses logging, diagnosis, escalation, resolution and closure. Each contributes organized work within the full route from demand to value.",
+                  "lesson": "Processes are building blocks; their individual outputs contribute to, but are not automatically identical to, the overall consumer outcome.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Know the input-to-output definition and the five named incident building blocks.",
+                "trap": "A process is not necessarily confined to one team or used by only one value stream.",
+                "questions": [
+                  {
+                    "q": "Which definition best identifies a process?",
+                    "options": [
+                      "Any external force outside the organization’s direct control.",
+                      "Only the complete flow from all demand to final consumer value.",
+                      "A supplier relationship sharing risks and rewards.",
+                      "A set of interrelated activities that turns inputs into outputs."
+                    ],
+                    "answer": 3,
+                    "explanation": "Input-to-output activities define a process. A complete demand-to-value flow is the closely related value-stream concept.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which list preserves the source’s incident-process building blocks?",
+                    "options": [
+                      "Logging, diagnosis, escalation, resolution and closure.",
+                      "Discovery, contracting, marketing, billing and disposal.",
+                      "Data, information, knowledge, wisdom and approval.",
+                      "Political, economic, social, legal and environmental."
+                    ],
+                    "answer": 0,
+                    "explanation": "The source explicitly names all five incident building blocks. Other management activities may exist, but they are not this enumerated source list.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "308–312",
+              "children": []
+            },
+            {
+              "id": "ch03-t037",
+              "title": "Value stream versus process",
+              "definition": "The value-stream perspective examines the end-to-end flow of value, while the process perspective examines organized input-to-output activities used in that flow.",
+              "points": [
+                "A value stream starts with demand and ends with delivered value; a process turns particular inputs into particular outputs.",
+                "The source summarizes this as end-to-end flow versus activities within that flow.",
+                "One value stream uses multiple processes. A process can be reused in several streams, so the relationship is not necessarily one process to one stream.",
+                "Both can involve several organizational groups. “Cross-functional” alone does not distinguish a value stream from a process.",
+                "The source strongly recommends this distinction for exam preparation, but no actual exam-frequency claim is asserted."
+              ],
+              "examples": [
+                {
+                  "title": "Diagnosis is not the whole restoration outcome",
+                  "scenario": "An incident diagnostic process produces a likely cause and recommended action. The full incident-resolution value stream includes receiving demand, diagnosis, escalation if needed, restoration and appropriate closure.",
+                  "lesson": "A valuable process output can still be only one contribution to the end-to-end outcome.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Distinguish scope and purpose, not just whether work crosses teams.",
+                "trap": "The source’s shorthand is useful, but a process can itself span departments and support several streams.",
+                "questions": [
+                  {
+                    "q": "A team improves its diagnostic process but users still wait days between diagnosis and restoration. What distinction explains the problem?",
+                    "options": [
+                      "A process and a value stream must always be identical.",
+                      "The local process improved, but the end-to-end value stream still contains delays.",
+                      "Diagnosis cannot be part of a value stream.",
+                      "Only supplier selection can affect time to restoration."
+                    ],
+                    "answer": 1,
+                    "explanation": "The stream includes more work and handoffs than the diagnostic process. Treating them as identical hides queues outside the improved process.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "308–314,334–336",
+              "children": []
+            },
+            {
+              "id": "ch03-t038",
+              "title": "Designing effective value streams and measuring flow",
+              "definition": "An effective value stream is designed around the consumer’s outcome, with reduced waste, feedback, flexibility and meaningful measurement.",
+              "points": [
+                "Start from the consumer’s perspective rather than optimizing only departmental convenience.",
+                "Minimize waste that does not contribute to the intended value.",
+                "Include feedback loops so experience and performance evidence inform changes to the work.",
+                "Keep the stream flexible enough to respond to differing circumstances without losing its purpose.",
+                "Use clear metrics for flow, quality and time. The source names these three measurement categories without prescribing numeric targets.",
+                "Added metric illustrations include work moving through the stream, restoration quality or reopened incidents, and elapsed time from demand to restored service."
+              ],
+              "examples": [
+                {
+                  "title": "Measuring incident flow rather than local busyness",
+                  "scenario": "A support team tracks work waiting between teams, checks whether incidents reopen after apparent resolution, and measures elapsed time until the consumer’s service is restored. Consumer feedback identifies an unclear status-update step.",
+                  "lesson": "Flow, quality, time and feedback expose whole-stream problems that a count of local tasks completed may miss.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Retain the five design characteristics and the three metric categories without inventing official targets.",
+                "trap": "Faster local task completion can conceal poor quality or time lost elsewhere in the stream.",
+                "questions": [
+                  {
+                    "q": "Which design best matches all the source’s effective-value-stream characteristics?",
+                    "options": [
+                      "Department-oriented work judged only by how busy each team appears.",
+                      "An inflexible route with no feedback because every incident must be identical.",
+                      "Consumer-oriented work with less waste, feedback loops, flexibility and clear flow, quality and time measures.",
+                      "An automated route whose performance is never measured."
+                    ],
+                    "answer": 2,
+                    "explanation": "The correct option preserves all the characteristics. Local activity counts can be useful, but alone they do not show consumer value, waste or end-to-end delay.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A team closes incidents quickly, but customers repeatedly report that service is still broken. Which measure complements closure time most directly?",
+                    "options": [
+                      "The number of application screenshots produced.",
+                      "The supplier’s office floor area.",
+                      "The quantity of raw logs collected without interpretation.",
+                      "A quality measure such as reopened incidents or confirmed restoration success."
+                    ],
+                    "answer": 3,
+                    "explanation": "Quality evidence tests whether fast closure corresponds to a useful result. Time alone can reward premature completion of records.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "312–315",
+              "children": []
+            },
+            {
+              "id": "ch03-t042",
+              "title": "Understand → optimize → automate",
+              "definition": "The chapter recommends an ordered approach to automation: understand the process, optimize it by removing waste, and only then automate suitable activities.",
+              "points": [
+                "First understand the process and the actual work required.",
+                "Next optimize that work by removing waste and addressing avoidable defects.",
+                "Only then automate suitable well-defined activities.",
+                "The warning is that automation can amplify an already broken process instead of correcting it.",
+                "This is a preparation sequence for suitable work, not a replacement for change, testing or safe-transition controls."
+              ],
+              "examples": [
+                {
+                  "title": "Automating broken work faster",
+                  "scenario": "The source warns that automating a broken process simply produces broken results faster. Its recommended alternative is to understand the process, optimize it by removing waste, and only then automate.",
+                  "lesson": "The order matters because technology does not inherently repair the logic or purpose of the work.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Remember the complete ordered sequence and its rationale.",
+                "trap": "Do not jump directly from documentation or tool purchase to automation.",
+                "questions": [
+                  {
+                    "q": "What is the correct preparation sequence for process automation in the source?",
+                    "options": [
+                      "Automate → document the original waste → understand if time remains.",
+                      "Optimize without understanding → automate every activity → ignore feedback.",
+                      "Buy a tool → assume the process is sound → remove all oversight.",
+                      "Understand the process → optimize it by removing waste → automate suitable work."
+                    ],
+                    "answer": 3,
+                    "explanation": "Understanding establishes the actual work; optimization improves it; automation then executes suitable activities. Buying or deploying automation first can scale existing defects.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "315–317",
+              "children": [
+                {
+                  "id": "ch03-t039",
+                  "title": "Before automation: understand the process",
+                  "definition": "Understanding the process establishes what work is done, why it is done and how its activities contribute to the required outcome before changes are automated.",
+                  "points": [
+                    "The source’s recommended sequence starts with understanding the process.",
+                    "Identify the actual activities, inputs, outputs, handoffs and relevant consumer purpose rather than assuming the documented route is complete.",
+                    "Understanding makes waste and defects visible so that optimization can target their causes."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Discovering an unnecessary support loop",
+                      "scenario": "Before automating escalation, a team maps how an incident moves from the desk to support and back. It finds that incomplete impact information causes repeated returns.",
+                      "lesson": "Understanding the actual flow reveals the defect that automation alone would reproduce.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Understanding comes before optimization and automation.",
+                    "trap": "A documented process may still differ from the actual work, so do not skip investigation.",
+                    "questions": [
+                      {
+                        "q": "A team wants to automate an escalation route that nobody can clearly explain. What should it do first?",
+                        "options": [
+                          "Understand the actual process and its purpose, activities and handoffs.",
+                          "Automate every existing handoff immediately.",
+                          "Select the fastest chatbot before examining the work.",
+                          "Measure success only by the number of automated rules."
+                        ],
+                        "answer": 0,
+                        "explanation": "Understanding is the first step in the source sequence. Automating unclear handoffs risks encoding the existing failure mode.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "315–317",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t040",
+                  "title": "Before automation: optimize and remove waste",
+                  "definition": "Optimization improves understood work by removing avoidable waste and defects before technology increases its execution speed or scale.",
+                  "points": [
+                    "The source places optimization after understanding and before automation.",
+                    "Remove waste rather than automating every existing activity unchanged.",
+                    "Preserve necessary quality and control steps while removing activities that do not contribute to the intended value.",
+                    "The chapter teaches the sequence, not a particular named waste taxonomy or quantified savings target."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Removing duplicate incident entry",
+                      "scenario": "After mapping the process, a team finds that two groups re-enter the same service-impact details. It defines one reliable record and removes redundant copying before automating routing.",
+                      "lesson": "Optimization reduces avoidable work and improves information consistency before automation magnifies execution.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Optimization is the middle step and includes removing waste.",
+                    "trap": "Waste removal is not blanket removal of every approval, check or control.",
+                    "questions": [
+                      {
+                        "q": "A mapped workflow includes redundant duplicate entry. What should happen before the team automates the route?",
+                        "options": [
+                          "Automate duplicate entry exactly as it stands because documentation proves efficiency.",
+                          "Remove the avoidable duplication while retaining necessary information and controls.",
+                          "Delete every checking activity regardless of risk.",
+                          "Skip optimization because software makes all waste harmless."
+                        ],
+                        "answer": 1,
+                        "explanation": "The source says to remove waste before automation. Deleting all checks is not the same as optimization because necessary controls may protect value and quality.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "315–317",
+                  "children": []
+                },
+                {
+                  "id": "ch03-t041",
+                  "title": "After understanding and optimization: automate suitable work",
+                  "definition": "Automation uses technology to execute suitable understood and improved activities, reducing manual effort without abandoning the service’s intended outcome and controls.",
+                  "points": [
+                    "Well-defined processes are candidates for automation, not a command to automate every activity.",
+                    "The source’s sequence is understand, optimize by removing waste, then automate.",
+                    "Automating a broken process can reproduce broken results faster; technical speed does not by itself improve quality.",
+                    "Assess what should be automated and retain appropriate handling for exceptions and necessary human judgment. This is an added practical clarification.",
+                    "Automation by itself is insufficient to establish standard-change status, safe transition or authorization."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Automating the improved escalation route",
+                      "scenario": "Once incident records contain the required impact fields and duplicate entry has been removed, the team automates routing to the correct specialist and keeps a defined manual path for unusual cases.",
+                      "lesson": "Automation follows an understood, improved route instead of scaling the original defect.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Automate only after understanding and optimization; recognize the broken-process warning.",
+                    "trap": "Faster execution of defective work is not successful value delivery.",
+                    "questions": [
+                      {
+                        "q": "Which workflow is the best candidate for automation under the source’s advice?",
+                        "options": [
+                          "A broken process selected solely because automating it is technically easy.",
+                          "An undocumented handoff whose desired outcome is unknown.",
+                          "An understood and optimized process with clear rules and an appropriate exception route.",
+                          "A wasteful workflow protected from review because it is already fast."
+                        ],
+                        "answer": 2,
+                        "explanation": "The source makes well-defined work a candidate and puts understanding and optimization first. Ease of coding does not demonstrate a sound process.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "315–317",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch03-s6",
+      "title": "How the four dimensions interact",
+      "topics": [
+        {
+          "id": "ch03-t047",
+          "title": "The dimensions interact: balanced change assessment",
+          "definition": "The dimensions are interconnected, so a significant change in one perspective can alter requirements or performance in the others.",
+          "points": [
+            "The source’s three change examples are adopting a cloud platform, outsourcing the service desk and implementing AI for triage.",
+            "Assess all four dimensions whenever making a significant change instead of reviewing only the one that initiated it.",
+            "Identify effects on people and skills, information and tools, relationships and contracts, and the end-to-end organization of work.",
+            "Balanced assessment means considering each perspective appropriately; it does not require identical effort or spending on all four.",
+            "External PESTLE factors can trigger the same cross-dimensional analysis."
+          ],
+          "examples": [
+            {
+              "title": "A four-perspective readiness review",
+              "scenario": "Before changing a contact-centre platform, Lalit reviews operators’ readiness, information and technology needs, provider commitments, and the deployment and support value streams. A failed readiness item is addressed before rollout.",
+              "lesson": "A balanced review catches dependencies that a technology-only sign-off would miss.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "AI",
+              "full": "Artificial intelligence",
+              "meaning": "Systems that perform tasks such as prediction, classification or conversational assistance.",
+              "memory": "Study hook: assistance needs information, people and controls; this is not an official definition."
+            }
+          ],
+          "exam": {
+            "alert": "Recognize interdependence and apply it to significant changes.",
+            "trap": "Holistic assessment is not a rule for equal budgets, sequential phases or independent dimensions.",
+            "questions": [
+              {
+                "q": "What does a balanced approach require when a service makes a significant change?",
+                "options": [
+                  "Consider the implications for all four dimensions, with effort appropriate to the change.",
+                  "Spend exactly the same amount in each dimension.",
+                  "Review only the dimension named in the change request.",
+                  "Treat the dimensions as independent so that no cross-team discussion is needed."
+                ],
+                "answer": 0,
+                "explanation": "The source requires all four perspectives, not equal budgets or isolated reviews. Reviewing only the initiating dimension misses the ripple effects.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "317–323,335–336",
+          "children": [
+            {
+              "id": "ch03-t044",
+              "title": "Interdependence example: adopting a cloud platform",
+              "definition": "Adopting a cloud platform illustrates how one apparent technology decision changes all four dimensions of the service.",
+              "points": [
+                "Information and technology changes through the platform and the information it handles.",
+                "Organizations and people changes through required skills and training.",
+                "Partners and suppliers changes through the vendor relationship.",
+                "Value streams and processes changes through deployment workflows.",
+                "The source names all four impacts; additional implementation details should be worked out for the specific service."
+              ],
+              "examples": [
+                {
+                  "title": "The cloud-platform ripple",
+                  "scenario": "An organization adopts a new cloud platform. The source highlights technology, people’s skills, vendor relationships and deployment workflows as connected consequences.",
+                  "lesson": "The initiating dimension does not limit the scope of the change assessment.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Map platform, skills, vendor relationship and deployment workflow to the four dimensions.",
+                "trap": "Do not mistake the initiating technology decision for its complete impact.",
+                "questions": [
+                  {
+                    "q": "A new cloud platform requires operator training, a new vendor relationship and revised deployment workflows. What does this demonstrate?",
+                    "options": [
+                      "Cloud hosting belongs only to partners and suppliers.",
+                      "A change in one dimension can ripple across the other three.",
+                      "The four dimensions should be applied independently with no shared review.",
+                      "A technology purchase completes all people and process preparation automatically."
+                    ],
+                    "answer": 1,
+                    "explanation": "The source explicitly connects the platform to skills, vendor relationships and workflows. Cloud vendor involvement does not make it solely a supplier issue.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "318–320",
+              "children": []
+            },
+            {
+              "id": "ch03-t045",
+              "title": "Interdependence example: outsourcing the service desk",
+              "definition": "Outsourcing the service desk changes supplier arrangements, internal people needs and service work, while information and tooling interfaces must also remain usable.",
+              "points": [
+                "The source explicitly names changes to contracts, internal team size and escalation paths.",
+                "Contracts primarily reveal partners and suppliers; team size reveals organizations and people; escalation paths reveal value streams and processes.",
+                "The source’s broader outsourcing discussion also names information flows. Shared incident records and access arrangements illustrate the information and technology impact.",
+                "Keep internal responsibility for service quality and for coordinating external and retained work."
+              ],
+              "examples": [
+                {
+                  "title": "The service-desk outsourcing ripple",
+                  "scenario": "An organization outsources its service desk. Contracts change, the internal team becomes a different size and escalation paths are revised. The wider sourcing discussion also requires appropriate information flows.",
+                  "lesson": "Outsourcing is a multidimensional service change rather than a contract-only decision.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Use scenario symptoms to identify affected dimensions within one multidimensional change.",
+                "trap": "A completed contract update does not demonstrate that information, people and escalation work are ready.",
+                "questions": [
+                  {
+                    "q": "After outsourcing the desk, contracts are updated but escalations still go to the deleted internal queue. Which dimension was most directly missed in that symptom?",
+                    "options": [
+                      "Partners and suppliers, because no contract can exist in outsourcing.",
+                      "Political external factors, because every queue is government policy.",
+                      "Value streams and processes.",
+                      "Wisdom, because the DIKW order has reversed."
+                    ],
+                    "answer": 2,
+                    "explanation": "The broken escalation path is a work-flow issue. Supplier arrangements also matter, but the stated contracts were updated and the failed queue identifies the missed process consequence.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "297–303,320–321",
+              "children": []
+            },
+            {
+              "id": "ch03-t046",
+              "title": "Interdependence example: AI-assisted triage",
+              "definition": "Introducing AI for triage changes the service’s technical tools, people’s training and automated work steps, with information and supplier dependencies assessed as part of the full change.",
+              "points": [
+                "The source explicitly names tools, training and automated steps.",
+                "Tools and their data belong primarily to information and technology; training belongs to organizations and people; automated steps belong to value streams and processes.",
+                "Review partners and suppliers too: a hosted AI provider or support partner may introduce new relationship needs. This provider detail is an added illustration, not a source assertion that every AI tool is externally supplied.",
+                "Understand and optimize triage before automating it, and ensure people know how to use or challenge the resulting classifications."
+              ],
+              "examples": [
+                {
+                  "title": "The AI-triage ripple",
+                  "scenario": "A service team implements AI for triage. The source identifies changed tools, training requirements and automated steps, and uses this to reinforce a balanced review of all four dimensions.",
+                  "lesson": "Automation adoption is also a people and work-design change, not just a technology installation.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A hosted triage service adds a provider dependency",
+                  "scenario": "Lalit’s team selects a hosted triage service. Besides preparing data, staff and workflow, it agrees how the provider protects information and supports incidents.",
+                  "lesson": "A specific AI implementation can also affect partners and suppliers; assess rather than assume that dependency.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "AI",
+                  "full": "Artificial intelligence",
+                  "meaning": "Systems that perform tasks such as prediction, classification or conversational assistance.",
+                  "memory": "Study hook: assistance needs information, people and controls; this is not an official definition."
+                }
+              ],
+              "exam": {
+                "alert": "AI triage connects tools, training and automated work, with suppliers reviewed where relevant.",
+                "trap": "Do not invent a supplier dependency for every AI implementation, but do not ignore one that exists.",
+                "questions": [
+                  {
+                    "q": "A triage model is accurate in testing, but staff cannot interpret its classifications and the escalation route has not been updated. What should the rollout review conclude?",
+                    "options": [
+                      "Accuracy proves the entire service is ready regardless of training.",
+                      "Staff training is irrelevant because AI is not a people issue.",
+                      "Every AI tool must be categorized solely as an alliance.",
+                      "Technology readiness is insufficient; people training and process readiness are also needed."
+                    ],
+                    "answer": 3,
+                    "explanation": "The source’s triage example links tools, training and automated steps. Model accuracy alone cannot show that the surrounding service can use the result effectively.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "285–289,315–322",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch03-s7",
+      "title": "PESTLE and external influences",
+      "topics": [
+        {
+          "id": "ch03-t056",
+          "title": "PESTLE: the wider external context",
+          "definition": "PESTLE is a six-category framework for analyzing external influences on the context in which all four dimensions operate.",
+          "points": [
+            "The complete set is political, economic, social, technological, legal and environmental.",
+            "Political: government policies and regulations; economic: market conditions and budgets; social: demographics and cultural attitudes.",
+            "Technological: emerging technology and innovation; legal: laws and compliance; environmental: sustainability and resource scarcity.",
+            "External factors can influence every dimension. Monitor changes and respond through suitable service decisions.",
+            "The categories are analytical perspectives, not six internal departments or additional dimensions. Some factors span categories.",
+            "The source’s wording about budgets and uncontrollability is qualified: internal budgets are organizational decisions, and the important principle is limited direct control over the external context."
+          ],
+          "examples": [
+            {
+              "title": "A full-context review of a new service",
+              "scenario": "Before launching a contact-centre offering, Lalit reviews government policy, market affordability, user demographics, emerging speech technology, privacy obligations and resource constraints. He then assesses consequences for all four dimensions.",
+              "lesson": "PESTLE expands the review beyond the internal service system to the context influencing it.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "PESTLE",
+              "full": "Political, economic, social, technological, legal and environmental",
+              "meaning": "A framework for examining six categories of external influences on product and service management.",
+              "memory": "Study hook: Policy, Economy, Society, Technology, Law, Environment; the hook is not official terminology."
+            }
+          ],
+          "exam": {
+            "alert": "Know all six categories and their relationship to the four internal perspectives.",
+            "trap": "Do not confuse external technological factors with the internal information and technology dimension.",
+            "questions": [
+              {
+                "q": "Which list contains all six PESTLE categories in order?",
+                "options": [
+                  "People, escalation, suppliers, training, logging and experience.",
+                  "Political, economic, social, technology, leadership and efficiency.",
+                  "Political, economic, social, technological, legal and environmental.",
+                  "Processes, experience, sourcing, technology, legal and execution."
+                ],
+                "answer": 2,
+                "explanation": "The correct list expands every letter of PESTLE. Leadership and efficiency can matter to management but are not the L and E categories.",
+                "origin": "added"
+              },
+              {
+                "q": "How does PESTLE relate to the four dimensions?",
+                "options": [
+                  "It replaces the four dimensions with six internal processes.",
+                  "It applies only to the partners and suppliers dimension.",
+                  "It describes the mandatory stages of a technology deployment.",
+                  "It analyzes the external context influencing all four dimensions."
+                ],
+                "answer": 3,
+                "explanation": "The source says the dimensions live in a bigger external context. PESTLE is not a replacement dimension set or sequential delivery lifecycle.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "323–330,336",
+          "children": [
+            {
+              "id": "ch03-t048",
+              "title": "PESTLE: political",
+              "definition": "Political factors are external influences arising from government priorities, policies and the political context in which a service operates.",
+              "points": [
+                "The source names government policies and regulations under political factors.",
+                "Political direction can change market access, public-sector purchasing expectations or the conditions under which a service operates.",
+                "A regulation can also have a legal aspect. Classify the scenario by its emphasis: policy direction versus a concrete binding obligation.",
+                "Monitor relevant changes and assess effects on all four dimensions rather than assuming politics matters only to executives."
+              ],
+              "examples": [
+                {
+                  "title": "A change in public-sector cloud policy",
+                  "scenario": "A government announces a new policy favoring domestic hosting for future public-service contracts. A supplier reviews its hosting options, provider relationships, staff skills and delivery process.",
+                  "lesson": "A government policy direction is a political external influence with operational consequences across the dimensions.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "PESTLE",
+                  "full": "Political, economic, social, technological, legal and environmental",
+                  "meaning": "A framework for examining six categories of external influences on product and service management.",
+                  "memory": "Study hook: Policy, Economy, Society, Technology, Law, Environment; the hook is not official terminology."
+                }
+              ],
+              "exam": {
+                "alert": "Government policy and political direction are political clues.",
+                "trap": "Political and legal can overlap; classify the stated emphasis rather than using “government” as the only clue.",
+                "questions": [
+                  {
+                    "q": "A government changes its policy priorities for public-sector cloud purchasing. Which PESTLE category is most directly emphasized?",
+                    "options": [
+                      "Social.",
+                      "Political.",
+                      "Environmental.",
+                      "Legal solely because every government announcement is already a binding law."
+                    ],
+                    "answer": 1,
+                    "explanation": "The scenario emphasizes government policy direction. Legal would be the stronger classification if the clue were a specific binding legal obligation.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "324–328",
+              "children": []
+            },
+            {
+              "id": "ch03-t049",
+              "title": "PESTLE: economic",
+              "definition": "Economic factors are external market and financial conditions that influence demand, affordability and resources for products and services.",
+              "points": [
+                "The source names market conditions and budgets under economic factors.",
+                "Market demand, provider pricing and broader cost pressures can change what service choices are affordable.",
+                "The external factor is the economic condition; an organization’s own budget is also an internal planning decision shaped by that condition.",
+                "Respond by reviewing costs, sourcing, capability and service delivery without assuming the economic environment itself can be controlled."
+              ],
+              "examples": [
+                {
+                  "title": "Cost pressure changes the service plan",
+                  "scenario": "A market downturn reduces customers’ spending while cloud-provider prices rise. The business reviews its available budget, removes avoidable resource consumption and reassesses sourcing choices.",
+                  "lesson": "External economic conditions shape internal financial choices and can affect all four dimensions.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "PESTLE",
+                  "full": "Political, economic, social, technological, legal and environmental",
+                  "meaning": "A framework for examining six categories of external influences on product and service management.",
+                  "memory": "Study hook: Policy, Economy, Society, Technology, Law, Environment; the hook is not official terminology."
+                }
+              ],
+              "exam": {
+                "alert": "Market conditions and financial pressures identify economic factors.",
+                "trap": "An internal budget decision responds to external conditions; it is not itself always an uncontrollable external force.",
+                "questions": [
+                  {
+                    "q": "Cloud prices rise across the market while customers reduce spending. Which PESTLE factor is most directly involved?",
+                    "options": [
+                      "Social solely because customers are people.",
+                      "Political without any policy clue.",
+                      "Economic.",
+                      "Technological solely because the purchased service is cloud-based."
+                    ],
+                    "answer": 2,
+                    "explanation": "Market prices and spending conditions are economic clues. The cloud setting does not change the primary financial nature of the external pressure.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "325–328",
+              "children": []
+            },
+            {
+              "id": "ch03-t050",
+              "title": "PESTLE: social",
+              "definition": "Social factors are external influences from demographics, cultural attitudes and the expectations of people and communities.",
+              "points": [
+                "The source specifically names demographics and cultural attitudes.",
+                "Different user populations and preferences can change service-access needs and expectations of digital channels.",
+                "Distinguish wider social attitudes from the organization’s own internal culture, which belongs to organizations and people.",
+                "Use social signals to review design, staff capability, supplier offerings and consumer-facing value streams."
+              ],
+              "examples": [
+                {
+                  "title": "Different expectations of support channels",
+                  "scenario": "A customer population includes users with differing digital confidence and communication preferences. A product team redesigns self-service while preserving a clear assisted-support route.",
+                  "lesson": "Demographics and external attitudes can influence service design and delivery rather than being merely an internal team-culture issue.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "PESTLE",
+                  "full": "Political, economic, social, technological, legal and environmental",
+                  "meaning": "A framework for examining six categories of external influences on product and service management.",
+                  "memory": "Study hook: Policy, Economy, Society, Technology, Law, Environment; the hook is not official terminology."
+                }
+              ],
+              "exam": {
+                "alert": "Demographics and cultural attitudes are social clues.",
+                "trap": "Do not confuse external social context with internal organizational culture.",
+                "questions": [
+                  {
+                    "q": "A changing customer demographic has different expectations about assisted versus self-service support. Which PESTLE factor is most directly illustrated?",
+                    "options": [
+                      "Legal without a stated law.",
+                      "Internal organizational structure only.",
+                      "Economic solely because the business has a budget.",
+                      "Social."
+                    ],
+                    "answer": 3,
+                    "explanation": "Demographics and cultural attitudes are social factors. Internal structure can change in response, but it is not the external driver described.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "325–328",
+              "children": []
+            },
+            {
+              "id": "ch03-t051",
+              "title": "PESTLE: technological",
+              "definition": "Technological factors are external developments in emerging technology and innovation that create new possibilities or pressures for services.",
+              "points": [
+                "The source names emerging technology and innovation.",
+                "A new technology available in the wider market is an external influence; the organization’s chosen tools are part of its information and technology dimension.",
+                "Monitor innovation and assess whether it fits real service needs rather than adopting it automatically.",
+                "New capabilities can require new skills, suppliers and processes, creating cross-dimensional effects."
+              ],
+              "examples": [
+                {
+                  "title": "New speech technology in the market",
+                  "scenario": "A new speech-recognition capability becomes commercially available. A contact-centre product team evaluates its value, data needs, staff training, vendor dependency and possible changes to the support flow.",
+                  "lesson": "The external technological development triggers decisions inside all four dimensions.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "PESTLE",
+                  "full": "Political, economic, social, technological, legal and environmental",
+                  "meaning": "A framework for examining six categories of external influences on product and service management.",
+                  "memory": "Study hook: Policy, Economy, Society, Technology, Law, Environment; the hook is not official terminology."
+                }
+              ],
+              "exam": {
+                "alert": "Distinguish external innovation from internal technology assets and decisions.",
+                "trap": "PESTLE technological is not a replacement name for the information and technology dimension.",
+                "questions": [
+                  {
+                    "q": "A new class of speech-recognition technology appears in the market before the organization chooses whether to adopt it. What is it in PESTLE?",
+                    "options": [
+                      "An external technological factor.",
+                      "Automatically the organization’s internal information-management process.",
+                      "A legal obligation to buy the newest tool.",
+                      "An internal staffing level with no external influence."
+                    ],
+                    "answer": 0,
+                    "explanation": "Emerging market technology is a technological external factor. If adopted, the selected system becomes part of the internal information and technology dimension.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "325–328",
+              "children": []
+            },
+            {
+              "id": "ch03-t052",
+              "title": "PESTLE: legal",
+              "definition": "Legal factors are external laws and compliance obligations that affect how products and services must be managed.",
+              "points": [
+                "The source names laws and compliance.",
+                "Applicable legal obligations can require changes to information handling, staff responsibilities, provider arrangements and processes.",
+                "GDPR is the source’s example of a legal factor driving redesign of data-subject-request processes.",
+                "Classify a specific binding requirement as legal even if government policy also provides its political background."
+              ],
+              "examples": [
+                {
+                  "title": "A privacy obligation changes service handling",
+                  "scenario": "An organization subject to GDPR needs a reliable route for people to request access to their personal data. It prepares staff, data retrieval, provider cooperation and request handling.",
+                  "lesson": "A legal obligation can cascade through all four dimensions rather than being only a legal-team concern.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "PESTLE",
+                  "full": "Political, economic, social, technological, legal and environmental",
+                  "meaning": "A framework for examining six categories of external influences on product and service management.",
+                  "memory": "Study hook: Policy, Economy, Society, Technology, Law, Environment; the hook is not official terminology."
+                },
+                {
+                  "term": "GDPR",
+                  "full": "General Data Protection Regulation",
+                  "meaning": "The European Union data-protection regulation used here as an external legal-factor example.",
+                  "memory": "Study hook: privacy rights require people, data, suppliers and process changes."
+                }
+              ],
+              "exam": {
+                "alert": "Laws and concrete compliance duties are legal clues.",
+                "trap": "Political context may overlap, but the need to obey a stated law is the stronger legal indicator.",
+                "questions": [
+                  {
+                    "q": "A binding data-protection obligation requires a service to support individuals’ privacy requests. Which PESTLE category is most directly tested?",
+                    "options": [
+                      "Political solely because government institutions exist.",
+                      "Legal.",
+                      "Technological solely because the data is electronic.",
+                      "Social solely because an individual makes the request."
+                    ],
+                    "answer": 1,
+                    "explanation": "The decisive clue is a binding legal obligation. Policy background can be political, but the scenario’s compliance requirement is legal.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "327–330",
+              "children": []
+            },
+            {
+              "id": "ch03-t053",
+              "title": "PESTLE: environmental",
+              "definition": "Environmental factors are external sustainability and resource conditions that influence service design, sourcing and operation.",
+              "points": [
+                "The source names sustainability and resource scarcity.",
+                "Resource availability and environmental expectations can affect infrastructure choices and how efficiently services use resources.",
+                "Review effects on staff practices, technology, supplier arrangements and work processes rather than isolating environmental issues from service decisions.",
+                "Distinguish the natural-resource and sustainability context from an internal software “environment,” such as test or production."
+              ],
+              "examples": [
+                {
+                  "title": "Resource scarcity changes infrastructure planning",
+                  "scenario": "Power and water constraints in a region cause a business to review hosting locations, infrastructure efficiency, provider options and operational practices for its contact-centre service.",
+                  "lesson": "Resource scarcity is an environmental influence with technical, supplier, people and process consequences.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "PESTLE",
+                  "full": "Political, economic, social, technological, legal and environmental",
+                  "meaning": "A framework for examining six categories of external influences on product and service management.",
+                  "memory": "Study hook: Policy, Economy, Society, Technology, Law, Environment; the hook is not official terminology."
+                }
+              ],
+              "exam": {
+                "alert": "Sustainability and resource scarcity identify environmental factors.",
+                "trap": "Do not confuse the PESTLE environment with a software test or production environment.",
+                "questions": [
+                  {
+                    "q": "A region faces resource scarcity that affects feasible data-centre hosting choices. Which PESTLE factor is most directly illustrated?",
+                    "options": [
+                      "Internal development environment configuration only.",
+                      "A DIKW knowledge level.",
+                      "Environmental.",
+                      "A supplier alliance solely because a host is involved."
+                    ],
+                    "answer": 2,
+                    "explanation": "Sustainability and resource scarcity are the source’s environmental factors. A development environment is a technical workspace, not this PESTLE category.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "327–328",
+              "children": []
+            },
+            {
+              "id": "ch03-t054",
+              "title": "Monitor external factors and respond",
+              "definition": "External-factor management means observing changes in the wider context and adapting the service, even when the organization cannot directly control those drivers.",
+              "points": [
+                "PESTLE factors influence all four dimensions from the wider context.",
+                "The source’s instruction is to monitor and respond, not to ignore factors because they sit outside direct control.",
+                "Identify the external change, assess impacts across all dimensions and choose appropriate internal responses. This three-part checklist is an added study aid.",
+                "Some organizations can influence parts of the context, and categories can overlap. The key distinction is limited direct control over the external driver versus control over internal adaptation.",
+                "A significant response still needs ordinary coordination, authorization and safe delivery; being externally prompted does not waive those controls."
+              ],
+              "examples": [
+                {
+                  "title": "Responding to a provider-market change",
+                  "scenario": "A market-wide shortage affects hosting capacity. A service team monitors availability, reviews alternate suppliers, prepares staff for a possible migration and updates the planned delivery process.",
+                  "lesson": "The team cannot eliminate the market shortage but can manage its service’s exposure and response.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "PESTLE",
+                  "full": "Political, economic, social, technological, legal and environmental",
+                  "meaning": "A framework for examining six categories of external influences on product and service management.",
+                  "memory": "Study hook: Policy, Economy, Society, Technology, Law, Environment; the hook is not official terminology."
+                }
+              ],
+              "exam": {
+                "alert": "Understand the monitor-and-respond instruction and cross-dimensional external influence.",
+                "trap": "Outside direct control does not mean outside responsibility to prepare or adapt.",
+                "questions": [
+                  {
+                    "q": "An external factor is outside the organization’s direct control. What does the chapter advise?",
+                    "options": [
+                      "Ignore it because uncontrollable factors cannot affect services.",
+                      "Wait until it causes an incident before considering any response.",
+                      "Assume external pressure removes the need for safe change controls.",
+                      "Monitor it and adapt the service after assessing implications for all four dimensions."
+                    ],
+                    "answer": 3,
+                    "explanation": "The source explicitly says to monitor and respond. Limited control over the driver does not mean that internal adaptation is impossible or unnecessary.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "323–330,336",
+              "children": []
+            },
+            {
+              "id": "ch03-t055",
+              "title": "Worked external-factor example: GDPR and data-subject requests",
+              "definition": "The GDPR example shows how an external legal obligation can drive changes in people, information, provider arrangements and end-to-end request handling.",
+              "points": [
+                "The source says organizations had to update and redesign processes for data-subject requests when GDPR took effect.",
+                "Organizations and people: define ownership and train people to recognize and handle requests. This dimension-by-dimension expansion is an added study application.",
+                "Information and technology: locate relevant personal data, protect it and provide suitable retrieval and handling capabilities.",
+                "Partners and suppliers: arrange cooperation with relevant providers handling the service’s personal data.",
+                "Value streams and processes: connect receipt, appropriate verification, assessment, fulfillment and communication into a coherent request-handling flow.",
+                "European Commission guidance confirms that individuals may exercise rights such as access, rectification, erasure and portability. Responses must be without undue delay and in principle within one month.",
+                "Rights and obligations have conditions and exceptions. Erasure is not an automatic instruction to delete every record, for example when a legal retention obligation applies.",
+                "This is a study scenario, not legal advice or a complete GDPR compliance checklist. The official guidance is cited for the request-handling facts; the four-dimensional mapping is an added teaching application."
+              ],
+              "examples": [
+                {
+                  "title": "One legal factor cascades across the dimensions",
+                  "scenario": "The source uses GDPR as an example: organizations had to update and redesign data-subject-request processes. It states that one external factor cascaded across all four dimensions.",
+                  "lesson": "A legal change can be a trigger for holistic service-management change rather than only a document update.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A contact-centre data-access request",
+                  "scenario": "A customer asks for access to personal data held in a contact-centre service. Trained staff receive and appropriately verify the request, protected systems retrieve relevant records, involved providers cooperate, and the request flow tracks fulfillment and communication.",
+                  "lesson": "The added worked mapping connects all four dimensions. Applicable privacy rules and their conditions determine the actual handling, including the principle of a timely response.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "GDPR",
+                  "full": "General Data Protection Regulation",
+                  "meaning": "The European Union data-protection regulation used here as an external legal-factor example.",
+                  "memory": "Study hook: privacy rights require people, data, suppliers and process changes."
+                }
+              ],
+              "exam": {
+                "alert": "Recognize GDPR as the legal-factor example and map its consequences to all four dimensions.",
+                "trap": "Do not reduce privacy compliance to a technology purchase or assume all rights are unconditional.",
+                "questions": [
+                  {
+                    "q": "Which response to a new data-subject-request obligation best demonstrates the four-dimensional approach?",
+                    "options": [
+                      "Assign and train responsible people, prepare data-handling tools, arrange provider cooperation and redesign the end-to-end request flow.",
+                      "Rewrite a policy document but leave ownership, tools and supplier cooperation unchanged.",
+                      "Buy a database and assume all legal duties are automatically fulfilled.",
+                      "Tell users that outsourcing means the organization has no responsibility for requests."
+                    ],
+                    "answer": 0,
+                    "explanation": "The correct option addresses all four dimensions. A policy rewrite alone may be necessary but does not make the service capable of handling requests.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which statement accurately reflects the official guidance used for this example?",
+                    "options": [
+                      "Every erasure request requires immediate deletion of every record, including legally retained records.",
+                      "Individuals can exercise privacy rights, but the specific duties and exceptions must be assessed for the applicable request.",
+                      "A provider relationship automatically removes all organizational request-handling duties.",
+                      "Data-subject requests are internal economic factors rather than a legal influence."
+                    ],
+                    "answer": 1,
+                    "explanation": "The Commission describes privacy rights and conditions, including limits on erasure. The absolute deletion claim is the closest trap because some legal obligations require retaining data.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "328–330",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "videoQuestions": [
+    {
+      "q": "Which of these is not one of the four dimensions of service management: information and technology, partners and suppliers, financial management, or organizations and people?",
+      "answer": "Financial management.",
+      "explanation": "The four dimensions are organizations and people, information and technology, partners and suppliers, and value streams and processes. The source calls financial management a practice; for this question the decisive point is that it is not a dimension, rather than establishing an exact current official practice title."
+    },
+    {
+      "q": "An organization deploys a new monitoring tool but does not train the operations team. Which dimension was neglected?",
+      "answer": "Organizations and people.",
+      "explanation": "The neglected requirement is staff skills, training and competencies. A monitoring tool is technology, but the scenario’s failure is people readiness rather than a stated defect in the tool."
+    },
+    {
+      "q": "What is the correct DIKW order from lowest to highest?",
+      "answer": "Data → information → knowledge → wisdom.",
+      "explanation": "In the source model, data is raw facts, information adds context, knowledge combines information with experience and judgment, and wisdom applies that knowledge in new situations. This preserves the video self-check without claiming independently verified current official exam coverage."
+    }
+  ],
+  "coverage": [
+    {
+      "set": "Four dimensions of product and service management",
+      "expected": 4,
+      "items": [
+        "Organizations and people",
+        "Information and technology",
+        "Partners and suppliers",
+        "Value streams and processes"
+      ]
+    },
+    {
+      "set": "Organizations and people: initial scope enumeration",
+      "expected": 5,
+      "items": [
+        "Structure",
+        "Roles",
+        "Culture",
+        "Staffing",
+        "Skills"
+      ]
+    },
+    {
+      "set": "Structural approaches contrasted in the source",
+      "expected": 2,
+      "items": [
+        "Rigid hierarchy with separate development, operations and support silos",
+        "Cross-functional team with clear coordination"
+      ]
+    },
+    {
+      "set": "Context factors for organizational structure",
+      "expected": 3,
+      "items": [
+        "Organizational size",
+        "Industry",
+        "What is being delivered"
+      ]
+    },
+    {
+      "set": "Role-clarity questions",
+      "expected": 3,
+      "items": [
+        "What each person is accountable for",
+        "Which decisions each person owns",
+        "Who each person collaborates with"
+      ]
+    },
+    {
+      "set": "Roles beyond job descriptions",
+      "expected": 2,
+      "items": [
+        "Informal roles",
+        "Communities of practice"
+      ]
+    },
+    {
+      "set": "Culture behaviors contrasted",
+      "expected": 2,
+      "items": [
+        "Transparency and learning",
+        "Punishing mistakes"
+      ]
+    },
+    {
+      "set": "Communication directions",
+      "expected": 3,
+      "items": [
+        "Between teams",
+        "Between providers and consumers",
+        "Up and down the organization"
+      ]
+    },
+    {
+      "set": "People capability areas",
+      "expected": 5,
+      "items": [
+        "Technical expertise",
+        "Communication",
+        "Problem solving",
+        "Leadership",
+        "Customer empathy"
+      ]
+    },
+    {
+      "set": "Information-delivery objective",
+      "expected": 3,
+      "items": [
+        "The right information",
+        "The right people",
+        "The right time"
+      ]
+    },
+    {
+      "set": "DIKW model: lowest to highest",
+      "expected": 4,
+      "items": [
+        "Data",
+        "Information",
+        "Knowledge",
+        "Wisdom"
+      ]
+    },
+    {
+      "set": "Information-management decisions",
+      "expected": 5,
+      "items": [
+        "What to collect",
+        "How to ensure quality",
+        "How to store and protect it",
+        "How to comply with data-protection laws",
+        "How to use AI and automation at scale"
+      ]
+    },
+    {
+      "set": "Technology enabler groups",
+      "expected": 5,
+      "items": [
+        "Infrastructure: servers and cloud platforms",
+        "Applications and mobile apps",
+        "Development tools and pipelines",
+        "Monitoring and ITSM platforms",
+        "AI and automation: machine learning and chatbots"
+      ]
+    },
+    {
+      "set": "Infrastructure examples",
+      "expected": 2,
+      "items": [
+        "Servers",
+        "Cloud platforms"
+      ]
+    },
+    {
+      "set": "AI and automation examples",
+      "expected": 2,
+      "items": [
+        "Machine learning",
+        "Chatbots"
+      ]
+    },
+    {
+      "set": "External relationship spectrum",
+      "expected": 3,
+      "items": [
+        "Suppliers",
+        "Partners",
+        "Alliances"
+      ]
+    },
+    {
+      "set": "Partner shared interests",
+      "expected": 3,
+      "items": [
+        "Goals",
+        "Risks",
+        "Rewards"
+      ]
+    },
+    {
+      "set": "Sourcing models",
+      "expected": 4,
+      "items": [
+        "Insourcing",
+        "Outsourcing",
+        "Co-sourcing",
+        "Multi-sourcing"
+      ]
+    },
+    {
+      "set": "Outsourcing capability impacts",
+      "expected": 3,
+      "items": [
+        "Skills required internally",
+        "Information flows",
+        "Processes for managing the relationship"
+      ]
+    },
+    {
+      "set": "Supplier-ecosystem management activities",
+      "expected": 5,
+      "items": [
+        "Select suitable suppliers",
+        "Negotiate balanced contracts",
+        "Monitor performance",
+        "Manage risk",
+        "Coordinate multiple providers into a coherent experience"
+      ]
+    },
+    {
+      "set": "Groups in the incident-resolution value-stream example",
+      "expected": 4,
+      "items": [
+        "Service desk",
+        "Technical support",
+        "Application development",
+        "Infrastructure"
+      ]
+    },
+    {
+      "set": "Incident process building blocks",
+      "expected": 5,
+      "items": [
+        "Logging",
+        "Diagnosis",
+        "Escalation",
+        "Resolution",
+        "Closure"
+      ]
+    },
+    {
+      "set": "Effective value-stream characteristics",
+      "expected": 5,
+      "items": [
+        "Consumer perspective",
+        "Minimize waste",
+        "Feedback loops",
+        "Flexibility",
+        "Clear measurement"
+      ]
+    },
+    {
+      "set": "Value-stream metric categories",
+      "expected": 3,
+      "items": [
+        "Flow",
+        "Quality",
+        "Time"
+      ]
+    },
+    {
+      "set": "Preparation sequence for automation",
+      "expected": 3,
+      "items": [
+        "Understand the process",
+        "Optimize by removing waste",
+        "Automate suitable work"
+      ]
+    },
+    {
+      "set": "Cross-dimensional change examples",
+      "expected": 3,
+      "items": [
+        "Adopt a new cloud platform",
+        "Outsource the service desk",
+        "Implement AI for triage"
+      ]
+    },
+    {
+      "set": "Cloud-platform example impacts",
+      "expected": 4,
+      "items": [
+        "Technology",
+        "People skills",
+        "Vendor relationships",
+        "Deployment workflows"
+      ]
+    },
+    {
+      "set": "Service-desk outsourcing example impacts",
+      "expected": 3,
+      "items": [
+        "Contracts",
+        "Internal team size",
+        "Escalation paths"
+      ]
+    },
+    {
+      "set": "AI-triage example impacts",
+      "expected": 3,
+      "items": [
+        "Tools",
+        "Training",
+        "Automated steps"
+      ]
+    },
+    {
+      "set": "PESTLE factors",
+      "expected": 6,
+      "items": [
+        "Political",
+        "Economic",
+        "Social",
+        "Technological",
+        "Legal",
+        "Environmental"
+      ]
+    },
+    {
+      "set": "Political external-factor examples",
+      "expected": 2,
+      "items": [
+        "Government policies",
+        "Regulations"
+      ]
+    },
+    {
+      "set": "Economic external-factor examples",
+      "expected": 2,
+      "items": [
+        "Market conditions",
+        "Budgets"
+      ]
+    },
+    {
+      "set": "Social external-factor examples",
+      "expected": 2,
+      "items": [
+        "Demographics",
+        "Cultural attitudes"
+      ]
+    },
+    {
+      "set": "Technological external-factor examples",
+      "expected": 2,
+      "items": [
+        "Emerging technology",
+        "Innovation"
+      ]
+    },
+    {
+      "set": "Legal external-factor examples",
+      "expected": 2,
+      "items": [
+        "Laws",
+        "Compliance"
+      ]
+    },
+    {
+      "set": "Environmental external-factor examples",
+      "expected": 2,
+      "items": [
+        "Sustainability",
+        "Resource scarcity"
+      ]
+    },
+    {
+      "set": "Original video self-checks",
+      "expected": 3,
+      "items": [
+        "Which option is not one of the four dimensions?",
+        "Which dimension is neglected when a monitoring tool is deployed without operations training?",
+        "What is the DIKW order from lowest to highest?"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "claim": "The four dimensions introduced in ITIL 4 carry forward unchanged into ITIL 5.",
+      "guidance": "The official ITIL version 5 Foundation page confirms the same four named dimensions. Preserve continuity of the set, but do not infer that every detailed implementation instruction or the entire framework is unchanged.",
+      "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    },
+    {
+      "claim": "ITIL uses DIKW here, and the progression is a testable concept.",
+      "guidance": "Retain data, information, knowledge and wisdom and their source definitions as course-based study content. The supplied official public Foundation reference does not independently verify DIKW as a mandatory named ITIL version 5 exam concept or promise that it will be tested.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "A culture rewarding transparency and learning beats one that punishes mistakes every single time.",
+      "guidance": "Treat this as the source’s directional advice, not a universal guarantee. Transparency and learning support useful reporting and improvement, while actual outcomes depend on the context, coordination and other dimensions. Appropriate accountability still matters.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Outsourcing does not transfer responsibility, and this gets tested a lot.",
+      "guidance": "Retain the service-management lesson that the organization remains accountable for service quality and must manage externally executed work. Supplier obligations and legal liabilities depend on the arrangement. The claimed exam frequency is not verified.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "A value stream is end-to-end; a process is the activities within it, and the exam loves this distinction.",
+      "guidance": "Use the demand-to-value versus input-to-output distinction. A process can cross organizational boundaries and support multiple value streams. The source’s emphasis is study advice, not a verified statement about exam frequency.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "External PESTLE factors sit outside your control; economic factors include budgets.",
+      "guidance": "External drivers generally sit outside direct organizational control, but organizations can adapt and sometimes influence context. An internal budget is a planning decision shaped by external economic conditions, not automatically an uncontrollable external factor.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Political covers government policies and regulations; legal covers laws and compliance.",
+      "guidance": "Preserve the source’s complete lists. The categories overlap: classify policy direction as political when that is the emphasis, and specific binding laws or compliance duties as legal when those are the decisive clues.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Financial management is a practice, not a dimension.",
+      "guidance": "The self-check answer is correct because financial management is not in the official four-dimension set. The source’s short label is a practice-area description and does not establish the exact current official practice name.",
+      "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    },
+    {
+      "claim": "GDPR required redesign of data-subject-request processes and affected all four dimensions.",
+      "guidance": "European Commission guidance confirms individuals’ rights and organizational request-handling duties. The dimension-by-dimension expansion is an added study application. Rights have conditions and exceptions, including exceptions to erasure where law requires retention; the example is not a complete legal compliance checklist.",
+      "source": "https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/dealing-requests-individuals_en"
+    }
+  ],
+  "sources": [
+    {
+      "label": "CertCrush source course: ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours, chapter 3 transcript",
+      "url": "https://www.youtube.com/watch?v=aI6ce3dwimA",
+      "supports": "Primary source for global transcript lines 249–349: all dimensions, DIKW, sourcing, relationships, value streams and processes, automation advice, interdependence examples, PESTLE, GDPR example and all three original self-checks. Source-based claims and video examples are distinguished from added study material."
+    },
+    {
+      "label": "PeopleCert: ITIL version 5 Foundation public certification page; project reference checked 14 December 2026",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154",
+      "supports": "Official public reference confirms all four named dimensions and their role in product and service management. It supports the dimension-set check but is not used to invent DIKW requirements or exact topic exam frequency."
+    },
+    {
+      "label": "ITIL: ITIL version 5 explained; project reference checked 14 December 2026",
+      "url": "https://www.itil.com/Itil-News-and-Announcements/itil-version-5-explained",
+      "supports": "Official evolution reference confirms continuity with prior ITIL knowledge and expanded digital-product, end-to-end and AI-enabled scope; it qualifies interpreting continuity as a completely unchanged framework."
+    },
+    {
+      "label": "European Commission: Dealing with requests from individuals; read 14 December 2026",
+      "url": "https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/dealing-requests-individuals_en",
+      "supports": "Primary GDPR guidance on access, rectification, erasure, portability, responding without undue delay and in principle within one month, and conditions and exceptions such as legal retention. Supports legal facts in the added worked example, not the official status of the four-dimensional teaching mapping."
+    }
+  ]
+}

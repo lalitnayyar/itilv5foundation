@@ -1,0 +1,2318 @@
+{
+  "id": "ch05",
+  "number": 5,
+  "title": "Seven guiding principles",
+  "summary": "The seven ITIL guiding principles support decisions in every circumstance: focus on stakeholder value, assess the present state, learn through small increments and feedback, collaborate transparently, consider the integrated whole, remove unnecessary complexity, and improve work before applying suitable automation. This chapter includes all source guidance, its practical cases and self-checks, original study questions, and explicit qualifications of source exam advice and the standard-change approval example. Prepared for Lalit for personal learning and revision. This independent study resource is not an official PeopleCert publication. Added examples and questions are study aids, not official exam questions. Check the current official syllabus and examination rules before booking.",
+  "sections": [
+    {
+      "id": "ch05-s1",
+      "title": "What makes a guiding principle?",
+      "topics": [
+        {
+          "id": "ch05-t03",
+          "title": "What makes a guiding principle?",
+          "definition": "An ITIL guiding principle is a broadly applicable recommendation for organizational decisions, including situations where a detailed procedure offers no answer.",
+          "points": [
+            "The seven principles, in source order, are: Focus on value; Start where you are; Progress iteratively with feedback; Collaborate and promote visibility; Think and work holistically; Keep it simple and practical; Optimize and automate.",
+            "They guide organizations in all circumstances and at all levels.",
+            "They are mutually supporting recommendations, not seven independent mandatory procedures.",
+            "Apply them to daily choices as well as strategic decisions; the remaining sections explain each separately."
+          ],
+          "examples": [
+            {
+              "title": "Choosing a portal feature",
+              "scenario": "Lalit must choose between a visual redesign and a better case-status view. He asks what consumers need, inspects existing research, tests a small increment, involves support staff, and checks downstream effects.",
+              "lesson": "One decision can use several principles together rather than selecting a single slogan.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "ITIL",
+              "full": "Information Technology Infrastructure Library",
+              "meaning": "The established name of a framework now used for digital product and service management; the historical expansion is not a limit on scope.",
+              "memory": "Study hook: the historical name is narrower than today’s use."
+            }
+          ],
+          "exam": {
+            "alert": "Know all seven names and the recommendation-based definition.",
+            "trap": "Broad applicability does not mean blind application.",
+            "questions": [
+              {
+                "q": "Which is the best definition of a guiding principle?",
+                "options": [
+                  "A recommendation that guides an organization in all circumstances.",
+                  "A fixed sequence of approvals for every service change.",
+                  "A technical standard that applies only to enterprise software.",
+                  "An activity that belongs exclusively to one delivery phase."
+                ],
+                "answer": 0,
+                "explanation": "A guiding principle is a broadly applicable recommendation. An approval procedure is more specific and does not define a principle.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "0483–0496",
+          "children": [
+            {
+              "id": "ch05-t01",
+              "title": "Recommendations applied with judgment",
+              "definition": "A guiding principle is a recommendation that remains useful when circumstances change and must be interpreted with judgment.",
+              "points": [
+                "Apply principles when a procedure does not cover the decision; they guide reasoning rather than supply an automatic answer.",
+                "A change in goals, strategy, or organizational structure does not make the principles obsolete.",
+                "Consider the situation and balance relevant principles instead of following one blindly."
+              ],
+              "examples": [
+                {
+                  "title": "Uncovered contact-centre decision",
+                  "scenario": "A service desk has no procedure for moving agents to a backup site during a local power problem. Its manager considers customer outcomes, available capacity, dependencies, and transparent communication before choosing a safe approach.",
+                  "lesson": "Principles guide an unfamiliar decision without replacing applicable controls or professional judgment.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize a recommendation applicable in all circumstances.",
+                "trap": "A principle is not a rigid rule or a detailed operating procedure.",
+                "questions": [
+                  {
+                    "q": "A restructuring changes the service team’s reporting lines. How should its guiding principles be treated?",
+                    "options": [
+                      "Discard them until a new structure is stable.",
+                      "Apply them with judgment in the new circumstances.",
+                      "Replace them with the organization chart.",
+                      "Follow one principle mechanically for every decision."
+                    ],
+                    "answer": 1,
+                    "explanation": "Their usefulness persists across structural change. Judgment is required; a reporting structure does not replace them.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0483–0492",
+              "children": []
+            },
+            {
+              "id": "ch05-t02",
+              "title": "Origins and organizational scope",
+              "definition": "The principles draw on established service management experience and related ways of working, and are usable beyond an IT department.",
+              "points": [
+                "The source identifies decades of service management experience, Lean thinking, Agile practices, and DevOps culture as influences.",
+                "Use them in small teams and large enterprises.",
+                "Apply them to IT departments and to the whole organization; their relevance is not limited to technical delivery."
+              ],
+              "examples": [
+                {
+                  "title": "A shared product decision",
+                  "scenario": "A product designer, developer, operations lead, and supplier manager use the same principles to revise a customer-support portal. A small design team uses them for its prototype while leadership uses them for investment choices.",
+                  "lesson": "The same recommendations operate across team sizes, disciplines, and decision levels.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "IT",
+                  "full": "Information technology",
+                  "meaning": "Technology-related systems and services; the principles extend beyond this function.",
+                  "memory": "Study hook: IT is a context, not the boundary."
+                },
+                {
+                  "term": "DevOps",
+                  "full": "Development and operations",
+                  "meaning": "A culture of collaboration between development and operations, cited as an influence.",
+                  "memory": "Study hook: development and operations work together; DevOps is not just a tool."
+                }
+              ],
+              "exam": {
+                "alert": "Remember the four influences and the breadth of application.",
+                "trap": "An IT origin does not restrict use to IT.",
+                "questions": [
+                  {
+                    "q": "Which statement best describes the principles’ scope and origins?",
+                    "options": [
+                      "They are new rules solely for large IT operations teams.",
+                      "They apply only when an organization adopts DevOps.",
+                      "They draw on service management, Lean, Agile, and DevOps and apply across organizations.",
+                      "They are detailed replacement procedures for every department."
+                    ],
+                    "answer": 2,
+                    "explanation": "The source presents broad influences and applicability. Adopting a specific delivery method is not a prerequisite.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0492–0496",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05-s2",
+      "title": "Focus on value",
+      "topics": [
+        {
+          "id": "ch05-t07",
+          "title": "1. Focus on value",
+          "definition": "Everything an organization does should connect directly or indirectly to stakeholder value.",
+          "points": [
+            "Use stakeholder value to decide what deserves effort and priority.",
+            "Understand the consumer and subjective value, including outcomes, experience, and satisfaction.",
+            "Question activities that do not contribute to value.",
+            "The source calls this the most fundamental principle; use it as a common reference without ignoring the other six.",
+            "The source’s claim that it is heavily tested is unverified exam advice, not an official weighting."
+          ],
+          "examples": [
+            {
+              "title": "The unread 30-page report",
+              "scenario": "An IT team spends hours producing a 30-page monthly report that nobody reads. It asks who uses it, what decisions it informs, and whether a one-page dashboard could replace it.",
+              "lesson": "Useful decision support matters more than producing a large output. First clarify the value; then simplify or eliminate work accordingly.",
+              "origin": "video"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "IT",
+              "full": "Information technology",
+              "meaning": "The report-producing team in the source example.",
+              "memory": "Study hook: internal IT output must still serve a useful decision."
+            }
+          ],
+          "exam": {
+            "alert": "Recognize consumer perspective and desired outcomes, without assuming an official exam weight.",
+            "trap": "Do not confuse completing outputs with creating value.",
+            "questions": [
+              {
+                "q": "An IT team produces an unread 30-page report. Which action most directly applies focus on value?",
+                "options": [
+                  "Ask who uses the report and what decisions or outcomes it supports.",
+                  "Keep it because the page count proves effort.",
+                  "Automate its production before investigating its use.",
+                  "Expand it to cover every possible data field."
+                ],
+                "answer": 0,
+                "explanation": "Focus on value questions the consumer and useful outcomes. Automating the same unused report only reduces production effort without establishing value.",
+                "origin": "added"
+              },
+              {
+                "q": "A provider improves an internal metric but customers still cannot complete their intended task. What is the best response?",
+                "options": [
+                  "Declare success because the internal target was met.",
+                  "Evaluate value from the consumer’s desired outcome and experience.",
+                  "Stop considering provider costs or risks in any decision.",
+                  "Replace feedback with output counts."
+                ],
+                "answer": 1,
+                "explanation": "The consumer perspective exposes the value gap. It does not require ignoring other stakeholder concerns or constraints.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "0496–0509; 0598–0599",
+          "children": [
+            {
+              "id": "ch05-t04",
+              "title": "Know the consumer and subjective value",
+              "definition": "Focusing on value starts with identifying the consumer and understanding what different stakeholders consider valuable.",
+              "points": [
+                "Identify who consumes the service before defining success.",
+                "Value is subjective: consumers, providers, approving leaders, and other stakeholders may value different outcomes.",
+                "Do not assume a technically impressive output is valuable merely because the provider likes it.",
+                "Understand both direct and indirect contributions to stakeholder value."
+              ],
+              "examples": [
+                {
+                  "title": "Different meanings of a good support portal",
+                  "scenario": "Customers value clear case status and quick resolution. Agents value fewer repeated calls. A compliance manager values reliable records. Lalit compares these needs rather than assuming a new interface style satisfies everyone.",
+                  "lesson": "Consumer understanding and stakeholder differences shape what should be prioritized.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify whose value and whose perspective the scenario describes.",
+                "trap": "Provider efficiency or feature volume alone is not proof of consumer value.",
+                "questions": [
+                  {
+                    "q": "A provider calls its portal valuable because it has many features. Customers mainly need to track an unresolved case. What should the team do first?",
+                    "options": [
+                      "Add more features to demonstrate productivity.",
+                      "Use the provider’s feature count as the value measure.",
+                      "Clarify the consumers and what they actually value.",
+                      "Treat every stakeholder as having identical needs."
+                    ],
+                    "answer": 2,
+                    "explanation": "Value depends on stakeholder needs and is subjective. Feature count is an output measure and may not reflect the desired consumer outcome.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0497–0502",
+              "children": []
+            },
+            {
+              "id": "ch05-t05",
+              "title": "Outcomes, experience, satisfaction, and value measurement",
+              "definition": "Value assessment considers useful outcomes together with consumer experience and satisfaction, rather than treating outputs as the final goal.",
+              "points": [
+                "An output is something produced; an outcome is a result that matters to a stakeholder.",
+                "Consider experience and satisfaction alongside functional outcomes.",
+                "Measure value from the consumer’s perspective, not just the provider’s.",
+                "Ask whether an activity contributes to value; if it does not, challenge its existence."
+              ],
+              "examples": [
+                {
+                  "title": "Working but frustrating authentication",
+                  "scenario": "A portal login technically succeeds, but customers struggle through repeated checks and abandon their cases. The team measures successful task completion, consumer feedback, and unnecessary repeat contact rather than only login-server availability.",
+                  "lesson": "A functional result alone may miss the consumer’s experience and useful outcome.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Distinguish output production from stakeholder outcomes and experience.",
+                "trap": "A service can be technically functional yet deliver a poor experience.",
+                "questions": [
+                  {
+                    "q": "Which measurement best reflects focus on value for a case-status feature?",
+                    "options": [
+                      "Number of design screens produced.",
+                      "Number of servers configured by the provider.",
+                      "Length of the monthly implementation report.",
+                      "Whether customers can understand status and avoid unnecessary follow-up calls."
+                    ],
+                    "answer": 3,
+                    "explanation": "The customer’s useful outcome is the strongest measure. Production outputs can support it, but are not substitutes for it.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0497–0505",
+              "children": []
+            },
+            {
+              "id": "ch05-t06",
+              "title": "Four questions before starting an initiative",
+              "definition": "A proposed initiative should have an explicit consumer, a value proposition, a contribution to that value, and a way to assess the result.",
+              "points": [
+                "Who is the consumer?",
+                "What do they value?",
+                "How does this initiative contribute to that value?",
+                "How will we know if value has been created?",
+                "If these questions cannot be answered, reconsider or clarify the initiative before committing effort."
+              ],
+              "examples": [
+                {
+                  "title": "Testing a proposed voice-menu redesign",
+                  "scenario": "Before funding a redesign, Lalit identifies callers seeking billing help, confirms they value reaching the right team quickly, links shorter routing to that outcome, and plans to compare completion and caller feedback before and after the change.",
+                  "lesson": "The four questions turn an attractive proposal into a value-based decision with observable results.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize all four initiative questions.",
+                "trap": "A well-defined deliverable is not the same as a defined value test.",
+                "questions": [
+                  {
+                    "q": "A team knows who will use a new portal and what they value, but has no success criteria. Which question remains unanswered?",
+                    "options": [
+                      "Who is the consumer?",
+                      "What do they value?",
+                      "How will we know if value has been created?",
+                      "Which principle applies only to suppliers?"
+                    ],
+                    "answer": 2,
+                    "explanation": "The missing part is how value will be observed. Identifying the user and need does not establish a success measure.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0505–0508",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05-s3",
+      "title": "Start where you are",
+      "topics": [
+        {
+          "id": "ch05-t10",
+          "title": "2. Start where you are",
+          "definition": "Before designing something new, assess the present state and use what can reasonably be reused, improved, or adapted.",
+          "points": [
+            "Avoid assuming that everything must be built again.",
+            "Assess objectively, using data where possible, and be honest about strengths and weaknesses.",
+            "Examine existing services, processes, tools, and capabilities.",
+            "Build on what works; improve what partially works; replace what evidence shows is genuinely unsuitable."
+          ],
+          "examples": [
+            {
+              "title": "Reuse a monitoring foundation",
+              "scenario": "Before buying a new monitoring suite, an architect checks existing dashboards, collection tools, alarm history, and team skills. The team keeps useful collectors, fixes noisy rules, and replaces only the missing reporting capability.",
+              "lesson": "Starting with the real current state reduces unnecessary rework and spending.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Assess the current state before designing or replacing.",
+            "trap": "Familiarity is not evidence that something works, and age is not evidence that it must go.",
+            "questions": [
+              {
+                "q": "What is the best first action when planning a new support capability?",
+                "options": [
+                  "Design a completely new solution before reviewing current assets.",
+                  "Assess what already exists and what can be reused, improved, or adapted.",
+                  "Freeze all existing processes permanently.",
+                  "Buy a tool and let it define every requirement."
+                ],
+                "answer": 1,
+                "explanation": "Current-state assessment comes before assuming a new build is required. It creates a foundation rather than forbidding change.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "0509–0521; 0599–0600",
+          "children": [
+            {
+              "id": "ch05-t08",
+              "title": "Observe and assess the current state",
+              "definition": "Current-state assessment identifies what already exists and evaluates it honestly using observation and available data.",
+              "points": [
+                "Inventory existing services, processes, tools, and capabilities that can be reused, improved, or adapted.",
+                "Ask what works, what partially works and could improve, and what is genuinely broken.",
+                "Identify the performance data already available.",
+                "Use objective evidence where possible; observation is more reliable than wishful thinking.",
+                "Build on strengths while addressing genuine weaknesses."
+              ],
+              "examples": [
+                {
+                  "title": "Reuse a working knowledge base",
+                  "scenario": "Before replacing a support portal, Lalit reviews search usage, agent feedback, content quality, and existing integration capabilities. He keeps useful articles and improves navigation instead of recreating the entire knowledge base.",
+                  "lesson": "A factual assessment reveals reusable strengths and actual weaknesses.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize reuse, adaptation, data, and direct observation.",
+                "trap": "An inventory is a starting point; assess whether each item actually works.",
+                "questions": [
+                  {
+                    "q": "Which approach best represents an honest current-state assessment?",
+                    "options": [
+                      "Assume every inherited tool is obsolete.",
+                      "Inventory services and capabilities, observe their use, and review existing performance data.",
+                      "Retain every tool because it is familiar.",
+                      "Use optimistic stakeholder guesses instead of available evidence."
+                    ],
+                    "answer": 1,
+                    "explanation": "Observation and data support an objective assessment. Neither automatic replacement nor automatic retention is evidence-based.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0512–0519",
+              "children": []
+            },
+            {
+              "id": "ch05-t09",
+              "title": "Evidence-based reuse, improvement, or replacement",
+              "definition": "Start where you are permits replacement when the evidence shows it is justified, while preventing avoidable rebuilding.",
+              "points": [
+                "Do not start from scratch before considering what is already available.",
+                "Unnecessary rebuilding wastes time, money, and effort.",
+                "Choose reuse, improvement, adaptation, or replacement based on the assessment.",
+                "The principle does not mean never change anything; a genuinely unsuitable current state may need replacement."
+              ],
+              "examples": [
+                {
+                  "title": "Replace an unsupported connector, retain useful data",
+                  "scenario": "An old contact-centre connector cannot satisfy a required security control. The team documents the gap and replaces the connector while retaining validated customer data and a sound routing design.",
+                  "lesson": "Evidence can justify replacement without discarding every existing asset.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Replacement can be consistent with this principle when evidence supports it.",
+                "trap": "Start where you are is neither start from scratch nor never change.",
+                "questions": [
+                  {
+                    "q": "An assessment proves a legacy integration cannot meet required controls. What does start where you are recommend?",
+                    "options": [
+                      "Keep it permanently because change is prohibited.",
+                      "Replace all services regardless of their condition.",
+                      "Replace the unsuitable component based on evidence while retaining useful assets where appropriate.",
+                      "Ignore the evidence and select the newest product."
+                    ],
+                    "answer": 2,
+                    "explanation": "The principle allows necessary replacement. Its purpose is to assess existing assets, not protect them regardless of suitability.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0510–0521",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05-s4",
+      "title": "Progress iteratively with feedback",
+      "topics": [
+        {
+          "id": "ch05-t17",
+          "title": "3. Progress iteratively with feedback",
+          "definition": "Deliver work in manageable increments and use feedback throughout to learn, reduce risk, and adapt.",
+          "points": [
+            "Break large work into timely, manageable sections.",
+            "Produce tangible results at each step and seek feedback at every stage.",
+            "Use learning to change direction when needed.",
+            "Monolithic delivery delays value and makes course correction harder."
+          ],
+          "examples": [
+            {
+              "title": "The 12-month portal with no user review",
+              "scenario": "A team spends 12 months building a service portal without showing users until launch. Users find it confusing and missing important features. The source contrasts this with two-week iterations and user feedback at each stage.",
+              "lesson": "Early increments and feedback could reveal usability and requirement problems before final launch. Two weeks is this example’s cadence, not a mandatory ITIL interval.",
+              "origin": "video"
+            },
+            {
+              "title": "The 18-month upgrade with changed requirements",
+              "scenario": "A project delivers a major system upgrade after 18 months and discovers that user requirements have changed significantly.",
+              "lesson": "Small increments with feedback at every stage would have exposed changing requirements much earlier.",
+              "origin": "video"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Look for both increments and feedback, not one alone.",
+            "trap": "Iteration is not simply a slower delivery of an unchanged monolithic plan.",
+            "questions": [
+              {
+                "q": "Which approach best addresses a long portal project’s risk of discovering user problems only at launch?",
+                "options": [
+                  "Build everything before asking for feedback.",
+                  "Deliver manageable increments with user feedback at each stage.",
+                  "Repeat short internal cycles but never expose results.",
+                  "Lock the first requirements permanently."
+                ],
+                "answer": 1,
+                "explanation": "The principle combines small results and continuous learning. Short cycles without feedback preserve the same risk.",
+                "origin": "added"
+              },
+              {
+                "q": "Does the portal example require every ITIL initiative to use two-week iterations?",
+                "options": [
+                  "Yes, two weeks is a mandatory framework rule.",
+                  "Yes, any longer increment contradicts holistic work.",
+                  "No, the example illustrates timely manageable increments rather than a prescribed duration.",
+                  "No, because feedback is needed only at final launch."
+                ],
+                "answer": 2,
+                "explanation": "The transcript uses two weeks as a practical illustration. The principle requires timely manageable work and feedback, not a universal schedule.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "0521–0534; 0600–0601; 0616–0622",
+          "children": [
+            {
+              "id": "ch05-t11",
+              "title": "Small increments and timely results",
+              "definition": "Iterative progress divides work into manageable parts that deliver tangible results soon enough to support learning and course correction.",
+              "points": [
+                "Avoid trying to do everything at once.",
+                "Organize work into smaller sections that can be completed in a timely manner.",
+                "Deliver tangible results at each step instead of postponing all value to the end.",
+                "Large monolithic changes are risky, slow, and hard to redirect.",
+                "Be willing to change direction based on what is learned; a fixed plan is not the purpose of iteration."
+              ],
+              "examples": [
+                {
+                  "title": "Pilot a case-tracking improvement",
+                  "scenario": "Lalit first releases a clear status view to a small user group. He then improves notifications and case history based on observed use, rather than waiting to launch a complete portal redesign.",
+                  "lesson": "Manageable increments expose assumptions early and provide useful results during the work.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Look for manageable work, tangible results, and adaptation.",
+                "trap": "Small batches alone do not make an effective feedback-driven approach.",
+                "questions": [
+                  {
+                    "q": "A portal team splits work into short increments but refuses to change its original design despite user findings. What is missing?",
+                    "options": [
+                      "A willingness to change direction based on learning.",
+                      "A longer period with no results.",
+                      "A guarantee that all requirements were perfect initially.",
+                      "A prohibition on stakeholder involvement."
+                    ],
+                    "answer": 0,
+                    "explanation": "Iteration should support adaptation. Merely shortening work batches without using learning misses the principle.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0521–0527",
+              "children": []
+            },
+            {
+              "id": "ch05-t16",
+              "title": "Feedback at every stage",
+              "definition": "Feedback checks whether work is on track and provides learning that should shape the next action.",
+              "points": [
+                "Feedback is not optional: without learning and response, iteration can become merely doing things slowly.",
+                "Use feedback at every stage and change direction when appropriate.",
+                "The four named source categories are users and customers, monitoring systems, team members, and market signals.",
+                "Combine relevant channels; no single channel reveals every aspect of value or risk."
+              ],
+              "examples": [
+                {
+                  "title": "Combine operational and consumer findings",
+                  "scenario": "A pilot’s monitoring shows reliable operation, but customers report confusing navigation and agents identify repeated handoffs. The team revises the next increment using all three findings.",
+                  "lesson": "Feedback needs interpretation and action, not simply collection.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize a feedback loop: obtain findings, interpret them, and adjust.",
+                "trap": "Repeating short cycles without using feedback is not enough.",
+                "questions": [
+                  {
+                    "q": "Why is feedback essential to iterative progress?",
+                    "options": [
+                      "It guarantees no further uncertainty exists.",
+                      "It removes the need to deliver tangible results.",
+                      "It tells the team whether it is on track and supports adjustment.",
+                      "It is useful only after the whole initiative is finished."
+                    ],
+                    "answer": 2,
+                    "explanation": "Feedback supports learning and course correction throughout the work. It reduces uncertainty but does not eliminate it.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0526–0531",
+              "children": [
+                {
+                  "id": "ch05-t12",
+                  "title": "Feedback from users and customers",
+                  "definition": "User and customer feedback reveals whether delivered work meets needs and where their experience breaks down.",
+                  "points": [
+                    "Use surveys and support tickets as named source channels.",
+                    "Seek feedback at every stage, not only at final launch.",
+                    "Use the findings to check direction and improve the next increment."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Tickets expose confusing status wording",
+                      "scenario": "After a small portal release, support tickets show that customers interpret “pending” as “no action required.” A short survey confirms the confusion, so Lalit changes the wording in the next increment.",
+                      "lesson": "Consumer feedback identifies a concrete need and changes delivery.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Know surveys and support tickets as consumer feedback channels.",
+                    "trap": "A completed user interface does not prove users understand it.",
+                    "questions": [
+                      {
+                        "q": "Which feedback source most directly reveals customers’ confusion with a portal label?",
+                        "options": [
+                          "A survey and related support tickets.",
+                          "A server inventory alone.",
+                          "A supplier’s invoice amount.",
+                          "A list of internal coding tasks."
+                        ],
+                        "answer": 0,
+                        "explanation": "Surveys and support tickets capture consumer experience. Infrastructure data can complement them but does not directly explain the label confusion.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "0527–0528",
+                  "children": []
+                },
+                {
+                  "id": "ch05-t13",
+                  "title": "Feedback from monitoring systems",
+                  "definition": "Monitoring supplies observed operational feedback about performance and errors.",
+                  "points": [
+                    "The source names performance and error rates.",
+                    "Use this feedback to detect whether an increment is functioning as intended.",
+                    "Operational measurements complement human feedback rather than replacing it."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A slow status endpoint",
+                      "scenario": "Monitoring shows that a new status lookup becomes slow during peak calls and its error rate rises. The team investigates and adjusts the next increment before extending the rollout.",
+                      "lesson": "Observed performance and errors support early technical course correction.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize performance and error rates as operational feedback.",
+                    "trap": "Healthy system metrics do not by themselves establish consumer satisfaction.",
+                    "questions": [
+                      {
+                        "q": "Which is the source’s example of monitoring-based feedback?",
+                        "options": [
+                          "An annual organization chart.",
+                          "Performance and error rates.",
+                          "Only competitor advertising.",
+                          "A retrospective discussion without operational data."
+                        ],
+                        "answer": 1,
+                        "explanation": "Monitoring observes performance and errors. A retrospective is another useful source, but it is team feedback rather than monitoring feedback.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "0528–0529",
+                  "children": []
+                },
+                {
+                  "id": "ch05-t14",
+                  "title": "Feedback from team members",
+                  "definition": "Team feedback uses delivery experience to identify improvements in how the work is done.",
+                  "points": [
+                    "The source names retrospectives as a channel.",
+                    "Invite observations about obstacles, coordination, and opportunities to improve.",
+                    "Use the learning to adjust subsequent work, not just record it."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A retrospective removes a handoff problem",
+                      "scenario": "Developers and support analysts identify that unclear acceptance criteria cause repeated handoffs. They clarify those criteria for the next increment and check whether rework declines.",
+                      "lesson": "Team learning can improve delivery as well as the product.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Remember team retrospectives as a feedback source.",
+                    "trap": "A meeting that produces no learning-based action is an incomplete feedback loop.",
+                    "questions": [
+                      {
+                        "q": "What best uses team feedback?",
+                        "options": [
+                          "Hold a retrospective and archive all findings without action.",
+                          "Exclude operations because only customers can provide feedback.",
+                          "Use retrospective findings to adjust the next increment.",
+                          "Replace observations with assumptions from the original plan."
+                        ],
+                        "answer": 2,
+                        "explanation": "Feedback has value when it influences work. Customer and monitoring feedback are complementary, not the only valid channels.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "0529–0530",
+                  "children": []
+                },
+                {
+                  "id": "ch05-t15",
+                  "title": "Feedback from market signals",
+                  "definition": "External signals can reveal changing competitive or regulatory conditions that should influence the work.",
+                  "points": [
+                    "The source names competitor actions and regulatory changes.",
+                    "Use external feedback to reassess assumptions and direction.",
+                    "Do not wait for final delivery before checking whether the environment has changed."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A new consent requirement",
+                      "scenario": "During a portal pilot, a regulatory change affects how customer consent must be recorded. The team revises the design in the next increment instead of completing an outdated plan.",
+                      "lesson": "Feedback includes external context, not only direct product comments.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Know both named external signals.",
+                    "trap": "Feedback is broader than a customer satisfaction survey.",
+                    "questions": [
+                      {
+                        "q": "Which is a market-signal feedback example named in the source?",
+                        "options": [
+                          "A competitor action or regulatory change.",
+                          "Only an internal task-completion count.",
+                          "A fixed project baseline that cannot be revised.",
+                          "An undocumented assumption about a user."
+                        ],
+                        "answer": 0,
+                        "explanation": "Competitor actions and regulatory changes are explicit examples. Task counts are internal progress data, not these external signals.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "0530–0531",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05-s5",
+      "title": "Collaborate and promote visibility",
+      "topics": [
+        {
+          "id": "ch05-t20",
+          "title": "4. Collaborate and promote visibility",
+          "definition": "Work across boundaries with relevant stakeholders and make information, decisions, and progress transparent to those who need them.",
+          "points": [
+            "The two halves are collaboration and visibility; both matter.",
+            "Involve stakeholders early and often, share information, make work visible, break down silos, and build trust through transparency.",
+            "Working together improves buy-in and relevance to objectives and supports long-term success.",
+            "The source advises recognizing both halves in scenario questions; this is study guidance, not a verified question distribution."
+          ],
+          "examples": [
+            {
+              "title": "Aligning portal design and support operations",
+              "scenario": "The designer and developers bring support staff and the supplier into design discussions. A shared progress view and decision log make known issues visible to the operations approver before rollout.",
+              "lesson": "Relevant engagement and visible information work together to improve decisions and trust.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize both relevant participation and useful transparency.",
+            "trap": "Transparency does not mean involving everyone in every decision.",
+            "questions": [
+              {
+                "q": "A team invites relevant suppliers to meetings but hides progress and decision records. What is missing?",
+                "options": [
+                  "The entire focus on value principle necessarily has no role.",
+                  "Nothing, because invitations alone satisfy the principle.",
+                  "The visibility half of collaborate and promote visibility.",
+                  "A requirement that every employee vote on every decision."
+                ],
+                "answer": 2,
+                "explanation": "The principle requires relevant collaboration and transparent information. Meetings alone do not make work or decisions visible.",
+                "origin": "added"
+              },
+              {
+                "q": "Two teams unknowingly implement the same integration because each hides its work. Which response best applies this principle?",
+                "options": [
+                  "Maintain secrecy to preserve local ownership.",
+                  "Make the work visible and coordinate the relevant teams.",
+                  "Automatically merge all departments before discussing the work.",
+                  "Stop all feedback until the duplicate project ends."
+                ],
+                "answer": 1,
+                "explanation": "Visibility reveals duplication; collaboration allows the teams to resolve it. A structural merger is not required.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "0534–0551; 0601–0602",
+          "children": [
+            {
+              "id": "ch05-t18",
+              "title": "Involve the right stakeholders at the right time",
+              "definition": "Collaboration means involving people with relevant knowledge, people affected by the work, and people who can contribute.",
+              "points": [
+                "Engage stakeholders early and often, including across organizational boundaries.",
+                "The source names consumers, implementation teams, approving leaders, suppliers, and subject matter experts.",
+                "Choose participants based on knowledge, impact, and contribution.",
+                "Collaboration increases buy-in, relevance to objectives, and the chance of long-term success.",
+                "It does not require involving everyone in every decision."
+              ],
+              "examples": [
+                {
+                  "title": "Designing an after-hours routing change",
+                  "scenario": "Lalit involves callers’ representatives, the implementation team, the approving operations leader, the telephony supplier, and a routing specialist. He does not invite every employee to every design detail.",
+                  "lesson": "Relevant participation creates informed decisions without turning collaboration into unlimited consultation.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Know relevant participation and the five named stakeholder groups.",
+                "trap": "Collaboration is neither everyone in everything nor a decision made in a silo.",
+                "questions": [
+                  {
+                    "q": "Who should be involved in a service decision under this principle?",
+                    "options": [
+                      "Everyone in the organization, regardless of relevance.",
+                      "Only the person implementing the change.",
+                      "People with relevant knowledge, those affected, and those able to contribute.",
+                      "Only senior leaders, even if users and suppliers have critical knowledge."
+                    ],
+                    "answer": 2,
+                    "explanation": "Relevant involvement is the criterion. Universal involvement adds burden; implementer-only or leader-only decisions can omit important perspectives.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0534–0546",
+              "children": []
+            },
+            {
+              "id": "ch05-t19",
+              "title": "Make information, decisions, and progress visible",
+              "definition": "Visibility means making relevant information, decisions, and progress transparent to the people who need to know.",
+              "points": [
+                "Share information openly instead of hoarding it and break down silos.",
+                "Invisible work allows hidden problems and duplicate effort; visible work surfaces issues early and builds trust.",
+                "The source names shared dashboards, regular stand-ups, open performance data, and documented decisions.",
+                "Regular updates also help people understand work and progress.",
+                "Use appropriate transparency for the audience; visibility is not a reason to expose confidential customer data. The confidentiality qualification is added study guidance."
+              ],
+              "examples": [
+                {
+                  "title": "A shared queue-improvement board",
+                  "scenario": "Product, development, and operations use a shared dashboard and regular stand-ups. They publish relevant performance data and document decisions, so teams see that two groups were planning the same routing change and combine the work.",
+                  "lesson": "Visibility exposes duplication and risks while supporting trust.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize transparency of information, decisions, and progress.",
+                "trap": "Inviting stakeholders without sharing useful information covers only part of the principle.",
+                "questions": [
+                  {
+                    "q": "Which approach best promotes visibility?",
+                    "options": [
+                      "Keep progress private until the final launch.",
+                      "Share relevant dashboards, performance data, updates, and documented decisions.",
+                      "Invite many people but hide decisions from them.",
+                      "Publish confidential customer records to everyone."
+                    ],
+                    "answer": 1,
+                    "explanation": "Visibility makes relevant work and decisions accessible to those who need them. It is more than meeting attendance and must respect information controls.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0537–0551",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05-s6",
+      "title": "Think and work holistically",
+      "topics": [
+        {
+          "id": "ch05-t28",
+          "title": "5. Think and work holistically",
+          "definition": "Consider and act on the integrated whole, including all four dimensions and the end-to-end value stream.",
+          "points": [
+            "Services, practices, processes, departments, and suppliers are interconnected.",
+            "Understand how a change in one area affects others.",
+            "Consider all four dimensions and the ITIL value system.",
+            "Avoid improving one area at the expense of overall value.",
+            "Focused action is still possible; maintain awareness of the full system."
+          ],
+          "examples": [
+            {
+              "title": "A portal feature affects several teams",
+              "scenario": "Lalit proposes instant case creation. He checks whether authentication, agent capacity, supplier integration, and the resolution workflow can support the extra volume before promoting the feature.",
+              "lesson": "The whole service determines whether a locally attractive improvement creates value.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "ITIL",
+              "full": "Information Technology Infrastructure Library",
+              "meaning": "The framework whose value system and four dimensions support integrated management.",
+              "memory": "Study hook: connect the framework’s parts when assessing the whole."
+            }
+          ],
+          "exam": {
+            "alert": "Look for integrated, end-to-end, four-dimension decisions.",
+            "trap": "Local efficiency is not automatically whole-system effectiveness.",
+            "questions": [
+              {
+                "q": "A designer improves intake speed but ignores the impact on agent workloads and supplier handoffs. Which principle most directly challenges this?",
+                "options": [
+                  "Start where you are, because no existing component may ever change.",
+                  "Think and work holistically, because the whole service and dependencies matter.",
+                  "Keep it simple, because all controls should be removed.",
+                  "Progress iteratively, because feedback must wait until final launch."
+                ],
+                "answer": 1,
+                "explanation": "Holistic work considers downstream consequences and all dimensions. The other options distort their principles.",
+                "origin": "added"
+              },
+              {
+                "q": "How can a team combine holistic thinking with iterative progress?",
+                "options": [
+                  "Change every connected component at the same time.",
+                  "Ignore other teams until its local work is complete.",
+                  "Improve one area in increments while understanding and reviewing its wider effects.",
+                  "Avoid all local improvements forever."
+                ],
+                "answer": 2,
+                "explanation": "A focused increment can be holistic when the team considers its connections. Holism does not mandate simultaneous work everywhere.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "0552–0563; 0602–0603",
+          "children": [
+            {
+              "id": "ch05-t21",
+              "title": "Interdependencies and the end-to-end value stream",
+              "definition": "Holistic work considers how components connect and how work produces value across the entire flow.",
+              "points": [
+                "No service, practice, process, department, or supplier operates independently.",
+                "The organization’s outputs suffer when its components do not work in an integrated way.",
+                "Consider the end-to-end value stream and effects on other teams, services, and processes.",
+                "The source links this principle to the four dimensions and the ITIL value system."
+              ],
+              "examples": [
+                {
+                  "title": "Follow a customer’s whole support journey",
+                  "scenario": "Lalit traces a case from the customer request through identity checks, routing, agent work, supplier escalation, resolution, and closure. A portal design that looks good locally is revised because it would create an unsupported handoff later.",
+                  "lesson": "The full value flow and its dependencies matter more than one isolated interface.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Know interconnected components and end-to-end value-stream thinking.",
+                "trap": "A service is not independent of the teams, processes, or suppliers that support it.",
+                "questions": [
+                  {
+                    "q": "Which approach demonstrates end-to-end holistic thinking?",
+                    "options": [
+                      "Improve only the portal’s appearance and ignore support handoffs.",
+                      "Trace how a case moves through teams and suppliers to the customer’s useful outcome.",
+                      "Treat each supplier as unrelated to the service.",
+                      "Measure only one department’s output regardless of downstream effects."
+                    ],
+                    "answer": 1,
+                    "explanation": "Tracing the full flow reveals dependencies. Local improvement without considering handoffs risks harming the whole.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0552–0561",
+              "children": []
+            },
+            {
+              "id": "ch05-t26",
+              "title": "Consider all four dimensions",
+              "definition": "Holistic decisions check all four dimensions instead of limiting attention to one organizational or technical perspective.",
+              "points": [
+                "The four dimensions are: Organizations and people; Information and technology; Partners and suppliers; Value streams and processes.",
+                "Ask how the change affects other teams, services, and processes.",
+                "Use the dimensions together to identify dependencies and consequences.",
+                "The detailed checks and examples below expand the source’s named list for practical study; the chapter does not teach an entire separate dimensions syllabus."
+              ],
+              "examples": [
+                {
+                  "title": "Review a new case-status capability",
+                  "scenario": "A review checks staff skills and ownership, status information and system integration, the supplier’s support constraints, and the cross-team case workflow before rollout.",
+                  "lesson": "The four dimensions form a complete check across people, technology, external dependencies, and work flow.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recall the complete four-dimension set.",
+                "trap": "Holistic thinking is not satisfied by considering technology alone.",
+                "questions": [
+                  {
+                    "q": "A team reviews people, technology, and workflow but omits the external telephony provider. Which dimension is missing?",
+                    "options": [
+                      "Organizations and people.",
+                      "Information and technology.",
+                      "Value streams and processes.",
+                      "Partners and suppliers."
+                    ],
+                    "answer": 3,
+                    "explanation": "The provider is part of partners and suppliers. An internal technology review does not fully assess the external dependency.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0555–0561",
+              "children": [
+                {
+                  "id": "ch05-t22",
+                  "title": "Organizations and people",
+                  "definition": "This dimension considers the organizational and human aspects needed for an integrated service decision.",
+                  "points": [
+                    "Check effects on teams, responsibilities, skills, and collaboration when changing a service. These detail examples are added explanations of the named dimension.",
+                    "Include people affected by the change rather than assessing technology alone."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Prepare agents for a new portal flow",
+                      "scenario": "A new case-status flow changes what agents must explain. The team updates responsibilities and trains staff before rollout.",
+                      "lesson": "A sound technical design can fail if the human and organizational effects are ignored.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize the human and organizational dimension.",
+                    "trap": "The four dimensions overlap in a real decision but are not interchangeable.",
+                    "questions": [
+                      {
+                        "q": "Which concern belongs most directly to organizations and people?",
+                        "options": [
+                          "The supplier’s contractual obligations.",
+                          "The order of a cross-team workflow.",
+                          "Agents’ skills and responsibilities after a routing change.",
+                          "The database’s storage configuration alone."
+                        ],
+                        "answer": 2,
+                        "explanation": "Skills and responsibilities are human and organizational concerns. Workflow and supplier obligations belong primarily to other dimensions, though they interact.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "0557–0561",
+                  "children": []
+                },
+                {
+                  "id": "ch05-t23",
+                  "title": "Information and technology",
+                  "definition": "This dimension considers the information and technology needed for the product or service and its changes.",
+                  "points": [
+                    "Review information needs, systems, integrations, and technical effects as part of the whole. These are added illustrative checks.",
+                    "Consider both information and technology, not tools alone."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Keep status information consistent",
+                      "scenario": "A portal and an agent desktop show case status from different systems. Before a redesign, Lalit checks data consistency and integration behavior so customers and agents see the same information.",
+                      "lesson": "Information quality and the supporting technology must be considered together.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize information needs and technology dependencies.",
+                    "trap": "Buying a tool alone does not address the whole dimension.",
+                    "questions": [
+                      {
+                        "q": "Which review most directly illustrates information and technology?",
+                        "options": [
+                          "Check case-data consistency and the integration between portal and agent desktop.",
+                          "Decide only the supplier’s commercial terms.",
+                          "Assess only employees’ reporting relationships.",
+                          "Count how many stakeholder meetings were held."
+                        ],
+                        "answer": 0,
+                        "explanation": "Data consistency and system integration are direct information and technology concerns. Meetings may help collaboration but do not replace this review.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "0557–0561",
+                  "children": []
+                },
+                {
+                  "id": "ch05-t24",
+                  "title": "Partners and suppliers",
+                  "definition": "This dimension considers the external organizations involved in delivering or supporting the service.",
+                  "points": [
+                    "Review supplier dependencies and effects on external partners when deciding a change.",
+                    "Supplier input can reveal constraints that an internal-only decision misses. These are added practical implications of the named dimension."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Check a telephony provider dependency",
+                      "scenario": "A new routing feature depends on the telephony provider’s supported configuration and maintenance window. The team confirms those constraints before agreeing a rollout plan.",
+                      "lesson": "External dependencies influence whether a local design can succeed.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize external organizations and their dependencies.",
+                    "trap": "Outsourcing work does not remove its impact on the whole service.",
+                    "questions": [
+                      {
+                        "q": "Which concern belongs most directly to partners and suppliers?",
+                        "options": [
+                          "Only an internal designer’s preferences.",
+                          "A telephony provider’s support and delivery constraints.",
+                          "Only a button’s color contrast.",
+                          "Only the team’s retrospective format."
+                        ],
+                        "answer": 1,
+                        "explanation": "The provider is an external delivery dependency. Internal design and team issues may matter elsewhere but do not replace supplier consideration.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "0557–0561",
+                  "children": []
+                },
+                {
+                  "id": "ch05-t25",
+                  "title": "Value streams and processes",
+                  "definition": "This dimension considers how work and activities are organized to create value across the service.",
+                  "points": [
+                    "Review activity flow, handoffs, and process interactions as part of an end-to-end decision.",
+                    "Check whether a local change helps or hinders the whole flow. These are added practical explanations of the named dimension."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A faster intake creates a downstream bottleneck",
+                      "scenario": "A portal captures cases faster but sends incomplete records to agents, who must chase missing information. The team redesigns the intake and handoff together.",
+                      "lesson": "A value-stream view detects that faster local output can reduce end-to-end effectiveness.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize how work flows across activities and handoffs.",
+                    "trap": "A faster individual activity does not necessarily improve the value stream.",
+                    "questions": [
+                      {
+                        "q": "Which question most directly addresses value streams and processes?",
+                        "options": [
+                          "Which provider hosts the telephony platform?",
+                          "Do agents have the required skills?",
+                          "How do the activities and handoffs move a case toward resolution?",
+                          "Is the database engine supported?"
+                        ],
+                        "answer": 2,
+                        "explanation": "Activity flow and handoffs concern value streams and processes. The other options emphasize other dimensions.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "0557–0561",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ch05-t27",
+              "title": "Avoid sub-optimization without doing everything at once",
+              "definition": "Sub-optimization improves one part at the expense of the whole; holistic work avoids it while allowing focused incremental action.",
+              "points": [
+                "Improving an isolated part can create problems elsewhere.",
+                "Ask whether the whole is improving or only one part.",
+                "You can focus on one area at a time if you understand how it connects to everything else.",
+                "Thinking holistically does not mean doing everything simultaneously."
+              ],
+              "examples": [
+                {
+                  "title": "Fast ticket closure harms resolution",
+                  "scenario": "An agent team closes tickets faster to improve its local metric, but unresolved customers reopen them and repeat contacts rise. The organization changes the measure to support useful resolution across the full flow.",
+                  "lesson": "A local metric can improve while overall outcomes worsen; holism prevents this trade-off from being overlooked.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize local success that causes wider harm.",
+                "trap": "Holistic does not mean all changes at once; it means understand the connected whole.",
+                "questions": [
+                  {
+                    "q": "Which situation is sub-optimization?",
+                    "options": [
+                      "A small improvement is tested while dependencies are understood.",
+                      "One team improves closure speed but creates repeat work and worse customer outcomes elsewhere.",
+                      "Teams review all dimensions before a change.",
+                      "A supplier and provider jointly remove a handoff delay."
+                    ],
+                    "answer": 1,
+                    "explanation": "The local improvement damages the whole. Focused work is consistent with holism when connections and consequences are considered.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0556–0563",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05-s7",
+      "title": "Keep it simple and practical",
+      "topics": [
+        {
+          "id": "ch05-t31",
+          "title": "6. Keep it simple and practical",
+          "definition": "Use only the process, service, action, and metric complexity needed to provide value and useful outcomes.",
+          "points": [
+            "If something fails to provide value or a useful outcome, eliminate it or redesign it into useful work.",
+            "Challenge accumulated processes, reports, and approvals.",
+            "Use minimum necessary steps, make processes easy to follow, and prioritize outcomes over bureaucratic completeness.",
+            "Start simple; add complexity only for clear value.",
+            "Preserve necessary control while simplifying."
+          ],
+          "examples": [
+            {
+              "title": "The unused monthly report self-check",
+              "scenario": "A team discovers that nobody reads its detailed monthly report. The source self-check selects keep it simple and practical because an activity with no value or useful outcome should be eliminated.",
+              "lesson": "Once the absence of use and value is established, remove or simplify the waste. Focus on value is also relevant when diagnosing who the report should serve.",
+              "origin": "video"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize useful outcomes and removal of unnecessary complexity.",
+            "trap": "Eliminating waste is different from eliminating all controls.",
+            "questions": [
+              {
+                "q": "A report is confirmed to support no decisions or useful outcomes. Which action best applies keep it simple and practical?",
+                "options": [
+                  "Keep it because producing it is familiar.",
+                  "Add more pages to encourage readership.",
+                  "Eliminate it or replace it with genuinely useful decision support.",
+                  "Automate it without changing its purpose."
+                ],
+                "answer": 2,
+                "explanation": "The principle challenges unnecessary work. Automating an unused output can preserve the waste.",
+                "origin": "added"
+              },
+              {
+                "q": "Which statement best captures practical simplicity?",
+                "options": [
+                  "Use as few steps as possible even if a required control is lost.",
+                  "Use the minimum steps needed for a useful outcome and justify additional complexity by value.",
+                  "Never document decisions.",
+                  "Require the same extensive approvals for every risk level."
+                ],
+                "answer": 1,
+                "explanation": "Simplicity is outcome-oriented and practical. It does not remove necessary controls or useful documentation.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "0563–0576; 0603–0604; 0613–0616",
+          "children": [
+            {
+              "id": "ch05-t29",
+              "title": "Minimum useful steps and justified complexity",
+              "definition": "Simplicity means using the minimum steps that provide a useful outcome and introducing extra complexity only when clear value justifies it.",
+              "points": [
+                "Eliminate processes, services, actions, or metrics that fail to provide value or a useful outcome.",
+                "Remove unnecessary reports, processes, and approvals that accumulate over time.",
+                "Design processes that are easy to follow and focus on outcomes rather than bureaucratic completeness.",
+                "Ask: do we need this step, or is it here because we have always done it? Does this report inform a decision? Can this approval be simplified or delegated?",
+                "Start simple; add complexity only when its value is clear. The source notes that adding complexity later is easier than removing it."
+              ],
+              "examples": [
+                {
+                  "title": "Retire a duplicate status report",
+                  "scenario": "Two teams compile the same weekly queue figures. No stakeholder uses one version for a distinct decision. They retire the duplicate, keep the useful report, and review whether its remaining fields are necessary.",
+                  "lesson": "Simplification removes work without removing a useful outcome.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize minimum useful steps and value-justified complexity.",
+                "trap": "Simple does not mean omit steps needed for an effective, safe outcome.",
+                "questions": [
+                  {
+                    "q": "Which reason best justifies adding a step to a process?",
+                    "options": [
+                      "It makes the documentation look complete.",
+                      "It has always appeared in an older process.",
+                      "It creates clear value or is necessary for a useful, controlled outcome.",
+                      "It increases the number of approvals regardless of risk."
+                    ],
+                    "answer": 2,
+                    "explanation": "Complexity needs a clear value-based justification. Habit and bureaucratic completeness are not sufficient reasons.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0563–0574",
+              "children": []
+            },
+            {
+              "id": "ch05-t30",
+              "title": "Simplify approvals while preserving appropriate control",
+              "definition": "Approval processes should be proportionate to the work and its risk, rather than applying unnecessary repeated review to every change.",
+              "points": [
+                "The source’s example uses five approval levels for every change, including low-risk standard changes, then streamlines the standard-change path to one approval.",
+                "Its reported outcome is saving hours of waiting each week while preserving control where it matters; it gives no measured number of hours.",
+                "Qualify the example: a standard change is low-risk, pre-authorized, well-understood, and documented. It does not necessarily need a fresh approval for every execution.",
+                "An approval may establish or revise an authorized standard-change model. Any per-execution checks depend on the model and local requirements.",
+                "Automation alone does not make a change standard, and simplification does not waive risk assessment or change authorization. The standard-change definition is contract-provided study clarification; the official public Change Enablement page supports risk assessment and authorization, not a specific one-approval rule."
+              ],
+              "examples": [
+                {
+                  "title": "Five approval levels reduced",
+                  "scenario": "A change management process requires five levels of approval for every change, even low-risk standard changes. The source organization creates a streamlined path with one approval and saves hours of waiting each week.",
+                  "lesson": "Remove disproportionate waiting while retaining appropriate control. The one-approval pattern is a source illustration, not the definition of a standard change.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A pre-authorized routine change model",
+                  "scenario": "An operations authority reviews a well-understood, low-risk routine configuration procedure and pre-authorizes the documented model. Executions that stay within its conditions follow the model; work outside those conditions receives the applicable assessment and authorization.",
+                  "lesson": "Simplification can rely on sound pre-authorization rather than repeated unnecessary approval. Being automated is not sufficient for standard-change status.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Distinguish proportionate control and standard-change pre-authorization.",
+                "trap": "Neither one approval nor automation is a universal definition of a standard change.",
+                "questions": [
+                  {
+                    "q": "What is the best qualification of the source’s one-approval standard-change example?",
+                    "options": [
+                      "Every automated change is standard and requires no controls.",
+                      "Standard changes are pre-authorized; fresh approval for each execution is not a universal requirement.",
+                      "Every standard change must always pass five approvals.",
+                      "Simplicity removes all risk assessment and authorization."
+                    ],
+                    "answer": 1,
+                    "explanation": "Standard changes use an authorized, understood, documented low-risk model. The source’s single approval is an illustration, not a universal per-execution rule.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "An automated change is poorly understood and high-risk. May it be classified as standard solely because a tool executes it?",
+                    "options": [
+                      "Yes, automation is the complete definition.",
+                      "Yes, if it is executed rapidly.",
+                      "No, it must meet the low-risk, pre-authorized, well-understood, documented criteria.",
+                      "No change can ever be automated."
+                    ],
+                    "answer": 2,
+                    "explanation": "Standard status depends on the change model and risk, not merely its execution mechanism. Automation can support a qualifying model but cannot replace the criteria.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0574–0576",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05-s8",
+      "title": "Optimize and automate",
+      "topics": [
+        {
+          "id": "ch05-t39",
+          "title": "7. Optimize and automate",
+          "definition": "Use resources to best effect by understanding work, eliminating waste, improving what remains, and applying suitable technology.",
+          "points": [
+            "This is the seventh principle and the source describes it as building on all the others.",
+            "Understand the current state before optimizing; simplify before automating.",
+            "Eliminate genuine waste, standardize frequent activities, and apply technology to suitable repetitive high-volume work.",
+            "Use people for judgment, creativity, and complex decisions.",
+            "Follow all four steps: understand, simplify, optimize, automate."
+          ],
+          "examples": [
+            {
+              "title": "Incident automation self-check",
+              "scenario": "An organization wants to automate its incident management process. The source answer says to understand and simplify before automating, and restates the full sequence: understand, simplify, optimize, automate.",
+              "lesson": "The first individual step is understanding; simplification and optimization follow before suitable automation. Automating a broken process produces broken results faster.",
+              "origin": "video"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize best use of resources and the complete ordered sequence.",
+            "trap": "Do not confuse automate with optimize, and do not automate waste just because it is frequent.",
+            "questions": [
+              {
+                "q": "An organization is choosing between automating a confused workflow immediately and reviewing it first. Which action best applies this principle?",
+                "options": [
+                  "Automate immediately because technology itself establishes value.",
+                  "Understand the workflow, remove unnecessary steps, optimize what remains, then automate suitable work.",
+                  "Keep every step and automate only to increase output volume.",
+                  "Eliminate all human judgment before reviewing outcomes."
+                ],
+                "answer": 1,
+                "explanation": "The principle requires effective use of resources and the ordered sequence. Immediate automation can encode confusion rather than fix it.",
+                "origin": "added"
+              },
+              {
+                "q": "Which task is the best initial candidate for automation after the workflow is improved?",
+                "options": [
+                  "A repetitive, high-volume task with well-understood rules that technology can execute more efficiently.",
+                  "An ambiguous ethical decision that requires human judgment, solely to remove staff.",
+                  "A step already identified as unnecessary.",
+                  "A broken handoff whose purpose has not been investigated."
+                ],
+                "answer": 0,
+                "explanation": "Suitable repetitive work is a good candidate after improvement. Unnecessary steps should be removed, and ambiguous judgment work should not be automated simply to reduce staffing.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "0576–0588; 0593–0594; 0604–0606; 0608–0613",
+          "children": [
+            {
+              "id": "ch05-t32",
+              "title": "Use people and technology to best effect",
+              "definition": "Optimization allocates resources effectively, eliminating waste and matching technology or human effort to the work it can perform well.",
+              "points": [
+                "Use resources of all types, especially human resources, to their best effect.",
+                "Understand the workflow first, eliminate true waste, and standardize frequent activities.",
+                "Apply technology to repetitive high-volume tasks where it is capable of improving efficiency.",
+                "Reserve human effort for judgment, creativity, and complex decisions.",
+                "Automation is not the objective in itself; it should help the activity create value."
+              ],
+              "examples": [
+                {
+                  "title": "Automate routine ticket enrichment",
+                  "scenario": "A service desk standardizes the fields needed for routine cases and automates retrieval of known device details. Analysts spend more time judging unusual symptoms and communicating with customers instead of repeatedly copying data.",
+                  "lesson": "Technology handles suitable repetition while people focus on work requiring judgment.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize waste elimination, standardization, and sensible resource allocation.",
+                "trap": "Automation is a means, not a target that overrides human judgment or outcomes.",
+                "questions": [
+                  {
+                    "q": "Which division of work best follows optimize and automate?",
+                    "options": [
+                      "Automate every complex decision regardless of suitability.",
+                      "Use people for all repetitive copying and tools for all judgment.",
+                      "Use technology for suitable repetitive high-volume tasks and people for judgment and creativity.",
+                      "Maximize automation count even if outcomes worsen."
+                    ],
+                    "answer": 2,
+                    "explanation": "The principle uses each resource to best effect. Automation coverage is not a substitute for value or suitability.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0577–0586",
+              "children": []
+            },
+            {
+              "id": "ch05-t37",
+              "title": "The four-step optimization and automation sequence",
+              "definition": "The source teaches a deliberate order: understand the activity, simplify it, optimize what remains, then automate where technology is more efficient.",
+              "points": [
+                "1. Understand the activity.",
+                "2. Simplify by removing unnecessary steps.",
+                "3. Optimize the remaining steps.",
+                "4. Automate where technology can do the work more efficiently.",
+                "Skipping steps can cause problems; automating before simplification can produce fragile automation.",
+                "The source emphasizes remembering this sequence. Treat that as useful study advice rather than a published exam weighting."
+              ],
+              "examples": [
+                {
+                  "title": "Improve incident handling in the stated order",
+                  "scenario": "A team observes incident handling, removes duplicate data entry, improves the remaining classification rules, and then automates routine routing while leaving ambiguous cases for analysts.",
+                  "lesson": "The four stages are distinct: learn the workflow, remove waste, improve useful work, and automate suitable execution.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Know every step and the order, not just the final automation step.",
+                "trap": "The first action is understand; “understand and simplify” summarizes the early work rather than merging the steps.",
+                "questions": [
+                  {
+                    "q": "Which sequence matches the source guidance?",
+                    "options": [
+                      "Automate → optimize → simplify → understand.",
+                      "Understand → automate → simplify → optimize.",
+                      "Understand → simplify → optimize → automate.",
+                      "Simplify → automate → understand → optimize."
+                    ],
+                    "answer": 2,
+                    "explanation": "The source places understanding first, simplification second, optimization third, and suitable automation fourth. Automating earlier can encode waste and fragility.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0586–0588; 0605–0606; 0608–0613",
+              "children": [
+                {
+                  "id": "ch05-t33",
+                  "title": "Step 1. Understand the activity",
+                  "definition": "First determine how the activity currently works before changing or automating it.",
+                  "points": [
+                    "Inspect the current activity and workflow before optimization.",
+                    "Identify what it is trying to achieve and how it actually operates; these are added practical interpretation prompts.",
+                    "This step connects to start where you are and focus on value.",
+                    "Understanding must precede simplification, optimization, and automation in the source sequence."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Map incident intake first",
+                      "scenario": "Before automating incident intake, the team observes how cases are logged, categorized, assigned, and checked. It discovers that duplicate category fields serve no useful purpose.",
+                      "lesson": "Observation of the real workflow gives a basis for deciding what to simplify.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "The first step is understand the activity.",
+                    "trap": "Simplify is second, even though the source self-check groups understanding and simplification together.",
+                    "questions": [
+                      {
+                        "q": "A team wants to automate incident handling. What is the first step in the source’s four-step sequence?",
+                        "options": [
+                          "Automate the present workflow immediately.",
+                          "Optimize every remaining step before observing it.",
+                          "Understand the activity.",
+                          "Buy the tool with the most features."
+                        ],
+                        "answer": 2,
+                        "explanation": "Understanding comes first. Simplification follows it; tool selection or optimization cannot substitute for knowledge of the actual activity.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "0580–0587; 0608–0613",
+                  "children": []
+                },
+                {
+                  "id": "ch05-t34",
+                  "title": "Step 2. Simplify by removing unnecessary steps",
+                  "definition": "After understanding the activity, remove unnecessary steps before optimizing or automating what remains.",
+                  "points": [
+                    "Eliminate steps that add no useful value.",
+                    "Reduce avoidable complexity before encoding it in technology.",
+                    "Do not automate a wasteful or broken workflow unchanged.",
+                    "Keep necessary controls and useful actions; removal should be based on the understanding developed in step 1."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Remove duplicate incident entry",
+                      "scenario": "An observed intake flow requires an analyst to enter the same case details in two forms. The team removes the unnecessary second entry before improving the remaining capture step.",
+                      "lesson": "Simplification prevents duplicate work from being built into automation.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Simplify comes after understand and before optimize.",
+                    "trap": "Simplifying does not mean deleting a step without checking its purpose or control value.",
+                    "questions": [
+                      {
+                        "q": "After observing a workflow, the team finds a duplicate entry step with no purpose. What should happen next in the sequence?",
+                        "options": [
+                          "Automate both entries before removing anything.",
+                          "Simplify by removing the unnecessary step.",
+                          "Add another approval to make the workflow complete.",
+                          "Skip directly to an untested automated process."
+                        ],
+                        "answer": 1,
+                        "explanation": "Simplification is the second step. Automating duplicates first retains unnecessary complexity.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "0581–0588",
+                  "children": []
+                },
+                {
+                  "id": "ch05-t35",
+                  "title": "Step 3. Optimize the remaining steps",
+                  "definition": "Once unnecessary work is removed, improve the effectiveness and efficiency of the steps that remain.",
+                  "points": [
+                    "Optimize the remaining useful work after simplification.",
+                    "Standardize frequent activities where appropriate, as described in the source’s broader guidance.",
+                    "Improve a workflow before deciding which parts technology should execute.",
+                    "Check improvement against value and the whole flow rather than a single local metric. The whole-flow check is an application of the chapter’s other principles."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Improve the remaining triage work",
+                      "scenario": "After duplicate entry is removed, the team clarifies category definitions and makes the remaining assignment step consistent. It verifies that analysts route cases correctly before automating suitable assignment rules.",
+                      "lesson": "Useful remaining work should be improved rather than merely executed faster in its old form.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Optimize is third and concerns the remaining steps.",
+                    "trap": "Optimization is not simply retaining every step and making each run faster.",
+                    "questions": [
+                      {
+                        "q": "What belongs to step 3 of the source sequence?",
+                        "options": [
+                          "Understand the original activity for the first time.",
+                          "Remove all controls because simplicity matters.",
+                          "Optimize the useful steps left after simplification.",
+                          "Automate first and diagnose failures later."
+                        ],
+                        "answer": 2,
+                        "explanation": "Optimization follows understanding and simplification. The sequence improves remaining work before automating it.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "0583–0587",
+                  "children": []
+                },
+                {
+                  "id": "ch05-t36",
+                  "title": "Step 4. Automate where technology is more efficient",
+                  "definition": "After understanding, simplifying, and optimizing, use technology for work it can perform more efficiently and appropriately.",
+                  "points": [
+                    "Automation is fourth in the source sequence.",
+                    "Choose suitable work, especially repetitive high-volume tasks, rather than assuming every activity should be automated.",
+                    "Use human effort for judgment, creativity, and complex decisions.",
+                    "Check automated outcomes and adjust when needed; this is an application of feedback and value guidance."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Automate the improved assignment flow",
+                      "scenario": "The team automates validated routine assignment rules in its simplified incident flow. Ambiguous cases remain with analysts, and the team monitors assignment errors and user feedback.",
+                      "lesson": "Automation follows process improvement and leaves unsuitable judgment-based work with people.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Automate is fourth and conditional on suitability and efficiency.",
+                    "trap": "A suitable automated step does not make every change to it a standard change.",
+                    "questions": [
+                      {
+                        "q": "When is automation positioned in the chapter’s sequence?",
+                        "options": [
+                          "Before understanding, so the tool reveals all requirements.",
+                          "After understanding, simplifying, and optimizing the activity.",
+                          "After simplification but always before optimization.",
+                          "Only after every human role has been removed."
+                        ],
+                        "answer": 1,
+                        "explanation": "Automation is fourth. The principle matches technology to suitable work instead of eliminating all human contribution.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "0584–0588",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ch05-t38",
+              "title": "Do not accelerate a broken process",
+              "definition": "Automation of a broken process can produce broken results faster and become fragile when unnecessary complexity remains.",
+              "points": [
+                "Understand the current state before optimizing and simplify before automating.",
+                "Automation does not repair poor logic merely by executing it consistently.",
+                "Skipping the sequence can preserve waste, speed up incorrect results, and make automation fragile.",
+                "Apply the other principles: establish value, inspect the present state, use feedback, involve relevant people, and consider the whole."
+              ],
+              "examples": [
+                {
+                  "title": "Fast misrouting is still misrouting",
+                  "scenario": "A team automates outdated routing rules without reviewing them. Tickets are sent to the wrong agents much faster, so escalations increase. The team pauses expansion, reviews the workflow, removes obsolete rules, and improves the remaining routing.",
+                  "lesson": "Automation increases execution speed, not necessarily correctness or value.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize accelerated defects and fragile automation as warnings.",
+                "trap": "Efficiency of execution is not evidence that the underlying process is sound.",
+                "questions": [
+                  {
+                    "q": "Why should a broken process not simply be automated as it stands?",
+                    "options": [
+                      "Automation always makes any workflow valuable.",
+                      "It can produce wrong results faster and encode unnecessary complexity.",
+                      "Only manual workflows can be optimized.",
+                      "Technology must never be used in service management."
+                    ],
+                    "answer": 1,
+                    "explanation": "Automation can magnify defects and preserve waste. The answer is to understand, simplify, and improve before selecting appropriate automation.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0580–0588; 0610–0613",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05-s9",
+      "title": "How the principles interact and guide decisions",
+      "topics": [
+        {
+          "id": "ch05-t42",
+          "title": "Apply the seven principles together",
+          "definition": "The principles are complementary recommendations whose combined use supports reasoned, value-based choices.",
+          "points": [
+            "They are not independent; they complement and reinforce each other.",
+            "Use the relevant principles together rather than expecting one to solve every part of a decision.",
+            "An apparent conflict should prompt deeper investigation that can reveal a better, more nuanced choice.",
+            "Use the source’s five-action decision procedure and adjust after reviewing outcomes.",
+            "The closing recap reinforces the same definitions and guidance already represented in this chapter; it introduces no additional principle."
+          ],
+          "examples": [
+            {
+              "title": "Simple versus holistic is an apparent conflict",
+              "scenario": "A team worries that considering supplier and staffing effects will make a small portal change too complicated. It conducts a short targeted dependency review and keeps only useful controls, rather than skipping the review or expanding the project unnecessarily.",
+              "lesson": "Holistic attention to consequences can coexist with a simple and practical method.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize complementary use, nuanced balancing, and review.",
+            "trap": "The principles do not form seven isolated instructions or a rigid lifecycle.",
+            "questions": [
+              {
+                "q": "A team believes keep it simple conflicts with think and work holistically. What should it do?",
+                "options": [
+                  "Discard holism to keep the work fast.",
+                  "Make every possible change at once.",
+                  "Examine the context and find a practical approach that considers the connected whole without unnecessary complexity.",
+                  "Assume the framework contains contradictory mandatory rules."
+                ],
+                "answer": 2,
+                "explanation": "The source says apparent conflicts reveal nuance. A focused dependency review can honor both principles.",
+                "origin": "added"
+              },
+              {
+                "q": "Which statement best captures how the principles should be used?",
+                "options": [
+                  "Each decision must use exactly one principle.",
+                  "They operate independently and should never be balanced.",
+                  "They complement one another and should guide a balanced decision with documented reasoning and outcome review.",
+                  "They replace all procedures, authorization, and professional judgment."
+                ],
+                "answer": 2,
+                "explanation": "Complementary guidance supports balanced reasoning. Principles do not replace applicable controls or require a single winner.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "0588–0607; 0622–0623",
+          "children": [
+            {
+              "id": "ch05-t40",
+              "title": "How each principle supports the others",
+              "definition": "Each principle contributes a different perspective to a shared decision, and their guidance reinforces rather than contradicts the others.",
+              "points": [
+                "Focus on value tells you what to prioritize.",
+                "Keep it simple and practical tells you how to remove unnecessary complexity.",
+                "Start where you are provides the foundation.",
+                "Progress iteratively with feedback tells you how to move forward from that foundation.",
+                "Collaborate and promote visibility helps you see the big picture through participation and transparent information.",
+                "Think and work holistically tells you to act on the integrated picture.",
+                "Optimize and automate depends on the others being considered and applied; do not treat the seven as a rigid one-time project sequence.",
+                "The source states that no principle contradicts another; an apparent conflict should prompt deeper examination of context and nuance."
+              ],
+              "examples": [
+                {
+                  "title": "A simple pilot that still considers the whole",
+                  "scenario": "The team reuses a working portal component, tests one small improvement, involves support and the supplier, and checks downstream effects. It simplifies duplicate work before automating routine updates.",
+                  "lesson": "Reuse, iteration, collaboration, holism, simplicity, and automation can reinforce a value-focused choice.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Know the distinct supporting roles of all seven principles.",
+                "trap": "Complementary does not mean interchangeable, and there is no mandatory seven-stage delivery sequence.",
+                "questions": [
+                  {
+                    "q": "Which pairing matches the source’s interaction explanation?",
+                    "options": [
+                      "Focus on value gives the current-state inventory; start where you are requires doing everything simultaneously.",
+                      "Start where you are provides a foundation; progress iteratively with feedback helps move forward from it.",
+                      "Keep it simple means ignore value; optimize and automate works independently of the others.",
+                      "Collaborate means everyone decides everything; holistically means no small changes."
+                    ],
+                    "answer": 1,
+                    "explanation": "The source explicitly links starting from the existing foundation to iterative progress. The other pairings distort the principles.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0588–0595",
+              "children": []
+            },
+            {
+              "id": "ch05-t41",
+              "title": "A five-action balanced decision procedure",
+              "definition": "The source proposes identifying relevant principles, considering their guidance, balancing the choice, documenting the rationale, and reviewing the result.",
+              "points": [
+                "1. Identify the relevant principles.",
+                "2. Consider what each suggests.",
+                "3. Make a decision that balances them.",
+                "4. Document why this approach was chosen.",
+                "5. Review the outcome and adjust if needed.",
+                "If two principles appear to conflict, examine the underlying context and nuance rather than simply discarding one."
+              ],
+              "examples": [
+                {
+                  "title": "Reuse or replace a portal component?",
+                  "scenario": "Lalit identifies value, current-state assessment, simplicity, and holism as relevant. He reviews evidence and dependencies, decides to reuse the working core while replacing a weak interface, records the rationale, and reviews pilot feedback to adjust the plan.",
+                  "lesson": "Balanced reasoning and a documented review loop translate principles into a practical decision.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Remember all five actions and the review/adjustment step.",
+                "trap": "Balancing principles is not choosing one slogan and ignoring every other consideration.",
+                "questions": [
+                  {
+                    "q": "After balancing relevant principles and choosing an approach, which actions complete the source procedure?",
+                    "options": [
+                      "Hide the rationale and freeze the decision forever.",
+                      "Document why it was chosen, then review the outcome and adjust if needed.",
+                      "Discard principles that were not selected as the single winner.",
+                      "Automate the decision without evaluating the result."
+                    ],
+                    "answer": 1,
+                    "explanation": "The last two actions are documentation and outcome review with adjustment. They preserve reasoning and support learning rather than treating the decision as final.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "0595–0597",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "videoQuestions": [
+    {
+      "q": "An organization wants to automate incident management. According to the guiding principles, what should it do first?",
+      "answer": "Understand the activity first, then simplify and optimize before automating suitable work.",
+      "explanation": "The source answer groups understanding and simplification as early work, then restates all four ordered steps: understand, simplify, optimize, automate. Automating a broken process produces broken results faster. Source lines 0608–0613."
+    },
+    {
+      "q": "A team discovers that nobody reads its detailed monthly report. Which principle is most relevant?",
+      "answer": "Keep it simple and practical.",
+      "explanation": "The source selects this principle because an activity that provides no value or useful outcome should be eliminated. Focus on value is also relevant to diagnosing the report’s consumers and decisions; the self-check assumes it is already known to be unused. Source lines 0613–0616."
+    },
+    {
+      "q": "A major system upgrade is delivered after 18 months, but user requirements have changed significantly. Which principle would have helped prevent this?",
+      "answer": "Progress iteratively with feedback.",
+      "explanation": "Small increments with feedback at every stage would have revealed changing requirements much earlier and enabled adaptation. Source lines 0616–0622."
+    }
+  ],
+  "coverage": [
+    {
+      "set": "Seven guiding principles in source order",
+      "expected": 7,
+      "items": [
+        "Focus on value",
+        "Start where you are",
+        "Progress iteratively with feedback",
+        "Collaborate and promote visibility",
+        "Think and work holistically",
+        "Keep it simple and practical",
+        "Optimize and automate"
+      ]
+    },
+    {
+      "set": "Guiding-principle changes of circumstance",
+      "expected": 3,
+      "items": [
+        "Goals change",
+        "Strategy shifts",
+        "Organizational structure is reshuffled"
+      ]
+    },
+    {
+      "set": "Guiding-principle influences",
+      "expected": 4,
+      "items": [
+        "Service management experience",
+        "Lean thinking",
+        "Agile practices",
+        "DevOps culture"
+      ]
+    },
+    {
+      "set": "Guiding-principle applicability contexts",
+      "expected": 4,
+      "items": [
+        "Small teams",
+        "Large enterprises",
+        "IT departments",
+        "Entire organizations"
+      ]
+    },
+    {
+      "set": "Focus on value: four explanatory behaviors",
+      "expected": 4,
+      "items": [
+        "Understand who the consumer is and what they value",
+        "Recognize subjective value and stakeholder differences",
+        "Consider experience and satisfaction alongside functional outcomes",
+        "Measure value from the consumer perspective"
+      ]
+    },
+    {
+      "set": "Focus on value: four initiative questions",
+      "expected": 4,
+      "items": [
+        "Who is the consumer?",
+        "What do they value?",
+        "How does this contribute to that value?",
+        "How will we know if value has been created?"
+      ]
+    },
+    {
+      "set": "Start where you are: four existing asset types",
+      "expected": 4,
+      "items": [
+        "Services",
+        "Processes",
+        "Tools",
+        "Capabilities"
+      ]
+    },
+    {
+      "set": "Start where you are: four assessment prompts",
+      "expected": 4,
+      "items": [
+        "What already works?",
+        "What partially works and could improve?",
+        "What is genuinely broken?",
+        "What performance data already exists?"
+      ]
+    },
+    {
+      "set": "Start where you are: four explanatory behaviors",
+      "expected": 4,
+      "items": [
+        "Assess the current state objectively using data where possible",
+        "Identify existing services, processes, tools, and capabilities",
+        "Be honest about what works and what does not",
+        "Build on strengths while addressing genuine weaknesses"
+      ]
+    },
+    {
+      "set": "Iterative progress: four behaviors",
+      "expected": 4,
+      "items": [
+        "Break work into small increments",
+        "Deliver tangible results at each step",
+        "Seek feedback at every stage",
+        "Change direction based on learning"
+      ]
+    },
+    {
+      "set": "Four feedback-source categories",
+      "expected": 4,
+      "items": [
+        "Users and customers",
+        "Monitoring systems",
+        "Team members",
+        "Market signals"
+      ]
+    },
+    {
+      "set": "Named feedback channels and signals",
+      "expected": 7,
+      "items": [
+        "Surveys",
+        "Support tickets",
+        "Performance",
+        "Error rates",
+        "Retrospectives",
+        "Competitor actions",
+        "Regulatory changes"
+      ]
+    },
+    {
+      "set": "Collaboration: three named benefits",
+      "expected": 3,
+      "items": [
+        "Greater buy-in",
+        "More relevance to objectives",
+        "Better chance of long-term success"
+      ]
+    },
+    {
+      "set": "Collaboration and visibility: five behaviors",
+      "expected": 5,
+      "items": [
+        "Involve stakeholders early and often",
+        "Share information openly",
+        "Make work visible through dashboards or regular updates",
+        "Break down silos",
+        "Build trust through transparency"
+      ]
+    },
+    {
+      "set": "Collaboration: three relevance tests",
+      "expected": 3,
+      "items": [
+        "Has relevant knowledge",
+        "Is affected",
+        "Can contribute"
+      ]
+    },
+    {
+      "set": "Five collaboration stakeholder groups",
+      "expected": 5,
+      "items": [
+        "Consumers",
+        "Implementation teams",
+        "Approving leaders",
+        "Suppliers",
+        "Subject matter experts"
+      ]
+    },
+    {
+      "set": "Visibility: three transparent information types",
+      "expected": 3,
+      "items": [
+        "Information",
+        "Decisions",
+        "Progress"
+      ]
+    },
+    {
+      "set": "Visibility: four named shared mechanisms",
+      "expected": 4,
+      "items": [
+        "Shared dashboards",
+        "Regular stand-ups",
+        "Open performance data",
+        "Documented decisions"
+      ]
+    },
+    {
+      "set": "Holism: five interdependent component types",
+      "expected": 5,
+      "items": [
+        "Services",
+        "Practices",
+        "Processes",
+        "Departments",
+        "Suppliers"
+      ]
+    },
+    {
+      "set": "Four dimensions considered holistically",
+      "expected": 4,
+      "items": [
+        "Organizations and people",
+        "Information and technology",
+        "Partners and suppliers",
+        "Value streams and processes"
+      ]
+    },
+    {
+      "set": "Holistic thinking: four behaviors",
+      "expected": 4,
+      "items": [
+        "Consider all four dimensions",
+        "Understand how changes in one area affect others",
+        "Look at the end-to-end value stream",
+        "Avoid sub-optimization"
+      ]
+    },
+    {
+      "set": "Holistic change effects: three named targets",
+      "expected": 3,
+      "items": [
+        "Other teams",
+        "Other services",
+        "Other processes"
+      ]
+    },
+    {
+      "set": "Keep it simple: four activity types challenged for lack of value",
+      "expected": 4,
+      "items": [
+        "Process",
+        "Service",
+        "Action",
+        "Metric"
+      ]
+    },
+    {
+      "set": "Keep it simple: four behaviors",
+      "expected": 4,
+      "items": [
+        "Use minimum necessary steps",
+        "Eliminate activities without value",
+        "Design easy-to-follow processes",
+        "Focus on outcomes rather than bureaucratic completeness"
+      ]
+    },
+    {
+      "set": "Simplicity: three regular review prompts",
+      "expected": 3,
+      "items": [
+        "Is the step needed or retained by habit?",
+        "Does the report inform a decision?",
+        "Can the approval be simplified or delegated?"
+      ]
+    },
+    {
+      "set": "Simplicity: three accumulated complexity types",
+      "expected": 3,
+      "items": [
+        "Unnecessary processes",
+        "Unnecessary reports",
+        "Unnecessary approvals"
+      ]
+    },
+    {
+      "set": "Optimize and automate: five practical behaviors",
+      "expected": 5,
+      "items": [
+        "Understand the workflow first",
+        "Eliminate waste",
+        "Standardize frequent activities",
+        "Apply technology to repetitive high-volume tasks",
+        "Use people for judgment, creativity, and complex decisions"
+      ]
+    },
+    {
+      "set": "Three named uses for human effort",
+      "expected": 3,
+      "items": [
+        "Judgment",
+        "Creativity",
+        "Complex decisions"
+      ]
+    },
+    {
+      "set": "Four-step optimize and automate sequence",
+      "expected": 4,
+      "items": [
+        "Understand the activity",
+        "Simplify by removing unnecessary steps",
+        "Optimize the remaining steps",
+        "Automate where technology can do the work more efficiently"
+      ]
+    },
+    {
+      "set": "Seven complementary interaction roles",
+      "expected": 7,
+      "items": [
+        "Focus on value: what to prioritize",
+        "Keep it simple and practical: how to avoid unnecessary complexity",
+        "Start where you are: the foundation",
+        "Progress iteratively with feedback: how to move forward",
+        "Collaborate and promote visibility: help see the big picture",
+        "Think and work holistically: act on the integrated picture",
+        "Optimize and automate: build on the others"
+      ]
+    },
+    {
+      "set": "Five-action decision procedure",
+      "expected": 5,
+      "items": [
+        "Identify relevant principles",
+        "Consider what each suggests",
+        "Make a balanced decision",
+        "Document the rationale",
+        "Review the outcome and adjust if needed"
+      ]
+    },
+    {
+      "set": "Three source self-check questions",
+      "expected": 3,
+      "items": [
+        "What to do before incident-management automation",
+        "Most relevant principle for an unread monthly report",
+        "Principle that helps avoid outdated requirements in an 18-month upgrade"
+      ]
+    },
+    {
+      "set": "Six distinct source practical scenarios",
+      "expected": 6,
+      "items": [
+        "Unread 30-page monthly report and possible one-page dashboard",
+        "12-month portal with no user review versus two-week feedback iterations",
+        "Five approval levels streamlined for standard changes",
+        "Incident-management automation self-check",
+        "Unread detailed monthly report self-check",
+        "18-month system upgrade with changed requirements"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "claim": "Focus on value is the most important principle and is heavily tested (0497–0509).",
+      "guidance": "The source emphasizes value as fundamental, and all work should link to stakeholder value. Apply all seven complementary principles rather than using this as an instruction to ignore the others. “Heavily tested” is course advice: the checked public Foundation page does not publish an exact principle-level weighting.",
+      "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    },
+    {
+      "claim": "A standard-change path with just one approval is the streamlined answer to five approval levels (0574–0576).",
+      "guidance": "Preserve this as the source’s illustration of simplifying disproportionate approvals. A standard change is low-risk, pre-authorized, well-understood, and documented, so a fresh approval for every execution is not universally required. Authorization may be built into an approved change model. Automation alone does not establish standard-change status. The full definition here is contract-provided study clarification; the official public page supports risk assessment, authorization, and managing schedules, not a fixed one-approval design.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Streamlining approvals while keeping control where it matters is sufficient guidance for implementation (0574–0576).",
+      "guidance": "Use proportionate controls without bypassing applicable risk assessment and change authorization. PeopleCert’s public Change Enablement page describes assessing risks, authorizing changes, and managing change schedules. Its ITIL 4 Practitioner exam details are not the ITIL 5 Foundation exam and are not imported here.",
+      "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-change-enablement-3794"
+    },
+    {
+      "claim": "Two-week iterations would have avoided the problems of the 12-month portal project (0531–0534).",
+      "guidance": "Two weeks is the source example’s proposed cadence, not a mandatory ITIL iteration length or a guarantee of success. The principle is timely manageable increments with feedback and willingness to adapt.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Principle 2 and Principle 4 transitions omit their complete section labels in the transcript (0509–0510; 0534–0535).",
+      "guidance": "The surrounding content and the seven-item list identify these sections as Start where you are and Collaborate and promote visibility. Restore both headings so all seven principles remain separately represented.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "An unread report is used first for focus on value, then for keep it simple and practical (0502–0505; 0613–0616).",
+      "guidance": "The examples are compatible: focus on value investigates consumers and useful decisions, while keep it simple and practical removes established non-value-adding work. The source self-check’s selected answer remains keep it simple and practical.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Optimize and automate depends on all the other principles being applied first (0593–0594).",
+      "guidance": "Read this as dependence on their guidance, not a mandatory seven-principle project sequence. The explicit procedural order in this chapter is the four-step understand–simplify–optimize–automate sequence.",
+      "source": "study clarification"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Assigned Chapter 5 course transcript, CertCrush video",
+      "url": "https://www.youtube.com/watch?v=aI6ce3dwimA",
+      "supports": "Primary chapter content, global transcript lines 0483–0623: all seven principles, their interaction, source cases, optimization sequence, and three self-checks. The course is not represented as the complete official syllabus."
+    },
+    {
+      "label": "Official ITIL 5 Foundation public page, checked in project reference on 14 December 2026",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154",
+      "supports": "Broad digital product/service management scope, stakeholder value and experience, the four dimensions, and the value system. It does not publish the source’s principle-level exam weighting."
+    },
+    {
+      "label": "Official ITIL version 5 evolution page, checked in project reference on 14 December 2026",
+      "url": "https://www.itil.com/Itil-News-and-Announcements/itil-version-5-explained",
+      "supports": "Continuity with established knowledge and broader product-centric, digital-first management; scope context for ITIL’s historical name."
+    },
+    {
+      "label": "Official PeopleCert ITIL 4 Practitioner: Change Enablement public page, consulted for qualification",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-change-enablement-3794",
+      "supports": "Risk assessment, change authorization, and schedule management; supports preserving appropriate control while simplifying. It is not a source for ITIL 5 Foundation exam rules or a universal per-execution approval count."
+    }
+  ]
+}

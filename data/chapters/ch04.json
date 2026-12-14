@@ -1,0 +1,2185 @@
+{
+  "id": "ch04",
+  "number": 4,
+  "title": "ITIL value system",
+  "summary": "The ITIL value system is the central operating model that turns demand and opportunity into value through guiding principles, governance, the ITIL value chain, management practices and continual improvement. This chapter explains their interconnected roles, all eight named lifecycle activities, the four dimensions, external PESTLE context, organizational agility and five mechanisms for reducing silos. It preserves the source’s overview of seven principles, 34 practices and a seven-step improvement model without importing the detailed enumerations deferred to other chapters. Prepared for Lalit for personal learning and revision. This independent study resource is not an official PeopleCert publication. Added examples and questions are study aids, not official exam questions. Check the current official syllabus and examination rules before booking.",
+  "sections": [
+    {
+      "id": "ch04-s1",
+      "title": "The operating model, its inputs and value output",
+      "topics": [
+        {
+          "id": "ch04-t01",
+          "title": "The ITIL value system as the central operating model",
+          "definition": "The ITIL value system describes how the framework’s components work together to turn demand and opportunity into value for stakeholders.",
+          "points": [
+            "It is the central operating model presented in this chapter for managing digital products and services.",
+            "Its two inputs are demand and opportunity. Its output is value.",
+            "Five components provide the architecture: guiding principles, governance, the ITIL value chain, management practices and continual improvement.",
+            "The source calls it the service value system in earlier editions and the ITIL value system in version 5. This is continuity of the framework, not a claim that all earlier editions used the same name.",
+            "The system is a model of coordinated organizational work, not a software platform that must be purchased or a single process that every team follows identically."
+          ],
+          "examples": [
+            {
+              "title": "Puzzle pieces, bricks and blueprint",
+              "scenario": "The video compares separated principles, practices and governance with puzzle pieces. It then compares principles and practices to bricks and the value system to their blueprint.",
+              "lesson": "The analogy explains how separate elements fit together to deliver something useful. Its limit is that actual interactions are flexible and recurring rather than a fixed construction sequence.",
+              "origin": "video"
+            },
+            {
+              "title": "A complete service improvement",
+              "scenario": "A contact-centre provider receives a request for better call quality. Leaders set reliability and privacy direction; teams investigate, design, build and safely introduce improvements using relevant practices; feedback shows whether customers benefit.",
+              "lesson": "The system connects direction, operational work and learning to value instead of treating implementation as the whole framework.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "ITIL",
+              "full": "Information Technology Infrastructure Library (historical expansion)",
+              "meaning": "The modern framework addresses digital product and service management; its scope is broader than infrastructure.",
+              "memory": "Study hook: remember the modern scope, not only the historical name."
+            }
+          ],
+          "exam": {
+            "alert": "Recognize the entire value system, its two inputs, its output and its five components.",
+            "trap": "The ITIL value chain is one component, not another name for the whole value system.",
+            "questions": [
+              {
+                "q": "Which statement best describes the ITIL value system?",
+                "options": [
+                  "A fixed sequence of eight technical deployment tasks",
+                  "The architecture connecting principles, governance, value-chain activities, practices and continual improvement to create value",
+                  "The group of external political and legal factors",
+                  "A catalogue consisting only of management practices"
+                ],
+                "answer": 1,
+                "explanation": "The system connects all five components to create value. Eight operational activities belong to the value chain, and external factors are context rather than components.",
+                "origin": "added"
+              },
+              {
+                "q": "Which pair represents inputs to the ITIL value system?",
+                "options": [
+                  "Governance and management",
+                  "Costs and risks",
+                  "Demand and opportunity",
+                  "Value and sustainability"
+                ],
+                "answer": 2,
+                "explanation": "Demand and opportunity enter the system. Governance is a component, while costs, risks and sustainability are considerations when assessing value.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "349–372; 457–460",
+          "children": [
+            {
+              "id": "ch04-t02",
+              "title": "Demand: a need for products and services",
+              "definition": "Demand expresses a consumer need for a product or service that the organization may address through the value system.",
+              "points": [
+                "The chapter describes demand as a response to a current need, in contrast with an opportunity to add or improve value.",
+                "Demand comes from consumers. It can concern an existing offering or the need for a new product or service.",
+                "A request is an input to consideration and prioritization; the system must still assess value, capacity, costs and risks before deciding how to respond."
+              ],
+              "examples": [
+                {
+                  "title": "Customers request more storage",
+                  "scenario": "Existing customers of a cloud services company ask for more storage.",
+                  "lesson": "A directly expressed consumer need is demand. The source contrasts this request with the provider spotting a new analytics offering.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Contact-centre capacity request",
+                  "scenario": "A contact-centre customer asks for capacity for 200 additional agents before its seasonal peak. The provider assesses the need, designs a capacity change and arranges a controlled rollout.",
+                  "lesson": "The customer need initiates work, but evaluation and controlled execution still connect the request to usable capacity.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify the expressed need that enters the system, rather than confusing it with the resulting value.",
+                "trap": "Reactive is a teaching contrast, not a rule that demand can never be forecast or concern a future need.",
+                "questions": [
+                  {
+                    "q": "A cloud customer asks its provider to increase the storage available on its current plan. What does this most directly represent?",
+                    "options": [
+                      "Governance direction",
+                      "Demand",
+                      "Continual improvement",
+                      "Value already realized"
+                    ],
+                    "answer": 1,
+                    "explanation": "The request expresses a consumer need, so it is demand. Value is realized through outcomes after the response, and the request alone is not governance or improvement.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A customer requests more contact-centre capacity for next quarter. Which interpretation is best?",
+                    "options": [
+                      "It cannot be demand because the need is in the future",
+                      "It is automatically an approved change",
+                      "It is demand that still needs assessment and prioritization",
+                      "It is value because the customer has asked for it"
+                    ],
+                    "answer": 2,
+                    "explanation": "A future-dated consumer need is still demand. The source’s reactive label contrasts sources of input; it does not remove forecasting or authorize changes.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "364–368; 422–428",
+              "children": []
+            },
+            {
+              "id": "ch04-t03",
+              "title": "Opportunity: a possibility to add or improve value",
+              "definition": "Opportunity is a possibility to add value or improve an existing situation, arising from the market, innovation or the desire to improve.",
+              "points": [
+                "The source contrasts proactive, forward-looking opportunities with demand that responds to an expressed need.",
+                "Opportunities may lead to new offerings or better existing products and services.",
+                "A possibility is not a guaranteed benefit. It needs evaluation against strategy, stakeholder expectations, costs and risks.",
+                "Demand and opportunity can influence the same value stream; they are not competing systems."
+              ],
+              "examples": [
+                {
+                  "title": "A new analytics service tier",
+                  "scenario": "A cloud services company spots that AI-powered analytics could become a new service tier.",
+                  "lesson": "The provider identifies a possibility for new value rather than merely responding to a customer request for additional storage.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Improving the agent experience",
+                  "scenario": "A product designer observes agents repeatedly searching separate screens for customer context. The team proposes a unified view and tests whether it reduces handling effort.",
+                  "lesson": "An observed possibility to improve experience is an opportunity. Evidence from testing helps establish whether it becomes real value.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "AI",
+                  "full": "Artificial intelligence",
+                  "meaning": "Technology used here to enable a possible analytics offering.",
+                  "memory": "Study hook: AI is a capability; an opportunity needs a value case."
+                }
+              ],
+              "exam": {
+                "alert": "Recognize a possibility identified through innovation, the market or improvement as an opportunity.",
+                "trap": "New technology is an opportunity only when there is a plausible route to value; installing technology is not value by itself.",
+                "questions": [
+                  {
+                    "q": "No customer has requested analytics, but a provider identifies a viable new analytics tier after studying the market. What is the initial input?",
+                    "options": [
+                      "An opportunity",
+                      "A realized customer outcome",
+                      "An incident",
+                      "A governance directive in every case"
+                    ],
+                    "answer": 0,
+                    "explanation": "The market insight is a possibility to add value, so it is an opportunity. It has not yet produced an outcome, and it is not inherently an incident or a directive.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "366–368; 423–428",
+              "children": []
+            },
+            {
+              "id": "ch04-t04",
+              "title": "Value: more than financial return",
+              "definition": "Value is the benefit and usefulness created for stakeholders through products and services, considered through outcomes, costs, risks, experience and sustainability.",
+              "points": [
+                "Value is the output of the ITIL value system, not simply the amount of work completed.",
+                "Outcomes: consider what consumers and other stakeholders can achieve.",
+                "Costs: consider the resources or expenditure involved in obtaining and providing the benefit.",
+                "Risks: consider uncertainty and possible harm associated with the offering and its use.",
+                "Experience: consider how stakeholders perceive and experience the product, service and relationship.",
+                "Sustainability: consider whether value can be maintained responsibly over time, including environmental and wider long-term effects.",
+                "Value is co-created through provider, consumer and stakeholder participation; a provider cannot establish it solely by declaring a release successful."
+              ],
+              "examples": [
+                {
+                  "title": "The two cloud inputs reach the same output",
+                  "scenario": "In the source’s cloud-company comparison, both the request for more storage and the possibility of a new analytics tier flow through the value system to create value.",
+                  "lesson": "Different inputs can produce value, and the source explicitly says that value includes more than financial measures.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Evaluate a contact-centre product upgrade",
+                  "scenario": "A new agent workspace reduces repeated customer explanations and improves resolution. The provider also measures operating expense, privacy exposure, agent experience and energy use before judging the upgrade.",
+                  "lesson": "A successful value assessment considers outcomes, costs, risks, experience and sustainability together; revenue alone would miss important effects.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Distinguish inputs, outputs of work and stakeholder value; recognize all five value considerations named in the chapter.",
+                "trap": "A feature, release or financial gain can contribute to value but does not fully describe value.",
+                "questions": [
+                  {
+                    "q": "Which assessment best matches the chapter’s treatment of value?",
+                    "options": [
+                      "Count only releases completed",
+                      "Measure only sales revenue",
+                      "Consider outcomes, costs, risks, experience and sustainability",
+                      "Assume every fulfilled request creates equal value"
+                    ],
+                    "answer": 2,
+                    "explanation": "The five considerations go beyond finance and delivery volume. A completed request or release must still be assessed for benefit and its consequences.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A service earns more revenue but causes serious privacy risk and worse customer experience. Which conclusion is most justified?",
+                    "options": [
+                      "The higher revenue proves greater value for every stakeholder",
+                      "The value assessment is incomplete if it ignores risk and experience",
+                      "Revenue cannot ever contribute to value",
+                      "The situation must be classified as an opportunity only"
+                    ],
+                    "answer": 1,
+                    "explanation": "Revenue is relevant but insufficient. Risk and experience can change the stakeholder value judgment; the answer does not imply that revenue is irrelevant.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "368; 428–430",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch04-s2",
+      "title": "The five value-system components",
+      "topics": [
+        {
+          "id": "ch04-t05",
+          "title": "Guiding principles",
+          "definition": "Guiding principles are enduring recommendations that guide an organization in all circumstances, even as goals, strategies and ways of working change.",
+          "points": [
+            "The source states that there are seven guiding principles and defers their individual treatment to chapter 5.",
+            "They are universal recommendations rather than rules restricted to one product, project or lifecycle phase.",
+            "They influence decisions across governance, value-chain activities, management practices and continual improvement.",
+            "The source’s placement of principles at the top of the model means influence across the system, not a one-time first step.",
+            "The seven names are not enumerated in this chapter; the study map preserves its overview scope rather than importing a second chapter."
+          ],
+          "examples": [
+            {
+              "title": "A principle across several decisions",
+              "scenario": "A team considering an agent-workspace improvement consistently asks how decisions affect customer and agent value. It applies that lens when prioritizing, designing, choosing tools and reviewing results.",
+              "lesson": "An enduring recommendation guides several parts of the system and remains useful when the implementation plan changes.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Identify principles as recommendations applicable across changing circumstances and all other components.",
+            "trap": "Do not treat a principle as an operational activity, a practice or a stage that is completed once.",
+            "questions": [
+              {
+                "q": "A recommendation still guides product decisions after an organization changes its strategy and delivery method. Which component does this best illustrate?",
+                "options": [
+                  "A single value-chain activity",
+                  "An external factor",
+                  "A management handoff",
+                  "A guiding principle"
+                ],
+                "answer": 3,
+                "explanation": "Guiding principles are enduring recommendations for all circumstances. An activity or handoff describes work, not a recommendation applicable throughout the system.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "372–377; 404–405; 407; 410; 454; 482–483",
+          "children": []
+        },
+        {
+          "id": "ch04-t06",
+          "title": "Governance",
+          "definition": "Governance is the system by which an organization is directed and controlled so that its work aligns with strategy and stakeholder expectations.",
+          "points": [
+            "It establishes strategic direction, constraints and oversight for the whole organization.",
+            "It seeks to ensure the organization does appropriate work in an appropriate way, rather than merely maximizing activity.",
+            "Governance continues to evaluate and adjust as context and evidence change.",
+            "Its decisions must consider all four dimensions, including organizational culture, technology, partners and decision-making processes.",
+            "Organization-wide governance helps avoid contradictory local decisions and supports collaboration across silos."
+          ],
+          "examples": [
+            {
+              "title": "Governance considers all four dimensions",
+              "scenario": "The source explains that governance has to consider culture, technology, partners and decision-making processes.",
+              "lesson": "Direction and control require a holistic view rather than a purely technical or financial view.",
+              "origin": "video"
+            },
+            {
+              "title": "Governing a customer-data feature",
+              "scenario": "Leaders set privacy boundaries for a contact-centre customer-data feature, require supplier assurance and establish a decision process for exceptions. Managers implement the feature within those boundaries.",
+              "lesson": "Governance aligns strategy and stakeholder interests while allowing management to execute.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize directing and controlling as the responsibility of governance, not the value chain or practices alone.",
+            "trap": "Governance is not just approval paperwork and does not disappear when teams work iteratively.",
+            "questions": [
+              {
+                "q": "Which value-system component is responsible for directing and controlling the organization?",
+                "options": [
+                  "Continual improvement",
+                  "Governance",
+                  "The support activity",
+                  "Knowledge management"
+                ],
+                "answer": 1,
+                "explanation": "Governance directs and controls the organization. Improvement, support and knowledge management contribute within that direction but do not replace it.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "378–383; 405; 411; 417; 436–438; 455; 477–480",
+          "children": [
+            {
+              "id": "ch04-t07",
+              "title": "Governance directs; management executes",
+              "definition": "Governance establishes direction and control, while management plans and carries out work within that direction and those constraints.",
+              "points": [
+                "Governance aligns decisions with strategy and stakeholder expectations.",
+                "Management turns direction into coordinated operational execution; it does not replace governance.",
+                "Classify an action by its purpose rather than a person’s job title. Senior managers may participate in governance, but not every action they take is governance.",
+                "When distinguishing governance evaluation from monitoring, assess intent: evaluation considers options and context; monitoring tracks performance or compliance against established direction."
+              ],
+              "examples": [
+                {
+                  "title": "Board direction and implementation",
+                  "scenario": "A governing body sets an acceptable privacy-risk level for a contact-centre service and approves strategic investment. Managers schedule engineering work, assign owners and deliver the agreed controls.",
+                  "lesson": "Risk direction and strategic control are governance; organizing implementation is management.",
+                  "origin": "added"
+                },
+                {
+                  "title": "Evaluate or monitor",
+                  "scenario": "Leaders compare two service-hosting options against strategy and stakeholder needs. After a choice is made, they review monthly evidence that privacy and reliability commitments are being met.",
+                  "lesson": "Comparing options is evaluation. Tracking results against direction is monitoring; both contribute to governance.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Use the chapter’s direct-versus-execute distinction; classify governance actions by intent.",
+                "trap": "A review meeting is not automatically monitoring: considering new options is evaluation even if current performance is discussed.",
+                "questions": [
+                  {
+                    "q": "The governing body sets a reliability objective and risk limit. A manager allocates engineers and plans the rollout. Which classification is correct?",
+                    "options": [
+                      "The governing body executes; the manager governs",
+                      "Both actions are only value-chain delivery",
+                      "The governing body directs; the manager executes",
+                      "Only the manager’s action belongs within the value system"
+                    ],
+                    "answer": 2,
+                    "explanation": "Governance establishes direction and constraints. Management organizes execution within them; both connect to the value system.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A governing body compares alternative sourcing strategies before choosing one. What is the intent of this governance action?",
+                    "options": [
+                      "Evaluation of options and context",
+                      "Monitoring compliance with a decision already made",
+                      "Incident restoration",
+                      "Routine delivery to consumers"
+                    ],
+                    "answer": 0,
+                    "explanation": "The decision is still being assessed, so the action is evaluation. Monitoring would track compliance or performance against established direction.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "378–383; 405; 417; 477–480",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ch04-t08",
+          "title": "The ITIL value chain: the operational core",
+          "definition": "The ITIL value chain is the set of interconnected operational activities used to deliver valuable digital products and services within the larger value system.",
+          "points": [
+            "It is one of the five value-system components and is described as the system’s operational core.",
+            "The eight activities are discover, design, acquire, build, transition, operate, deliver and support.",
+            "Together they form the ITIL Product and Service Lifecycle Model. This corrects the transcript’s incomplete phrase “product and life cycle model.”",
+            "The value chain uses management practices to perform its activities. Practices and activities are different concepts.",
+            "Activities are interconnected and may be combined, revisited or performed concurrently as the context requires. The named list is not a mandatory one-pass sequence.",
+            "The child activity explanations and worked scenarios are concise study elaborations; the source chapter names the activities and reserves detailed lifecycle treatment for chapter 7."
+          ],
+          "examples": [
+            {
+              "title": "Four-dimensional operational work",
+              "scenario": "The video explains that value-chain work must consider who does the work, which tools they use, which partners contribute and how the activities are sequenced.",
+              "lesson": "Operational work depends on all four dimensions, not just a list of tasks.",
+              "origin": "video"
+            },
+            {
+              "title": "A value stream for a storage increase",
+              "scenario": "A provider confirms the customer’s capacity need, designs the response, obtains capacity, configures the change, introduces it safely and continues operation, delivery and support. Feedback may require further design.",
+              "lesson": "A particular flow combines relevant activities and practices within governance; it does not replace the wider value system.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Know all eight activity names and distinguish the value chain from the whole system.",
+            "trap": "Do not import the six-activity ITIL 4 chain into this chapter’s version 5 model or treat practices as extra activities.",
+            "questions": [
+              {
+                "q": "Which list contains only the eight value-chain activities presented in this chapter?",
+                "options": [
+                  "Plan, improve, engage, design and transition, obtain/build, deliver and support",
+                  "Guiding principles, governance, practices, continual improvement, dimensions, risks, costs, outcomes",
+                  "Discover, design, acquire, build, transition, operate, deliver, support",
+                  "Discover, governance, acquire, incident management, transition, operate, deliver, support"
+                ],
+                "answer": 2,
+                "explanation": "The third option gives all eight version 5 activities. The first resembles the earlier version’s activity names; the other options mix components, context and practices.",
+                "origin": "added"
+              },
+              {
+                "q": "A team uses incident management while supporting users and feeds recurring issues into design. Which interpretation is best?",
+                "options": [
+                  "Incident management is a ninth lifecycle activity",
+                  "Practices support interconnected activities, and feedback can connect activities",
+                  "Support must wait until all other activities permanently finish",
+                  "The team has replaced governance with a practice"
+                ],
+                "answer": 1,
+                "explanation": "Practices are ways of organizing work used by activities. Activities are interconnected, so support evidence can inform design without becoming a new component.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "384–390; 406–417; 419–420; 439–440; 475–476",
+          "children": [
+            {
+              "id": "ch04-t09",
+              "title": "Discover",
+              "definition": "Discover explores stakeholder needs, context and possibilities so that work addresses a justified demand or opportunity.",
+              "points": [
+                "Discover is one of the eight named operational activities in the chapter.",
+                "Its practical interpretation here is understanding the need and evidence before committing to a solution.",
+                "Discovery can recur when operating evidence or feedback reveals a new need; it is not restricted to a project’s beginning."
+              ],
+              "examples": [
+                {
+                  "title": "Investigate poor call quality",
+                  "scenario": "A provider interviews agents and customers, examines reports and identifies when call quality deteriorates before deciding what to change.",
+                  "lesson": "Understanding the problem and stakeholder context is discovery; implementing a selected change would be build or transition.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize discovery of needs and possibilities as a value-chain activity.",
+                "trap": "Discover is not a ninth component of the value system and does not guarantee that every idea proceeds.",
+                "questions": [
+                  {
+                    "q": "A team studies agent complaints and service evidence to understand which problem should be addressed. Which activity best fits?",
+                    "options": [
+                      "Build",
+                      "Operate",
+                      "Discover",
+                      "Deliver"
+                    ],
+                    "answer": 2,
+                    "explanation": "The team is investigating needs and context. Build implements a solution, operate runs it, and deliver makes service value accessible to consumers.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "387–390",
+              "children": []
+            },
+            {
+              "id": "ch04-t10",
+              "title": "Design",
+              "definition": "Design shapes a product or service solution and its supporting arrangements to meet stakeholder needs and value expectations.",
+              "points": [
+                "Design is one of the eight named activities; the source does not present it as a separate value-system component.",
+                "A practical design considers experience, technology, responsibilities and workflows together.",
+                "Design may be revisited after discovery, testing, operation or feedback changes the understanding of the need."
+              ],
+              "examples": [
+                {
+                  "title": "Design the agent workspace",
+                  "scenario": "A designer specifies the agent interaction flow, while architects and service teams agree data access, failure handling and support arrangements before implementation.",
+                  "lesson": "Design shapes both the solution and the experience; drawing screens alone would leave important service considerations unresolved.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify work that shapes how an offering and its supporting arrangements should function.",
+                "trap": "A prototype used to choose a solution may support design; building the production solution is a different purpose.",
+                "questions": [
+                  {
+                    "q": "A team agrees the customer journey, service behavior and supporting responsibilities for a new workspace. Which activity is most directly illustrated?",
+                    "options": [
+                      "Design",
+                      "Support",
+                      "Acquire",
+                      "Operate"
+                    ],
+                    "answer": 0,
+                    "explanation": "The team is shaping the solution and its arrangements. Acquire obtains resources, operate runs them, and support assists users and addresses issues.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "387–390",
+              "children": []
+            },
+            {
+              "id": "ch04-t11",
+              "title": "Acquire",
+              "definition": "Acquire obtains the resources, components or services needed for the product and service lifecycle.",
+              "points": [
+                "Acquire is one of the eight named activities.",
+                "Its practical scope can include supplier services, licenses, infrastructure and other required resources; it is not limited to buying hardware.",
+                "Acquisition should fit design needs, governance constraints and the relevant partner and supplier arrangements."
+              ],
+              "examples": [
+                {
+                  "title": "Obtain a needed service capability",
+                  "scenario": "After assessing integration requirements and supplier risks, a contact-centre provider contracts for a speech-transcription service and obtains the necessary access.",
+                  "lesson": "Acquisition supplies a required capability. Developing the integration itself is build, and running it is operate.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize obtaining required capabilities and resources as acquire.",
+                "trap": "Procurement is an acquisition mechanism; acquiring a capability does not by itself create the finished product or service.",
+                "questions": [
+                  {
+                    "q": "A provider contracts for an external transcription capability required by its approved design. Which activity best describes obtaining this capability?",
+                    "options": [
+                      "Transition",
+                      "Acquire",
+                      "Support",
+                      "Discover"
+                    ],
+                    "answer": 1,
+                    "explanation": "Acquire obtains needed resources or services. Transition prepares or moves the solution into use, while discover investigates needs.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "387–390",
+              "children": []
+            },
+            {
+              "id": "ch04-t12",
+              "title": "Build",
+              "definition": "Build creates or changes product and service components so that the intended solution can function.",
+              "points": [
+                "Build is one of the eight named activities.",
+                "Software development, configuration and integration are practical examples of building.",
+                "Build uses suitable practices and remains subject to governance, testing and controlled transition; a successful build is not the same as realized stakeholder value."
+              ],
+              "examples": [
+                {
+                  "title": "Implement the unified customer view",
+                  "scenario": "Developers create the integration and configure the workspace so that authorized agents can see relevant customer history. They verify behavior before rollout.",
+                  "lesson": "Creating and changing the components is build. The customer benefit depends on safe introduction and effective use afterward.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify creation or modification of solution components as build.",
+                "trap": "Do not equate a passing build with transition completed, service delivered or value realized.",
+                "questions": [
+                  {
+                    "q": "Developers implement the integration needed for a designed agent workspace. Which activity is most directly involved?",
+                    "options": [
+                      "Deliver",
+                      "Governance",
+                      "Discover",
+                      "Build"
+                    ],
+                    "answer": 3,
+                    "explanation": "Implementation creates solution components, which is build. Governance supplies direction, and deliver concerns making the service available to consumers.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "387–390",
+              "children": []
+            },
+            {
+              "id": "ch04-t13",
+              "title": "Transition",
+              "definition": "Transition prepares and moves new or changed products and services into their intended use with appropriate readiness and controls.",
+              "points": [
+                "Transition is one of the eight named activities.",
+                "Practical transition work includes checking readiness, arranging a controlled introduction and preparing people and support.",
+                "Iterative or urgent work still needs proportionate authorization, testing and safe transition; non-linearity does not waive these controls."
+              ],
+              "examples": [
+                {
+                  "title": "Introduce a workspace change safely",
+                  "scenario": "A provider checks the workspace change, confirms authorization, briefs support staff and introduces it to a small agent group with a rollback plan before wider use.",
+                  "lesson": "Transition connects a changed solution to safe use. Flexibility changes the route and timing, not the need for readiness and control.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize readiness and controlled movement into use as transition.",
+                "trap": "Do not infer that an urgent hotfix or automated rollout can bypass authorization and testing.",
+                "questions": [
+                  {
+                    "q": "A team checks readiness, briefs support and stages an authorized rollout with rollback arrangements. Which activity best fits?",
+                    "options": [
+                      "Acquire",
+                      "Discover",
+                      "Transition",
+                      "Operate"
+                    ],
+                    "answer": 2,
+                    "explanation": "The work prepares and introduces the changed solution into use. Operate concerns its ongoing functioning after introduction.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A service needs an urgent hotfix. What follows from the value chain being non-linear?",
+                    "options": [
+                      "All governance controls may be ignored",
+                      "The team may use a tailored urgent route while retaining proportionate authorization, testing and safe transition",
+                      "The fix is automatically a standard change",
+                      "Transition must wait until every activity is repeated in textbook order"
+                    ],
+                    "answer": 1,
+                    "explanation": "Non-linearity allows a suitable route and feedback loops, not an exemption from controls. Urgency or automation alone does not make a change standard.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "387–390; 414–417",
+              "children": []
+            },
+            {
+              "id": "ch04-t14",
+              "title": "Operate",
+              "definition": "Operate keeps product and service resources functioning in the live environment so that services can remain available and effective.",
+              "points": [
+                "Operate is one of the eight named activities.",
+                "Practical operational work includes running resources, observing their condition and responding to capacity or health needs.",
+                "Operational evidence can trigger support, improvement, discovery and further design; operations are not isolated at the end of a linear project."
+              ],
+              "examples": [
+                {
+                  "title": "Keep voice infrastructure healthy",
+                  "scenario": "A provider watches live voice-service health, manages capacity and maintains the resources needed to carry calls reliably.",
+                  "lesson": "Operate concerns ongoing functioning. Assisting an individual user with a service issue is more directly support.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Distinguish ongoing running of resources from building them or helping a specific consumer resolve an issue.",
+                "trap": "Operational monitoring is not automatically governance monitoring; classify it by the purpose and level of the decision.",
+                "questions": [
+                  {
+                    "q": "A provider manages the health and capacity of its live voice infrastructure throughout the day. Which activity is most directly involved?",
+                    "options": [
+                      "Design",
+                      "Acquire",
+                      "Transition",
+                      "Operate"
+                    ],
+                    "answer": 3,
+                    "explanation": "The work maintains live functioning, which is operate. The other options concern shaping, obtaining or introducing resources.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "387–390; 414–417",
+              "children": []
+            },
+            {
+              "id": "ch04-t15",
+              "title": "Deliver",
+              "definition": "Deliver makes products and services available to consumers and enables them to obtain the intended service benefits.",
+              "points": [
+                "Deliver is one of the eight named activities.",
+                "For study purposes, distinguish consumer-facing provision from the operational work that keeps resources running.",
+                "Deliver is not merely deploying software. The service must be accessible and usable in the relevant consumer relationship."
+              ],
+              "examples": [
+                {
+                  "title": "Provide the cloud storage service",
+                  "scenario": "The provider makes the agreed storage capability accessible to the customer, who can store and retrieve business data while the provider continues to run the platform.",
+                  "lesson": "Deliver concerns providing the service to the consumer. Operate concerns the resources that enable this provision.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize service provision to consumers as deliver.",
+                "trap": "A technical deployment alone does not demonstrate that a consumer can use the service or achieve an outcome.",
+                "questions": [
+                  {
+                    "q": "A customer can now access and use the agreed cloud storage service. Which activity most directly describes the provider making that service available?",
+                    "options": [
+                      "Build",
+                      "Deliver",
+                      "Discover",
+                      "Acquire"
+                    ],
+                    "answer": 1,
+                    "explanation": "Deliver concerns service provision and access for consumers. Build creates components; acquire obtains resources, and discover examines needs.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "387–390",
+              "children": []
+            },
+            {
+              "id": "ch04-t16",
+              "title": "Support",
+              "definition": "Support helps consumers and other users use products and services effectively and addresses service-related issues and assistance needs.",
+              "points": [
+                "Support is one of the eight named activities.",
+                "Support may draw on incident management and knowledge management practices rather than being identical to either practice.",
+                "Support feedback can reveal design weaknesses, operational issues and opportunities for continual improvement."
+              ],
+              "examples": [
+                {
+                  "title": "Help an agent restore service use",
+                  "scenario": "An agent cannot hear callers. The support team diagnoses the issue, coordinates restoration and shares guidance that helps the agent resume work.",
+                  "lesson": "Support addresses a user’s service need using suitable practices, while feedback can improve the product or service.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify helping users and addressing service issues as support.",
+                "trap": "Support is a value-chain activity; incident management is a practice that can contribute to it and to other activities.",
+                "questions": [
+                  {
+                    "q": "A team assists an agent who cannot use the voice service and coordinates restoration. Which value-chain activity is most directly illustrated?",
+                    "options": [
+                      "Acquire",
+                      "Support",
+                      "Design",
+                      "Governance"
+                    ],
+                    "answer": 1,
+                    "explanation": "The team is providing assistance and addressing a service issue. Incident management may be used, but it is a practice rather than one of the activity options.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "387–390; 396–397; 414–417",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ch04-t17",
+          "title": "Management practices: the structured how",
+          "definition": "Management practices are sets of organizational resources designed to perform work or accomplish an objective.",
+          "points": [
+            "The chapter states, and the official evolution page confirms, that ITIL version 5 defines 34 management practices in two groups.",
+            "The groups are general management practices and product and service management practices.",
+            "The source names incident management, change enablement and knowledge management as examples; these are three examples, not the full list of 34.",
+            "Practices are the structured “how” of management. Activities describe operational work within the value chain.",
+            "Practices can include people, information, technology, arrangements and methods, rather than being only written processes.",
+            "The value chain uses practices, practices apply guiding principles and follow governance direction, and continual improvement reviews their effectiveness.",
+            "Detailed version 5 practice guidance is available through official ITIL practice guides; this overview does not claim to reproduce the full official catalogue."
+          ],
+          "examples": [
+            {
+              "title": "One activity uses several practices",
+              "scenario": "When supporting agents with a service issue, a provider uses incident management to organize restoration, knowledge management to share guidance and change enablement if a controlled service change is needed.",
+              "lesson": "Several practices can support an activity. No single practice replaces the whole value chain or value system.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Know the definition, total of 34, two category names and three source-named examples.",
+            "trap": "A practice is not synonymous with a process, activity or software tool; do not invent a complete list from the three examples.",
+            "questions": [
+              {
+                "q": "Which description best fits an ITIL management practice?",
+                "options": [
+                  "A set of organizational resources for performing work or achieving an objective",
+                  "One of the six external environmental factors",
+                  "Only a documented sequence of task steps",
+                  "The entire five-component value system"
+                ],
+                "answer": 0,
+                "explanation": "Practices combine organizational resources for a purpose. A process may be part of a practice, while context factors and the whole system are different concepts.",
+                "origin": "added"
+              },
+              {
+                "q": "How are management practices related to value-chain activities?",
+                "options": [
+                  "Each practice is a ninth activity",
+                  "Practices are used to perform activities, and a practice may contribute to more than one activity",
+                  "Practices operate outside governance",
+                  "Only support is allowed to use practices"
+                ],
+                "answer": 1,
+                "explanation": "Practices provide structured approaches for the work of activities. They remain subject to governance and are not confined to support.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "390–397; 406–412",
+          "children": [
+            {
+              "id": "ch04-t18",
+              "title": "General management practices",
+              "definition": "General management practices are one of the two groups of ITIL version 5 practices and support broader organizational management work.",
+              "points": [
+                "The source names this group alongside product and service management practices.",
+                "The two groups organize the 34 practices; they are not extra components of the value system.",
+                "The official public evolution page confirms the total and the two group names, but this chapter does not enumerate every practice or each group’s count.",
+                "The broader organizational scope described here is a study explanation; detailed practice definitions and grouping membership belong in the official practice guides."
+              ],
+              "examples": [
+                {
+                  "title": "Organize shared organizational knowledge",
+                  "scenario": "An enterprise develops a maintained, accessible body of organizational knowledge so that several teams can make consistent decisions instead of each recreating the same information.",
+                  "lesson": "The scenario illustrates broad management work across the organization. It does not attempt to establish a complete version 5 practice-to-group catalogue.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize general management as one of the two practice-group names.",
+                "trap": "Do not add an older technical-management category as a third version 5 group in this chapter.",
+                "questions": [
+                  {
+                    "q": "Which pair names the practice groups presented in this chapter?",
+                    "options": [
+                      "Governance and operations",
+                      "General management and product and service management",
+                      "Technical management and continual improvement",
+                      "Demand management and opportunity management"
+                    ],
+                    "answer": 1,
+                    "explanation": "The chapter and official evolution page name these two groups. Governance and continual improvement are value-system components, not the two group names.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "391–395",
+              "children": []
+            },
+            {
+              "id": "ch04-t19",
+              "title": "Product and service management practices",
+              "definition": "Product and service management practices are the second named group of ITIL version 5 practices, supporting management of digital products and services.",
+              "points": [
+                "The group sits alongside general management practices within the total of 34.",
+                "Grouping practices does not isolate them from other components: practices still follow governance, apply principles and support value-chain activities.",
+                "The source gives no per-group numerical breakdown or complete membership list, so none is asserted here.",
+                "Product and service perspectives work together in creating and sustaining value; the category is not two separate groups."
+              ],
+              "examples": [
+                {
+                  "title": "Coordinate product and service work",
+                  "scenario": "A provider organizes repeatable approaches for managing changes and service issues around an agent-workspace product. The approaches connect engineers, operations and support rather than stopping at release.",
+                  "lesson": "Product and service management work spans the offering and its live use. The scenario illustrates scope rather than a complete official grouping catalogue.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Read “product and service management practices” as one combined group.",
+                "trap": "Do not count product management and service management as two separate categories and then add general management as a third.",
+                "questions": [
+                  {
+                    "q": "A learner counts general management, product management and service management as three practice groups. What should be corrected?",
+                    "options": [
+                      "General management is not a practice group",
+                      "Practices have no grouping",
+                      "Product and service management is one combined group, so the chapter has two groups",
+                      "The value chain is the third practice group"
+                    ],
+                    "answer": 2,
+                    "explanation": "The official naming combines product and service management into one group. General management is the other group; the value chain is a system component.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "392–395",
+              "children": []
+            },
+            {
+              "id": "ch04-t20",
+              "title": "Named practice example: incident management",
+              "definition": "Incident management organizes the response to service interruptions or degradation so that normal service can be restored and their impact reduced.",
+              "points": [
+                "The source names incident management as an example of the structured “how” supplied by practices.",
+                "A practice combines organizational resources and ways of working; it is more than a ticket queue or a single procedure.",
+                "Incident management can contribute to support and operational work while following governance and guiding principles.",
+                "Restoring service during an incident is distinct from the broader work of investigating and preventing recurring causes. This distinction is a study clarification, not a detailed practice lesson in the source."
+              ],
+              "examples": [
+                {
+                  "title": "Restore call handling",
+                  "scenario": "A contact-centre service suffers one-way audio. The team assesses impact, coordinates specialists, applies a safe mitigation and confirms that agents can handle calls again.",
+                  "lesson": "The practice structures restoration work across teams. The support activity uses this approach; the activity and practice are not synonyms.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize incident management as a practice example, not one of the eight activity names.",
+                "trap": "Do not equate restoring service with proving and removing every underlying cause.",
+                "questions": [
+                  {
+                    "q": "A provider coordinates people and procedures to restore a disrupted call service. Which named practice best fits?",
+                    "options": [
+                      "Design",
+                      "Incident management",
+                      "Governance",
+                      "Discover"
+                    ],
+                    "answer": 1,
+                    "explanation": "Incident management structures restoration of disrupted service. Design and discover are activities; governance supplies direction and control.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "391–397; 406–408",
+              "children": []
+            },
+            {
+              "id": "ch04-t21",
+              "title": "Named practice example: change enablement",
+              "definition": "Change enablement structures the assessment, authorization and coordination of changes so that beneficial changes can succeed with appropriate risk control.",
+              "points": [
+                "The source names change enablement among the management-practice examples.",
+                "It supports changes across the lifecycle instead of being identical to the transition activity.",
+                "The practice remains relevant to iterative, urgent and automated work; the route and controls should be proportionate.",
+                "A standard change is low-risk, pre-authorized, well-understood and documented. Automation alone is insufficient to establish that classification. This is a study clarification for the chapter’s non-linear model."
+              ],
+              "examples": [
+                {
+                  "title": "Assess a voice-service configuration change",
+                  "scenario": "A provider plans a routing update. It assesses the risk to active calls, uses the appropriate authorization, coordinates timing and checks readiness before introducing the change.",
+                  "lesson": "Change enablement provides the structured approach used by relevant value-chain activities.",
+                  "origin": "added"
+                },
+                {
+                  "title": "Automation is not pre-authorization",
+                  "scenario": "An automated deployment introduces an unfamiliar change to call routing. The team checks the risk and obtains the required authorization rather than labeling it standard simply because a pipeline can run it.",
+                  "lesson": "Automation describes execution. Standard-change classification also requires established low risk, understanding, documentation and pre-authorization.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize change enablement as a practice supporting successful, controlled changes.",
+                "trap": "Do not confuse a practice with transition or assume non-linearity and automation remove change controls.",
+                "questions": [
+                  {
+                    "q": "A team assesses change risk and arranges the correct authorization before rollout. Which practice is being used?",
+                    "options": [
+                      "Knowledge management",
+                      "Continual improvement alone",
+                      "Change enablement",
+                      "Discover"
+                    ],
+                    "answer": 2,
+                    "explanation": "Change enablement structures risk assessment and authorization. Discover investigates needs, while knowledge management supports use of information.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A new deployment is fully automated but unfamiliar and not pre-authorized. Which statement is correct?",
+                    "options": [
+                      "It is automatically a standard change",
+                      "Automation is insufficient to classify it as standard",
+                      "Automation removes the need for testing",
+                      "Any deployment belongs only to governance"
+                    ],
+                    "answer": 1,
+                    "explanation": "A standard change must also be low-risk, pre-authorized, well-understood and documented. Automated execution alone establishes none of those conditions.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "391–397; 414–417",
+              "children": []
+            },
+            {
+              "id": "ch04-t22",
+              "title": "Named practice example: knowledge management",
+              "definition": "Knowledge management structures how useful information and knowledge are created, maintained, shared and applied to support informed work and decisions.",
+              "points": [
+                "The source names knowledge management as a practice example.",
+                "Knowledge can support several activities and practices; it is not restricted to a final support phase.",
+                "Useful knowledge requires understandable content, appropriate access, ownership and maintenance, not merely a large repository.",
+                "Sharing knowledge across teams supports the chapter’s anti-silo purpose."
+              ],
+              "examples": [
+                {
+                  "title": "Share a maintained recovery guide",
+                  "scenario": "Engineering and support maintain a guide to a recurring audio issue. The guide states symptoms, safe checks, escalation conditions and its owner; teams update it after service changes.",
+                  "lesson": "Knowledge management makes relevant learning usable across teams. A stored document with no upkeep would be a weaker resource.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize knowledge management as a practice supplying a structured approach to useful knowledge.",
+                "trap": "A repository is one resource, not the whole practice or proof that knowledge is being used.",
+                "questions": [
+                  {
+                    "q": "A service team assigns owners to recovery guidance, keeps it current and makes it available to engineering and support. Which practice does this illustrate?",
+                    "options": [
+                      "Acquire",
+                      "Knowledge management",
+                      "Governance only",
+                      "Transition only"
+                    ],
+                    "answer": 1,
+                    "explanation": "The team is managing useful knowledge and its application. Acquire and transition are activities that may use the knowledge, not the practice described.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "391–397; 406–408; 451–455",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ch04-t23",
+          "title": "Continual improvement throughout the system",
+          "definition": "Continual improvement is recurring work at all organizational levels to keep performance aligned with changing stakeholder expectations and improve results.",
+          "points": [
+            "It is one of the five value-system components and is embedded throughout the system rather than assigned to one phase.",
+            "It reviews and enhances guiding principles in use, governance, value-chain work and management practices.",
+            "Feedback loops can change governance direction, practice arrangements and the way operational activities are performed.",
+            "The source introduces a seven-step continual improvement model and defers its steps to a later chapter.",
+            "The official Foundation changes page confirms a refined continual improvement model but does not enumerate the seven steps on that page; this chapter therefore states the source’s model count without importing step names.",
+            "Continual means recurring improvement. The organization can still operate while choosing, implementing and checking specific improvements."
+          ],
+          "examples": [
+            {
+              "title": "Improve handoff performance repeatedly",
+              "scenario": "A provider finds that engineering-to-support handoffs take too long. It clarifies ownership, checks the effect on resolution time and revisits the arrangement when service changes create new needs.",
+              "lesson": "Improvement uses evidence and feedback across teams and is not a one-off phase after delivery.",
+              "origin": "added"
+            },
+            {
+              "title": "Learning changes governance and practices",
+              "scenario": "Review of service failures reveals that a supplier notification rule is ineffective. Leaders adjust the oversight requirement and teams update incident coordination and knowledge guidance.",
+              "lesson": "Improvement can feed back into governance and practices, as the source’s model explicitly allows.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize recurring, all-level improvement embedded across every component; remember that a seven-step model is introduced but not enumerated here.",
+            "trap": "Do not confuse continual improvement with a single “improve” activity or assume it starts only after all operational work is complete.",
+            "questions": [
+              {
+                "q": "A team says it will consider improvement only after the product lifecycle has permanently finished. What is the best correction?",
+                "options": [
+                  "Improvement is recurring and embedded throughout the value system",
+                  "Only governance can improve",
+                  "Improvement replaces all management practices",
+                  "The source has no improvement model"
+                ],
+                "answer": 0,
+                "explanation": "Continual improvement operates at all levels throughout the system. It reviews and enhances other components rather than replacing them.",
+                "origin": "added"
+              },
+              {
+                "q": "Evidence from recurring incidents leads leaders to revise a supplier rule and teams to revise restoration procedures. Which component connects this feedback to enhancement?",
+                "options": [
+                  "Acquire alone",
+                  "Deliver alone",
+                  "Continual improvement",
+                  "External legal factors alone"
+                ],
+                "answer": 2,
+                "explanation": "Continual improvement reviews and enhances governance and practices using feedback. External context can influence decisions, but the described learning-and-enhancement work is improvement.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "398–402; 408–409; 412–416; 455–456; 469–472",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ch04-s3",
+      "title": "Component interactions and the system–chain distinction",
+      "topics": [
+        {
+          "id": "ch04-t24",
+          "title": "How the five components work together",
+          "definition": "The components interact continuously so that demand and opportunity can lead to valuable products and services under shared direction and with ongoing learning.",
+          "points": [
+            "Guiding principles inform decisions across everything else.",
+            "Governance sets strategic direction and constraints and directs and controls the organization.",
+            "The value chain performs operational activities using management practices.",
+            "Practices apply guiding principles and follow governance directives while structuring how work is done.",
+            "Continual improvement reviews and enhances all components and feeds evidence and learning back into them.",
+            "The source’s plain-language flow is: demand and opportunity enter; principles influence everything; governance directs and controls; the value chain uses practices to perform activities; value emerges; improvement feeds back throughout.",
+            "This flow explains roles, not a sequence in which one component finishes before the next starts."
+          ],
+          "examples": [
+            {
+              "title": "Coordinate a new service capability",
+              "scenario": "A provider evaluates a new analytics offering. Principles guide the value discussion; governance establishes privacy constraints; teams perform relevant lifecycle activities using practices; consumer feedback then informs both the offering and oversight.",
+              "lesson": "The components have distinct roles but work together. Operational execution without direction and feedback would leave the system incomplete.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Be able to match each component to its role and explain the relationships, not just recite names.",
+            "trap": "Do not place practices outside the chain’s work or isolate improvement in a final box with no feedback.",
+            "questions": [
+              {
+                "q": "Which relationship correctly describes the value system?",
+                "options": [
+                  "Governance follows directives issued by incident management",
+                  "The value chain uses practices, while principles guide decisions and improvement enhances the system",
+                  "Practices are used only before any activities begin",
+                  "Continual improvement is independent of governance and practices"
+                ],
+                "answer": 1,
+                "explanation": "The chain uses practices and all components interact. Governance supplies direction, and improvement feeds back into governance and practices rather than remaining independent.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "403–417; 461–463",
+          "children": [
+            {
+              "id": "ch04-t25",
+              "title": "Non-linear activity and feedback loops",
+              "definition": "The value system is non-linear: components and operational activities interact through feedback, iteration and context-dependent combinations rather than a fixed one-way sequence.",
+              "points": [
+                "The source describes arrows in multiple directions, improvement feeding into governance and practices, and governance continually evaluating and adjusting.",
+                "The eight activities can be selected, combined, revisited or carried out concurrently according to the value stream and situation.",
+                "“Any order” is a statement about flexibility, not an instruction to ignore dependencies or run work randomly.",
+                "Non-linearity does not waive change authorization, testing, safe transition or release controls, including for hotfixes.",
+                "A value stream is a particular flow of work; the value chain supplies activities that can be arranged in different flows."
+              ],
+              "examples": [
+                {
+                  "title": "Operation sends work back to design",
+                  "scenario": "Monitoring and support feedback show that a new call-routing feature confuses agents. The team returns to discovery and design while continuing to operate and support the service.",
+                  "lesson": "Later operational evidence can change earlier work; the service need not stop or repeat every activity in a single prescribed order.",
+                  "origin": "added"
+                },
+                {
+                  "title": "An urgent but controlled route",
+                  "scenario": "A provider uses an expedited authorization path to address a serious call-service fault, tests the fix proportionately, arranges safe introduction and later reviews the outcome.",
+                  "lesson": "Urgency can change the route and timing while governance, safety and learning remain active.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize iteration and multidirectional feedback without turning flexibility into uncontrolled execution.",
+                "trap": "The eight names are not a mandatory waterfall; their non-linearity is also not permission to skip essential controls.",
+                "questions": [
+                  {
+                    "q": "User feedback during operation causes a team to revisit design while support continues. What does this illustrate?",
+                    "options": [
+                      "Failure to follow ITIL because all activities must occur once",
+                      "Replacement of the value system by the four dimensions",
+                      "The requirement to stop all services before improvement",
+                      "Non-linear interaction and feedback between activities"
+                    ],
+                    "answer": 3,
+                    "explanation": "The chapter allows activities to be revisited and connected through feedback. Ongoing service work can continue; ITIL does not require one permanent pass.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which interpretation of “activities can happen in any order” is safest and most accurate?",
+                    "options": [
+                      "Dependencies and authorization are optional",
+                      "Activities can be arranged for the context while necessary dependencies and controls remain respected",
+                      "All eight must run simultaneously",
+                      "Every hotfix skips transition"
+                    ],
+                    "answer": 1,
+                    "explanation": "Context-dependent arrangements are flexible but still controlled. Neither mandatory simultaneity nor automatic control bypass follows from non-linearity.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "403–417",
+              "children": []
+            },
+            {
+              "id": "ch04-t26",
+              "title": "Value system versus value chain",
+              "definition": "The value system is the whole five-component architecture; the value chain is the one component containing the eight operational activities.",
+              "points": [
+                "The whole system includes guiding principles, governance, the ITIL value chain, management practices and continual improvement.",
+                "The value chain contains discover, design, acquire, build, transition, operate, deliver and support.",
+                "Four dimensions and PESTLE factors are context for the system, not additions to its five components.",
+                "The source flags this whole-versus-part distinction for study; it does not establish an official exam frequency or guarantee a specific exam item."
+              ],
+              "examples": [
+                {
+                  "title": "A lifecycle diagram is only part of the picture",
+                  "scenario": "A software architect draws the eight activities for a contact-centre upgrade. A full value-system view also shows the direction, guiding recommendations, practices and improvement feedback surrounding that operational flow.",
+                  "lesson": "The operational chain belongs within the larger architecture. Naming all eight activities still does not describe all five components.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "PESTLE",
+                  "full": "Political, Economic, Social, Technological, Legal and Environmental",
+                  "meaning": "A mnemonic for external factors influencing the organization and its value system.",
+                  "memory": "Study hook: six external lenses, not six value-system components."
+                }
+              ],
+              "exam": {
+                "alert": "Distinguish five components from eight activities, and separate both from the contextual dimensions.",
+                "trap": "Do not answer a component question with an activity or assume the four dimensions are extra components.",
+                "questions": [
+                  {
+                    "q": "Which statement correctly compares the two concepts?",
+                    "options": [
+                      "The value chain contains the entire value system",
+                      "Both terms mean the same eight activities",
+                      "The value system contains five components, one of which is the eight-activity value chain",
+                      "The four dimensions replace the value chain"
+                    ],
+                    "answer": 2,
+                    "explanation": "The system is the whole and the chain is a part. Four dimensions describe contextual considerations rather than either term.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which of the following is a value-system component rather than a lifecycle activity or contextual dimension?",
+                    "options": [
+                      "Operate",
+                      "Partners and suppliers",
+                      "Continual improvement",
+                      "Design"
+                    ],
+                    "answer": 2,
+                    "explanation": "Continual improvement is one of the five components. Operate and design are activities; partners and suppliers is a dimension.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "418–421; 457–464; 468–476",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch04-s4",
+      "title": "The four dimensions and external context",
+      "topics": [
+        {
+          "id": "ch04-t27",
+          "title": "The value system operates within all four dimensions",
+          "definition": "The four dimensions are connected perspectives that every value-system component must consider to manage products and services holistically.",
+          "points": [
+            "The dimensions are organizations and people; information and technology; partners and suppliers; and value streams and processes.",
+            "Every component must consider all four; there is no one-to-one assignment of one component to one dimension.",
+            "The source’s governance illustration considers culture, technology, partners and decision-making processes.",
+            "Its value-chain illustration considers people performing work, tools, partner contributions and the sequence of activities.",
+            "The dimensions describe the context and considerations for the system; they are not among its five components.",
+            "External PESTLE factors also influence the organization and its value system."
+          ],
+          "examples": [
+            {
+              "title": "Governance and the chain each use four lenses",
+              "scenario": "The video contrasts governance’s consideration of culture, technology, partners and decision-making processes with the chain’s consideration of workers, tools, contributors and activity sequence.",
+              "lesson": "Both use all four dimensions in different kinds of decisions. No dimension belongs exclusively to one component.",
+              "origin": "video"
+            },
+            {
+              "title": "Plan a new agent service holistically",
+              "scenario": "A team reviews training and ownership, customer-data tools, supplier responsibilities and the path from request to support before launching a new agent service.",
+              "lesson": "Considering all four perspectives prevents a technically complete release from failing through people, dependency or workflow gaps.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "PESTLE",
+              "full": "Political, Economic, Social, Technological, Legal and Environmental",
+              "meaning": "External factors considered alongside the four dimensions.",
+              "memory": "Study hook: four internal management lenses, six external-context lenses; this is a study distinction, not a rigid boundary."
+            }
+          ],
+          "exam": {
+            "alert": "Know all four dimension names and their relationship to every component.",
+            "trap": "The four dimensions and external factors are not additional value-system components.",
+            "questions": [
+              {
+                "q": "Which statement about dimensions is correct?",
+                "options": [
+                  "Governance considers only organizations and people",
+                  "Each dimension is assigned to exactly one component",
+                  "Every value-system component should consider all four dimensions",
+                  "The dimensions replace management practices"
+                ],
+                "answer": 2,
+                "explanation": "Every component needs a holistic view. Dimensions neither replace practices nor divide into exclusive component assignments.",
+                "origin": "added"
+              },
+              {
+                "q": "A learner adds “information and technology” as a sixth value-system component. What is the correction?",
+                "options": [
+                  "It is a dimension that influences every component, not a component itself",
+                  "It is a management-practice group",
+                  "It is one of the eight lifecycle activities",
+                  "Technology is outside ITIL’s scope"
+                ],
+                "answer": 0,
+                "explanation": "Information and technology is one of the four dimensions. It matters across the system but does not change the component count.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "430–441; 463–464; 468–472",
+          "children": [
+            {
+              "id": "ch04-t28",
+              "title": "Dimension: organizations and people",
+              "definition": "Organizations and people covers the structures, roles, skills, culture and human arrangements needed for coordinated digital product and service management.",
+              "points": [
+                "The source names this as one of the four dimensions and points to culture in governance and who does the work in the value chain.",
+                "Direction must be workable for the people and organization that carry it out.",
+                "Responsibility, collaboration and skills affect the flow of work as much as the chosen technology."
+              ],
+              "examples": [
+                {
+                  "title": "Make a support responsibility usable",
+                  "scenario": "A provider introduces a new call-service capability. It assigns clear engineering and support owners, trains agents and establishes a culture in which staff can raise emerging risks early.",
+                  "lesson": "The people and organizational arrangements make the technical capability usable and supportable.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify culture, roles, skills and who performs work with organizations and people.",
+                "trap": "Technology alone does not establish organizational readiness; this is a dimension, not a sixth component.",
+                "questions": [
+                  {
+                    "q": "A governance review asks whether teams have the right skills, responsibilities and culture to implement its direction. Which dimension is most directly being considered?",
+                    "options": [
+                      "Partners and suppliers",
+                      "Information and technology",
+                      "Organizations and people",
+                      "Value streams and processes"
+                    ],
+                    "answer": 2,
+                    "explanation": "Skills, responsibilities and culture primarily concern organizations and people. The other dimensions address distinct, connected considerations.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "431–439",
+              "children": []
+            },
+            {
+              "id": "ch04-t29",
+              "title": "Dimension: information and technology",
+              "definition": "Information and technology covers the information and technological capabilities needed to manage and enable products and services.",
+              "points": [
+                "The source names this dimension and asks what tools are used in value-chain work.",
+                "Governance must consider technological capabilities and their implications, rather than selecting direction without checking feasibility and risk.",
+                "Information quality, access and protection matter alongside platforms and tools."
+              ],
+              "examples": [
+                {
+                  "title": "Choose useful service evidence",
+                  "scenario": "A provider needs to diagnose voice faults. It checks whether service data is accurate, accessible to authorized staff and supported by monitoring tools that reveal the relevant conditions.",
+                  "lesson": "This dimension covers both the information used for decisions and the technology enabling it; owning a tool alone is insufficient.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify data, information, platforms and tools with this dimension.",
+                "trap": "Information and technology is broader than hardware; supplier relationships and team culture remain other dimensions.",
+                "questions": [
+                  {
+                    "q": "A team reviews the accuracy of monitoring data and whether its tools can support fault diagnosis. Which dimension is most directly involved?",
+                    "options": [
+                      "Information and technology",
+                      "Partners and suppliers",
+                      "Organizations and people",
+                      "Value streams and processes"
+                    ],
+                    "answer": 0,
+                    "explanation": "The focus is on information quality and enabling technology. Process and people choices also matter but are not the direct focus of the described review.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "431–440",
+              "children": []
+            },
+            {
+              "id": "ch04-t30",
+              "title": "Dimension: partners and suppliers",
+              "definition": "Partners and suppliers covers the external relationships and contributions needed to manage and provide products and services.",
+              "points": [
+                "The source names this dimension, including partners in governance and contributors in value-chain work.",
+                "Responsibilities and dependencies should be understood across organization boundaries.",
+                "Supplier involvement does not transfer all accountability for the organization’s direction, controls or stakeholder outcomes."
+              ],
+              "examples": [
+                {
+                  "title": "Coordinate a carrier dependency",
+                  "scenario": "A contact-centre provider relies on a carrier for connectivity. It agrees escalation contacts, restoration responsibilities and how service evidence will be shared when customers cannot place calls.",
+                  "lesson": "Partner and supplier arrangements affect live value and must connect to internal work rather than stopping at contract signature.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify external contribution, relationship and responsibility considerations with partners and suppliers.",
+                "trap": "A supplier-operated technology raises both supplier and technology considerations; choose by the question’s direct focus.",
+                "questions": [
+                  {
+                    "q": "A provider reviews an external carrier’s responsibilities and escalation arrangements for service failures. Which dimension is most directly concerned?",
+                    "options": [
+                      "Information and technology",
+                      "Value streams and processes",
+                      "Organizations and people",
+                      "Partners and suppliers"
+                    ],
+                    "answer": 3,
+                    "explanation": "The direct concern is the external relationship and contribution. Escalation also has process aspects, but the supplier’s responsibilities make this the best answer.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "431–440",
+              "children": []
+            },
+            {
+              "id": "ch04-t31",
+              "title": "Dimension: value streams and processes",
+              "definition": "Value streams and processes covers how work flows and is organized to turn inputs into results across teams and activities.",
+              "points": [
+                "The source names this dimension and points to decision-making processes in governance and activity sequencing in the value chain.",
+                "A value stream is a particular end-to-end flow of work to create value; a process provides an organized way to perform related work.",
+                "A value stream can combine several of the chain’s activities and draw on several practices.",
+                "Look at handoffs, dependencies and the whole flow rather than only individual teams’ task performance."
+              ],
+              "examples": [
+                {
+                  "title": "Trace a capacity request end to end",
+                  "scenario": "A provider follows a customer capacity request from intake through assessment, acquisition, controlled introduction and confirmation of usable service. It finds that an unclear handoff causes most of the delay.",
+                  "lesson": "The dimension reveals how work is sequenced and coordinated to create value, including delays invisible in a single team’s task list.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify activity sequence, workflow, handoffs and decision processes with value streams and processes.",
+                "trap": "The dimension is not identical to the value chain: a chain supplies activities, while a particular stream arranges work for a need.",
+                "questions": [
+                  {
+                    "q": "A team maps a customer request across departments to find delays and unclear handoffs. Which dimension is most directly considered?",
+                    "options": [
+                      "Organizations and people only",
+                      "Value streams and processes",
+                      "Information and technology only",
+                      "Partners and suppliers only"
+                    ],
+                    "answer": 1,
+                    "explanation": "The main focus is the end-to-end flow and coordination of work. People, technology and suppliers may influence that flow but are not its primary description.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "431–440; 450–455",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ch04-t32",
+          "title": "External context: PESTLE factors",
+          "definition": "PESTLE is a mnemonic for six types of external factor that can influence the organization, the four dimensions and the value system.",
+          "points": [
+            "Political: public policy, governmental priorities or geopolitical developments may affect choices and constraints.",
+            "Economic: market conditions, funding, prices and wider economic change can affect demand and feasibility.",
+            "Social: expectations, demographics and ways of working can influence needs and experience.",
+            "Technological: developments in external technology can create possibilities, dependencies and disruption.",
+            "Legal: laws and regulatory obligations can set requirements and constraints.",
+            "Environmental: ecological conditions and sustainability pressures can affect operating choices and long-term value.",
+            "The source names the mnemonic but does not individually explain its letters. These expansions and examples are study clarification.",
+            "External factors shape decisions but are not components of the ITIL value system; they do not replace the four dimensions."
+          ],
+          "examples": [
+            {
+              "title": "Six external lenses on a service expansion",
+              "scenario": "A provider planning expansion reviews government connectivity policy, market prices, changing customer access expectations, new network technologies, privacy law and the environmental effect of additional hosting.",
+              "lesson": "These respectively illustrate political, economic, social, technological, legal and environmental context. Teams then translate the implications into governed work.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "PESTLE",
+              "full": "Political, Economic, Social, Technological, Legal and Environmental",
+              "meaning": "A complete six-factor external-context mnemonic.",
+              "memory": "Study hook: P-E-S-T-L-E expands in that order; it does not add six components."
+            }
+          ],
+          "exam": {
+            "alert": "Distinguish external factors from the five components and the four dimensions.",
+            "trap": "A topic such as technology can appear as an external trend and as an internal capability; classify by the context and intent.",
+            "questions": [
+              {
+                "q": "A new privacy law requires a provider to review its service design. Which external factor is most directly involved?",
+                "options": [
+                  "Social",
+                  "Economic",
+                  "Environmental",
+                  "Legal"
+                ],
+                "answer": 3,
+                "explanation": "A legal obligation is the legal factor. It may affect other decisions and dimensions, but the trigger described is legislation.",
+                "origin": "added"
+              },
+              {
+                "q": "Which is a value-system component, rather than a PESTLE category?",
+                "options": [
+                  "Economic",
+                  "Continual improvement",
+                  "Political",
+                  "Environmental"
+                ],
+                "answer": 1,
+                "explanation": "Continual improvement is a component. The other three options are external factor categories, even when they motivate improvement work.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "435–437; 464; 468–472",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ch04-s5",
+      "title": "Organizational agility with structure and flexibility",
+      "topics": [
+        {
+          "id": "ch04-t33",
+          "title": "Organizational agility",
+          "definition": "Organizational agility is the ability to respond and adapt effectively as demand, opportunities and operating conditions change.",
+          "points": [
+            "The source links agility to the value system’s interconnected and flexible components.",
+            "Respond quickly to changing demand: adjust work to new or changing consumer needs.",
+            "Seize new opportunities: evaluate and pursue possibilities for additional value.",
+            "Adapt practices without redesigning everything: improve how work is performed while preserving useful architecture and direction.",
+            "Scale up or down: adjust resources and capability to the level of need.",
+            "Integrate new technologies without unnecessary disruption: prepare and control the introduction so existing value is protected.",
+            "These five capabilities are benefits the system can support, not automatic results of labeling an organization agile."
+          ],
+          "examples": [
+            {
+              "title": "Adjust capacity to changing need",
+              "scenario": "Ahead of a seasonal surge, a provider increases service capacity and support staffing. When the surge ends, it reduces resources while maintaining agreed service commitments.",
+              "lesson": "Connected planning, practices and operations support response to demand and scaling in both directions.",
+              "origin": "added"
+            },
+            {
+              "title": "Reuse the architecture while changing the method",
+              "scenario": "A team spots a useful new analytics capability, evaluates it under existing privacy direction and adjusts its design and support practices for a limited trial instead of reorganizing the entire company.",
+              "lesson": "The system can support opportunity pursuit, practice adaptation and technology integration through governed flexibility.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize all five agility capabilities and the role of interconnected components.",
+            "trap": "Agility is not a promise that technology integration is risk-free or a reason to abandon organizational structure.",
+            "questions": [
+              {
+                "q": "A provider adjusts one practice for a new opportunity while retaining useful governance and lifecycle arrangements. Which benefit is best illustrated?",
+                "options": [
+                  "The need to redesign the entire organization for every change",
+                  "Organizational agility through adaptable, interconnected components",
+                  "The elimination of all management practices",
+                  "Value measured only by delivery speed"
+                ],
+                "answer": 1,
+                "explanation": "Adaptation without rebuilding everything is one of the source’s agility benefits. The system retains practices and governance rather than eliminating them.",
+                "origin": "added"
+              },
+              {
+                "q": "After a seasonal peak, a provider reduces resources while preserving agreed service outcomes. Which named agility capability is most direct?",
+                "options": [
+                  "Scale up or down",
+                  "Replace governance with support",
+                  "Restrict improvement to the final phase",
+                  "Separate all team activities"
+                ],
+                "answer": 0,
+                "explanation": "Scaling down in response to need is part of scaling up or down. The other options oppose the chapter’s interconnected and recurring model.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "441–448; 465",
+          "children": [
+            {
+              "id": "ch04-t34",
+              "title": "Stability and adaptability without chaos",
+              "definition": "The value system supports flexible execution within organizational structure and governance, balancing dependable service with adaptation to change.",
+              "points": [
+                "The source explicitly says that agility does not mean chaos.",
+                "Structure and governance provide direction and control while interconnected components allow execution to change with context.",
+                "Stability and adaptability are complementary: maintain needed service reliability while choosing proportionate ways to change.",
+                "“Without disruption” is an aim supported by good preparation and control, not a guarantee that introducing a technology carries no risk."
+              ],
+              "examples": [
+                {
+                  "title": "Adapt without abandoning controls",
+                  "scenario": "A contact-centre provider introduces a revised call-routing feature through a small trial, agreed risk limits, monitored results and a rollback option. It changes the rollout pace when evidence warrants it.",
+                  "lesson": "The team adapts execution while retaining direction and safety, balancing flexibility with reliable service.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize governed flexibility as agility, rather than rigid sequencing or uncontrolled change.",
+                "trap": "Speed alone does not establish agility if it creates unassessed risk or unstable service.",
+                "questions": [
+                  {
+                    "q": "Which approach best expresses the chapter’s stability-and-adaptability balance?",
+                    "options": [
+                      "Freeze all practices permanently",
+                      "Remove authorization whenever work is urgent",
+                      "Adapt execution within agreed direction, risk controls and service safeguards",
+                      "Give every team independent strategy with no coordination"
+                    ],
+                    "answer": 2,
+                    "explanation": "Governed flexibility allows adaptation while retaining stability. Permanent rigidity and unmanaged independence each lose one side of the balance.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "441–448",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch04-s6",
+      "title": "Breaking down organizational silos",
+      "topics": [
+        {
+          "id": "ch04-t35",
+          "title": "Organizational silos and end-to-end visibility",
+          "definition": "Organizational silos occur when teams work in isolation, weakening the information flow and coordination needed to create value across the organization.",
+          "points": [
+            "The source names three problems: information stops flowing, handoffs create delays and nobody sees the full picture.",
+            "The value system reduces these problems through five mechanisms: a common language; activities crossing team boundaries; collaboration through guiding principles; governance across the whole organization; and continual improvement that spots and fixes silo problems.",
+            "The aim is coordinated end-to-end value, not the removal of all specialist teams or functional responsibility.",
+            "A locally successful team can still participate in a slow or ineffective overall flow, so shared outcomes and visibility matter."
+          ],
+          "examples": [
+            {
+              "title": "Isolation blocks the full picture",
+              "scenario": "The source describes teams working in isolation: information stops moving, handoffs cause delays and no one sees the complete flow.",
+              "lesson": "Silos are a coordination and visibility problem, not simply the existence of different teams.",
+              "origin": "video"
+            },
+            {
+              "title": "Local completion hides consumer delay",
+              "scenario": "Engineering closes its work as complete but support lacks the information needed to help agents use the changed service. Customers wait while each team reports that its own tasks are finished.",
+              "lesson": "End-to-end visibility exposes a value gap hidden by local completion metrics. The five mechanisms address the relationships, not just the individual task lists.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Know the three silo symptoms and all five mechanisms named for reducing silos.",
+            "trap": "Separate specialist teams are not inherently silos; isolation and impaired information or work flow are the distinguishing problems.",
+            "questions": [
+              {
+                "q": "Engineering and support meet their local targets while customers wait because handoff information is missing. What is the best diagnosis?",
+                "options": [
+                  "The existence of separate specialists proves ITIL cannot work",
+                  "Value has been created because each team completed tasks",
+                  "An organizational silo is impairing the end-to-end flow",
+                  "The four dimensions are additional components"
+                ],
+                "answer": 2,
+                "explanation": "Isolation and a poor handoff obstruct value despite local completion. Specialist teams can work effectively when their information and contributions are coordinated.",
+                "origin": "added"
+              },
+              {
+                "q": "Which response most closely follows the chapter’s approach to silos?",
+                "options": [
+                  "Give every department a private vocabulary and independent direction",
+                  "Combine shared language, cross-team activities, collaboration, organization-wide governance and continual improvement",
+                  "Measure only each department’s output count",
+                  "Remove every specialist role"
+                ],
+                "answer": 1,
+                "explanation": "The combined mechanisms directly address information, handoff and visibility problems. Removing specialization is not the chapter’s proposed solution.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "449–456",
+          "children": [
+            {
+              "id": "ch04-t36",
+              "title": "Anti-silo mechanism: a common language",
+              "definition": "A common language allows teams to discuss needs, work and value consistently across organizational boundaries.",
+              "points": [
+                "The source identifies a common language as one mechanism by which the value system reduces silos.",
+                "Shared terms help teams distinguish demand, opportunity, activities, practices and value rather than talking past one another.",
+                "A vocabulary supports collaboration but is not sufficient without workable responsibilities and information flow."
+              ],
+              "examples": [
+                {
+                  "title": "Align release and service conversations",
+                  "scenario": "Engineering describes a completed build while support describes whether agents can use the service. Both adopt shared definitions of build, transition, deliver and value, then identify the remaining work.",
+                  "lesson": "Common language reveals a gap that inconsistent use of “done” had hidden.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize shared terminology as an anti-silo mechanism.",
+                "trap": "A common language helps coordination; adopting labels alone does not remove delays or establish value.",
+                "questions": [
+                  {
+                    "q": "Two teams use “done” differently and miss readiness work. Which named mechanism directly helps expose the misunderstanding?",
+                    "options": [
+                      "A common language",
+                      "More local metrics without discussion",
+                      "Removing governance",
+                      "Restricting information to each department"
+                    ],
+                    "answer": 0,
+                    "explanation": "Shared terms make the different meanings visible. Isolated metrics and restricted information tend to strengthen rather than reduce silos.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "449–454",
+              "children": []
+            },
+            {
+              "id": "ch04-t37",
+              "title": "Anti-silo mechanism: activities cross team boundaries",
+              "definition": "Cross-team activities organize work around the end-to-end creation of value rather than confining each activity to a department’s local goals.",
+              "points": [
+                "The source says the system defines activities that cross team boundaries.",
+                "A lifecycle activity can require contributions from multiple teams; there is no rule that each activity belongs to exactly one department.",
+                "Cross-team visibility makes handoffs and dependencies visible and reduces the chance that everyone optimizes locally while consumers wait."
+              ],
+              "examples": [
+                {
+                  "title": "Prepare transition together",
+                  "scenario": "Engineering, security, operations and support jointly check readiness for a changed agent service. They agree remaining actions and ownership before introducing it.",
+                  "lesson": "Transition crosses team boundaries. A shared activity coordinates contributions that separate departmental completion reports could miss.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize activities spanning teams as a way to improve end-to-end flow.",
+                "trap": "Do not assign each of the eight activities exclusively to one department as a framework requirement.",
+                "questions": [
+                  {
+                    "q": "Engineering and support jointly perform readiness work for a service change instead of handing it over without discussion. Which mechanism is most directly illustrated?",
+                    "options": [
+                      "External economic factors",
+                      "An activity crossing team boundaries",
+                      "A practice becoming the entire system",
+                      "Governance becoming unnecessary"
+                    ],
+                    "answer": 1,
+                    "explanation": "Shared readiness work spans teams around an activity. Governance remains relevant, and the interaction does not change the practice or component definitions.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "450–454",
+              "children": []
+            },
+            {
+              "id": "ch04-t38",
+              "title": "Anti-silo mechanism: collaboration through guiding principles",
+              "definition": "The value system encourages collaboration by applying guiding principles to how people make decisions and work with one another.",
+              "points": [
+                "The source links the guiding principles to collaboration across silos.",
+                "Collaboration includes sharing relevant evidence, understanding dependencies and involving affected teams in decisions.",
+                "The source introduces the seven principles here but leaves their individual names and detailed application to chapter 5.",
+                "Collaboration supports good decisions; it does not require every person to approve every task."
+              ],
+              "examples": [
+                {
+                  "title": "Investigate with all affected perspectives",
+                  "scenario": "A designer, developer, support specialist and customer representative review an agent-workspace issue together, share evidence and agree what benefit to test.",
+                  "lesson": "Collaboration reduces isolated assumptions and brings product and service perspectives into the same decision.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize guiding principles as a source of collaborative behavior across the system.",
+                "trap": "Collaboration is not the same as uncontrolled consensus or the absence of accountable decisions.",
+                "questions": [
+                  {
+                    "q": "A team invites affected product and service colleagues to share evidence before selecting an improvement. Which named anti-silo mechanism best fits?",
+                    "options": [
+                      "Increasing departmental isolation",
+                      "Treating collaboration as an extra lifecycle activity",
+                      "Collaboration encouraged through guiding principles",
+                      "Ignoring stakeholder expectations to speed decisions"
+                    ],
+                    "answer": 2,
+                    "explanation": "The source links principles to collaboration. Involving affected perspectives supports better decisions without making collaboration a ninth activity.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "404–407; 453–454",
+              "children": []
+            },
+            {
+              "id": "ch04-t39",
+              "title": "Anti-silo mechanism: governance across the organization",
+              "definition": "Organization-wide governance gives teams shared strategic direction and constraints so that local work remains aligned with wider stakeholder value.",
+              "points": [
+                "The source names governance across the whole organization as an anti-silo mechanism.",
+                "Shared direction makes it easier to resolve conflicts between departmental goals and overall outcomes.",
+                "Governance should consider all four dimensions and the contributions of different teams rather than treating each department as a separate value system.",
+                "Management still coordinates execution; organization-wide governance is not micromanagement of every task."
+              ],
+              "examples": [
+                {
+                  "title": "Resolve incompatible local targets",
+                  "scenario": "A sales team wants rapid feature commitments while operations needs controlled service changes. Governance sets shared value and risk direction, and managers agree an execution approach that respects both customer needs and reliability.",
+                  "lesson": "Common direction helps resolve local conflicts without isolating sales, engineering and operations.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize shared strategic direction and control across departments as governance’s anti-silo contribution.",
+                "trap": "Local activity targets cannot substitute for overall direction, and governance does not mean leaders execute every task.",
+                "questions": [
+                  {
+                    "q": "Two departments pursue conflicting local targets. Which mechanism directly establishes the shared direction needed to resolve the conflict?",
+                    "options": [
+                      "More independent departmental strategies",
+                      "Organization-wide governance",
+                      "Ending all operational metrics",
+                      "Restricting suppliers from all activities"
+                    ],
+                    "answer": 1,
+                    "explanation": "Organization-wide governance aligns direction and constraints across departments. Independent strategies can perpetuate the conflict.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "378–383; 405; 455",
+              "children": []
+            },
+            {
+              "id": "ch04-t40",
+              "title": "Anti-silo mechanism: continual improvement finds and fixes silo problems",
+              "definition": "Continual improvement uses recurring review and evidence to identify and reduce barriers between teams that prevent end-to-end value creation.",
+              "points": [
+                "The source identifies continual improvement as a way to spot and fix silo problems.",
+                "Relevant signals include blocked information, delayed handoffs and poor visibility of the whole flow.",
+                "Improvement can adjust shared language, responsibilities, practice arrangements, workflow and governance based on what the evidence shows.",
+                "Check whether changes improve stakeholder outcomes and end-to-end performance, not just whether a local checklist was completed."
+              ],
+              "examples": [
+                {
+                  "title": "Improve a recurring handoff delay",
+                  "scenario": "Support records how long cases wait for engineering and finds that ownership is unclear. The teams establish a shared handoff rule, measure the reduction in waiting and review it after the next service change.",
+                  "lesson": "Improvement finds a cross-team barrier, changes the arrangement and checks its effect over time.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize recurring evidence-based correction of silo barriers as continual improvement.",
+                "trap": "A one-time reorganization without checking results does not demonstrate recurring improvement.",
+                "questions": [
+                  {
+                    "q": "A team measures handoff waiting, changes ownership rules and later checks whether customers receive faster restoration. Which mechanism is most direct?",
+                    "options": [
+                      "Continual improvement addressing silo problems",
+                      "Replacing value with local task counts",
+                      "Removing all governance",
+                      "Treating handoffs as external political factors"
+                    ],
+                    "answer": 0,
+                    "explanation": "The team uses evidence, action and review to improve a cross-team barrier. This is recurring improvement rather than a context factor or an abandonment of control.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "450–456",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "videoQuestions": [
+    {
+      "q": "Which of these is a component of the ITIL value system: PESTLE factors, the four dimensions, continual improvement or service quality categories?",
+      "answer": "Continual improvement.",
+      "explanation": "Continual improvement is one of the five components. The four dimensions and PESTLE factors form the broader context, not components. Source lines 467–472."
+    },
+    {
+      "q": "What is the difference between the ITIL value system and the ITIL value chain?",
+      "answer": "The value system is the entire five-component architecture. The value chain is one of those components and contains the eight operational activities.",
+      "explanation": "The whole system also includes guiding principles, governance, management practices and continual improvement. The chain is its operational core, not the whole. Source lines 473–476."
+    },
+    {
+      "q": "Which component is responsible for directing and controlling the organization?",
+      "answer": "Governance.",
+      "explanation": "Governance aligns direction and control with strategy and stakeholder expectations. Management executes within that direction. Source lines 477–480."
+    }
+  ],
+  "coverage": [
+    {
+      "set": "Value-system inputs",
+      "expected": 2,
+      "items": [
+        "Demand",
+        "Opportunity"
+      ]
+    },
+    {
+      "set": "Value-system output",
+      "expected": 1,
+      "items": [
+        "Value"
+      ]
+    },
+    {
+      "set": "Five components of the ITIL value system",
+      "expected": 5,
+      "items": [
+        "Guiding principles",
+        "Governance",
+        "ITIL value chain",
+        "Management practices",
+        "Continual improvement"
+      ]
+    },
+    {
+      "set": "Eight value-chain activities / ITIL Product and Service Lifecycle Model",
+      "expected": 8,
+      "items": [
+        "Discover",
+        "Design",
+        "Acquire",
+        "Build",
+        "Transition",
+        "Operate",
+        "Deliver",
+        "Support"
+      ]
+    },
+    {
+      "set": "Two management-practice groups",
+      "expected": 2,
+      "items": [
+        "General management practices",
+        "Product and service management practices"
+      ]
+    },
+    {
+      "set": "Three practice examples named in this chapter (not the full catalogue of 34)",
+      "expected": 3,
+      "items": [
+        "Incident management",
+        "Change enablement",
+        "Knowledge management"
+      ]
+    },
+    {
+      "set": "Five value considerations named in the chapter",
+      "expected": 5,
+      "items": [
+        "Outcomes",
+        "Costs",
+        "Risks",
+        "Experience",
+        "Sustainability"
+      ]
+    },
+    {
+      "set": "Four dimensions",
+      "expected": 4,
+      "items": [
+        "Organizations and people",
+        "Information and technology",
+        "Partners and suppliers",
+        "Value streams and processes"
+      ]
+    },
+    {
+      "set": "PESTLE factors (mnemonic expanded as study clarification)",
+      "expected": 6,
+      "items": [
+        "Political",
+        "Economic",
+        "Social",
+        "Technological",
+        "Legal",
+        "Environmental"
+      ]
+    },
+    {
+      "set": "Five organizational-agility capabilities",
+      "expected": 5,
+      "items": [
+        "Respond quickly to changing demand",
+        "Seize new opportunities",
+        "Adapt practices without redesigning everything",
+        "Scale up or down",
+        "Integrate new technologies without unnecessary disruption"
+      ]
+    },
+    {
+      "set": "Three organizational-silo problems",
+      "expected": 3,
+      "items": [
+        "Information stops flowing",
+        "Handoffs create delays",
+        "Nobody sees the full picture"
+      ]
+    },
+    {
+      "set": "Five mechanisms for breaking down silos",
+      "expected": 5,
+      "items": [
+        "Provide a common language",
+        "Define activities that cross team boundaries",
+        "Encourage collaboration through guiding principles",
+        "Establish governance across the whole organization",
+        "Use continual improvement to spot and fix silo problems"
+      ]
+    },
+    {
+      "set": "Three source self-checks",
+      "expected": 3,
+      "items": [
+        "Identify continual improvement as a value-system component",
+        "Distinguish the value system from the value chain",
+        "Identify governance as directing and controlling"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "claim": "Earlier editions called this the service value system; ITIL 5 calls it the ITIL value system.",
+      "guidance": "Preserve the course’s version 5 naming. The predecessor service value system is specifically associated with ITIL 4; do not imply every earlier edition used this term. Official public Foundation guidance uses ITIL Value System and describes continuity from ITIL 4.",
+      "source": "https://www.itil.com/Itil-News-and-Announcements/itil-version-5-foundation-whats-new-guide"
+    },
+    {
+      "claim": "The eight activities form the “product and life cycle model.”",
+      "guidance": "Correct the incomplete caption to ITIL Product and Service Lifecycle Model. Its eight activities are discover, design, acquire, build, transition, operate, deliver and support.",
+      "source": "https://www.itil.com/Itil-News-and-Announcements/itil-version-5-foundation-whats-new-guide"
+    },
+    {
+      "claim": "ITIL 5 has 34 practices organized into general management and product and service management practices.",
+      "guidance": "The official evolution page confirms 34 and the two group names. This chapter names only incident management, change enablement and knowledge management as examples. It gives neither a full catalogue nor per-group counts, and this study map makes no unsupported membership or numerical breakdown claims.",
+      "source": "https://www.itil.com/Itil-News-and-Announcements/itil-version-5-explained"
+    },
+    {
+      "claim": "There are seven guiding principles and a seven-step continual improvement model, with detail to follow in later chapters.",
+      "guidance": "Retain the source’s stated overview counts. This chapter does not enumerate either set. The official public Foundation changes page confirms guiding principles and a refined continual improvement model but does not list the seven steps; do not silently import an older model’s wording as version 5 detail.",
+      "source": "https://www.itil.com/Itil-News-and-Announcements/itil-version-5-foundation-whats-new-guide"
+    },
+    {
+      "claim": "Demand is reactive; opportunity is proactive.",
+      "guidance": "Use this as the source’s introductory contrast: demand is an expressed need, opportunity a possibility to add or improve value. Demand can be forecast and can concern future needs, and the two inputs can coexist. These are not exclusive reactive/proactive operating modes.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Value-chain activities can happen in any order.",
+      "guidance": "Interpret this as context-dependent, iterative and interconnected execution, including feedback and concurrency. Respect dependencies, change authorization, testing, safe transition and release controls; non-linearity never gives hotfixes an automatic exemption.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Governance keeps evaluating and adjusting.",
+      "guidance": "Classify governance actions by intent. Evaluation assesses options and current context; monitoring tracks performance or compliance against established direction. A meeting’s title or the word “review” does not establish which activity is being performed.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Flexible execution can include automated changes.",
+      "guidance": "Added scenarios retain change controls. A standard change is low-risk, pre-authorized, well-understood and documented; automation alone is insufficient. This is a preventive study clarification, not a claim that the source chapter discusses standard-change classification.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "The value system lets an organization integrate new technologies without disruption.",
+      "guidance": "Treat avoiding unnecessary disruption as an agility aim supported by preparation, governance and suitable controls, not a guarantee of zero risk or zero interruption.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "The exam will test the value-system versus value-chain distinction.",
+      "guidance": "Retain the conceptual study alert without promising a specific live exam item, frequency, topic weight or question distribution. The public Foundation page confirms framework scope, not a guarantee for this question.",
+      "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    },
+    {
+      "claim": "External “P-E-S-T-L-E” factors influence the value system.",
+      "guidance": "Normalize the caption to PESTLE and expand political, economic, social, technological, legal and environmental as study clarification. They are external-context factors, not additional components or a replacement for the four dimensions.",
+      "source": "study clarification"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Source course: CertCrush, ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours, chapter 4",
+      "url": "https://www.youtube.com/watch?v=aI6ce3dwimA",
+      "supports": "Primary assigned transcript, global lines 349–483: value-system architecture, two inputs and value, all five components, eight activity names, 34 practices and two groups, three practice examples, component interaction, four dimensions, external PESTLE factors, agility, silos and three original self-checks. This chapter is not represented as the full official syllabus."
+    },
+    {
+      "label": "PeopleCert: ITIL Foundation (Version 5), public certification page; supplied reference checked 14 December 2026",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154",
+      "supports": "Official scope of the ITIL Value System and five components, four dimensions, lifecycle management, continual improvement, value-stream mapping and management, and value co-creation through outcomes, costs, risks, experience and sustainability. Used from the supplied official-reference.md; not re-fetched."
+    },
+    {
+      "label": "Official ITIL: ITIL Foundation (Version 5), what’s new?; inspected 14 December 2026",
+      "url": "https://www.itil.com/Itil-News-and-Announcements/itil-version-5-foundation-whats-new-guide",
+      "supports": "Evolution from ITIL 4, the eight named activities of the ITIL Product and Service Lifecycle Model, and the presence of a refined continual improvement model. Does not publish all seven improvement-step names on this page."
+    },
+    {
+      "label": "Official ITIL: New ITIL Explained for Certified Professionals; inspected 14 December 2026",
+      "url": "https://www.itil.com/Itil-News-and-Announcements/itil-version-5-explained",
+      "supports": "Total of 34 management practices and the two groups: product and service management practices, and general management practices. Indicates that full practice guidance is available through PeopleCert Plus; does not supply the complete group membership lists here."
+    }
+  ]
+}

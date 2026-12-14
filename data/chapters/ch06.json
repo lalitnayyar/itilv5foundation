@@ -1,0 +1,2694 @@
+{
+  "id": "ch06",
+  "number": 6,
+  "title": "Governance",
+  "summary": "Governance directs and controls the organisation through authority, accountability, and decision-making. This chapter covers the governing body and its responsibilities, the governance–management distinction, the continuous evaluate–direct–monitor cycle, relationships across the ITIL value system, modern digital and AI challenges, organisational policies, the hospital 99.99% availability example, and compliance and assurance. Report-based scenarios are classified by intent to resolve the source’s evaluate-versus-monitor ambiguity. Prepared for Lalit for personal learning and revision. This independent study resource is not an official PeopleCert publication. Added examples and questions are study aids, not official exam questions. Check the current official syllabus and examination rules before booking.",
+  "sections": [
+    {
+      "id": "ch06-s1",
+      "title": "Governance purpose, authority, and the governing body",
+      "topics": [
+        {
+          "id": "ch06-t04",
+          "title": "Governance: the means of direction and control",
+          "definition": "Governance is the means by which an organisation is directed and controlled, using a framework of authority, accountability, and decision-making to remain aligned with strategic objectives.",
+          "points": [
+            "Governance is one of the five components of the ITIL value system: guiding principles, governance, value chain activities, practices, and continual improvement.",
+            "It answers “Are we doing the right things?” Management answers “Are we doing things right?”",
+            "Governance sets direction; management executes. Both are essential and operate at different, connected levels.",
+            "Governance includes strategic priorities, policies, constraints, compliance oversight, performance oversight, and accountability rather than just one isolated approval meeting."
+          ],
+          "examples": [
+            {
+              "title": "The ship without a captain",
+              "scenario": "A ship has a skilled crew, a powerful engine, and a full tank of fuel, but no captain setting its course. The source compares this to strong management without governance.",
+              "lesson": "Operational capability is not enough if nobody establishes a strategic destination and direction.",
+              "origin": "video"
+            },
+            {
+              "title": "A capable team building the wrong product",
+              "scenario": "An enterprise development team delivers reliably, but nobody decides whether its product serves the organisation’s changing customer needs. A governing body establishes the strategic priorities and constraints for further work.",
+              "lesson": "Delivery strength needs governance direction to create the intended organisational value.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "ITIL",
+              "full": "Information Technology Infrastructure Library",
+              "meaning": "The traditional expansion of the ITIL name; the modern framework addresses digital product and service management, not just infrastructure.",
+              "memory": "Study hook: infrastructure is in the historical name, but the scope is broader."
+            }
+          ],
+          "exam": {
+            "alert": "Recognise the definition and the right-things versus things-right distinction.",
+            "trap": "Control does not mean the governing body must perform operational work.",
+            "questions": [
+              {
+                "q": "Which description best captures governance?",
+                "options": [
+                  "The means by which an organisation is directed and controlled",
+                  "The execution of all daily support tasks",
+                  "A rule that all decisions must be automated",
+                  "The detailed scheduling of every developer’s work"
+                ],
+                "answer": 0,
+                "explanation": "Direction and control are the defining governance purpose. Daily scheduling and support execution belong primarily to management.",
+                "origin": "added"
+              },
+              {
+                "q": "A team meets every delivery deadline but invests in a market the organisation has decided to leave. Which weakness does this most clearly illustrate?",
+                "options": [
+                  "Too much operational execution",
+                  "Missing or ineffective governance direction",
+                  "An inability to measure delivery speed",
+                  "The absence of any technical skill"
+                ],
+                "answer": 1,
+                "explanation": "The team may execute well, but it is not doing strategically appropriate work. The problem is direction, not necessarily delivery capability.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "623–638",
+          "children": [
+            {
+              "id": "ch06-t01",
+              "title": "Authority: who may set direction",
+              "definition": "Authority is the recognised right to make decisions and set boundaries for the organisation; governance establishes where that right sits.",
+              "points": [
+                "Authority clarifies who can approve strategic objectives, policies, and the highest-level allocation of resources.",
+                "Management receives authority to execute within those boundaries; having technical expertise is not by itself authority to change organisational strategy.",
+                "The governing framework should make escalation and decision rights understandable rather than leaving competing teams to invent them."
+              ],
+              "examples": [
+                {
+                  "title": "A contact-centre investment decision",
+                  "scenario": "An architect proposes moving all customer calls to a new digital platform. The governing body has authority to approve the strategic investment, while the architecture team chooses the design within the approved constraints.",
+                  "lesson": "The ability to design a platform and the authority to commit the organisation to a strategy are different.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognise authority as part of the governance framework.",
+                "trap": "Do not equate expertise or seniority alone with unrestricted strategic decision rights.",
+                "questions": [
+                  {
+                    "q": "An architect can select a database within an approved design, but only the board can approve entry into a new market. What has governance clarified?",
+                    "options": [
+                      "That all technical choices must be made by the board",
+                      "The allocation of decision authority",
+                      "That management has no accountability",
+                      "That governance is a daily support function"
+                    ],
+                    "answer": 1,
+                    "explanation": "Decision authority distinguishes strategic approval from delegated execution. It does not require the board to select the database.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "631–637"
+            },
+            {
+              "id": "ch06-t02",
+              "title": "Accountability: answerability for governance and results",
+              "definition": "Accountability is the obligation to answer for decisions and outcomes; the governing body is accountable for governance and holds management accountable for execution results.",
+              "points": [
+                "A governing body cannot remove its governance accountability simply by delegating operational work.",
+                "Management should report results, risks, and deviations so that the governing body can assess whether strategic direction is being followed.",
+                "Clear accountability is compatible with trust and delegation; it does not require the governing body to perform every task."
+              ],
+              "examples": [
+                {
+                  "title": "Delegating a migration without delegating oversight away",
+                  "scenario": "The board approves a customer-platform migration and delegates delivery to managers. Managers report milestones and risks, while the board remains answerable for the strategic decision and oversight.",
+                  "lesson": "Delegation of work does not eliminate governance accountability.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Distinguish governing-body accountability from management execution responsibility.",
+                "trap": "Delegating delivery is not abandoning oversight.",
+                "questions": [
+                  {
+                    "q": "The board delegates implementation of a strategic programme. Which statement is sound?",
+                    "options": [
+                      "The board no longer has governance accountability",
+                      "The technical team becomes the governing body automatically",
+                      "Management delivers and reports results while the board retains governance accountability",
+                      "Only external auditors are accountable for outcomes"
+                    ],
+                    "answer": 2,
+                    "explanation": "Managers execute and answer for results, but governance accountability remains with the governing body. External assurance does not replace either role.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "632–646"
+            },
+            {
+              "id": "ch06-t03",
+              "title": "Decision-making anchored in strategic objectives",
+              "definition": "Governance decision-making selects and maintains organisational direction in light of strategic objectives, stakeholder needs, and constraints.",
+              "points": [
+                "The source frames governance around whether the organisation is doing the right things, rather than merely performing tasks efficiently.",
+                "A technically successful activity can still be the wrong strategic investment if it does not serve the organisation’s objectives.",
+                "Evaluation supplies context for decisions; direction makes the choices explicit; monitoring checks their implementation and results."
+              ],
+              "examples": [
+                {
+                  "title": "A beautifully built feature with little strategic value",
+                  "scenario": "A product team can build an elaborate administration dashboard, but the governing body prioritises accessible customer journeys because that better supports the organisation’s service strategy.",
+                  "lesson": "Good execution and good strategic choice are separate questions; governance supplies the latter.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Governance asks whether the chosen work is right for the organisation.",
+                "trap": "Efficiency is not proof of strategic value.",
+                "questions": [
+                  {
+                    "q": "A team can deliver two features equally well. The governing body asks which better advances stakeholder outcomes and strategy. What question is it answering?",
+                    "options": [
+                      "Are we doing things right?",
+                      "How should each developer organise the code?",
+                      "Which support shift should resolve a ticket?",
+                      "Are we doing the right things?"
+                    ],
+                    "answer": 3,
+                    "explanation": "Selecting the strategically appropriate work is governance. The closest distractor, doing things right, concerns the effectiveness of execution.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "631–638"
+            }
+          ]
+        },
+        {
+          "id": "ch06-t08",
+          "title": "The governing body and its organisational forms",
+          "definition": "The governing body is the person or group accountable for governance; its form depends on the organisation rather than on a single mandatory structure.",
+          "points": [
+            "The source states that every organisation has a governing body; interpret this functionally as a person or group accountable for governance, which may be formal or informal.",
+            "Source examples are a corporation’s board of directors, a government agency’s senior leadership committee, and a small shop’s owner.",
+            "The governing body does not normally run day-to-day operations; it establishes direction and holds management accountable."
+          ],
+          "examples": [
+            {
+              "title": "Identifying the real decision forum",
+              "scenario": "A contact-centre provider has several delivery managers, but the executive governing forum decides its strategic markets, risk appetite, and major investments.",
+              "lesson": "Identify who is accountable for governance rather than assuming every manager performs the governing-body function.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Identify accountability for governance and the three source organisational forms.",
+            "trap": "Do not confuse a governing body with any team that manages daily work.",
+            "questions": [
+              {
+                "q": "What defines a governing body across organisations of different sizes?",
+                "options": [
+                  "A requirement to have at least ten directors",
+                  "Accountability for governance",
+                  "Responsibility for resolving every incident",
+                  "Exclusive ownership of all technical decisions"
+                ],
+                "answer": 1,
+                "explanation": "Governance accountability is the common feature. The body may be a board, committee, or owner; its size or operational workload does not define it.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "638–646",
+          "children": [
+            {
+              "id": "ch06-t05",
+              "title": "Corporation: a board of directors",
+              "definition": "In the source’s corporate example, the governing body is usually the board of directors, which provides strategic oversight and accountability.",
+              "points": [
+                "The board is a common corporate governing-body form, not the only possible arrangement in every organisation.",
+                "Its governance role is to set and oversee strategic direction, not to run each day-to-day operation."
+              ],
+              "examples": [
+                {
+                  "title": "Corporate governing body",
+                  "scenario": "In a corporation, the board of directors normally acts as the governing body and holds management accountable for results.",
+                  "lesson": "The board’s role is governance rather than the execution of every operational task.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognise the usual corporate governing-body example.",
+                "trap": "“Usually” is not a universal organisational rule.",
+                "questions": [
+                  {
+                    "q": "In the source’s usual corporate example, which group serves as the governing body?",
+                    "options": [
+                      "The service desk shift",
+                      "A project’s development team",
+                      "The board of directors",
+                      "Every supplier independently"
+                    ],
+                    "answer": 2,
+                    "explanation": "The board is the source’s usual corporate example. Operational teams can provide evidence and execute direction but do not thereby become the governing body.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "638–640"
+            },
+            {
+              "id": "ch06-t06",
+              "title": "Government agency: a senior leadership committee",
+              "definition": "A government agency may place governance accountability with a senior leadership committee rather than a corporate board.",
+              "points": [
+                "The source uses a senior leadership committee as an illustrative governing-body form for a government agency.",
+                "The governance purpose remains direction, control, and accountability even when the organisational structure differs."
+              ],
+              "examples": [
+                {
+                  "title": "Public-sector governing body",
+                  "scenario": "A government agency uses a senior leadership committee to establish strategic priorities and oversee management.",
+                  "lesson": "Governance is a function that can be embodied by different organisational structures.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "The governing-body form varies with the organisation.",
+                "trap": "Do not assume “governing body” always means a board of directors.",
+                "questions": [
+                  {
+                    "q": "A government agency uses a senior leadership committee to set strategic direction. Which statement is correct?",
+                    "options": [
+                      "It cannot have governance without a corporate board",
+                      "The committee is necessarily a daily support team",
+                      "Public-sector organisations only need management",
+                      "The committee may act as its governing body"
+                    ],
+                    "answer": 3,
+                    "explanation": "The source explicitly allows a senior leadership committee as the agency’s governing body. Governance is not restricted to corporations.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "640–641"
+            },
+            {
+              "id": "ch06-t07",
+              "title": "Small organisation: an owner",
+              "definition": "In a small organisation, the owner may perform the governing-body role, with governance and management roles carried out by the same person at different times.",
+              "points": [
+                "The source illustrates a small shop whose owner is the governing body.",
+                "Small size does not remove the need for strategic direction, policies, performance oversight, or accountability.",
+                "When one person wears both hats, distinguish the intent of the activity rather than relying only on the job title."
+              ],
+              "examples": [
+                {
+                  "title": "Small-shop governing body",
+                  "scenario": "A small shop’s owner sets strategic priorities and acts as the governing body.",
+                  "lesson": "Governance can be exercised by an individual; a large committee is not required.",
+                  "origin": "video"
+                },
+                {
+                  "title": "The owner’s two hats",
+                  "scenario": "A small software-business owner chooses a target market in the morning and assigns support work in the afternoon.",
+                  "lesson": "The same person can perform governance when choosing direction and management when organising execution.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Governance exists even where there is no separate large board.",
+                "trap": "Do not classify an action only by who performs it.",
+                "questions": [
+                  {
+                    "q": "A small-business owner chooses the company’s long-term market and then schedules today’s support work. How should these actions be understood?",
+                    "options": [
+                      "The first is governance; the second is management",
+                      "Both are governance because the owner performs them",
+                      "Both are management because the company is small",
+                      "The first is management; the second is governance"
+                    ],
+                    "answer": 0,
+                    "explanation": "Classify by purpose: strategic direction is governance, while day-to-day scheduling is management. A title alone does not settle the classification.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "641–646"
+            }
+          ]
+        },
+        {
+          "id": "ch06-t09",
+          "title": "Six governing-body responsibilities",
+          "definition": "The governing body translates governance accountability into strategic direction, policy and constraint setting, compliance oversight, performance oversight, high-level resource allocation, and accountability for management results.",
+          "points": [
+            "Sets strategic direction and priorities: establishes what the organisation aims to achieve and what matters most.",
+            "Establishes policies and constraints: defines the boundaries within which management operates.",
+            "Ensures compliance with laws and regulations: oversees whether the organisation meets applicable obligations, supported by management and assurance.",
+            "Monitors performance against strategic objectives: checks whether intended results are being achieved.",
+            "Allocates resources at the highest level: approves major priorities and investment envelopes rather than every operational purchase.",
+            "Holds management accountable for results: requires evidence of execution, outcomes, and corrective action when needed."
+          ],
+          "examples": [
+            {
+              "title": "An annual service strategy decision",
+              "scenario": "A governing body approves expansion of a contact-centre service, allocates the overall investment, establishes acceptable risk and privacy constraints, and requires management to report results against strategic objectives.",
+              "lesson": "The six responsibilities connect direction, constraints, investment, compliance, performance, and accountability without specifying every implementation detail.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Keep all six responsibilities distinct but connected.",
+            "trap": "High-level resource allocation is not approval of every routine operational expense.",
+            "questions": [
+              {
+                "q": "Which action best belongs to the governing body’s high-level resource responsibility?",
+                "options": [
+                  "Choosing which agent takes the next call",
+                  "Editing a database query for a developer",
+                  "Approving the overall investment envelope for a strategic service expansion",
+                  "Resolving a single password-reset request"
+                ],
+                "answer": 2,
+                "explanation": "High-level resource allocation supports strategic priorities. Choosing individual tasks and implementation details is operational management.",
+                "origin": "added"
+              },
+              {
+                "q": "A board approves strategic priorities and then asks managers to report outcomes and explain deviations. What combination is illustrated?",
+                "options": [
+                  "Day-to-day incident resolution only",
+                  "The elimination of management responsibility",
+                  "External auditing without governance",
+                  "Strategic direction and holding management accountable"
+                ],
+                "answer": 3,
+                "explanation": "The governing body sets direction and holds management accountable for results. Receiving reports does not make it the team executing the work.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "642–646"
+        }
+      ]
+    },
+    {
+      "id": "ch06-s2",
+      "title": "Governance and management: distinctions and collaboration",
+      "topics": [
+        {
+          "id": "ch06-t10",
+          "title": "Governance versus management: six contrasts",
+          "definition": "Governance chooses and oversees organisational direction, while management organises and executes work to deliver that direction; the source contrasts their focus, level, actors, activities, horizon, and scope.",
+          "points": [
+            "Focus: governance asks “Are we doing the right things?”; management asks “Are we doing things right?”",
+            "Level: governance is strategic; management is described as operational. This is a teaching contrast, not a claim that managers cannot perform tactical or strategic planning.",
+            "Actors: the governing body is accountable for governance; managers and teams handle management and answer for execution results.",
+            "Activities: governance evaluates, directs, and monitors; the source describes management as plan, build, run, and improve. This is source shorthand, not the formal complete ITIL value-chain or lifecycle activity set.",
+            "Time horizon: governance has a long-term emphasis; management has a short- to medium-term emphasis. The distinction is an emphasis, not an absolute time restriction.",
+            "Scope: governance looks at the whole organisation; management focuses on particular functions while coordinating delivery across them.",
+            "Governance and management operate at connected levels and need an effective flow of direction, evidence, and accountability."
+          ],
+          "examples": [
+            {
+              "title": "Strategic reliability versus operational implementation",
+              "scenario": "The governing body decides that reliability is a strategic priority for a customer service. Managers organise engineering work, supplier coordination, and support routines to achieve it.",
+              "lesson": "Governance chooses the priority and desired outcome; management plans, builds, runs, and improves the means of delivery.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "ITIL",
+              "full": "Information Technology Infrastructure Library",
+              "meaning": "The traditional expansion of the ITIL name; the modern framework addresses digital product and service management, not just infrastructure.",
+              "memory": "Study hook: infrastructure is in the historical name, but the scope is broader."
+            }
+          ],
+          "exam": {
+            "alert": "Compare all six dimensions, not just the slogan.",
+            "trap": "The governing body is accountable for governance; avoid interpreting the source’s table as governance being a separate actor accountable to itself.",
+            "questions": [
+              {
+                "q": "Which pairing accurately reflects the source’s distinction?",
+                "options": [
+                  "Governance: strategic direction; management: operational execution",
+                  "Governance: daily implementation; management: strategic control only",
+                  "Governance: short-term task assignment; management: whole-organisation direction only",
+                  "Governance and management: identical responsibilities"
+                ],
+                "answer": 0,
+                "explanation": "The first pairing captures the teaching distinction. Management can contribute planning and advice, but its execution role does not replace governing-body accountability.",
+                "origin": "added"
+              },
+              {
+                "q": "Which set is the source’s shorthand for management work, rather than the three governance activities?",
+                "options": [
+                  "Evaluate, direct, monitor",
+                  "Plan, build, run, improve",
+                  "Guide, govern, assure",
+                  "Budget, audit, legislate"
+                ],
+                "answer": 1,
+                "explanation": "Plan, build, run, and improve is the source’s management shorthand. Evaluate, direct, and monitor is the governance set; do not treat the shorthand as a formal complete lifecycle list.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "633–638, 664–672"
+        },
+        {
+          "id": "ch06-t11",
+          "title": "Why governance and management are complementary",
+          "definition": "Governance and management depend on each other: direction requires execution, and execution needs a chosen direction and boundaries.",
+          "points": [
+            "Governance without management is direction without execution: policies and strategic plans do not turn themselves into delivered outcomes.",
+            "Management without governance is execution without direction: efficient activity can consume resources while missing the organisation’s priorities.",
+            "The source warns that both failures lead to bad outcomes; the solution is connection and accountability, not replacing one function with the other."
+          ],
+          "examples": [
+            {
+              "title": "A strategy that never reaches delivery",
+              "scenario": "A board announces accessible customer journeys as a priority, but no manager assigns work, designs changes, or operates the improved service.",
+              "lesson": "Governance without management produces direction without execution.",
+              "origin": "added"
+            },
+            {
+              "title": "Delivery with no strategic destination",
+              "scenario": "A development team continuously releases features, but no governing decision identifies the customers or outcomes those features should serve.",
+              "lesson": "Management without governance produces execution without direction.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognise both failure modes and why the functions need each other.",
+            "trap": "Neither governance nor management is a sufficient substitute for the other.",
+            "questions": [
+              {
+                "q": "The organisation has detailed strategic policies, but no teams implement them. What is missing?",
+                "options": [
+                  "More strategic slogans alone",
+                  "Governance accountability alone",
+                  "Management execution",
+                  "A prohibition on delegation"
+                ],
+                "answer": 2,
+                "explanation": "The direction exists but is not executed, illustrating governance without management. More policies alone will not deliver the outcomes.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "672–674"
+        },
+        {
+          "id": "ch06-t12",
+          "title": "Governance is not micromanagement",
+          "definition": "Governance sets direction, boundaries, and oversight while trusting management to determine the operational how within those boundaries.",
+          "points": [
+            "Governance does not mean controlling every small operational detail.",
+            "The governing body sets direction and boundaries and monitors whether the organisation is on track.",
+            "Management should have room to choose implementation methods while remaining accountable for results and compliance.",
+            "Trust does not mean no controls: management still works within authorised policy, risk, quality, and performance expectations."
+          ],
+          "examples": [
+            {
+              "title": "An architect’s design freedom within policy",
+              "scenario": "The governing body requires patient-data protection and an agreed reliability target. The architect chooses redundancy and recovery designs, and managers organise delivery and evidence of achievement.",
+              "lesson": "Strategic boundaries coexist with delegated implementation; governance need not choose every server setting.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Look for direction, boundaries, and oversight rather than control of every task.",
+            "trap": "Not micromanaging does not mean abandoning monitoring or accountability.",
+            "questions": [
+              {
+                "q": "Which behaviour best avoids confusing governance with micromanagement?",
+                "options": [
+                  "The board assigns every developer’s daily task",
+                  "Managers ignore all governing constraints",
+                  "The board approves every minor code edit",
+                  "The governing body sets outcomes and constraints while managers decide how to deliver"
+                ],
+                "answer": 3,
+                "explanation": "The governing body supplies direction and oversight; management determines the operational how. Removing all constraints is not delegation with accountability.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "674–679"
+        }
+      ]
+    },
+    {
+      "id": "ch06-s3",
+      "title": "The three core governance activities and scenario classification",
+      "topics": [
+        {
+          "id": "ch06-t17",
+          "title": "The continuous evaluate–direct–monitor cycle",
+          "definition": "The three core governance activities—evaluate, direct, and monitor—form a continuous cycle of assessment, direction, and feedback.",
+          "points": [
+            "Evaluate assesses the current state, environment, performance, risks, opportunities, and stakeholder needs.",
+            "Direct uses that assessment to set objectives, policies, budgets, boundaries, and expectations.",
+            "Monitor checks performance and compliance against direction, identifies deviations, and prompts corrective action.",
+            "Monitoring feeds new information into evaluation so governance remains responsive rather than a one-off annual exercise.",
+            "The source highlights scenario recognition as a study focus, but this is not a verified claim about exam frequency or topic weighting."
+          ],
+          "examples": [
+            {
+              "title": "A recurring contact-centre oversight loop",
+              "scenario": "The governing body assesses customer demand and service risk, directs investment in a resilient platform, and later checks results against the approved service objectives. The findings inform its next assessment.",
+              "lesson": "The loop joins strategic assessment, explicit direction, and evidence-based oversight.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Know all three activities and the feedback loop.",
+            "trap": "The continuous cycle is not a linear project that ends after the first monitoring report.",
+            "questions": [
+              {
+                "q": "Which ordered set names the three core governance activities in this chapter?",
+                "options": [
+                  "Plan, build, improve",
+                  "Evaluate, direct, monitor",
+                  "Discover, design, support",
+                  "Audit, deploy, release"
+                ],
+                "answer": 1,
+                "explanation": "Evaluate, direct, and monitor is the complete governance set. The other options mix management or delivery activities and are not the governance trio.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "646–663, 727–728, 735–738",
+          "children": [
+            {
+              "id": "ch06-t13",
+              "title": "Evaluate: assess context, needs, and strategic options",
+              "definition": "Evaluate is the governance activity of assessing the organisation’s current state, environment, and performance to provide the information needed for decisions.",
+              "points": [
+                "Review performance reports to understand the current state and what they imply for future decisions.",
+                "Assess risks and opportunities that may affect objectives or choices.",
+                "Understand stakeholder needs so that decisions reflect relevant interests and outcomes.",
+                "Watch the competitive landscape and other relevant environmental changes.",
+                "Check whether current strategies are still working and remain appropriate.",
+                "Evaluation supplies the basis for direction. A performance report is not automatically evaluation: the intent of its use matters."
+              ],
+              "examples": [
+                {
+                  "title": "Quarterly reports used to reconsider strategy",
+                  "scenario": "The source initially labels a board reviewing quarterly performance reports as evaluating. That label fits when the board uses the reports to understand its current position and assess whether a different strategic choice is needed.",
+                  "lesson": "The report is decision input; classification depends on assessment intent, not simply on its quarterly format.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Assessing whether to expand a digital service",
+                  "scenario": "A governing body reviews customer needs, competitor offerings, operating performance, and risks before deciding whether to enter a new market.",
+                  "lesson": "Assessing context, risks, and options before choosing direction is evaluate.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Classify evaluation by assessment of context, needs, risks, and strategic suitability.",
+                "trap": "Do not label all performance-report review as evaluate; a target-checking review may be monitor.",
+                "questions": [
+                  {
+                    "q": "The board studies competitor changes and stakeholder needs to assess whether its current product strategy remains suitable. Which activity is this?",
+                    "options": [
+                      "Direct",
+                      "Monitor only because a board is involved",
+                      "Evaluate",
+                      "Run"
+                    ],
+                    "answer": 2,
+                    "explanation": "The intent is assessing context and strategic suitability, so it is evaluate. Monitoring instead checks performance or compliance against established direction.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A quarterly report is used to assess alternative investment strategies rather than check compliance with an existing target. How should the action be classified?",
+                    "options": [
+                      "Monitor because every report is monitoring",
+                      "Build because investment involves technology",
+                      "Direct because reading data establishes a budget automatically",
+                      "Evaluate because the board is assessing choices and context"
+                    ],
+                    "answer": 3,
+                    "explanation": "Assessing alternatives and context is evaluate. Reading a report does not itself issue direction, and its format alone does not make it monitoring.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "648–651, 660–661, 736–737"
+            },
+            {
+              "id": "ch06-t14",
+              "title": "Direct: establish objectives, policies, and boundaries",
+              "definition": "Direct is the governance activity of setting organisational direction based on evaluation, including objectives, policies, budgets, boundaries, and performance expectations.",
+              "points": [
+                "Set strategic objectives that state the outcomes the organisation should pursue.",
+                "Establish policies and guidelines that translate direction into expectations.",
+                "Approve budgets and investment envelopes that support the chosen priorities.",
+                "Define the boundaries within which management must operate.",
+                "Set expectations for performance, quality, and compliance.",
+                "Direction flows from the governing body to management; management determines and executes the operational how within it."
+              ],
+              "examples": [
+                {
+                  "title": "A new IT investment budget",
+                  "scenario": "The source classifies the governing body setting a new IT investment budget as directing.",
+                  "lesson": "A budget establishes an approved resource boundary and expresses organisational priorities.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A safe digital-service expansion",
+                  "scenario": "After evaluating demand and risk, the board approves a new customer-service market, a budget ceiling, quality targets, and required privacy controls. Managers plan delivery within those boundaries.",
+                  "lesson": "Direct makes strategic choices and constraints explicit without prescribing every implementation detail.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "IT",
+                  "full": "Information technology",
+                  "meaning": "Technology and associated services, investments, and operational capabilities used by the organisation.",
+                  "memory": "Study hook: technology enables the chosen direction; it does not choose the direction by itself."
+                }
+              ],
+              "exam": {
+                "alert": "Recognise objectives, policies, budget approval, boundaries, and expectations as direction.",
+                "trap": "Setting the target is direct; checking achievement of the target is monitor.",
+                "questions": [
+                  {
+                    "q": "A board approves the next year’s IT investment budget and sets risk limits for the programme. Which governance activity is most clearly illustrated?",
+                    "options": [
+                      "Direct",
+                      "Evaluate",
+                      "Monitor",
+                      "Run"
+                    ],
+                    "answer": 0,
+                    "explanation": "Approving budget and boundaries issues direction. Evaluation informs the choice; monitoring later checks whether results comply with it.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which item is an output of direction rather than merely evidence used during evaluation?",
+                    "options": [
+                      "A competitor’s published product list",
+                      "An approved organisational policy and strategic objective",
+                      "An unassessed performance report",
+                      "A list of stakeholder interview responses"
+                    ],
+                    "answer": 1,
+                    "explanation": "An approved policy and objective instruct the organisation. The other items can be inputs to evaluation but do not themselves set direction.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "652–655, 661–662, 737–738"
+            },
+            {
+              "id": "ch06-t15",
+              "title": "Monitor: track results and compliance against direction",
+              "definition": "Monitor is the governance activity of checking performance and compliance against established directives, identifying deviations, and prompting corrective action.",
+              "points": [
+                "Track key performance indicators that reflect the governing body’s expectations.",
+                "Review compliance with policies and applicable requirements.",
+                "Check whether strategic objectives are being achieved.",
+                "Identify deviations from expected performance or compliance.",
+                "Prompt corrective action when the organisation is off track; management normally implements the operational response.",
+                "Monitoring results feed back into evaluation, closing the governance loop."
+              ],
+              "examples": [
+                {
+                  "title": "Checking agreed service levels",
+                  "scenario": "The source classifies checking whether SLAs are being met as monitoring.",
+                  "lesson": "The governing body is checking actual service performance against agreed expectations.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Quarterly metrics checked against strategic objectives",
+                  "scenario": "The source’s final self-check describes a board reviewing quarterly performance metrics to assess whether strategic objectives are being met and answers monitor.",
+                  "lesson": "Explicit checking of progress against established direction makes this monitoring; the quarterly schedule alone is not decisive.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "KPI",
+                  "full": "Key performance indicator",
+                  "meaning": "A selected measure used to assess progress or performance against an important objective.",
+                  "memory": "Study hook: the key measure must connect to the objective."
+                },
+                {
+                  "term": "SLA",
+                  "full": "Service level agreement",
+                  "meaning": "A documented agreement between a service provider and a customer identifying services and agreed service levels.",
+                  "memory": "Study hook: an agreement sets a service target; monitoring checks achievement."
+                }
+              ],
+              "exam": {
+                "alert": "Recognise target, compliance, and objective checking as monitoring.",
+                "trap": "Governance monitoring is not the same as every technical monitoring task performed in operations.",
+                "questions": [
+                  {
+                    "q": "The board checks a KPI against its approved reliability objective and asks management to address a deviation. Which activity is this?",
+                    "options": [
+                      "Evaluate because all data use is evaluation",
+                      "Monitor",
+                      "Direct because all board actions are direction",
+                      "Build"
+                    ],
+                    "answer": 1,
+                    "explanation": "Checking results against an existing directive and prompting corrective action is monitor. Evaluate would assess broader context or options for a decision.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Where do monitoring results feed next in the continuous governance cycle?",
+                    "options": [
+                      "Only into routine operational scheduling, never governance",
+                      "Directly into abandoning all constraints",
+                      "Into evaluation of the organisation’s state and future choices",
+                      "Into replacing management with the board"
+                    ],
+                    "answer": 2,
+                    "explanation": "Monitoring evidence informs evaluation, which can lead to refreshed direction. It does not eliminate constraints or management’s execution role.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "655–659, 662–663, 738–743"
+            },
+            {
+              "id": "ch06-t16",
+              "title": "Classifying performance-report scenarios by intent",
+              "definition": "The same report can support different governance activities: classify the action by whether it assesses context or options, issues direction, or checks achievement against existing direction.",
+              "points": [
+                "Evaluate when a report is used to understand current conditions, assess strategic suitability, or compare options.",
+                "Direct when the governing body uses its assessment to approve objectives, policies, budgets, or constraints.",
+                "Monitor when actual results are compared with strategic objectives, policies, or service expectations and deviations are followed up.",
+                "The source’s early “quarterly reports = evaluate” example and its later “quarterly metrics against objectives = monitor” self-check need this qualification; report frequency and actor do not determine the answer.",
+                "One meeting can perform all three activities in sequence. Identify the particular action described rather than forcing the whole meeting into one label."
+              ],
+              "examples": [
+                {
+                  "title": "One board meeting, three activities",
+                  "scenario": "A board first assesses market and service data to consider options, then approves a new investment objective, then checks another programme’s results against an already approved target.",
+                  "lesson": "The actions are evaluate, direct, and monitor respectively, even though they occur in the same meeting.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Intent is the decisive classification rule for overlapping report-based scenarios.",
+                "trap": "Do not memorise “quarterly report” as a fixed activity label.",
+                "questions": [
+                  {
+                    "q": "Which scenario is monitoring rather than evaluation?",
+                    "options": [
+                      "Assessing whether a new market is attractive",
+                      "Comparing two possible future strategies",
+                      "Checking achieved availability against an approved target",
+                      "Understanding newly emerging stakeholder needs"
+                    ],
+                    "answer": 2,
+                    "explanation": "An actual-versus-target comparison checks existing direction, so it is monitor. The other scenarios assess context or alternatives for decisions.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A board reviews a report, approves a revised budget, and checks compliance with an existing policy. Which is directing?",
+                    "options": [
+                      "Reading the report regardless of purpose",
+                      "Checking existing policy compliance",
+                      "The fact that the meeting is quarterly",
+                      "Approving the revised budget"
+                    ],
+                    "answer": 3,
+                    "explanation": "Budget approval establishes direction and resource boundaries. Compliance checking is monitoring; reading a report needs intent to be classified.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "648–663, 740–743"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch06-s4",
+      "title": "Governance within the ITIL value system",
+      "topics": [
+        {
+          "id": "ch06-t24",
+          "title": "Governance connects to every other value-system component",
+          "definition": "Governance interacts with guiding principles, value chain activities, practices, and continual improvement so that value-creating work remains strategically aligned and controlled.",
+          "points": [
+            "Guiding principles inform governing-body decisions.",
+            "Value chain activities operate within governance objectives and constraints.",
+            "Practices are aligned with strategy and may be subject to governance mandates or standards.",
+            "Continual improvement is aligned with strategic priorities through directed initiatives and prioritisation criteria.",
+            "Governance is a component of the value system, not a detached board process that has no effect on delivery."
+          ],
+          "examples": [
+            {
+              "title": "One direction across the value system",
+              "scenario": "A governing body prioritises a dependable customer service. Principles guide the choice, delivery activities work within the approved risk limits, management practices support compliance, and improvement work targets the strategic reliability outcome.",
+              "lesson": "Governance connects the components rather than adding an isolated approval layer.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Identify all four relationships and their different functions.",
+            "trap": "The three governance activities and the five value-system components are different enumerations.",
+            "questions": [
+              {
+                "q": "Which set lists every other value-system component linked to governance in this chapter?",
+                "options": [
+                  "Budgets, meetings, servers, suppliers",
+                  "Guiding principles, value chain activities, practices, continual improvement",
+                  "Evaluate, direct, monitor, run",
+                  "Only practices and audit reports"
+                ],
+                "answer": 1,
+                "explanation": "The four other components are guiding principles, value chain activities, practices, and continual improvement. The governance activities are not the components themselves.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "679–692, 729–731",
+          "children": [
+            {
+              "id": "ch06-t20",
+              "title": "Governance and guiding principles",
+              "definition": "The governing body uses ITIL guiding principles to inform its decisions and the way it establishes direction and policy.",
+              "points": [
+                "The source explicitly illustrates focus on value and keep it simple and practical.",
+                "Focus on value supports investment prioritisation based on stakeholder benefit.",
+                "Keep it simple and practical supports clear, workable policies without unnecessary bureaucracy.",
+                "These principles shape how governance decisions are made; they do not replace the governing body or the evaluate–direct–monitor activities."
+              ],
+              "examples": [
+                {
+                  "title": "A useful policy and a valuable investment",
+                  "scenario": "A board prioritises an improvement with clear customer benefit and writes a short, practical policy describing the expected outcome and necessary boundaries.",
+                  "lesson": "Guiding principles inform both the strategic choice and the usability of its governance direction.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "ITIL",
+                  "full": "Information Technology Infrastructure Library",
+                  "meaning": "The traditional expansion of the ITIL name; the modern framework addresses digital product and service management, not just infrastructure.",
+                  "memory": "Study hook: infrastructure is in the historical name, but the scope is broader."
+                }
+              ],
+              "exam": {
+                "alert": "Recognise principles as decision guidance, not a separate governing authority.",
+                "trap": "This chapter’s two examples are not the full guiding-principle set.",
+                "questions": [
+                  {
+                    "q": "How do guiding principles relate to governance in this chapter?",
+                    "options": [
+                      "They replace the governing body",
+                      "They inform governing-body decisions and policies",
+                      "They are exclusively operational metrics",
+                      "They prohibit strategic investment decisions"
+                    ],
+                    "answer": 1,
+                    "explanation": "The governing body uses principles to inform its choices. It still remains accountable for evaluation, direction, and monitoring.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "679–683",
+              "children": [
+                {
+                  "id": "ch06-t18",
+                  "title": "Guiding-principle example: focus on value",
+                  "definition": "Focus on value informs governance by orienting investment and policy choices toward stakeholder value rather than activity or expenditure alone.",
+                  "points": [
+                    "The source uses focus on value to guide the board toward investments delivering the most stakeholder value.",
+                    "Value must be considered in relation to relevant stakeholder outcomes, not assumed to equal the largest technology budget.",
+                    "This is one of the two guiding principles explicitly illustrated in this chapter, not a complete list of all ITIL guiding principles."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Value-oriented board investment",
+                      "scenario": "The source explains that focus on value guides the board to prioritise investments that deliver the most stakeholder value.",
+                      "lesson": "A guiding principle influences strategic choice rather than merely prescribing an operational procedure.",
+                      "origin": "video"
+                    },
+                    {
+                      "title": "Customer accessibility before decorative complexity",
+                      "scenario": "A product designer shows that an accessible self-service journey would help more customers than a visually elaborate internal dashboard. The board prioritises the customer outcome.",
+                      "lesson": "Focus on value connects design investment to stakeholder benefit.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [
+                    {
+                      "term": "ITIL",
+                      "full": "Information Technology Infrastructure Library",
+                      "meaning": "The traditional expansion of the ITIL name; the modern framework addresses digital product and service management, not just infrastructure.",
+                      "memory": "Study hook: infrastructure is in the historical name, but the scope is broader."
+                    }
+                  ],
+                  "exam": {
+                    "alert": "Connect focus on value to stakeholder-value investment priorities.",
+                    "trap": "A fashionable technology or a large spend is not automatically value.",
+                    "questions": [
+                      {
+                        "q": "The board chooses a service improvement because it best supports stakeholder outcomes, not because it uses the newest technology. Which illustrated principle guides this choice?",
+                        "options": [
+                          "Keep it simple and practical only",
+                          "A requirement to maximise technical complexity",
+                          "Focus on value",
+                          "A rule to ignore customer outcomes"
+                        ],
+                        "answer": 2,
+                        "explanation": "The decision is anchored in stakeholder value. Simplicity may also help, but it is not the main rationale in the scenario.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "679–681"
+                },
+                {
+                  "id": "ch06-t19",
+                  "title": "Guiding-principle example: keep it simple and practical",
+                  "definition": "Keep it simple and practical informs governance by discouraging unnecessary bureaucracy and favouring workable policies that achieve their purpose.",
+                  "points": [
+                    "The source applies the principle to avoiding unnecessary bureaucracy in policies.",
+                    "Simplicity must preserve necessary controls and compliance rather than removing every approval or safeguard.",
+                    "Practical governance gives clear direction that management and staff can apply."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Avoiding unnecessary policy bureaucracy",
+                      "scenario": "The source describes keep it simple and practical as steering the board away from unnecessary bureaucracy in its policies.",
+                      "lesson": "Governance should make direction usable rather than burying it in avoidable complexity.",
+                      "origin": "video"
+                    },
+                    {
+                      "title": "A concise escalation policy",
+                      "scenario": "A contact-centre provider replaces overlapping approval forms with a clear escalation path while retaining the necessary risk and compliance checks.",
+                      "lesson": "Simplification removes redundancy without removing required control.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognise unnecessary bureaucracy as the governance application of simplicity.",
+                    "trap": "Simple does not mean uncontrolled or non-compliant.",
+                    "questions": [
+                      {
+                        "q": "A governing body removes duplicate approval paperwork but retains the necessary risk controls. Which illustrated principle is most directly applied?",
+                        "options": [
+                          "Keep it simple and practical",
+                          "Remove all governance oversight",
+                          "Choose the largest budget",
+                          "Manage every operational detail centrally"
+                        ],
+                        "answer": 0,
+                        "explanation": "The organisation simplifies bureaucracy while preserving purpose and controls. Removing all oversight would not be practical governance.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "681–683"
+                }
+              ]
+            },
+            {
+              "id": "ch06-t21",
+              "title": "Governance and the value chain",
+              "definition": "Governance sets the objectives and constraints within which value chain activities create and deliver products and services.",
+              "points": [
+                "The governing body decides which products and services to offer.",
+                "It decides which markets to serve.",
+                "It determines how much risk is acceptable.",
+                "The value chain executes within these strategic boundaries; it does not operate independently of governance.",
+                "These are the three strategic choice examples in the source, not an enumeration of the value chain’s own activities."
+              ],
+              "examples": [
+                {
+                  "title": "Products, markets, and acceptable risk",
+                  "scenario": "The source explains that the governing body decides which products and services to offer, which markets to serve, and how much risk is acceptable; the value chain executes inside those boundaries.",
+                  "lesson": "Governance defines the strategic operating envelope for delivery.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A regulated-market service boundary",
+                  "scenario": "A provider authorises a contact-centre product for a defined market and risk profile. Design, development, delivery, and support work is organised within that approved scope.",
+                  "lesson": "Value-creating work remains accountable to strategic choices and constraints.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Connect product, market, and acceptable-risk choices to governance direction.",
+                "trap": "Do not mistake strategic choice examples for the formal value-chain activity names.",
+                "questions": [
+                  {
+                    "q": "Which relationship between governance and the value chain is correct?",
+                    "options": [
+                      "The value chain sets unrestricted risk levels regardless of governance",
+                      "Governance performs every value-chain task itself",
+                      "Governance sets objectives and constraints within which the value chain operates",
+                      "The value chain removes the need for strategic direction"
+                    ],
+                    "answer": 2,
+                    "explanation": "Governance establishes the operating boundaries; the value chain executes within them. The governing body does not have to perform every delivery task.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "683–687"
+            },
+            {
+              "id": "ch06-t22",
+              "title": "Governance and management practices",
+              "definition": "Governance ensures that management practices align with strategy and may mandate risk or compliance-related capabilities and standards for their use.",
+              "points": [
+                "The source states that governance may mandate practices such as risk management or compliance management.",
+                "Risk management is an example of a management capability that can support governing-body direction and oversight.",
+                "Treat “compliance management” here as the source’s descriptive example of managing compliance, not a verified standalone official ITIL practice title.",
+                "Governance may set standards for how practices are applied so that local methods do not contradict organisational strategy."
+              ],
+              "examples": [
+                {
+                  "title": "Mandating risk and compliance management",
+                  "scenario": "The source illustrates a governing body requiring risk management or compliance management and setting standards for their application.",
+                  "lesson": "Governance connects practice use to organisational strategy and control expectations; the wording is not a complete official practice catalogue.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A consistent risk review for major service changes",
+                  "scenario": "A provider requires management teams to assess material service risks and report them consistently before major investments are approved.",
+                  "lesson": "Governance can establish standards for practice application while management performs the assessments.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "ITIL",
+                  "full": "Information Technology Infrastructure Library",
+                  "meaning": "The traditional expansion of the ITIL name; the modern framework addresses digital product and service management, not just infrastructure.",
+                  "memory": "Study hook: infrastructure is in the historical name, but the scope is broader."
+                }
+              ],
+              "exam": {
+                "alert": "Recognise governance’s role in alignment, mandates, and practice standards.",
+                "trap": "Do not infer a complete or officially verified practice catalogue from two source examples.",
+                "questions": [
+                  {
+                    "q": "A governing body requires consistent risk assessments for major service initiatives. What relationship does this illustrate?",
+                    "options": [
+                      "Practices replace strategic direction",
+                      "Governance is only technical monitoring",
+                      "Every local team may ignore organisational standards",
+                      "Governance aligns practice application with strategy and constraints"
+                    ],
+                    "answer": 3,
+                    "explanation": "Governance can require and standardise management capabilities to support strategy. Management performs the operational practice work.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "687–690"
+            },
+            {
+              "id": "ch06-t23",
+              "title": "Governance and continual improvement",
+              "definition": "Governance aligns continual improvement with strategic priorities and can direct initiatives or define criteria for prioritising them.",
+              "points": [
+                "Improvement efforts should support the organisation’s strategic priorities rather than simply chase whichever local metric is easiest to improve.",
+                "The governing body may push specific improvement initiatives.",
+                "It may set criteria for prioritising improvement work.",
+                "Management plans and implements the improvements, while governance maintains alignment and oversight."
+              ],
+              "examples": [
+                {
+                  "title": "Directing and prioritising improvement",
+                  "scenario": "The source explains that the governing body may push a specific improvement initiative or set the criteria used to prioritise improvement opportunities.",
+                  "lesson": "Governance keeps improvement connected to strategy rather than allowing an unconnected collection of local projects.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Reducing customer effort before cosmetic redesign",
+                  "scenario": "A product team proposes several improvements. The governing body’s criteria prioritise customer effort, service risk, and strategic benefit, so the team first repairs a difficult authentication journey.",
+                  "lesson": "Strategic criteria guide improvement choice while management chooses and executes the solution.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Know the two source governance levers: specific initiatives and prioritisation criteria.",
+                "trap": "Continual improvement is not disconnected from strategic direction.",
+                "questions": [
+                  {
+                    "q": "Which action best shows governance supporting continual improvement?",
+                    "options": [
+                      "Setting strategic criteria for prioritising improvement initiatives",
+                      "Personally rewriting every support script",
+                      "Treating all local optimisations as equally valuable",
+                      "Prohibiting changes to any service"
+                    ],
+                    "answer": 0,
+                    "explanation": "Criteria connect improvement selection to strategy. Operational implementation remains a management responsibility.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "690–692"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch06-s5",
+      "title": "Governance in a digital and AI-enabled world",
+      "topics": [
+        {
+          "id": "ch06-t30",
+          "title": "Governance in a digital, AI-enabled world",
+          "definition": "Modern governance must evolve to remain effective as digital change accelerates, AI decisions expand, organisations distribute, regulation becomes denser, and stakeholder expectations rise.",
+          "points": [
+            "The source identifies five challenges: speed of change, AI decision-making, distributed organisations, regulatory complexity, and stakeholder expectations.",
+            "The core governance purpose and accountability remain, while structures and controls must adapt to the context.",
+            "The official Version 5 evolution reference supports a digital-first, AI-enabled approach and responsible AI governance with trust, transparency, and control.",
+            "The five challenges are this chapter’s source list, not a claim to enumerate every possible modern governance challenge."
+          ],
+          "examples": [
+            {
+              "title": "A digital-service expansion under five pressures",
+              "scenario": "A provider wants to launch quickly, use AI, work through global suppliers, meet applicable rules, and retain stakeholder trust. Its governing body must give timely direction that accounts for all five pressures.",
+              "lesson": "Modern governance integrates speed, AI, distribution, compliance, and stakeholder expectations rather than addressing only financial approval.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "AI",
+              "full": "Artificial intelligence",
+              "meaning": "Systems that perform capabilities associated with intelligence; their use and decisions still need appropriate organisational oversight.",
+              "memory": "Study hook: artificial intelligence does not remove human accountability."
+            }
+          ],
+          "exam": {
+            "alert": "Recall all five challenges and their relationship to retained governance accountability.",
+            "trap": "Evolving governance is not abandoning governance.",
+            "questions": [
+              {
+                "q": "Which item is one of the five modern governance challenges explicitly named in this chapter?",
+                "options": [
+                  "Eliminating every operational manager",
+                  "Making the board perform all technical work",
+                  "Replacing all policies with informal promises",
+                  "Distributed organisations"
+                ],
+                "answer": 3,
+                "explanation": "Distributed organisations is one of the five named challenges. The other options are not source challenges and would undermine effective governance.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "692–705, 732–733",
+          "children": [
+            {
+              "id": "ch06-t25",
+              "title": "Modern challenge: speed of change",
+              "definition": "Fast-moving digital products and services require governance that gives timely direction without becoming a bottleneck.",
+              "points": [
+                "Governance structures need sufficient agility to respond to rapid change.",
+                "Being agile does not mean removing accountability, necessary approvals, risk controls, or compliance obligations.",
+                "A useful response is clear decision rights, proportionate boundaries, and escalation that lets management act within approved limits. These are added practical illustrations, not a source-prescribed procedure."
+              ],
+              "examples": [
+                {
+                  "title": "A timely product decision within clear limits",
+                  "scenario": "A software team can improve a customer journey within approved risk and budget boundaries. Only changes beyond those boundaries need escalation to the governing decision forum.",
+                  "lesson": "Agile governance can avoid becoming a bottleneck without abandoning control.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognise agility without bottlenecks as the source challenge.",
+                "trap": "Speed does not waive required authorisation or safe implementation controls.",
+                "questions": [
+                  {
+                    "q": "Which response best addresses fast digital change while preserving governance?",
+                    "options": [
+                      "Require the board to approve every tiny operational task",
+                      "Remove all decision accountability",
+                      "Provide clear, proportionate boundaries and timely escalation",
+                      "Let every team redefine strategy independently"
+                    ],
+                    "answer": 2,
+                    "explanation": "Clear boundaries and timely decisions support speed with control. Removing accountability is not agile governance.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "692–694"
+            },
+            {
+              "id": "ch06-t26",
+              "title": "Modern challenge: AI decision-making",
+              "definition": "As AI systems make more operational decisions, governance must ensure that their use and decisions remain aligned with organisational values, ethical standards, and regulatory requirements.",
+              "points": [
+                "The source names three alignment criteria: organisational values, ethical standards, and regulatory requirements.",
+                "Operational automation does not transfer governance accountability to the AI system.",
+                "Appropriate oversight, transparency, accountability, and ethical safeguards are supported by the official ITIL AI Governance Version 5 page.",
+                "This chapter introduces why AI governance matters and points forward to Chapter 14; it does not enumerate that later chapter’s complete frameworks or capabilities."
+              ],
+              "examples": [
+                {
+                  "title": "An AI-assisted customer-service decision",
+                  "scenario": "A contact-centre AI recommends which customer cases receive priority. Governance requires alignment with service values, ethical treatment, and applicable rules, with accountable oversight when outcomes are challenged.",
+                  "lesson": "A faster automated decision still needs boundaries and accountability; technical accuracy alone is not sufficient.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "ITIL",
+                  "full": "Information Technology Infrastructure Library",
+                  "meaning": "The traditional expansion of the ITIL name; the modern framework addresses digital product and service management, not just infrastructure.",
+                  "memory": "Study hook: infrastructure is in the historical name, but the scope is broader."
+                },
+                {
+                  "term": "AI",
+                  "full": "Artificial intelligence",
+                  "meaning": "Systems that perform capabilities associated with intelligence; their use and decisions still need appropriate organisational oversight.",
+                  "memory": "Study hook: artificial intelligence does not remove human accountability."
+                }
+              ],
+              "exam": {
+                "alert": "Recognise the three source alignment criteria and retained accountability.",
+                "trap": "Do not confuse automating a decision with authorising it or making it ethically acceptable.",
+                "questions": [
+                  {
+                    "q": "An AI system is accurate on average but makes decisions inconsistent with the organisation’s ethical commitments. What is the governance concern?",
+                    "options": [
+                      "Only whether the model runs fast enough",
+                      "Whether the operational decision aligns with values, ethics, and regulatory requirements",
+                      "Whether the board personally writes the model code",
+                      "Whether automation removes the need for accountability"
+                    ],
+                    "answer": 1,
+                    "explanation": "The chapter explicitly requires alignment with values, ethics, and regulations. Average technical accuracy does not resolve that governance issue.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which statement about using AI for operational decisions is sound?",
+                    "options": [
+                      "AI becomes the governing body automatically",
+                      "Only suppliers are accountable for every AI outcome",
+                      "Regulatory requirements stop applying when AI is used",
+                      "The organisation retains governance accountability and needs appropriate oversight"
+                    ],
+                    "answer": 3,
+                    "explanation": "AI use does not erase organisational accountability or applicable controls. Official responsible-AI governance support emphasises oversight and accountability.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "694–698, 732–733"
+            },
+            {
+              "id": "ch06-t27",
+              "title": "Modern challenge: distributed organisations",
+              "definition": "Governance must work across geographies, time zones, and organisational boundaries rather than relying only on a traditional single hierarchy.",
+              "points": [
+                "The source identifies distribution across geographies, time zones, and organisational boundaries.",
+                "Direction, accountability, and escalation must remain understandable across distributed teams and relationships.",
+                "A shared governance approach can allow local execution while preserving organisational boundaries; this is an added practical application."
+              ],
+              "examples": [
+                {
+                  "title": "Global contact-centre operations",
+                  "scenario": "A provider has service teams in several countries, suppliers outside the organisation, and follow-the-sun support. Its governing direction defines shared service expectations and clear escalation ownership across those boundaries.",
+                  "lesson": "Distribution changes how governance is applied, not whether direction and accountability are needed.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Remember all three aspects of distribution.",
+                "trap": "A traditional hierarchy is not the only structure through which governance can operate.",
+                "questions": [
+                  {
+                    "q": "Why must governance adapt for a distributed organisation?",
+                    "options": [
+                      "Geographies, time zones, and organisational boundaries complicate consistent direction and accountability",
+                      "Only a local single-site company needs governance",
+                      "External suppliers automatically become the governing body",
+                      "Distributed teams can never follow common policies"
+                    ],
+                    "answer": 0,
+                    "explanation": "The chapter highlights cross-geography, time-zone, and organisational-boundary working. Governance must remain effective across them, rather than disappear.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "698–700"
+            },
+            {
+              "id": "ch06-t28",
+              "title": "Modern challenge: regulatory complexity",
+              "definition": "A denser regulatory landscape requires governance to maintain compliance across relevant domains without paralysing digital-product and service work.",
+              "points": [
+                "The source names four domains: data protection, cyber security, AI regulation, and sustainability.",
+                "The governing body must ensure appropriate compliance oversight while management implements the operational requirements.",
+                "The challenge is compliance without paralysis: controls must remain effective and workable.",
+                "The source provides no jurisdiction-specific legal rule; actual obligations must be determined for the organisation’s locations and activities."
+              ],
+              "examples": [
+                {
+                  "title": "Coordinated oversight of a digital service",
+                  "scenario": "A contact-centre provider introducing AI-supported customer journeys identifies obligations relating to personal data, cyber security, AI use, and sustainability before approving service boundaries. Management translates the applicable requirements into controls.",
+                  "lesson": "A common governance direction can coordinate several compliance domains without assuming one universal law.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "AI",
+                  "full": "Artificial intelligence",
+                  "meaning": "Systems that perform capabilities associated with intelligence; their use and decisions still need appropriate organisational oversight.",
+                  "memory": "Study hook: artificial intelligence does not remove human accountability."
+                }
+              ],
+              "exam": {
+                "alert": "Recognise the four domains and the compliance-without-paralysis challenge.",
+                "trap": "Do not invent a specific legal obligation from this general source list.",
+                "questions": [
+                  {
+                    "q": "Which list contains all four regulatory domains explicitly named in the source?",
+                    "options": [
+                      "Finance, sales, marketing, procurement",
+                      "Availability, throughput, latency, capacity",
+                      "Data protection, cyber security, AI regulation, sustainability",
+                      "Design, development, deployment, support"
+                    ],
+                    "answer": 2,
+                    "explanation": "These four are the source’s regulatory-complexity examples. Technical performance metrics and delivery stages are different categories.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "700–702"
+            },
+            {
+              "id": "ch06-t29",
+              "title": "Modern challenge: stakeholder expectations",
+              "definition": "Governance must balance commercial goals with expectations that the organisation will be responsible, transparent, and sustainable.",
+              "points": [
+                "The source names consumers, employees, regulators, and society at large as stakeholder groups.",
+                "It names responsibility, transparency, and sustainability as broader expectations.",
+                "Commercial goals are not considered in isolation from these expectations.",
+                "Balancing expectations calls for strategic evaluation and explicit direction rather than pretending every interest is automatically identical."
+              ],
+              "examples": [
+                {
+                  "title": "A transparent customer-service change",
+                  "scenario": "A provider considers automating a customer journey to reduce cost. Consumers expect understandable decisions, employees need responsible role changes, regulators expect compliance, and society expects sustainable conduct.",
+                  "lesson": "Governance evaluates and balances commercial benefit with wider stakeholder expectations.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Keep both complete sets: four stakeholder groups and three broader expectations.",
+                "trap": "Stakeholder responsibility is not limited to the customer alone.",
+                "questions": [
+                  {
+                    "q": "A profitable service proposal reduces transparency and conflicts with sustainability commitments. What should governance do?",
+                    "options": [
+                      "Ignore the conflict because profit alone defines governance",
+                      "Balance commercial goals with responsible, transparent, and sustainable expectations",
+                      "Delegate all accountability to the algorithm",
+                      "Treat stakeholder needs as an operational detail with no strategic significance"
+                    ],
+                    "answer": 1,
+                    "explanation": "The source explicitly requires balancing commercial goals with broader expectations. Profit is relevant but not the only governance consideration.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "702–705"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch06-s6",
+      "title": "Policies, policy quality, and the hospital availability case",
+      "topics": [
+        {
+          "id": "ch06-t44",
+          "title": "Organisational policies as a primary governance tool",
+          "definition": "A policy is a formally documented management expectation and intention, used as a primary tool for translating governance directives into requirements for operational work.",
+          "points": [
+            "Policies are one of the primary tools of governance; they are not the only means of direction or oversight.",
+            "Management and staff follow the requirements resulting from governance direction.",
+            "The source names five policy types: information security, change management, supplier management, risk management, and sustainability.",
+            "Good policies need the five source quality traits, and the hospital case shows how a policy target guides management decisions."
+          ],
+          "examples": [
+            {
+              "title": "A shared policy set for a customer platform",
+              "scenario": "A provider documents data-protection expectations, change approvals, procurement standards, risk tolerance, and environmental and social commitments for its customer platform.",
+              "lesson": "A coherent policy set makes governance direction usable across several operational domains.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Know the policy definition, all five policy examples, and the link to operational requirements.",
+            "trap": "“Primary tool” does not mean governance consists only of policies.",
+            "questions": [
+              {
+                "q": "Which definition of policy matches the source?",
+                "options": [
+                  "A formally documented management expectation and intention",
+                  "Any informal personal preference of a developer",
+                  "A guarantee that every operational risk has disappeared",
+                  "A technical dashboard with no stated expectation"
+                ],
+                "answer": 0,
+                "explanation": "Formal documentation of management expectation and intention is the chapter’s definition. A dashboard supplies evidence, while a policy states what is expected.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "705–718, 730–731",
+          "children": [
+            {
+              "id": "ch06-t31",
+              "title": "Policies translate governance direction into operational requirements",
+              "definition": "A policy turns governance directives into documented requirements that managers and staff can follow in everyday work.",
+              "points": [
+                "The source defines a policy as a formally documented management expectation and intention.",
+                "Governance sets direction; policies make that direction operationally usable.",
+                "Managers and staff follow the requirements and choose suitable implementation methods within them.",
+                "A policy’s authority and purpose should be clear; merely documenting a vague aspiration does not make it useful."
+              ],
+              "examples": [
+                {
+                  "title": "From service target to operational requirements",
+                  "scenario": "A governing body sets a reliability target for a customer service. Its policy states the required outcome and applicable boundaries; managers then organise infrastructure, recovery arrangements, and supplier commitments.",
+                  "lesson": "Policy connects strategic direction to practical management work without prescribing every technical detail.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Use the source policy definition and its translation role.",
+                "trap": "A policy is not automatically a detailed procedure for every implementation step.",
+                "questions": [
+                  {
+                    "q": "What is the primary role of policies in this governance chapter?",
+                    "options": [
+                      "Replacing every management decision with a board vote",
+                      "Turning governance directives into operational requirements",
+                      "Removing the need to communicate expectations",
+                      "Serving only as historical records with no operational effect"
+                    ],
+                    "answer": 1,
+                    "explanation": "Policies translate direction into requirements managers and staff can apply. They are not merely archives and do not require the governing body to perform all implementation work.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "705–709, 730–731"
+            },
+            {
+              "id": "ch06-t32",
+              "title": "Policy example: information security",
+              "definition": "An information security policy defines how organisational data must be protected.",
+              "points": [
+                "The source’s information security policy example concerns data protection expectations.",
+                "Management translates those expectations into controls, responsibilities, and evidence appropriate to the service.",
+                "A policy communicates required protection; it does not mean the governing body configures every technical control."
+              ],
+              "examples": [
+                {
+                  "title": "Information security policy",
+                  "scenario": "The source names information security policies that define how data must be protected.",
+                  "lesson": "Governance direction becomes an operational data-protection expectation.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Protecting customer call records",
+                  "scenario": "A provider’s policy requires protection of customer call records. Managers define authorised access and handling arrangements, and engineers implement suitable controls.",
+                  "lesson": "The policy states the expectation; management and technical teams implement it.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Match information security policy to data protection.",
+                "trap": "A security policy states requirements; technical implementation is not the governing body’s daily job.",
+                "questions": [
+                  {
+                    "q": "Which policy example primarily defines how data must be protected?",
+                    "options": [
+                      "Supplier management policy",
+                      "Sustainability policy",
+                      "Information security policy",
+                      "A service-market selection decision"
+                    ],
+                    "answer": 2,
+                    "explanation": "Information security policy addresses data protection. Supplier policy concerns procurement standards, though suppliers may also need to meet security requirements.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "708–709"
+            },
+            {
+              "id": "ch06-t33",
+              "title": "Policy example: change management and approval requirements",
+              "definition": "A change management policy defines the approval requirements that apply to changes, translating governance boundaries into controlled operational action.",
+              "points": [
+                "The source names change management policies defining approval requirements.",
+                "Treat this as the source’s policy label; it is not a claim that “change management” is the current formal practice title.",
+                "Managers and teams need to know what authority is required and when escalation applies.",
+                "Automation or urgency does not alone eliminate required change authorisation or safety controls."
+              ],
+              "examples": [
+                {
+                  "title": "Change approval policy",
+                  "scenario": "The source names change management policies that define approval requirements.",
+                  "lesson": "Governance defines the approval boundaries for management’s change work.",
+                  "origin": "video"
+                },
+                {
+                  "title": "An automated deployment still follows authority",
+                  "scenario": "A team automates a contact-centre software deployment. Its change policy still determines whether the change is within an authorised route or needs further approval.",
+                  "lesson": "Automation makes execution faster; it does not itself establish permission or make every change standard.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Match the source’s change-policy example to approval requirements.",
+                "trap": "Do not assume automation or urgency waives authorisation.",
+                "questions": [
+                  {
+                    "q": "A team automates a deployment. What remains relevant under the chapter’s policy example?",
+                    "options": [
+                      "Automation automatically removes all approval requirements",
+                      "Every automated deployment becomes a standard change",
+                      "Only the deployment tool can set organisational policy",
+                      "The applicable change approval requirements and authority"
+                    ],
+                    "answer": 3,
+                    "explanation": "Change policy sets approval requirements. Automation alone neither grants authority nor establishes that a change is low-risk and pre-authorised.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "709–710"
+            },
+            {
+              "id": "ch06-t34",
+              "title": "Policy example: supplier management",
+              "definition": "A supplier management policy defines procurement standards for working with suppliers.",
+              "points": [
+                "The source names supplier management policies that define procurement standards.",
+                "Managers apply these standards when selecting, contracting with, and working with suppliers.",
+                "Supplier procurement must remain within the organisation’s strategic and policy boundaries."
+              ],
+              "examples": [
+                {
+                  "title": "Supplier procurement standards",
+                  "scenario": "The source names supplier management policies that define procurement standards.",
+                  "lesson": "Governance can set standards for external relationships without selecting every operational purchase.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Selecting a contact-centre platform supplier",
+                  "scenario": "A provider’s procurement policy requires defined service, risk, and contractual checks before choosing a platform supplier. Management evaluates suppliers against those standards.",
+                  "lesson": "Supplier decisions are operationally executed within governance-defined procurement expectations.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "KPI",
+                  "full": "Key performance indicator",
+                  "meaning": "A selected measure used to assess progress or performance against an important objective.",
+                  "memory": "Study hook: the key measure must connect to the objective."
+                }
+              ],
+              "exam": {
+                "alert": "Match supplier policy to procurement standards.",
+                "trap": "A supplier relationship does not sit outside organisational governance.",
+                "questions": [
+                  {
+                    "q": "Which source policy example defines procurement standards?",
+                    "options": [
+                      "Supplier management policy",
+                      "Information security policy only",
+                      "Sustainability policy only",
+                      "A quarterly KPI report"
+                    ],
+                    "answer": 0,
+                    "explanation": "Supplier management policy is the source’s procurement example. Security and sustainability requirements may inform procurement, but they are not the named policy category here.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "710–711"
+            },
+            {
+              "id": "ch06-t35",
+              "title": "Policy example: risk management",
+              "definition": "A risk management policy defines the organisation’s risk tolerance and communicates the boundaries for risk-taking.",
+              "points": [
+                "The source names risk management policies defining risk tolerance.",
+                "Governance establishes how much risk is acceptable; management assesses and controls risk within that direction.",
+                "Risk tolerance is not the same as a promise that every risk can be eliminated."
+              ],
+              "examples": [
+                {
+                  "title": "Risk-tolerance policy",
+                  "scenario": "The source names risk management policies that define risk tolerance.",
+                  "lesson": "Governance makes acceptable risk-taking explicit for management decisions.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A service expansion risk boundary",
+                  "scenario": "The governing body defines the acceptable risk level for a new digital channel. Management assesses the proposed service against that boundary and escalates any material excess.",
+                  "lesson": "Policy connects strategic risk tolerance with operational assessment and escalation.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Match risk policy to risk tolerance.",
+                "trap": "Acceptable risk is not zero risk, nor permission to ignore controls.",
+                "questions": [
+                  {
+                    "q": "A policy states the risk level management may accept without escalation. Which source policy type does this illustrate?",
+                    "options": [
+                      "Supplier management",
+                      "Risk management",
+                      "Information security alone",
+                      "Sustainability alone"
+                    ],
+                    "answer": 1,
+                    "explanation": "Risk management policy defines tolerance and risk boundaries. Other policies can include risks, but this scenario directly states the risk-management expectation.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "711–712"
+            },
+            {
+              "id": "ch06-t36",
+              "title": "Policy example: sustainability",
+              "definition": "A sustainability policy defines environmental and social commitments that guide organisational action.",
+              "points": [
+                "The source includes both environmental commitments and social commitments.",
+                "Managers translate these commitments into service, supplier, workforce, and improvement decisions as appropriate.",
+                "Sustainability expectations complement commercial objectives rather than being limited to one narrow environmental metric."
+              ],
+              "examples": [
+                {
+                  "title": "Environmental and social commitments",
+                  "scenario": "The source names sustainability policies that define environmental and social commitments.",
+                  "lesson": "Sustainability governance includes both environmental and social aspects.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A responsible service-design policy",
+                  "scenario": "A provider’s sustainability policy sets environmental commitments for infrastructure use and social commitments for accessible customer services. Managers apply these expectations to design and procurement choices.",
+                  "lesson": "A practical sustainability policy shapes decisions beyond a single technology efficiency measure.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Keep environmental and social commitments together.",
+                "trap": "Do not reduce sustainability to environmental concerns alone.",
+                "questions": [
+                  {
+                    "q": "Which pair is explicitly included in the source’s sustainability policy example?",
+                    "options": [
+                      "Only financial and sales targets",
+                      "Only approval and release dates",
+                      "Environmental and social commitments",
+                      "Only server throughput and latency"
+                    ],
+                    "answer": 2,
+                    "explanation": "The source names environmental and social commitments. Sustainability is not reduced to financial targets or infrastructure performance alone.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "712–713"
+            },
+            {
+              "id": "ch06-t42",
+              "title": "Five traits of good organisational policies",
+              "definition": "Good policies are clear and unambiguous, strategically aligned, practical and achievable, communicated to everyone who needs them, and regularly reviewed and updated.",
+              "points": [
+                "Clear and unambiguous: relevant people can interpret the requirements consistently.",
+                "Aligned with strategy: the requirements support organisational priorities.",
+                "Practical and achievable: management can implement them with suitable capability and resources.",
+                "Communicated to everyone who needs them: the relevant people know the expectations.",
+                "Reviewed and updated regularly: the policy remains appropriate as conditions change.",
+                "These traits reinforce one another; formal documentation alone is not sufficient."
+              ],
+              "examples": [
+                {
+                  "title": "Testing a policy before adoption",
+                  "scenario": "A governing body checks whether a proposed customer-data policy is understandable, supports strategy, can be implemented, reaches the relevant teams, and has a review arrangement.",
+                  "lesson": "All five source traits contribute to a policy that can guide real operations.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recall the full set of five policy traits.",
+                "trap": "A formally documented policy is not automatically clear, workable, or current.",
+                "questions": [
+                  {
+                    "q": "Which option is not one of the five good-policy traits named in the source?",
+                    "options": [
+                      "Clear and unambiguous",
+                      "Aligned with strategy",
+                      "Personally implementing every requirement by the governing body",
+                      "Reviewed and updated regularly"
+                    ],
+                    "answer": 2,
+                    "explanation": "The governing body does not have to implement every requirement itself. Clarity, alignment, feasibility, communication, and regular review are the five named traits.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "713–715",
+              "children": [
+                {
+                  "id": "ch06-t37",
+                  "title": "Good policy trait: clear and unambiguous",
+                  "definition": "A clear and unambiguous policy communicates expectations in a way that relevant people can interpret consistently.",
+                  "points": [
+                    "The source identifies clarity and lack of ambiguity as a good-policy trait.",
+                    "State the required outcome, who it applies to, and relevant boundaries so that staff are not forced to guess.",
+                    "Clarity supports consistent action and meaningful compliance checks."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Replacing a vague security instruction",
+                      "scenario": "Instead of “handle customer data carefully,” a provider states who may access call records and the approved handling requirements.",
+                      "lesson": "Clear requirements reduce inconsistent interpretation; the example is a practical enhancement rather than a source-prescribed wording.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Clarity is an explicit source trait.",
+                    "trap": "Formal documentation can still be ambiguous.",
+                    "questions": [
+                      {
+                        "q": "A policy is interpreted in contradictory ways because its requirements are vague. Which good-policy trait is missing?",
+                        "options": [
+                          "Clear and unambiguous",
+                          "Long-term commercial ambition only",
+                          "A large number of pages",
+                          "Complete absence of constraints"
+                        ],
+                        "answer": 0,
+                        "explanation": "Clarity and lack of ambiguity enable consistent interpretation. More pages alone do not solve vague expectations.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "713–715"
+                },
+                {
+                  "id": "ch06-t38",
+                  "title": "Good policy trait: aligned with strategy",
+                  "definition": "A policy is aligned with strategy when its requirements support the organisation’s chosen objectives and priorities.",
+                  "points": [
+                    "The source identifies strategic alignment as a good-policy trait.",
+                    "Policies should reinforce direction rather than incentivise results that conflict with it.",
+                    "Review alignment when strategic priorities change."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A policy that supports customer experience",
+                      "scenario": "The organisation’s strategy prioritises trustworthy customer service, but a local policy rewards only short handling time. The policy is revised to support service quality as well as efficiency.",
+                      "lesson": "A practical policy must reinforce strategic outcomes, not contradict them.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "A clear policy can still be strategically wrong.",
+                    "trap": "Do not confuse precise wording with strategic alignment.",
+                    "questions": [
+                      {
+                        "q": "A policy drives staff to minimise call duration even when the strategy prioritises resolving customer needs. What trait needs attention?",
+                        "options": [
+                          "Formal document length",
+                          "Alignment with strategy",
+                          "A requirement to avoid all measurement",
+                          "A ban on operational discretion"
+                        ],
+                        "answer": 1,
+                        "explanation": "The policy incentives conflict with the chosen strategic outcome. Clarity alone would not fix a clearly stated but misaligned requirement.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "713–715"
+                },
+                {
+                  "id": "ch06-t39",
+                  "title": "Good policy trait: practical and achievable",
+                  "definition": "A practical and achievable policy sets expectations that can be implemented with appropriate capabilities and resources.",
+                  "points": [
+                    "The source names practicality and achievability as a good-policy trait.",
+                    "Management should be able to translate expectations into feasible operational arrangements.",
+                    "If a required outcome cannot be achieved with current capabilities, governance should address the gap rather than hide it in aspirational wording."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Resourcing a required control",
+                      "scenario": "A policy requires timely review of access to customer records, but the provider has no process owner or tooling. Management exposes the gap and the governing body supports a feasible control arrangement.",
+                      "lesson": "Achievability requires workable means and resources, not just an instruction.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Policy expectations must be workable, not merely aspirational.",
+                    "trap": "Achievable does not mean weakening necessary obligations without authorisation.",
+                    "questions": [
+                      {
+                        "q": "A policy requires a control that no team can implement with available capability and resources. Which trait is most directly missing?",
+                        "options": [
+                          "Clear title only",
+                          "Regular circulation only",
+                          "Practical and achievable",
+                          "A larger glossary only"
+                        ],
+                        "answer": 2,
+                        "explanation": "The policy is not implementable in the current setting. Communication and clarity help but do not make an infeasible expectation achievable.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "713–715"
+                },
+                {
+                  "id": "ch06-t40",
+                  "title": "Good policy trait: communicated to everyone who needs it",
+                  "definition": "A policy must reach the people whose work is affected so that documented expectations can actually guide behaviour.",
+                  "points": [
+                    "The source states that good policies are communicated to everyone who needs them.",
+                    "Relevant staff, managers, and external parties need the requirements that apply to their work.",
+                    "Publishing a document somewhere is not necessarily effective communication; people need to know the applicable expectations."
+                  ],
+                  "examples": [
+                    {
+                      "title": "The supplier that never received the requirement",
+                      "scenario": "A provider has a clear procurement policy, but a delivery team and its supplier never receive the applicable requirement. The provider communicates the policy and clarifies who must apply it.",
+                      "lesson": "A good document has little effect if the relevant people are unaware of it.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Communication is separate from simply writing or approving a policy.",
+                    "trap": "A document on a repository is not proof that relevant people know the requirements.",
+                    "questions": [
+                      {
+                        "q": "A clear, feasible policy exists, but the people expected to follow it do not know about it. What is the main missing trait?",
+                        "options": [
+                          "Strategic ambition only",
+                          "A more technical acronym",
+                          "An annual budget approval",
+                          "Communication to everyone who needs it"
+                        ],
+                        "answer": 3,
+                        "explanation": "Relevant people must receive and understand applicable expectations. The policy’s clarity cannot help those who do not know it exists.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "713–715"
+                },
+                {
+                  "id": "ch06-t41",
+                  "title": "Good policy trait: reviewed and updated regularly",
+                  "definition": "A good policy is reviewed and updated regularly so that it remains appropriate as strategy, risks, operations, and requirements change.",
+                  "points": [
+                    "The source explicitly includes regular review and updating.",
+                    "A policy can become obsolete even if it was clear and aligned when first issued.",
+                    "The chapter does not prescribe a universal review interval; determine an appropriate cadence and change triggers for the context."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Updating a policy after introducing AI",
+                      "scenario": "A provider’s data-handling policy predates AI-supported customer service. It is reviewed to address the new use, responsibilities, and relevant constraints, then the updated expectations are communicated.",
+                      "lesson": "Review keeps policy direction relevant rather than preserving outdated assumptions.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [
+                    {
+                      "term": "AI",
+                      "full": "Artificial intelligence",
+                      "meaning": "Systems that perform capabilities associated with intelligence; their use and decisions still need appropriate organisational oversight.",
+                      "memory": "Study hook: artificial intelligence does not remove human accountability."
+                    }
+                  ],
+                  "exam": {
+                    "alert": "Regular review and updating sustain policy relevance.",
+                    "trap": "Do not invent an annual or monthly review mandate from the source.",
+                    "questions": [
+                      {
+                        "q": "A policy was suitable several years ago but no longer fits the organisation’s services and risk profile. Which trait is needed?",
+                        "options": [
+                          "Regular review and updating",
+                          "A rule that policies never change",
+                          "The removal of all management responsibility",
+                          "A requirement that every policy be identical across all organisations"
+                        ],
+                        "answer": 0,
+                        "explanation": "Regular review and updating preserve relevance. The source gives no universal fixed review interval, and permanent immutability would leave the mismatch unresolved.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "714–715"
+                }
+              ]
+            },
+            {
+              "id": "ch06-t43",
+              "title": "Worked source case: hospital patient-data availability",
+              "definition": "The source’s hospital case illustrates governance setting a measurable service target while management chooses infrastructure, redundancy, recovery, and supplier arrangements to achieve it.",
+              "points": [
+                "The hospital’s governing body sets a policy that all patient-data systems must achieve 99.99% availability.",
+                "The directive informs management decisions about infrastructure.",
+                "It informs redundancy decisions, disaster recovery arrangements, and supplier contracts.",
+                "Governance sets the target; management determines how to deliver it.",
+                "99.99% is the example’s policy target, not a universal ITIL requirement or an asserted legal requirement for every hospital.",
+                "For real use, management and governance would clarify the measurement period, service scope, and measurement rules; these operational details are not specified in the source."
+              ],
+              "examples": [
+                {
+                  "title": "The hospital’s 99.99% availability policy",
+                  "scenario": "A hospital’s governing body requires all patient-data systems to achieve 99.99% availability. Management decides the infrastructure, redundancy, disaster recovery, and supplier contracts needed to meet that directive.",
+                  "lesson": "The case separates the governing target from the management how and links policy to operational decisions.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "ITIL",
+                  "full": "Information Technology Infrastructure Library",
+                  "meaning": "The traditional expansion of the ITIL name; the modern framework addresses digital product and service management, not just infrastructure.",
+                  "memory": "Study hook: infrastructure is in the historical name, but the scope is broader."
+                }
+              ],
+              "exam": {
+                "alert": "Preserve the exact 99.99% target and all four management decision areas.",
+                "trap": "Do not turn the example’s target into a universal requirement or confuse setting it with implementing it.",
+                "questions": [
+                  {
+                    "q": "In the hospital case, which is governance rather than management?",
+                    "options": [
+                      "Choosing a particular recovery technology",
+                      "Setting the policy target of 99.99% patient-data-system availability",
+                      "Configuring redundant infrastructure",
+                      "Implementing supplier integration"
+                    ],
+                    "answer": 1,
+                    "explanation": "Setting the target is governance direction. The infrastructure, recovery design, and integration choices are management and technical execution.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which interpretation of the hospital example is justified?",
+                    "options": [
+                      "Every hospital is legally required by ITIL to achieve 99.99%",
+                      "The governing body must configure each system personally",
+                      "An availability target removes the need for supplier arrangements",
+                      "99.99% is the scenario’s target, with management responsible for the implementation approach"
+                    ],
+                    "answer": 3,
+                    "explanation": "The source supplies an illustrative policy target and management response, not a universal legal or ITIL mandate. Measurement details would also need definition in real use.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "715–718"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch06-s7",
+      "title": "Compliance, audit, assurance, and risk reporting",
+      "topics": [
+        {
+          "id": "ch06-t49",
+          "title": "Compliance and assurance in governance",
+          "definition": "Governance includes ensuring compliance with internal policies and external regulations, supported by internal audits, external audits, assurance activities, and risk reporting.",
+          "points": [
+            "Internal policies are one source of obligations; external regulations are another.",
+            "Internal audits assess whether policies are followed.",
+            "External audits verify compliance with regulations and standards.",
+            "Assurance activities provide the governing body with confidence.",
+            "Risk reporting identifies where compliance is at risk.",
+            "These mechanisms support governance oversight; management remains responsible for implementing requirements and addressing operational gaps.",
+            "The source’s four mechanisms are complete for this chapter but not an exhaustive catalogue of every possible assurance technique."
+          ],
+          "examples": [
+            {
+              "title": "Combining evidence for a governing review",
+              "scenario": "A governing body receives internal-policy audit findings, external compliance verification, assurance evidence, and a report of emerging compliance risks before reviewing whether its requirements are being met.",
+              "lesson": "The four mechanisms provide complementary evidence rather than four interchangeable names for the same activity.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "AI",
+              "full": "Artificial intelligence",
+              "meaning": "Systems that perform capabilities associated with intelligence; their use and decisions still need appropriate organisational oversight.",
+              "memory": "Study hook: artificial intelligence does not remove human accountability."
+            }
+          ],
+          "exam": {
+            "alert": "Distinguish obligations from mechanisms that provide evidence about them.",
+            "trap": "Audit and assurance support governance rather than replacing it.",
+            "questions": [
+              {
+                "q": "Which complete set names the four compliance and assurance mechanisms in the source?",
+                "options": [
+                  "Plan, build, run, improve",
+                  "Authority, accountability, decision-making, delegation",
+                  "Internal audits, external audits, assurance activities, risk reporting",
+                  "Data protection, cyber security, AI regulation, sustainability"
+                ],
+                "answer": 2,
+                "explanation": "The four mechanisms are the audit, assurance, and reporting set. The regulatory-domain set in the last option is a different enumeration.",
+                "origin": "added"
+              },
+              {
+                "q": "Which statement best describes the effect of assurance on governance accountability?",
+                "options": [
+                  "It transfers all governance accountability to auditors",
+                  "It makes policy implementation unnecessary",
+                  "It guarantees that no compliance risk remains",
+                  "It supports informed oversight while governing-body accountability remains"
+                ],
+                "answer": 3,
+                "explanation": "Assurance supplies confidence and evidence, but the governing body retains accountability and management still implements requirements.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "718–724",
+          "children": [
+            {
+              "id": "ch06-t45",
+              "title": "Compliance mechanism: internal audits",
+              "definition": "Internal audits assess whether the organisation is following its policies, supplying evidence for governance oversight.",
+              "points": [
+                "The source’s sentence is truncated; its intended meaning is that internal audits assess whether policies are being followed.",
+                "Internal audit evidence can reveal gaps between documented requirements and actual behaviour.",
+                "Findings support governance monitoring, evaluation, and corrective direction; they do not remove management’s responsibility to apply the policies."
+              ],
+              "examples": [
+                {
+                  "title": "Internal audit of policy adherence",
+                  "scenario": "The source includes internal audits that assess whether organisational policies are being followed.",
+                  "lesson": "Internal audits provide evidence about adherence to internal requirements.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Checking customer-record access practices",
+                  "scenario": "An internal audit examines whether teams follow the provider’s documented access policy for customer call records and reports exceptions.",
+                  "lesson": "Evidence of actual behaviour supports oversight better than simply confirming that a policy document exists.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Connect internal audit with assessing policy adherence.",
+                "trap": "The source caption is incomplete; do not repeat it as a definition.",
+                "questions": [
+                  {
+                    "q": "What is the internal audit role described in this chapter?",
+                    "options": [
+                      "Choosing every operational technology",
+                      "Automatically approving all service changes",
+                      "Assessing whether internal policies are being followed",
+                      "Replacing management’s delivery responsibility"
+                    ],
+                    "answer": 2,
+                    "explanation": "Internal audits assess policy adherence. Their evidence supports governance but does not replace management’s execution or approval responsibilities.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "720–721"
+            },
+            {
+              "id": "ch06-t46",
+              "title": "Compliance mechanism: external audits",
+              "definition": "External audits provide verification of compliance with regulations and standards within the relevant audit scope.",
+              "points": [
+                "The source describes external audits as verifying compliance with regulations and standards.",
+                "This contrasts with its internal-audit illustration of checking adherence to internal policies.",
+                "The distinction is a source teaching emphasis, not a rule that real internal audits never consider external obligations or external audits never consider internal controls.",
+                "Audit findings provide evidence; an audit is not a blanket guarantee that every risk or obligation has been resolved."
+              ],
+              "examples": [
+                {
+                  "title": "External verification of regulations and standards",
+                  "scenario": "The source includes external audits that verify compliance with regulations and standards.",
+                  "lesson": "Independent external review supports confidence about applicable external requirements within scope.",
+                  "origin": "video"
+                },
+                {
+                  "title": "External assessment of a supplier-dependent service",
+                  "scenario": "An external assessor reviews evidence for a provider’s compliance with an applicable standard and reports the scope, findings, and limitations to the organisation.",
+                  "lesson": "External evidence informs oversight, but scope and limitations still matter.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognise the source’s internal-policy versus external-regulation/standard teaching contrast.",
+                "trap": "Do not treat that contrast as an absolute restriction on all real audit scopes.",
+                "questions": [
+                  {
+                    "q": "Which description matches the source’s external-audit example?",
+                    "options": [
+                      "The board’s assignment of daily work",
+                      "Management’s choice of database schema",
+                      "An informal promise that no risk exists",
+                      "Verification of compliance with regulations and standards"
+                    ],
+                    "answer": 3,
+                    "explanation": "External audits are the source’s verification mechanism for regulations and standards. This is not a universal guarantee of all organisational compliance.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "721–722"
+            },
+            {
+              "id": "ch06-t47",
+              "title": "Compliance mechanism: assurance activities",
+              "definition": "Assurance activities provide the governing body with confidence, supported by appropriate evidence, that expectations and controls are being met.",
+              "points": [
+                "The source says assurance activities give the governing body confidence.",
+                "Confidence should be based on evidence about the relevant scope, requirements, and control effectiveness rather than unsupported reassurance.",
+                "Assurance supports governance decisions and oversight without transferring governance accountability to the assurance provider."
+              ],
+              "examples": [
+                {
+                  "title": "Assurance for the governing body",
+                  "scenario": "The source includes assurance activities that give the governing body confidence.",
+                  "lesson": "Assurance helps the governing body judge whether it can rely on the organisation’s controls and results.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Evidence behind a reliable-service claim",
+                  "scenario": "Before accepting that a critical customer service is resilient, the governing body receives evidence from recovery exercises, control reviews, and relevant findings.",
+                  "lesson": "Evidence-based assurance supports confidence; a confident statement alone is not sufficient.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Connect assurance to governing-body confidence supported by evidence.",
+                "trap": "Assurance is not an unlimited guarantee that nothing can go wrong.",
+                "questions": [
+                  {
+                    "q": "What is the purpose of assurance activities in this chapter?",
+                    "options": [
+                      "Providing the governing body with evidence-supported confidence",
+                      "Eliminating governing-body accountability",
+                      "Replacing every policy with verbal reassurance",
+                      "Making operational delivery unnecessary"
+                    ],
+                    "answer": 0,
+                    "explanation": "Assurance supports confidence in relevant results and controls. It does not remove accountability, policies, or the need for management execution.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "722–723"
+            },
+            {
+              "id": "ch06-t48",
+              "title": "Compliance mechanism: risk reporting",
+              "definition": "Risk reporting makes potential compliance failures and exposure visible so that the governing body can evaluate them and respond appropriately.",
+              "points": [
+                "The source includes risk reporting that highlights where compliance is at risk.",
+                "Reporting can reveal exposure before a confirmed breach or missed objective occurs.",
+                "The governing body uses the information to assess context, monitor exposure against direction, and direct appropriate action; management implements the operational response."
+              ],
+              "examples": [
+                {
+                  "title": "Reporting compliance exposure",
+                  "scenario": "The source describes risk reporting that highlights where compliance is at risk.",
+                  "lesson": "Governance needs visibility of emerging exposure, not only a list of completed failures.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A supplier requirement at risk of being missed",
+                  "scenario": "Management reports that a supplier’s delayed control work could leave a customer-data requirement unmet. The governing body assesses the exposure and requests a response within the approved risk boundaries.",
+                  "lesson": "Early reporting enables informed governance before the risk becomes a confirmed compliance failure.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognise reporting of compliance exposure as well as actual failures.",
+                "trap": "Risk reporting does not require waiting until a breach has already occurred.",
+                "questions": [
+                  {
+                    "q": "Management reports that a forthcoming supplier change may leave a policy requirement unmet. Which source mechanism does this illustrate?",
+                    "options": [
+                      "Only a completed external audit",
+                      "Risk reporting that highlights compliance exposure",
+                      "A universal guarantee of compliance",
+                      "An operational task list with no governance relevance"
+                    ],
+                    "answer": 1,
+                    "explanation": "The report highlights where compliance is at risk. It is useful before a failure is confirmed and supports governance action.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "723–724"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "videoQuestions": [
+    {
+      "q": "What are the three core governance activities in ITIL 5?",
+      "answer": "Evaluate, direct, and monitor.",
+      "explanation": "Evaluate assesses current state and context; direct sets objectives, policies, and boundaries; monitor tracks performance and compliance against established direction. The cycle repeats as monitoring informs evaluation."
+    },
+    {
+      "q": "How does governance differ from management?",
+      "answer": "Governance is about doing the right things and setting strategic direction; management is about doing things right through operational execution.",
+      "explanation": "The distinction concerns purpose and accountability. Governance establishes direction and constraints while managers and teams organise execution. Both are needed, and the contrast is not a prohibition on managers contributing planning or strategic advice."
+    },
+    {
+      "q": "A board reviews quarterly performance metrics to assess whether strategic objectives are being met. Which governance activity is this?",
+      "answer": "Monitor.",
+      "explanation": "The board is checking actual performance against established strategic objectives. This differs from using the same reports to evaluate current context or future strategic options. The intent, not the report’s quarterly frequency, determines the activity."
+    }
+  ],
+  "coverage": [
+    {
+      "set": "ITIL value-system components, with governance as this chapter’s focus",
+      "expected": 5,
+      "items": [
+        "Guiding principles",
+        "Governance",
+        "Value chain activities",
+        "Practices",
+        "Continual improvement"
+      ]
+    },
+    {
+      "set": "Governance framework elements",
+      "expected": 3,
+      "items": [
+        "Authority",
+        "Accountability",
+        "Decision-making"
+      ]
+    },
+    {
+      "set": "Governing-body organisational examples",
+      "expected": 3,
+      "items": [
+        "Corporation: board of directors",
+        "Government agency: senior leadership committee",
+        "Small shop: owner"
+      ]
+    },
+    {
+      "set": "Governing-body responsibilities",
+      "expected": 6,
+      "items": [
+        "Set strategic direction and priorities",
+        "Establish policies and constraints",
+        "Ensure compliance with laws and regulations",
+        "Monitor performance against strategic objectives",
+        "Allocate resources at the highest level",
+        "Hold management accountable for results"
+      ]
+    },
+    {
+      "set": "Core governance activities",
+      "expected": 3,
+      "items": [
+        "Evaluate",
+        "Direct",
+        "Monitor"
+      ]
+    },
+    {
+      "set": "Evaluation considerations",
+      "expected": 5,
+      "items": [
+        "Review performance reports",
+        "Assess risks and opportunities",
+        "Understand stakeholder needs",
+        "Watch the competitive landscape",
+        "Check whether current strategies are still working"
+      ]
+    },
+    {
+      "set": "Direction outputs",
+      "expected": 5,
+      "items": [
+        "Set strategic objectives",
+        "Establish policies and guidelines",
+        "Approve budgets",
+        "Define management boundaries",
+        "Set performance, quality, and compliance expectations"
+      ]
+    },
+    {
+      "set": "Monitoring checks and responses",
+      "expected": 5,
+      "items": [
+        "Track key performance indicators",
+        "Review compliance",
+        "Check achievement of strategic objectives",
+        "Identify deviations",
+        "Prompt corrective action"
+      ]
+    },
+    {
+      "set": "Governance versus management comparison dimensions",
+      "expected": 6,
+      "items": [
+        "Focus: right things versus things right",
+        "Level: strategic versus operational emphasis",
+        "Actors: governing body versus managers and teams",
+        "Activities: evaluate/direct/monitor versus plan/build/run/improve",
+        "Time horizon: long term versus short to medium term",
+        "Scope: whole organisation versus specific functions"
+      ]
+    },
+    {
+      "set": "Management activity shorthand used by the source, not the formal complete ITIL lifecycle set",
+      "expected": 4,
+      "items": [
+        "Plan",
+        "Build",
+        "Run",
+        "Improve"
+      ]
+    },
+    {
+      "set": "Complementary-function failure modes",
+      "expected": 2,
+      "items": [
+        "Governance without management: direction without execution",
+        "Management without governance: execution without direction"
+      ]
+    },
+    {
+      "set": "Other value-system components connected to governance",
+      "expected": 4,
+      "items": [
+        "Guiding principles",
+        "Value chain activities",
+        "Practices",
+        "Continual improvement"
+      ]
+    },
+    {
+      "set": "Guiding principles explicitly illustrated in this chapter, not the complete ITIL guiding-principle set",
+      "expected": 2,
+      "items": [
+        "Focus on value",
+        "Keep it simple and practical"
+      ]
+    },
+    {
+      "set": "Value-chain strategic choices set by governance",
+      "expected": 3,
+      "items": [
+        "Which products and services to offer",
+        "Which markets to serve",
+        "How much risk is acceptable"
+      ]
+    },
+    {
+      "set": "Practice-related mandates illustrated by the source, not a verified official practice catalogue",
+      "expected": 2,
+      "items": [
+        "Risk management",
+        "Compliance management"
+      ]
+    },
+    {
+      "set": "Governance levers for continual improvement",
+      "expected": 2,
+      "items": [
+        "Direct specific improvement initiatives",
+        "Set improvement prioritisation criteria"
+      ]
+    },
+    {
+      "set": "Modern digital-governance challenges",
+      "expected": 5,
+      "items": [
+        "Speed of change",
+        "AI decision-making",
+        "Distributed organisations",
+        "Regulatory complexity",
+        "Stakeholder expectations"
+      ]
+    },
+    {
+      "set": "AI decision-alignment criteria",
+      "expected": 3,
+      "items": [
+        "Organisational values",
+        "Ethical standards",
+        "Regulatory requirements"
+      ]
+    },
+    {
+      "set": "Distributed-organisation aspects",
+      "expected": 3,
+      "items": [
+        "Geographies",
+        "Time zones",
+        "Organisational boundaries"
+      ]
+    },
+    {
+      "set": "Regulatory-complexity domains",
+      "expected": 4,
+      "items": [
+        "Data protection",
+        "Cyber security",
+        "AI regulation",
+        "Sustainability"
+      ]
+    },
+    {
+      "set": "Stakeholder groups explicitly named",
+      "expected": 4,
+      "items": [
+        "Consumers",
+        "Employees",
+        "Regulators",
+        "Society at large"
+      ]
+    },
+    {
+      "set": "Broader stakeholder expectations",
+      "expected": 3,
+      "items": [
+        "Responsible conduct",
+        "Transparency",
+        "Sustainability"
+      ]
+    },
+    {
+      "set": "Organisational policy examples",
+      "expected": 5,
+      "items": [
+        "Information security: data protection",
+        "Change management: approval requirements",
+        "Supplier management: procurement standards",
+        "Risk management: risk tolerance",
+        "Sustainability: environmental and social commitments"
+      ]
+    },
+    {
+      "set": "Sustainability-policy commitment categories",
+      "expected": 2,
+      "items": [
+        "Environmental commitments",
+        "Social commitments"
+      ]
+    },
+    {
+      "set": "Good policy traits",
+      "expected": 5,
+      "items": [
+        "Clear and unambiguous",
+        "Aligned with strategy",
+        "Practical and achievable",
+        "Communicated to everyone who needs them",
+        "Reviewed and updated regularly"
+      ]
+    },
+    {
+      "set": "Hospital availability-policy management decision areas",
+      "expected": 4,
+      "items": [
+        "Infrastructure",
+        "Redundancy",
+        "Disaster recovery",
+        "Supplier contracts"
+      ]
+    },
+    {
+      "set": "Compliance obligation sources highlighted",
+      "expected": 2,
+      "items": [
+        "Internal policies",
+        "External regulations"
+      ]
+    },
+    {
+      "set": "Compliance and assurance mechanisms",
+      "expected": 4,
+      "items": [
+        "Internal audits",
+        "External audits",
+        "Assurance activities",
+        "Risk reporting"
+      ]
+    },
+    {
+      "set": "Original source self-check subjects",
+      "expected": 3,
+      "items": [
+        "Name the three governance activities",
+        "Distinguish governance from management",
+        "Classify quarterly metrics checked against strategic objectives"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "claim": "An early source example labels a board reviewing quarterly performance reports as evaluate, while the final self-check labels quarterly metrics checked against objectives as monitor.",
+      "guidance": "Classify by intent. Assessing context, strategic suitability, or options is evaluate; checking achievement or compliance against established direction is monitor. A report can support either activity, and approving new objectives or budgets is direct.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "The source says governance-versus-management comparisons show up on the exam a lot and gives a strong exam alert for the three governance activities.",
+      "guidance": "Retain the concepts as revision priorities, but do not treat these comments as verified exam frequency, weighting, or official question distribution. Added questions are study aids, not official exam items.",
+      "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    },
+    {
+      "claim": "The source’s comparison states that governance is accountable to the governing body and management is operational with a short- to medium-term focus.",
+      "guidance": "The governing body is accountable for governance and holds management accountable for results. Strategic/operational, whole-organisation/function, and time-horizon contrasts are teaching emphases, not rigid prohibitions on managers doing strategic or tactical planning or governors considering urgent matters.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "The source describes management activities as plan, build, run, and improve.",
+      "guidance": "Preserve these four labels as the source’s management shorthand. They are not asserted to be the formal complete ITIL Version 5 value-chain or product-and-service lifecycle activity enumeration.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "The source says governance may mandate practices such as risk management or compliance management, and uses a change management policy example.",
+      "guidance": "Preserve the source examples as governance capabilities and policy descriptions. Do not infer that compliance management is a verified standalone official ITIL practice title or that the policy label change management defines the current formal practice name. This chapter is not the complete official practice catalogue.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "The internal-audit caption reads that audits assess whether policies are being, with the sentence unfinished.",
+      "guidance": "Repair the obvious omission to assess whether policies are being followed. The source’s internal-policy versus external-regulation/standard audit contrast is illustrative, not an absolute restriction on real audit scopes.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "The source hospital policy requires all patient-data systems to achieve 99.99% availability.",
+      "guidance": "This is an illustrative organisational target, not a universal ITIL or legal requirement. The source does not specify measurement period, service scope, or measurement rules; these must be defined for actual operational use.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "The source states that every organisation has a governing body.",
+      "guidance": "Interpret this as governance accountability belonging to a person or group, which may be formal or informal. Do not infer that every organisation must have a separate corporate board or governance committee.",
+      "source": "study clarification"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Primary chapter transcript: CertCrush, ITIL 5 Foundation Full Course, Chapter 6",
+      "url": "https://www.youtube.com/watch?v=aI6ce3dwimA",
+      "supports": "Global transcript lines 623–744: all source concepts, enumerations, practical illustrations, the hospital 99.99% availability case, and the three original source self-checks. Topic sourceLines use global transcript numbering, not timestamps."
+    },
+    {
+      "label": "PeopleCert: ITIL 5 Foundation Version 5.0, already checked in the supplied official reference",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154",
+      "supports": "Official public positioning of governance within the ITIL value system and digital product and service management. The public page does not verify the source’s exam-frequency comments; this study chapter is not the full official syllabus."
+    },
+    {
+      "label": "ITIL Version 5 explained, already checked in the supplied official reference",
+      "url": "https://www.itil.com/Itil-News-and-Announcements/itil-version-5-explained",
+      "supports": "Version 5’s digital-first and AI-enabled evolution, end-to-end focus, and responsible AI governance maintaining trust, transparency, and control."
+    },
+    {
+      "label": "PeopleCert: ITIL 4 Specialist Plan, Implement, and Control, primary page read for governance continuity",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-specialist-plan-implement-and-control-3804",
+      "supports": "Explicit public statement that organisational governance evaluates, directs, and monitors service-management activities. This is prior-version corroboration of the governance trio, not evidence for the entire Version 5 syllabus or the exam rules of this chapter’s course."
+    },
+    {
+      "label": "PeopleCert: ITIL AI Governance Version 5, primary page read for the modern AI context",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-ai-governance-version-5-4234",
+      "supports": "Responsible AI governance embeds oversight, accountability, transparency, and ethical safeguards; regulatory requirements shape policies, responsibilities, and decision-making. The separate AI Governance module’s examination details are not Foundation examination rules."
+    }
+  ]
+}

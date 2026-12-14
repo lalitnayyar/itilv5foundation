@@ -1,0 +1,164 @@
+ITIL 5 FOUNDATION APPLICATION MANAGER
+Prepared for Lalit Nayyar
+Email: lalitnayyar@gmail.com
+Phones: +971508320336 and +919595353336
+Personal learning and revision resource, not an official PeopleCert publication.
+
+FILES AND OWNERSHIP
+scripts/manage.sh is the executable Bash manager.
+tests/test_manage.py contains independent standard-library Python subprocess tests.
+This file describes the manager contract. No generated branding is included.
+The manager uses the existing scripts/deploy.sh rather than duplicating deployment.
+
+REQUIREMENTS AND PLATFORMS
+Use Bash 3.2 or newer and Python 3.9 or newer. Source operations do not require Docker.
+Git is needed for Git status, rollback and deployment updates, not help or build.
+Docker operations require Docker Engine/Desktop and Docker Compose v2. Deployment
+also requires the Compose --wait and --wait-timeout support checked by deploy.sh.
+Linux VPS: arrange authorized Docker access yourself. The manager does not run sudo,
+install packages, change permissions on the Docker socket, or configure remote SSH.
+macOS: start Docker Desktop; the system Bash is supported.
+Windows: run in WSL with Docker Desktop WSL integration, or in Git Bash with Docker
+Desktop available. Native cmd.exe/PowerShell cannot interpret this Bash script.
+Keep private backups on a filesystem with real owner-only permissions. On Windows,
+chmod may not enforce privacy on NTFS; use a protected directory/ACL or WSL's Linux
+filesystem. Do not treat numeric mode bits alone as a Windows security boundary.
+The script finds its repository through its own directory, not the caller's cwd;
+repository paths containing spaces are supported. No dependencies are installed.
+When cygpath is available, native Python/editor/Docker paths are normalized for
+Git Bash. The separate deploy.sh must likewise support native Docker paths.
+
+QUICK START
+bash scripts/manage.sh
+bash scripts/manage.sh --help
+bash scripts/manage.sh --no-menu
+bash scripts/manage.sh info
+
+With no command, the numbered menu repeatedly shows source VERSION and deployed
+version/revision when Docker is available. Each completed or failed action returns
+to the menu. Invalid selections are rejected as text, never run as shell commands.
+Choose 0/q/quit or send end-of-input to quit. Ctrl-C stops a development server or
+log-follow action and returns to the menu; interruption of other commands is
+reported. Standalone commands return their exit code rather than opening a menu.
+--no-menu alone shows info; a named command never opens the numbered menu.
+
+COMMAND CONTRACT
+help / --help / -h: print usage without requiring Python, Git or Docker.
+info: print source VERSION, source Git commit if available, and deployed atlas
+container version/revision/state if Docker is accessible. Docker absence is not
+an error. Container lookup is scoped to the itilv5foundation project and atlas.
+develop: run python3 scripts/build.py, then a temporary stdlib HTTP server over
+dist. Default URL is http://127.0.0.1:8000/. --port N and --bind IP override only
+this development server, not .env. Both are validated. Ctrl-C stops serving.
+build: run python3 scripts/build.py from the repository root; output goes to dist
+and other app artifact directories as defined by the build script.
+validate: check chapter JSON syntax/structure and the unique __ATLAS_DATA__ template
+placeholder without changing build outputs. The build script performs the full
+content-contract validation, so run build as well before deploying edited content.
+test: run python3 -m unittest discover -s tests -p 'test_*.py'. The manager's own
+suite is independently runnable with the narrower command described below.
+install / deploy: delegate to deploy.sh install. Existing .env is preserved there.
+update: delegate to deploy.sh update --pull. Deployment fetches origin/main,
+compares commits, performs git pull --ff-only, rereads VERSION and rebuilds. Dirty
+worktrees, detached HEAD, non-main branches or divergence are refused by deploy.sh.
+No reset, forced pull, auto-stash, Git push or global Git config changes occur.
+status / logs / stop: delegate to the identically named deployment command.
+start / restart: Docker Compose start/restart ONLY the existing atlas service in
+project itilv5foundation. start does not build/create a missing installation;
+use install for that. restart does not apply a new port mapping; use install.
+health: show atlas container state/health and request the configured host's local
+/healthz URL with a five-second timeout and no proxy. Wildcard binds are probed
+through loopback. An absent container or failed HTTP request returns failure.
+An unhealthy, stopped or unconfigured-health container also returns failure.
+config PORT BIND_IP: validate and rewrite only PORT and BIND_ADDRESS in .env,
+without shell sourcing or showing other values. Unknown settings/comments are
+preserved. Existing .env is copied to .envbackup; both are owner-only files where
+supported. With no arguments, config asks for the two values in a terminal. Port
+must be 1-65535; bind must be an IPv4/IPv6 literal, not a hostname or command.
+IPv6 values are stored in brackets for Compose port-mapping syntax; enter the
+unbracketed literal when running config. The health probe reads either form.
+Non-loopback exposure produces a warning: the application has no authentication;
+use firewall, HTTPS/reverse-proxy and access controls. Redeploy to apply changes.
+edit template / edit N: open only src/atlas.html or data/chapters/chNN.json (1-16).
+No argument prompts in a terminal. EDITOR defaults to vi. A complete executable
+path works, including spaces. Otherwise EDITOR is split on whitespace into argv;
+embedded shell quoting/expansion is not interpreted. Use an editor wrapper script
+for complex arguments. No eval, arbitrary path editing or symlink editing occurs.
+backup: create an owner-only timestamped snapshot under repository backups/.
+backups / list-backups: list names of existing app snapshots, never .env contents.
+restore NAME: validate an existing snapshot, display its exact app scope, and
+require a fresh confirmation. Without a NAME, prompt to choose one in a terminal.
+Only an explicit restore NAME --yes bypasses this confirmation unattended.
+clean-redeploy: delegate to deployment's strong app-specific confirmation and
+application-labeled image cleanup. Explicit clean-redeploy --yes permits it
+unattended. This is never a Docker-wide cleanup or volume removal.
+diagnostics: show tool versions, required app-path presence, private-path Git
+tracking/ignore warnings, quiet Compose config validity and app container status.
+No environment contents, remote credentials or full Docker configuration are
+printed; diagnostics never fixes/install tools or changes the host.
+git-status: show local short Git status, HEAD, source VERSION, cached origin/main
+VERSION/commit and local-only/remote-only counts. It does not fetch. Run update
+when deliberately ready to fetch and fast-forward the GitHub main branch.
+rollback: without a target, print preservation/checkout guidance. With a committed
+Git ref, resolve it to a commit, require a clean worktree and explicit confirmation,
+then git switch --detach to the commit without forcing or resetting anything.
+Unattended use requires rollback COMMITTED_REF --yes. This does not deploy;
+install WITHOUT --pull deploys the checked-out target. Return with git switch main.
+
+FLAGS AND EXIT BEHAVIOR
+--pull and --no-cache apply only to install/deploy/update/clean-redeploy; they are
+forwarded to deploy.sh. update always sends --pull once. --yes is accepted only
+for an exact restore, rollback or clean-redeploy command; it never silently applies
+to every menu action. Menu actions require fresh confirmations. --port/--bind are
+develop-only. Unknown flags, extra targets and invalid combinations exit nonzero.
+Missing dependencies/errors are explained, not silently installed or escalated.
+
+BACKUP AND RESTORE SCOPE
+Snapshots contain existing .env, VERSION, current Git commit metadata, dist,
+data/chapters, src/atlas.html, artifacts and downloads. No .git history, system
+paths, other applications, Docker images/containers/volumes or user home files are
+copied. backups/ and snapshots are mode 700; backed-up files are mode 600. The
+manifest records the app identity, creation time, version, commit and allowed paths.
+Symlinks and nonregular files in these paths or backup paths are refused, including
+symlinked ancestors. A snapshot name cannot be an arbitrary path or contain slashes.
+The source .env is not changed by backup. Backups can contain credentials; keep
+backups/, .env, .envbackup and temporary .env-edit-* files ignored in public Git.
+The manager never stages, commits, pushes or publishes these private files.
+Restoration first validates the manifest and prints allowed paths. After the new
+confirmation, it takes a safety snapshot, then copies only named app paths/settings.
+Directory trees are merged, not globally replaced: newer files are not removed.
+Consequently this is a recoverable app-file restore, not a byte-identical checkout,
+transactional restore, Docker image rollback, complete Git restore or host recovery.
+It cannot execute scripts from a backup. A corrupt manifest or outside path is
+refused. Restore does not deploy; review/validate/build, then install without pull.
+No operation uses Docker system prune, Git force reset, arbitrary recursive shell
+deletions, curl-pipe-shell, arbitrary menu evaluation or unrelated system changes.
+
+IMPORTANT APPLICATION LIMIT
+The atlas is static. Study progress is browser-local and is NOT in app backups,
+Docker, Git or the server. Progress can only be exported/imported from the UI by
+the user. The manager cannot read browser storage or synchronize progress between
+devices. Export from the UI before switching devices, clearing storage or browsers.
+
+INDEPENDENT VERIFICATION
+bash -n scripts/manage.sh
+python3 -m unittest discover -s tests -p test_manage.py -v
+The suite copies only the manager into disposable app fixtures, uses stdlib
+subprocess and executable mocks for Git/Docker/build/deploy/server, and performs
+real file operations only in those fixtures. It requires neither a Docker daemon
+nor the other agents' tests or unfinished build implementation. Checks include
+menu quit/invalid input/redisplay, no-Docker help/info/build, deployment dispatch,
+development binding/interruption, port/bind rejection, preservation of unknown
+.env lines, private scoped backups, safe confirmed restore, Docker permissions,
+service-scoped start/restart, committed rollback and absence of force reset/prune.
+A Linux mock test is not a substitute for a real Docker smoke test or macOS/Windows
+runtime verification. Review deployment agent tests for image-cleanup behavior.
+
+INTEGRATION NOTES FOR REPOSITORY OWNER
+Ensure .gitignore ignores /.env, /.envbackup, /.env-edit-*, /backups/ and Python
+cache files before committing. Only manage.sh, test_manage.py and this note were
+edited for this manager task. The deployment contract is install/update/status/
+logs/stop/clean-redeploy with --pull, --no-cache and --yes; Compose project is
+itilv5foundation and service is atlas. The manager reads VERSION rather than
+hard-coding 2.0.0. A checkout rollback requires a Git release that includes these
+scripts; an older commit may remove the manager itself. No Git push was performed.

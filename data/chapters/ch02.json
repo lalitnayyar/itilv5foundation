@@ -1,0 +1,2748 @@
+{
+  "id": "ch02",
+  "number": 2,
+  "title": "Service relationships and value co-creation",
+  "summary": "Service value is realized through ongoing relationships, not handed over at purchase. This chapter explains provision, consumption, and joint relationship management; outcomes, costs, risks, and experience in consumer value; utility, warranty, experience, and sustainability in the video’s quality model; active contributions and failure patterns; internal, external, and hybrid service ecosystems; provider–consumer chains; and balanced measurement. Prepared for Lalit for personal learning and revision. This independent study resource is not an official PeopleCert publication. Added examples and questions are study aids, not official exam questions. Check the current official syllabus and examination rules before booking.",
+  "sections": [
+    {
+      "id": "ch02-s1",
+      "title": "The service relationship model",
+      "topics": [
+        {
+          "id": "ch02-t01",
+          "title": "The service relationship model",
+          "definition": "A service relationship is an ongoing collaboration between a provider and a consumer through which they co-create value.",
+          "points": [
+            "A relationship continues beyond purchase or an initial agreement. It changes as consumer needs and the business environment change.",
+            "The model has three activity types: service provision, service consumption, and service relationship management. Each has a distinct responsibility focus.",
+            "A provider can meet technical operating targets while users remain frustrated and business productivity declines. Technical health alone cannot establish value.",
+            "Assess the relationship from the consumer’s desired results and experience as well as the provider’s operational evidence. Investigate contributions on both sides."
+          ],
+          "examples": [
+            {
+              "title": "The cloud email disagreement",
+              "scenario": "Six months after a company signs up for cloud email, its team is frustrated and productivity is down. The provider says the service is running fine, but users say it is not.",
+              "lesson": "Both observations can be true. Provider operating performance must be connected to users’ outcomes, experience, and the way the company consumes the service.",
+              "origin": "video"
+            },
+            {
+              "title": "A relationship that adapts",
+              "scenario": "A contact centre expands from office-based agents to remote staff. The hosting provider and the consumer revise access arrangements, support expectations, and training together.",
+              "lesson": "The relationship must adapt to a changed operating context rather than rely on the original agreement unchanged.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "ITIL",
+              "full": "Information Technology Infrastructure Library",
+              "meaning": "The established framework name; ITIL version 5 addresses digital product and service management beyond infrastructure alone.",
+              "memory": "Study hook: shared service-management language, not just infrastructure."
+            }
+          ],
+          "exam": {
+            "alert": "Recognize the three activity types and the ongoing nature of a service relationship.",
+            "trap": "Do not equate a successful sale or healthy servers with realized consumer value.",
+            "questions": [
+              {
+                "q": "A provider reports healthy servers, but the consumer’s staff spend longer completing work. What is the best interpretation?",
+                "options": [
+                  "Operational health and poor consumer value can coexist; investigate the relationship and user outcomes.",
+                  "Healthy servers prove that value has been achieved.",
+                  "User dissatisfaction proves the provider has breached every agreed requirement.",
+                  "Only a change of supplier can address this situation."
+                ],
+                "answer": 0,
+                "explanation": "Technical operating evidence is relevant but incomplete. Neither automatic blame of the provider nor an immediate supplier change explains the consumer’s experience.",
+                "origin": "added"
+              },
+              {
+                "q": "Which description best represents a service relationship?",
+                "options": [
+                  "A one-time exchange of payment for technology.",
+                  "An ongoing provider–consumer collaboration that adapts as needs and context change.",
+                  "A provider’s internal infrastructure maintenance plan.",
+                  "A consumer’s independent user-training programme."
+                ],
+                "answer": 1,
+                "explanation": "A relationship includes continuing interaction and all three activity types. Maintenance and training are individual contributions, not the complete relationship.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "124–151",
+          "children": [
+            {
+              "id": "ch02-t02",
+              "title": "Service provision",
+              "definition": "Service provision comprises the provider’s activities to deliver and sustain the agreed service.",
+              "points": [
+                "The source names five provider responsibilities: managing resources, deploying technology, maintaining infrastructure, resolving incidents, and continually improving.",
+                "The provider is responsible for meeting the agreed standards. Agreement on standards should relate technical delivery to consumer needs.",
+                "Provision includes both routine operation and improvement; it is not limited to installing the service."
+              ],
+              "examples": [
+                {
+                  "title": "Cloud email provider work",
+                  "scenario": "The email provider runs the servers, pushes updates, and handles technical support for the company.",
+                  "lesson": "These are provider delivery activities and therefore service provision.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify provider-side work that delivers or sustains the service.",
+                "trap": "A joint service review is relationship management, even when the provider organizes it.",
+                "questions": [
+                  {
+                    "q": "Which activity is service provision in a cloud email relationship?",
+                    "options": [
+                      "The company trains staff to use mailboxes.",
+                      "Both parties agree next quarter’s priorities in a review.",
+                      "The provider updates mail servers and resolves platform incidents.",
+                      "The company chooses which subscription tier to consume."
+                    ],
+                    "answer": 2,
+                    "explanation": "Updating and maintaining the platform are provider activities. Training and service selection are consumption; the joint review is relationship management.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "138–140; 148–149",
+              "children": []
+            },
+            {
+              "id": "ch02-t03",
+              "title": "Service consumption",
+              "definition": "Service consumption comprises the consumer’s activities to select, use, and integrate a service while fulfilling its agreed responsibilities.",
+              "points": [
+                "The five activities named in the source are choosing services, managing the consumer’s users, giving feedback, integrating the service into daily operations, and meeting agreement obligations.",
+                "Consumption is active. Consumers contribute through appropriate use, access arrangements, training, and timely information about needs and issues.",
+                "A service may automate much of its operation, but consumer selection, configuration, and compliance with responsibilities still affect realized value."
+              ],
+              "examples": [
+                {
+                  "title": "Cloud email consumer work",
+                  "scenario": "The company configures mailboxes, trains its staff, and reports issues to the email provider.",
+                  "lesson": "These actions enable employees to use the service effectively; they are service consumption rather than provider operation.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize that the consumer contributes to value through use and responsibilities.",
+                "trap": "Do not treat consumption as passive receipt or classify every incident-related action as provision; consumer reporting is consumption.",
+                "questions": [
+                  {
+                    "q": "Employees cannot use a new email service because their company has not configured accounts or trained them. Which activity is most directly deficient?",
+                    "options": [
+                      "Service provision, because all setup always belongs to the supplier.",
+                      "Service relationship management, because account creation is always a joint review.",
+                      "Service sustainability, because training is an environmental control.",
+                      "Service consumption."
+                    ],
+                    "answer": 3,
+                    "explanation": "The source assigns mailbox configuration and staff training to the consumer. Joint reviews can identify the issue but do not replace the company’s consumption responsibilities.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "141–144; 149–150",
+              "children": []
+            },
+            {
+              "id": "ch02-t04",
+              "title": "Service relationship management",
+              "definition": "Service relationship management consists of joint provider–consumer activities that maintain alignment and support value co-creation.",
+              "points": [
+                "The four named activities are regular service reviews, performance discussions, feedback loops, and collaborative planning.",
+                "Both parties use these activities to agree what value looks like, surface changing priorities, and address misunderstandings before they grow.",
+                "A review should connect performance evidence with consumer outcomes and improvement decisions. It is not simply a provider status presentation."
+              ],
+              "examples": [
+                {
+                  "title": "Quarterly cloud email review",
+                  "scenario": "Once a quarter, the provider and company meet to review email performance and plan for the future.",
+                  "lesson": "The two parties jointly align service delivery and consumption. This is service relationship management.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Joint alignment activities distinguish relationship management from separate provision and consumption work.",
+                "trap": "The party scheduling a review does not make the review solely that party’s provision or consumption activity.",
+                "questions": [
+                  {
+                    "q": "A customer and supplier compare performance, discuss user feedback, and agree next quarter’s priorities. Which activity is this?",
+                    "options": [
+                      "Service relationship management.",
+                      "Service provision only.",
+                      "Service consumption only.",
+                      "A one-time procurement transaction."
+                    ],
+                    "answer": 0,
+                    "explanation": "Joint review, feedback, and planning maintain the relationship. Separate operating tasks may follow, but the discussion itself is relationship management.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which improvement best addresses repeated disagreement about what a service should achieve?",
+                    "options": [
+                      "More provider monitoring with no consumer discussion.",
+                      "Joint reviews that connect desired outcomes, performance evidence, and agreed actions.",
+                      "More consumer feedback that the provider never reviews.",
+                      "Renewing the contract without revisiting priorities."
+                    ],
+                    "answer": 1,
+                    "explanation": "Alignment requires both parties to understand value and act on evidence. Monitoring alone cannot resolve different expectations.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "144–151",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch02-s2",
+      "title": "Understanding value",
+      "topics": [
+        {
+          "id": "ch02-t05",
+          "title": "Understanding consumer value",
+          "definition": "Consumer value is the perceived benefit of a service in relation to the outcomes and experience it enables and the costs and risks associated with it.",
+          "points": [
+            "The source’s four-factor study model comprises outcomes facilitated, costs involved, risks managed, and experience delivered.",
+            "Value is judged in the consumer’s context. Useful functionality or technically reliable delivery is insufficient if the service does not help the consumer achieve worthwhile results.",
+            "The source describes positive value when outcomes and experience outweigh costs and risks, and negative value when costs and risks dominate.",
+            "This is a qualitative comparison, not an official arithmetic formula with interchangeable units. Benefits, costs, risks, experience, and broader sustainability concerns can interact.",
+            "A service relationship can create value for providers and other stakeholders too. This section concentrates on the consumer’s assessment, as the transcript does."
+          ],
+          "examples": [
+            {
+              "title": "An uptime target without worthwhile value",
+              "scenario": "A contact-centre application is always available, but agents spend extra time navigating it, require expensive retraining, and cannot complete the required customer workflow.",
+              "lesson": "Availability does not offset every cost, risk, outcome failure, or experience problem. Assess value across the four factors.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Identify which factor is most directly affected by the scenario and explain its effect on value.",
+            "trap": "The “value equation” is a study mnemonic, not a requirement to subtract incompatible quantities.",
+            "questions": [
+              {
+                "q": "A service reduces processing errors but introduces expensive integration and difficult daily use. How should value be assessed?",
+                "options": [
+                  "Count only the reduction in errors.",
+                  "Assume any subscription service creates positive value.",
+                  "Compare the desired outcomes and experience with the total costs and risks in the consumer’s context.",
+                  "Use availability as the sole value measure."
+                ],
+                "answer": 2,
+                "explanation": "Outcome benefits can coexist with imposed costs and poor experience. Looking at one technical or business measure does not establish the full value judgement.",
+                "origin": "added"
+              },
+              {
+                "q": "A learner writes “value = outcomes + experience − costs − risks” as an exact numerical formula. What is the best correction?",
+                "options": [
+                  "Every outcome, cost, risk, and feeling must use the same official unit.",
+                  "Remove experience because only money matters.",
+                  "Treat any increase in functionality as proof of positive value.",
+                  "Use it as a qualitative study comparison, with context-specific evidence rather than automatic arithmetic."
+                ],
+                "answer": 3,
+                "explanation": "The transcript’s equation simplifies the judgement. It supplies no common unit or official calculation method, and experience remains a factor.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "152–169",
+          "children": [
+            {
+              "id": "ch02-t06",
+              "title": "Outcomes facilitated",
+              "definition": "Outcomes facilitated are the results the consumer wants to achieve with the help of the service.",
+              "points": [
+                "Ask whether the service enables results that matter to the consumer, not just whether it produces a technical output.",
+                "The source contrasts payroll success, where employees are paid correctly and on time, with cloud platform success, where developers can ship faster.",
+                "Connect service features to business results. A deployment, completed report, or processed record may be an output; its benefit must be evaluated through the consumer’s outcome."
+              ],
+              "examples": [
+                {
+                  "title": "Payroll that achieves its purpose",
+                  "scenario": "A payroll service enables employees to receive correct pay on time.",
+                  "lesson": "The valuable outcome is accurate, timely payment, not merely generating payroll files.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Faster software delivery",
+                  "scenario": "A cloud platform lets developers ship software faster.",
+                  "lesson": "Delivery speed is a consumer result facilitated by the platform, rather than a description of its servers.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize the consumer’s desired result rather than only the service’s features or outputs.",
+                "trap": "A feature belongs to utility; a worthwhile result enabled by that feature is an outcome.",
+                "questions": [
+                  {
+                    "q": "Which statement describes an outcome facilitated by a payroll service?",
+                    "options": [
+                      "Employees receive correct pay when it is due.",
+                      "The application can export a payroll file.",
+                      "The subscription has a monthly fee.",
+                      "Users find the menus easy to navigate."
+                    ],
+                    "answer": 0,
+                    "explanation": "Correct, timely payment is the consumer’s result. Export functionality is utility, the fee is cost, and navigation is experience.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A cloud platform introduces automated environments and developers release useful changes sooner. What most directly represents an outcome?",
+                    "options": [
+                      "The platform contains an environment-creation feature.",
+                      "Developers can ship useful changes faster.",
+                      "The provider has purchased more servers.",
+                      "The cloud account has a new subscription charge."
+                    ],
+                    "answer": 1,
+                    "explanation": "Faster delivery is the result the consumer values. The feature and servers are enabling capabilities, while the charge is an imposed cost.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "155–157",
+              "children": []
+            },
+            {
+              "id": "ch02-t07",
+              "title": "Costs involved",
+              "definition": "Costs involved are the resources and expenditure associated with consuming a service, including costs removed and costs imposed.",
+              "points": [
+                "Consider the total cost, not subscription price alone. Training, integration effort, and retained consumer work can materially affect value.",
+                "Costs removed are things the consumer no longer needs to pay for or do itself. Costs imposed arise because the service is selected and used.",
+                "Assess the balance between removed and imposed costs over a relevant period. A low subscription price can coexist with a high overall consumption cost."
+              ],
+              "examples": [
+                {
+                  "title": "A managed email cost comparison",
+                  "scenario": "A company no longer buys and maintains its own email servers, but pays the cloud subscription and spends staff time on migration and training.",
+                  "lesson": "The comparison includes both avoided internal costs and new consumption costs. This is an added application of the source’s distinction.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Distinguish removed costs from imposed costs and include effort as well as fees.",
+                "trap": "Provider ownership of infrastructure does not make the consumer’s total cost zero.",
+                "questions": [
+                  {
+                    "q": "A managed service has a cheap subscription but requires extensive staff training and custom integration. Which judgement is best?",
+                    "options": [
+                      "Only the advertised subscription price is a service cost.",
+                      "Training is necessarily a removed cost.",
+                      "Include the fees, training, and integration effort when assessing costs involved.",
+                      "Integration effort is always a risk rather than a cost."
+                    ],
+                    "answer": 2,
+                    "explanation": "The source expressly includes training and integration in imposed costs. Integration can also create risk, but resource effort remains a cost.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "157–160",
+              "children": [
+                {
+                  "id": "ch02-t08",
+                  "title": "Costs removed by the service",
+                  "definition": "Costs removed are costs or work that the consumer avoids because the service provider takes on relevant activities or resources.",
+                  "points": [
+                    "The source describes removed costs as things the consumer no longer has to pay for or do itself.",
+                    "Identify the relevant alternative: what would the consumer need to fund, operate, or perform without the service?",
+                    "Avoided costs should be compared with imposed costs; removal of one cost does not establish positive value by itself."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Avoiding an internal email server estate",
+                      "scenario": "A company uses hosted email instead of purchasing replacement mail servers and assigning engineers to maintain them.",
+                      "lesson": "Hardware replacement and corresponding internal maintenance work are costs removed by the hosted service.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Look for avoided consumer expenditure or effort.",
+                    "trap": "A provider’s fee is imposed on the consumer, even if it is smaller than the internal costs it replaces.",
+                    "questions": [
+                      {
+                        "q": "Which item is a cost removed when a company replaces its own email servers with hosted email?",
+                        "options": [
+                          "The hosted-email subscription fee.",
+                          "The migration consultant’s bill.",
+                          "Training staff to use the new service.",
+                          "The need to purchase and maintain its own replacement email servers."
+                        ],
+                        "answer": 3,
+                        "explanation": "The avoided internal server cost is removed. Fees, migration, and training are costs associated with consuming the replacement service.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "158–159",
+                  "children": []
+                },
+                {
+                  "id": "ch02-t09",
+                  "title": "Costs imposed by the service",
+                  "definition": "Costs imposed are expenditure and effort the consumer incurs to acquire, use, and integrate a service.",
+                  "points": [
+                    "The source explicitly names subscription fees, training, and integration effort.",
+                    "Some imposed costs recur, such as fees, while others arise during adoption or change, such as initial training or integration.",
+                    "Account for work retained by the consumer under the agreement as well as direct payments."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Training and integration alongside a subscription",
+                      "scenario": "A company adopts a cloud service and must pay the subscription, train employees, and integrate the service into existing operations.",
+                      "lesson": "All three named items are imposed costs. The source lists these cost types; this scenario applies them together.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize all three source examples of imposed costs, including non-price effort.",
+                    "trap": "A beneficial activity can still be a cost. Training may improve value while consuming time and resources.",
+                    "questions": [
+                      {
+                        "q": "A service removes hardware maintenance but requires a paid subscription and two days of staff training. Which costs are imposed?",
+                        "options": [
+                          "The subscription and staff training.",
+                          "Only the eliminated hardware maintenance.",
+                          "Only risks of future outages.",
+                          "None, because the service removed another cost."
+                        ],
+                        "answer": 0,
+                        "explanation": "Subscription and training arise from adopting the service. Avoided maintenance is removed cost and does not cancel the need to account for imposed costs.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "158–160",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ch02-t10",
+              "title": "Risks managed",
+              "definition": "Risks managed are the uncertainties and potential adverse effects a service addresses, together with new or retained exposures associated with consuming it.",
+              "points": [
+                "Ask both what risk the service reduces and what risk it introduces. Risk reduction is not the same as eliminating every possibility of harm.",
+                "The source’s managed-security example addresses undetected breaches while introducing dependence on a third party.",
+                "Assess risks alongside outcomes, costs, and experience. A service may improve one exposure while worsening another."
+              ],
+              "examples": [
+                {
+                  "title": "Managed security trade-off",
+                  "scenario": "A managed security service improves detection of breaches but makes the consumer dependent on a third party.",
+                  "lesson": "The source illustrates both addressed and introduced risks. Its phrase “removes the risk” is best understood as risk reduction, not a guarantee that no breach can go undetected.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify both addressed risks and introduced risks in the same relationship.",
+                "trap": "Do not assume that outsourcing transfers away all accountability or removes all residual risk.",
+                "questions": [
+                  {
+                    "q": "A managed security service improves detection but creates supplier dependence. What does this demonstrate?",
+                    "options": [
+                      "Risk is eliminated whenever a specialist is contracted.",
+                      "A service can reduce one risk while introducing another.",
+                      "Supplier dependence is only a subscription cost.",
+                      "Security improvement guarantees positive value in every context."
+                    ],
+                    "answer": 1,
+                    "explanation": "The service can reduce undetected-breach exposure while creating dependence. Costs and value still require separate assessment.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "161–163",
+              "children": [
+                {
+                  "id": "ch02-t11",
+                  "title": "Risks addressed or reduced",
+                  "definition": "Addressed risks are exposures that the service helps the consumer prevent, detect, mitigate, or manage.",
+                  "points": [
+                    "Use the consumer’s prior exposure as the comparison point. Determine which control or capability improves the situation.",
+                    "The source uses detection of otherwise undetected security breaches as its example.",
+                    "A managed service can improve controls without guaranteeing the absence of adverse events. Retained risk still needs appropriate oversight."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Detecting breaches earlier",
+                      "scenario": "A company uses a managed security service to identify attacks that might otherwise remain undetected.",
+                      "lesson": "The managed service addresses detection risk. The source’s simplified removal language should not be read as a zero-risk promise.",
+                      "origin": "video"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize a risk-reduction benefit rather than a cost saving or a new exposure.",
+                    "trap": "“Addressed” does not necessarily mean “eliminated.”",
+                    "questions": [
+                      {
+                        "q": "Which is an addressed risk in a managed security arrangement?",
+                        "options": [
+                          "The consumer becomes dependent on the monitoring supplier.",
+                          "The consumer pays a monthly monitoring fee.",
+                          "The chance that attacks remain undetected is reduced by specialist monitoring.",
+                          "Analysts find the portal pleasant to use."
+                        ],
+                        "answer": 2,
+                        "explanation": "Improved detection addresses an existing exposure. Dependence is an introduced risk; the fee is cost and portal usability is experience.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "161–162",
+                  "children": []
+                },
+                {
+                  "id": "ch02-t12",
+                  "title": "Risks introduced by consumption",
+                  "definition": "Introduced risks are new exposures created or increased by the way a consumer depends on and uses a service.",
+                  "points": [
+                    "The source names dependence on a third party as a risk introduced by managed security.",
+                    "Assess the consumer’s reliance on supplier continuity, capability, and access to information when considering this dependence.",
+                    "Risk treatment can involve agreed controls and contingency arrangements. A reduced security risk does not make dependency irrelevant."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Dependence on a managed security provider",
+                      "scenario": "A company relies on its managed security supplier for breach monitoring and becomes exposed if that supplier cannot deliver.",
+                      "lesson": "Third-party dependence is a newly introduced exposure, distinct from the breach-detection risk the service helps address.",
+                      "origin": "video"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Look for an exposure arising from reliance on the service or provider.",
+                    "trap": "A new dependence can be a risk even when the supplier delivers valuable outcomes.",
+                    "questions": [
+                      {
+                        "q": "A company becomes unable to monitor attacks when its outsourced security provider suffers a prolonged outage. Which factor is most directly illustrated?",
+                        "options": [
+                          "A removed training cost.",
+                          "A utility benefit from added functionality.",
+                          "Positive experience from intuitive navigation.",
+                          "An introduced risk from third-party dependence."
+                        ],
+                        "answer": 3,
+                        "explanation": "The scenario concerns a harmful dependency. It does not describe removed expenditure, an added feature, or a pleasant user journey.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "161–163",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ch02-t13",
+              "title": "Experience delivered as a value factor",
+              "definition": "Experience delivered is the consumer’s perception of interacting with and using the service, including whether it feels intuitive, responsive, or frustrating.",
+              "points": [
+                "The source contrasts intuitive, responsive use with slow, frustrating use.",
+                "User experience can strongly affect perceived value even when the service’s functionality and technical reliability are satisfactory.",
+                "Experience appears both as a factor in consumer value and as a service quality category. The first concerns its contribution to value; the second organizes quality assessment."
+              ],
+              "examples": [
+                {
+                  "title": "A frustrating agent desktop",
+                  "scenario": "A contact-centre application has the required functions and is rarely down, but agents must move through confusing screens to handle every call.",
+                  "lesson": "The poor experience reduces perceived value despite utility and warranty strengths.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "UX",
+                  "full": "User experience",
+                  "meaning": "People’s perceptions and responses when interacting with the service across their journey.",
+                  "memory": "Study hook: the user’s journey, not only the screen."
+                }
+              ],
+              "exam": {
+                "alert": "Classify perceptions of ease, effort, and satisfaction as experience delivered.",
+                "trap": "An objective response-time commitment may be warranty evidence; the user’s felt responsiveness is experience. Read the intent of the scenario.",
+                "questions": [
+                  {
+                    "q": "Users say a functional, reliable application is exhausting and confusing to use. Which value factor is most directly affected?",
+                    "options": [
+                      "Experience delivered.",
+                      "Costs removed.",
+                      "Outcomes facilitated solely through feature count.",
+                      "Risks addressed solely through security controls."
+                    ],
+                    "answer": 0,
+                    "explanation": "The statement describes perceived use and frustration. Features and security may remain adequate while experience reduces value.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "163–169",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch02-s3",
+      "title": "Service quality categories",
+      "topics": [
+        {
+          "id": "ch02-t14",
+          "title": "The four service quality categories",
+          "definition": "The chapter assesses service quality through utility, warranty, experience, and sustainability, which together describe what a service does and how well it supports people and broader requirements.",
+          "points": [
+            "Utility concerns fitness for purpose: the functionality that meets a need.",
+            "Warranty concerns fitness for use: assurance that the service meets agreed requirements.",
+            "Experience concerns the complete user journey and how the service feels to use.",
+            "Sustainability concerns environmental, social, and economic impacts and requirements.",
+            "The categories interact. Reliability alone cannot establish good overall quality, and a pleasant interface cannot compensate for missing necessary functionality.",
+            "Retain this four-category set as the transcript’s teaching structure. The supplied official Foundation reference supports experience and sustainability in value assessment; the public pages checked do not explicitly publish the exact four-category taxonomy."
+          ],
+          "examples": [
+            {
+              "title": "Four perspectives on a conferencing service",
+              "scenario": "A team evaluates meeting features, availability commitments, ease of joining from different devices, and the service’s resource and accessibility impacts.",
+              "lesson": "The review covers utility, warranty, experience, and sustainability instead of reducing quality to uptime.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Distinguish all four named categories. Efficiency is not a separate member of this source set.",
+            "trap": "Do not confuse the four quality categories with the four value factors, even though experience appears in both.",
+            "questions": [
+              {
+                "q": "Which list contains exactly the chapter’s four service quality categories?",
+                "options": [
+                  "Outcomes, costs, risks, experience.",
+                  "Utility, warranty, experience, sustainability.",
+                  "Utility, warranty, efficiency, sustainability.",
+                  "Availability, capacity, security, continuity."
+                ],
+                "answer": 1,
+                "explanation": "Utility, warranty, experience, and sustainability are the quality set. Outcomes/costs/risks/experience are value factors; availability/capacity/security/continuity are warranty aspects.",
+                "origin": "added"
+              },
+              {
+                "q": "A service meets functional and reliability requirements but is unpleasant to use and has wasteful resource consumption. What should a quality review do?",
+                "options": [
+                  "Ignore the concerns because warranty guarantees every form of quality.",
+                  "Classify both concerns solely as missing functionality.",
+                  "Investigate experience and sustainability rather than concluding that quality is already satisfactory.",
+                  "Remove utility and warranty from future reviews."
+                ],
+                "answer": 2,
+                "explanation": "Different categories reveal different weaknesses. Utility and warranty remain relevant, but they do not replace experience and sustainability.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "169–195; 232–234; 238–244",
+          "children": [
+            {
+              "id": "ch02-t15",
+              "title": "Utility: fit for purpose",
+              "definition": "Utility is the functionality a service offers to meet a need: whether it does what the consumer needs it to do.",
+              "points": [
+                "The memory phrase is “fit for purpose.” Ask what the service does.",
+                "The source’s video conferencing example includes meetings with screen sharing, recording, and chat.",
+                "Do not substitute uptime or capacity for necessary functionality. A highly reliable service can still lack utility for a particular requirement."
+              ],
+              "examples": [
+                {
+                  "title": "Conferencing functionality",
+                  "scenario": "A video conferencing service enables teams to hold meetings with screen sharing, recording, and chat.",
+                  "lesson": "These capabilities demonstrate utility because they perform needed functions.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize functional capability and fitness for purpose.",
+                "trap": "Whether a feature exists is utility; whether the service meets agreed performance and resilience conditions is warranty.",
+                "questions": [
+                  {
+                    "q": "A training team requires meeting recordings, but the selected conferencing service cannot record. Which category is deficient?",
+                    "options": [
+                      "Warranty, because the uptime target was met.",
+                      "Experience, because every missing feature is merely a navigation issue.",
+                      "Sustainability, because recording is always an environmental requirement.",
+                      "Utility."
+                    ],
+                    "answer": 3,
+                    "explanation": "The required functionality is absent. Warranty addresses agreed operating conditions, not whether recording capability exists.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which statement is the clearest utility claim?",
+                    "options": [
+                      "The service supports screen sharing, recording, and chat.",
+                      "The service is available 99.9% of the time.",
+                      "The provider restores service within four hours.",
+                      "Users enjoy a consistent layout across devices."
+                    ],
+                    "answer": 0,
+                    "explanation": "Screen sharing, recording, and chat specify what the service does. Availability and recovery are warranty; cross-device ease and consistency concern experience.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "171–174",
+              "children": []
+            },
+            {
+              "id": "ch02-t16",
+              "title": "Warranty: fit for use",
+              "definition": "Warranty is assurance that a service meets agreed requirements for use, including availability, capacity, security, and continuity.",
+              "points": [
+                "The memory phrase is “fit for use.” The source describes warranty as how well the service performs.",
+                "The four named aspects are availability, capacity, security, and continuity. Each needs requirements appropriate to the consumer’s context.",
+                "The source’s conferencing example uses 99.9% availability, up to 500 participants, encrypted communications, and recovery within four hours of a major outage.",
+                "These numbers are illustrative commitments for this example, not universal ITIL thresholds. Encryption is evidence of a security control, not a guarantee of all information protection."
+              ],
+              "examples": [
+                {
+                  "title": "Conferencing operating assurances",
+                  "scenario": "A conferencing service is available 99.9% of the time, supports up to 500 participants, encrypts communications, and can recover within four hours of a major outage.",
+                  "lesson": "The four commitments illustrate availability, capacity, security, and continuity respectively.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Know the four warranty aspects and distinguish fit for use from fit for purpose.",
+                "trap": "The existence of a feature is utility; assurances about operating conditions are warranty. Example percentages and limits are not mandatory framework standards.",
+                "questions": [
+                  {
+                    "q": "Which group contains the four warranty aspects named in the chapter?",
+                    "options": [
+                      "Screen sharing, recording, chat, navigation.",
+                      "Availability, capacity, security, continuity.",
+                      "Outcomes, costs, risks, experience.",
+                      "Environmental, social, economic, commercial."
+                    ],
+                    "answer": 1,
+                    "explanation": "The warranty set addresses access when needed, workload, information protection, and recovery. Features belong to utility; the other sets concern value and sustainability.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A service includes all required meeting features but repeatedly cannot handle the agreed attendance. Which distinction is correct?",
+                    "options": [
+                      "Warranty is present because the features exist.",
+                      "Only sustainability can be affected by workload.",
+                      "Utility may be present, but capacity warranty is deficient.",
+                      "Missing capacity is always a navigation experience issue."
+                    ],
+                    "answer": 2,
+                    "explanation": "The service does the right kinds of things but fails an agreed use condition. Capacity is a warranty aspect, distinct from utility.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "174–180",
+              "children": [
+                {
+                  "id": "ch02-t17",
+                  "title": "Availability",
+                  "definition": "Availability concerns whether the service is accessible when it is needed, according to the agreed requirements.",
+                  "points": [
+                    "Match the measurement window and required service hours to the consumer’s agreement.",
+                    "The source illustrates availability with a conferencing service available 99.9% of the time.",
+                    "Being available is different from having enough capacity or being easy to use. A service can be reachable yet overloaded or frustrating."
+                  ],
+                  "examples": [
+                    {
+                      "title": "The availability commitment",
+                      "scenario": "The example conferencing service is available 99.9% of the time.",
+                      "lesson": "This is the availability aspect of warranty. The percentage is the scenario’s commitment, not an ITIL-wide minimum.",
+                      "origin": "video"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Associate accessibility when needed and availability percentages with warranty.",
+                    "trap": "Availability asks whether it is accessible; continuity asks how it is restored after disruption.",
+                    "questions": [
+                      {
+                        "q": "Which warranty aspect is measured by whether a conferencing service is accessible during the agreed service hours?",
+                        "options": [
+                          "Continuity, which only describes available features.",
+                          "Capacity, which only describes user satisfaction.",
+                          "Utility, which guarantees service hours.",
+                          "Availability."
+                        ],
+                        "answer": 3,
+                        "explanation": "Accessibility during required hours is availability. Continuity concerns restoration after disruption and capacity concerns workload.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "175–179",
+                  "children": []
+                },
+                {
+                  "id": "ch02-t18",
+                  "title": "Capacity",
+                  "definition": "Capacity concerns whether the service can handle the expected workload and demand at the agreed level.",
+                  "points": [
+                    "Workload can involve simultaneous participants, transaction volume, or other context-specific demand.",
+                    "The source’s conferencing service supports up to 500 participants.",
+                    "A reachable service that becomes unusable at expected load can have an inadequate capacity assurance."
+                  ],
+                  "examples": [
+                    {
+                      "title": "The participant limit",
+                      "scenario": "The conferencing service supports up to 500 participants.",
+                      "lesson": "The participant commitment represents the expected workload the service can handle: capacity warranty.",
+                      "origin": "video"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize expected workload and concurrent-user limits as capacity.",
+                    "trap": "Capacity is not feature count, and 500 participants is an example rather than an official universal target.",
+                    "questions": [
+                      {
+                        "q": "A conferencing platform is online, but its agreed 500-person meeting fails because it cannot handle the load. Which warranty aspect is primarily affected?",
+                        "options": [
+                          "Capacity.",
+                          "Utility, because online access always means enough capacity.",
+                          "Continuity, because every performance issue is disaster recovery.",
+                          "Social sustainability, because participant numbers measure inclusion by themselves."
+                        ],
+                        "answer": 0,
+                        "explanation": "The failure concerns expected workload. Being online does not establish capacity and no restoration-after-disaster scenario is described.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "176–179",
+                  "children": []
+                },
+                {
+                  "id": "ch02-t19",
+                  "title": "Security",
+                  "definition": "Security concerns protecting information and meeting the service’s agreed protection requirements.",
+                  "points": [
+                    "The source places information protection within warranty.",
+                    "The conferencing example uses encryption of communications as a security control.",
+                    "Assess controls against the actual requirement. One control, such as encryption, is not proof that every security risk is eliminated."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Encrypted conferencing communications",
+                      "scenario": "The example conferencing service encrypts communications.",
+                      "lesson": "Encryption illustrates a security assurance within warranty, while the wider adequacy of protection depends on the agreed requirements.",
+                      "origin": "video"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize protection of information as a warranty concern.",
+                    "trap": "Security controls can support risk reduction, but the quality aspect and the value factor are different ways to examine the same service.",
+                    "questions": [
+                      {
+                        "q": "Which warranty aspect is most directly illustrated by encryption of conferencing communications?",
+                        "options": [
+                          "Capacity.",
+                          "Security.",
+                          "Utility through adding recording.",
+                          "Experience through cross-device consistency."
+                        ],
+                        "answer": 1,
+                        "explanation": "Encryption is an information-protection control. It does not establish workload capacity or the user’s overall experience.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "176–179",
+                  "children": []
+                },
+                {
+                  "id": "ch02-t20",
+                  "title": "Continuity",
+                  "definition": "Continuity concerns the service’s ability to recover and be restored after a significant disruption.",
+                  "points": [
+                    "The source asks whether the service can be restored after something goes wrong.",
+                    "Its conferencing example can recover within four hours of a major outage.",
+                    "Recovery requirements should support consumer needs. The four-hour target belongs to the example rather than every service."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Four-hour major-outage recovery",
+                      "scenario": "The conferencing service can recover within four hours of a major outage.",
+                      "lesson": "This restoration commitment illustrates continuity warranty rather than normal access or participant capacity.",
+                      "origin": "video"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Associate post-disruption recovery capability and recovery time with continuity.",
+                    "trap": "A high availability percentage does not replace evidence about restoration after a major outage.",
+                    "questions": [
+                      {
+                        "q": "A supplier commits to restore conferencing within four hours after a major outage. Which warranty aspect is this?",
+                        "options": [
+                          "Availability alone, with no recovery concern.",
+                          "Utility, because a recovery time is a meeting feature.",
+                          "Continuity.",
+                          "Experience, because all times describe feelings."
+                        ],
+                        "answer": 2,
+                        "explanation": "The commitment specifically concerns restoration after disruption. Availability concerns access when needed, while utility concerns functionality.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "177–180",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ch02-t21",
+              "title": "Experience: the whole user journey",
+              "definition": "Experience as a quality category concerns how people perceive and feel about their interactions with the service across the entire journey and all touchpoints.",
+              "points": [
+                "The source extends assessment from the first click through everyday use, rather than limiting experience to one screen.",
+                "The five assessment prompts are interface intuitiveness, response speed, ease of getting help, integration with other tools, and consistency across devices.",
+                "Users expect pleasant use in addition to functionality and reliability. A service can be functional and reliable yet difficult to navigate.",
+                "Interpret response speed by intent: a measured operating response-time target is warranty evidence; felt responsiveness in the journey is experience evidence.",
+                "Tool integration can contribute to utility when it is a required capability, to imposed cost when it needs effort, and to experience when it makes the journey smooth or difficult."
+              ],
+              "examples": [
+                {
+                  "title": "Functional and reliable, but hard to navigate",
+                  "scenario": "In the source self-check, a user says the service works and is reliable but is extremely hard to navigate.",
+                  "lesson": "Experience is primarily affected. The statement leaves utility and reliability warranty intact while describing poor ease of use.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A journey beyond the main screen",
+                  "scenario": "An agent finds the desktop intuitive, but its mobile view is inconsistent and obtaining support requires repeating the same details several times.",
+                  "lesson": "Assess help and cross-device touchpoints as part of the whole journey, not only the desktop interface.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "UI",
+                  "full": "User interface",
+                  "meaning": "The controls and presentation through which a person interacts with the service.",
+                  "memory": "Study hook: UI is the interface; experience includes the wider journey."
+                },
+                {
+                  "term": "UX",
+                  "full": "User experience",
+                  "meaning": "The person’s perception of using the service across interactions and touchpoints.",
+                  "memory": "Study hook: include use and help, not just visual polish."
+                }
+              ],
+              "exam": {
+                "alert": "Identify perceptions of navigation, help, responsiveness, tool integration, and consistency across touchpoints.",
+                "trap": "Do not classify a navigation complaint as missing functionality when the required function exists and the complaint concerns finding or using it.",
+                "questions": [
+                  {
+                    "q": "An application has the needed functions and meets its reliability targets, but users cannot easily find the next action. Which category is primarily affected?",
+                    "options": [
+                      "Utility, because every usability problem means the function is absent.",
+                      "Warranty, because reliability must also be failing.",
+                      "Sustainability, because navigation is primarily carbon accounting.",
+                      "Experience."
+                    ],
+                    "answer": 3,
+                    "explanation": "The stated defect is ease of use. Required functions and reliability may remain adequate, so experience is the best primary classification.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which review best assesses service experience?",
+                    "options": [
+                      "Review the journey from first interaction through use, support, integrations, and different devices.",
+                      "Check only server uptime.",
+                      "Count only the available features.",
+                      "Inspect only energy consumed per transaction."
+                    ],
+                    "answer": 0,
+                    "explanation": "Experience spans touchpoints and people’s perceptions. Uptime, features, and energy provide other useful quality evidence but do not cover that journey.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "180–185; 241–244",
+              "children": []
+            },
+            {
+              "id": "ch02-t22",
+              "title": "Sustainability: broader service impact",
+              "definition": "Sustainability concerns a service’s environmental, social, and economic requirements and its ability to remain responsible and viable over time.",
+              "points": [
+                "The three named areas are environmental, social, and economic sustainability.",
+                "The source presents sustainability as newly distinct in ITIL version 5 and argues that quality must extend beyond functionality and reliability.",
+                "The official public Foundation reference includes sustainability in value considerations. The exact claim that sustainability first became a formal quality category in version 5 remains attributed to the video.",
+                "Organizations are judged on sustainability performance. Consider effects on resource use, people, the supply chain, and long-term viability together."
+              ],
+              "examples": [
+                {
+                  "title": "Responsible contact-centre hosting",
+                  "scenario": "A contact centre selects hosting that reduces avoidable energy use, supports accessible agent tools, and has a viable long-term operating cost.",
+                  "lesson": "A sustainability assessment should include environmental, social, and economic requirements rather than carbon alone.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Remember all three areas and distinguish sustainability from only short-term operating performance.",
+                "trap": "Do not treat sustainability as purely environmental or assume the video’s “likely exam topic” prediction is verified.",
+                "questions": [
+                  {
+                    "q": "Which list matches the chapter’s three sustainability areas?",
+                    "options": [
+                      "Availability, capacity, security.",
+                      "Environmental, social, economic.",
+                      "Features, output files, screen layouts.",
+                      "Subscription, training, integration."
+                    ],
+                    "answer": 1,
+                    "explanation": "Environmental, social, and economic are the sustainability areas. The other lists concern warranty, implementation, and imposed costs.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A service minimizes energy use but excludes users with disabilities and has unaffordable long-term operating costs. Which conclusion is best?",
+                    "options": [
+                      "The service is fully sustainable because energy use is the only criterion.",
+                      "Accessibility is unrelated to sustainability in this chapter.",
+                      "Environmental progress does not establish overall sustainability; social and economic concerns remain.",
+                      "Long-term viability is only a capacity measure."
+                    ],
+                    "answer": 2,
+                    "explanation": "The source includes accessibility in social sustainability and viability and unsustainable costs in economic sustainability.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "186–195; 234",
+              "children": [
+                {
+                  "id": "ch02-t23",
+                  "title": "Environmental sustainability",
+                  "definition": "Environmental sustainability concerns the service’s effect on natural resources and the environment.",
+                  "points": [
+                    "The source names energy use, carbon footprint, and waste reduction.",
+                    "Measure the relevant service footprint and identify avoidable resource consumption or waste.",
+                    "A resource-efficient service may still have social or economic shortcomings; environmental performance is one sustainability area."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Reducing wasteful always-on resources",
+                      "scenario": "A development platform shuts down unused test environments outside agreed working hours and measures energy and associated emissions before and after.",
+                      "lesson": "The action targets energy use, carbon footprint, and avoidable waste without assuming that those measures cover all sustainability.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Associate energy, carbon, and waste reduction with the environmental area.",
+                    "trap": "Technical efficiency can support environmental sustainability, but efficiency is not a separate quality category in the chapter’s set.",
+                    "questions": [
+                      {
+                        "q": "A service team reduces energy use and the carbon footprint of unnecessary compute resources. Which sustainability area is most directly addressed?",
+                        "options": [
+                          "Social through fair labour practices.",
+                          "Economic solely through long-term technical debt.",
+                          "Warranty solely through continuity.",
+                          "Environmental."
+                        ],
+                        "answer": 3,
+                        "explanation": "Energy and carbon are environmental measures. Lower costs may also help economic sustainability, but the scenario’s stated focus is environmental.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "187–188",
+                  "children": []
+                },
+                {
+                  "id": "ch02-t24",
+                  "title": "Social sustainability",
+                  "definition": "Social sustainability concerns the service’s effects on people, including equitable access and responsible treatment across its supply chain.",
+                  "points": [
+                    "The source names accessibility, inclusivity, and fair labour practices in the supply chain.",
+                    "Consider users with differing needs as well as workers involved in delivering the service.",
+                    "Accessibility can improve experience while also supporting social requirements. Classify the issue by the emphasis of the scenario."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Accessible tools and responsible suppliers",
+                      "scenario": "A contact centre checks keyboard and assistive-technology access for its agent tools and assesses whether suppliers follow fair labour practices.",
+                      "lesson": "The review covers accessible participation and treatment of people across the delivery chain, which are social sustainability concerns.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize accessibility, inclusivity, and fair supply-chain labour practices.",
+                    "trap": "A friendly interface for some users does not establish accessibility or inclusive access for all relevant users.",
+                    "questions": [
+                      {
+                        "q": "A supplier audit checks inclusive access to the service and fair treatment of supply-chain workers. Which sustainability area is being assessed?",
+                        "options": [
+                          "Social.",
+                          "Environmental solely through energy use.",
+                          "Economic solely through subscription pricing.",
+                          "Capacity solely through maximum participant count."
+                        ],
+                        "answer": 0,
+                        "explanation": "Inclusive access and labour practices concern people. They are not simply energy, price, or workload measurements.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "189–190",
+                  "children": []
+                },
+                {
+                  "id": "ch02-t25",
+                  "title": "Economic sustainability",
+                  "definition": "Economic sustainability concerns responsible resource use and the service’s ability to remain financially and operationally viable over the long term.",
+                  "points": [
+                    "The source names long-term viability, responsible resource use, and avoiding technical debt or unsustainable costs.",
+                    "Consider the future burden of design and architecture choices, rather than just the cost of today’s release.",
+                    "A cheap short-term workaround may accumulate maintenance costs and technical debt that undermine future viability."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Avoiding an unsustainable integration estate",
+                      "scenario": "An enterprise keeps adding one-off integrations to its customer systems. A planned shared integration approach reduces recurring maintenance and prevents an ever-growing technical-debt burden.",
+                      "lesson": "The choice supports long-term viability and responsible resource use, rather than optimizing only the initial project price.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Associate viability, responsible resource use, technical debt, and unsustainable long-term costs with economic sustainability.",
+                    "trap": "A low subscription fee alone does not establish sustainable long-term operation.",
+                    "questions": [
+                      {
+                        "q": "A team rejects a cheap design because it creates escalating maintenance costs and unmanageable technical debt. Which sustainability area is most directly considered?",
+                        "options": [
+                          "Environmental solely because all technical debt is carbon.",
+                          "Economic.",
+                          "Social solely because every design decision is a labour audit.",
+                          "Availability solely because short-term uptime is the only viability test."
+                        ],
+                        "answer": 1,
+                        "explanation": "The concern is long-term viability and resource burden. Environmental or social impacts might also exist, but they are not the stated reason.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "190–193",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch02-s4",
+      "title": "How value is co-created",
+      "topics": [
+        {
+          "id": "ch02-t26",
+          "title": "Deliberate value co-creation",
+          "definition": "Value co-creation is the realization of worthwhile results through the combined contributions of providers, consumers, and relevant stakeholders.",
+          "points": [
+            "The source stresses that value co-creation is not automatic. The provider and consumer must deliberately contribute to the relationship.",
+            "Providers understand needs, design and deliver appropriate services, improve from feedback, manage risks, and communicate transparently.",
+            "Consumers communicate needs, give feedback, fulfil their responsibilities, participate in reviews, report issues, and consider new approaches.",
+            "When value fails, investigate the contributions and agreed obligations of both parties. Shared responsibility is not a rule that each party is equally at fault.",
+            "The source’s statement that neither side creates value alone applies to value realized through this service relationship. It does not erase provider responsibility for its agreed delivery standards."
+          ],
+          "examples": [
+            {
+              "title": "A working joint improvement",
+              "scenario": "A service provider notices agents abandoning a search feature. The consumer supplies examples and arranges training; the provider improves the search design and both parties review task results.",
+              "lesson": "Provider improvement and consumer engagement together enable more value than a deployment alone.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize active contributions on both sides and distinguish shared responsibility from sole-provider responsibility.",
+            "trap": "Do not assume a value failure is always the provider’s fault or use co-creation to excuse an actual provider breach.",
+            "questions": [
+              {
+                "q": "A provider delivers a technically sound service, but the consumer withholds essential requirements and fails to train users. Why may value still fail?",
+                "options": [
+                  "Only the provider’s uptime can determine value.",
+                  "The consumer has no responsibilities once it pays.",
+                  "Consumer contributions are also necessary for value realized through the relationship.",
+                  "Co-creation means the provider is never accountable for quality."
+                ],
+                "answer": 2,
+                "explanation": "The consumer’s needs and adoption work affect value. The provider still owes agreed quality; shared contribution does not eliminate accountability.",
+                "origin": "added"
+              },
+              {
+                "q": "A value failure occurs. Which diagnostic approach best reflects co-creation?",
+                "options": [
+                  "Assign equal blame without reviewing evidence.",
+                  "Assume any user complaint proves supplier fault.",
+                  "Ignore delivery evidence because consumers are always responsible.",
+                  "Check needs, delivery, consumer use, communication, and agreed responsibilities on both sides."
+                ],
+                "answer": 3,
+                "explanation": "Co-creation directs attention to contributions, not automatic blame. Evidence and obligations determine what needs to change.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "195–208; 245–248",
+          "children": [
+            {
+              "id": "ch02-t27",
+              "title": "Provider contributions to co-creation",
+              "definition": "Provider contributions are the deliberate actions that connect service design and delivery to consumer needs and agreed value.",
+              "points": [
+                "Understand consumer needs before deciding what to build.",
+                "Design services that address those needs.",
+                "Deliver at agreed quality levels.",
+                "Improve based on feedback.",
+                "Manage risks.",
+                "Communicate transparently about capabilities and changes.",
+                "These six contributions include alignment and communication as well as technical operation."
+              ],
+              "examples": [
+                {
+                  "title": "Designing for contact-centre needs",
+                  "scenario": "A provider reviews agents’ real call-handling tasks before redesigning the desktop, explains what will change, and uses consumer feedback to adjust the design while maintaining agreed service levels.",
+                  "lesson": "The provider connects needs, design, quality, feedback, and transparent communication instead of shipping isolated features.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize the full six-item provider contribution set, not only delivery.",
+                "trap": "A technically impressive service that ignores needs can fail co-creation even when infrastructure works.",
+                "questions": [
+                  {
+                    "q": "Which provider action most directly improves alignment before building a new service?",
+                    "options": [
+                      "Understand the consumer’s needs and design around them.",
+                      "Choose features solely from the provider’s preferences.",
+                      "Avoid explaining limitations until after release.",
+                      "Treat consumer feedback as unrelated to delivery."
+                    ],
+                    "answer": 0,
+                    "explanation": "Understanding needs enables relevant design. Provider preferences without consumer input can create functionality with little consumer value.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A provider discovers an operational problem but hides it while claiming the service is fully healthy. Which contribution is directly missing?",
+                    "options": [
+                      "Consumer account configuration.",
+                      "Transparent communication about service capabilities and changes or problems affecting them.",
+                      "Consumer staff training.",
+                      "Environmental energy measurement alone."
+                    ],
+                    "answer": 1,
+                    "explanation": "Concealment prevents informed consumer decisions and joint action. Consumer responsibilities cannot substitute for provider transparency.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "196–199",
+              "children": []
+            },
+            {
+              "id": "ch02-t28",
+              "title": "Consumer contributions to co-creation",
+              "definition": "Consumer contributions are the communication, participation, and use-related responsibilities that help the service meet real needs and realize outcomes.",
+              "points": [
+                "Clearly articulate needs.",
+                "Give timely feedback.",
+                "Fulfil the consumer’s responsibilities; the source’s examples are providing access and training users.",
+                "Participate in reviews.",
+                "Report issues promptly.",
+                "Stay open to new approaches.",
+                "These six contributions do not make the consumer responsible for all supplier-side technical delivery; responsibility follows the agreement and context."
+              ],
+              "examples": [
+                {
+                  "title": "Enabling a managed support service",
+                  "scenario": "An enterprise gives its support supplier the agreed access, trains users on how to request help, reports issues quickly, and participates in review meetings.",
+                  "lesson": "The consumer’s actions enable the provider to deliver and improve the service effectively.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize the full six-item consumer contribution set and its practical responsibility examples.",
+                "trap": "Reporting an issue is consumer engagement; resolving a provider-controlled incident is ordinarily provider delivery work.",
+                "questions": [
+                  {
+                    "q": "Which action is a consumer contribution to co-creation?",
+                    "options": [
+                      "Operate all of the supplier’s servers regardless of the agreement.",
+                      "Wait silently for the provider to infer every change in priorities.",
+                      "Communicate changing needs, report issues promptly, and train users as agreed.",
+                      "Refuse every proposal without reviewing it."
+                    ],
+                    "answer": 2,
+                    "explanation": "The consumer supplies needs, feedback, and agreed adoption work. It need not take over supplier infrastructure, and silence or blanket refusal weakens co-creation.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A provider cannot begin an agreed support task because the customer has not supplied the promised access. What should the review recognize?",
+                    "options": [
+                      "Proof that the provider should have bypassed access controls.",
+                      "A purely environmental sustainability issue.",
+                      "Proof that all service quality is adequate.",
+                      "A missing consumer responsibility that impedes co-creation."
+                    ],
+                    "answer": 3,
+                    "explanation": "Providing agreed access is the source’s consumer example. The remedy is to address the responsibility safely, not bypass controls.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "199–202",
+              "children": []
+            },
+            {
+              "id": "ch02-t29",
+              "title": "Patterns that break down co-creation",
+              "definition": "Co-creation breaks down when a party’s actions or the relationship’s coordination prevent the service from remaining aligned with worthwhile consumer value.",
+              "points": [
+                "The source names five failure patterns: designing without understanding needs, not communicating changed priorities, neglecting reviews, hiding problems, and resisting every improvement.",
+                "These failures can originate with providers, consumers, or jointly neglected relationship activity.",
+                "Find the actual missing contribution and propose a remedy. Do not infer blame solely from who first reported dissatisfaction."
+              ],
+              "examples": [
+                {
+                  "title": "Several failures reinforcing each other",
+                  "scenario": "A provider builds a feature without checking needs. The consumer’s priorities have changed but remain unreported, and neither party attends reviews. The release is technically successful but little used.",
+                  "lesson": "Misaligned design, silent priorities, and absent review reinforce one another. The remedy requires both parties to reconnect needs and delivery.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Match a value failure to the missing contribution and identify the responsible activity.",
+                "trap": "Shared responsibility does not require every failure to have the same cause or the same remedy.",
+                "questions": [
+                  {
+                    "q": "Neither supplier nor customer has invested in reviews, and both have different assumptions about value. What is the most direct missing activity?",
+                    "options": [
+                      "Joint service relationship management.",
+                      "Only supplier hardware maintenance.",
+                      "Only customer subscription payment.",
+                      "Only an environmental footprint assessment."
+                    ],
+                    "answer": 0,
+                    "explanation": "Neglected joint review and alignment explain the assumptions. Separate operating and payment tasks do not replace relationship management.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "202–208",
+              "children": [
+                {
+                  "id": "ch02-t30",
+                  "title": "Provider designs without understanding needs",
+                  "definition": "This failure occurs when a provider chooses service capabilities without learning the consumer’s actual requirements and desired outcomes.",
+                  "points": [
+                    "The source explicitly identifies need-blind provider design as a co-creation failure.",
+                    "A service can have many working features yet fail to support the task the consumer values.",
+                    "The corrective contribution is to understand needs and design accordingly, using consumer participation rather than assumption."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A provider’s irrelevant dashboard",
+                      "scenario": "A supplier builds a visually polished dashboard for a contact centre, but agents needed quicker access to customer history during calls. The release does not help the priority task.",
+                      "lesson": "Provider-defined features without need discovery can fail to create valuable outcomes.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Identify the missing provider need-understanding and design contribution.",
+                    "trap": "Adding more features is not an adequate remedy if the provider still misunderstands the desired outcome.",
+                    "questions": [
+                      {
+                        "q": "A supplier’s new functions work well but do not support the customer’s main workflow because nobody asked about it. What is the best first improvement?",
+                        "options": [
+                          "Increase server capacity without investigating the workflow.",
+                          "Understand the customer’s actual needs and redesign around the desired workflow.",
+                          "Add more supplier-selected features.",
+                          "Tell the customer that successful deployment proves value."
+                        ],
+                        "answer": 1,
+                        "explanation": "The failure is alignment of design to needs, not necessarily capacity or deployment reliability. More irrelevant features perpetuate it.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "197–198; 202–204",
+                  "children": []
+                },
+                {
+                  "id": "ch02-t31",
+                  "title": "Consumer does not communicate changed priorities",
+                  "definition": "This failure occurs when the consumer’s needs evolve but the provider is not informed, leaving the service aimed at outdated priorities.",
+                  "points": [
+                    "The source names a consumer who never communicates changing priorities as a failure pattern.",
+                    "An ongoing relationship needs current information. The provider cannot reliably infer undisclosed business changes.",
+                    "The remedy is clear communication of changed needs, timely feedback, and joint discussion of the implications."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Unreported remote-working needs",
+                      "scenario": "An enterprise shifts most contact-centre staff to remote work but never tells its service provider that device access and support hours must change.",
+                      "lesson": "The consumer has not communicated a priority shift, so the relationship remains aligned to an obsolete operating context.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize missing consumer communication of evolving needs.",
+                    "trap": "Do not assume the provider must predict every undisclosed change; also examine any agreed discovery and review duties.",
+                    "questions": [
+                      {
+                        "q": "A customer changes its operating model but keeps requesting the old service specification and gives no feedback. Which contribution is most directly missing?",
+                        "options": [
+                          "Provider encryption of existing communications.",
+                          "Environmental waste reduction.",
+                          "Consumer communication of changed needs and priorities.",
+                          "Consumer payment alone."
+                        ],
+                        "answer": 2,
+                        "explanation": "The provider lacks current need information. Existing security or payment performance does not resolve that alignment gap.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "199–204",
+                  "children": []
+                },
+                {
+                  "id": "ch02-t32",
+                  "title": "Neither party invests in reviews",
+                  "definition": "This failure occurs when joint review and planning are neglected, allowing expectations, performance issues, and priorities to drift apart.",
+                  "points": [
+                    "The source specifically identifies a relationship where nobody invests in reviews.",
+                    "Both parties need opportunities to discuss evidence, feedback, and future needs.",
+                    "A useful remedy establishes jointly attended reviews with agreed actions and follow-up, rather than merely producing unused reports."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Unattended quarterly service reviews",
+                      "scenario": "The supplier sends monthly metrics, but the customer ignores them and both parties repeatedly cancel quarterly review meetings. Users’ navigation complaints remain unresolved.",
+                      "lesson": "Reporting alone is not collaborative relationship management. Both parties need to discuss evidence and act.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Classify neglected joint reviews as a relationship management weakness.",
+                    "trap": "A report delivered by one party is not proof that a productive joint review occurred.",
+                    "questions": [
+                      {
+                        "q": "A supplier sends performance reports, but neither party discusses them or plans improvements. What would most directly restore the missing contribution?",
+                        "options": [
+                          "More unread reports with the same measures.",
+                          "Stop gathering evidence entirely.",
+                          "Treat the contract signature as permanent alignment.",
+                          "Joint reviews with consumer feedback, agreed decisions, and follow-up."
+                        ],
+                        "answer": 3,
+                        "explanation": "Reviews turn evidence into shared understanding and action. More unused reporting does not repair absent joint participation.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "145–147; 203–204",
+                  "children": []
+                },
+                {
+                  "id": "ch02-t33",
+                  "title": "Provider hides problems",
+                  "definition": "This failure occurs when the provider conceals relevant problems and prevents the consumer from making informed decisions or participating in remedies.",
+                  "points": [
+                    "The source names hiding problems as a provider-side breakdown pattern.",
+                    "Transparency about capabilities and changes is an explicit provider contribution.",
+                    "Communicate relevant limitations and problems promptly and agree actions; concealing them undermines trust and risk management."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A concealed integration fault",
+                      "scenario": "A provider knows its service is dropping some integration messages but tells the consumer that everything is normal. The consumer continues to plan work on incorrect assumptions.",
+                      "lesson": "Lack of transparent problem communication undermines co-creation and can increase downstream harm.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize transparency as a provider contribution that enables informed collaboration.",
+                    "trap": "Maintaining a positive-looking report is not a substitute for communicating material problems.",
+                    "questions": [
+                      {
+                        "q": "A supplier conceals a known service fault so that its report appears healthy. What is the most direct co-creation failure?",
+                        "options": [
+                          "Missing provider transparency.",
+                          "Missing consumer openness to new tools.",
+                          "Missing consumer user training only.",
+                          "Missing environmental energy measurement only."
+                        ],
+                        "answer": 0,
+                        "explanation": "Concealment blocks informed joint action. The consumer’s training or openness may be adequate and does not explain the supplier’s behavior.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "198–199; 203–205",
+                  "children": []
+                },
+                {
+                  "id": "ch02-t34",
+                  "title": "Consumer resists every improvement",
+                  "definition": "This failure occurs when a consumer rejects all new approaches without meaningful consideration, preventing useful adaptation and improvement.",
+                  "points": [
+                    "The source identifies a consumer who resists every improvement as a breakdown pattern.",
+                    "Openness means considering evidence and alternatives; it does not require approving every proposal.",
+                    "Assess proposed improvements against needs, benefits, costs, risks, and responsibilities before deciding."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Blanket refusal to review a better workflow",
+                      "scenario": "A provider proposes a trial of a simpler agent workflow, but the consumer refuses even to evaluate it because staff are used to the old process.",
+                      "lesson": "Blanket resistance blocks learning and adaptation. An evidence-based trial or reasoned assessment would support co-creation.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Distinguish openness to evaluating approaches from automatic acceptance.",
+                    "trap": "A reasoned rejection of an unsuitable improvement is not the same as refusing every improvement.",
+                    "questions": [
+                      {
+                        "q": "Which response best reflects a consumer’s openness to new approaches?",
+                        "options": [
+                          "Approve every proposed change without scrutiny.",
+                          "Evaluate a proposal against needs, costs, risks, and evidence before accepting or rejecting it.",
+                          "Reject every proposal because the existing process is familiar.",
+                          "Stop giving feedback once a contract is signed."
+                        ],
+                        "answer": 1,
+                        "explanation": "Openness enables informed assessment. Automatic approval neglects risk and blanket rejection prevents potentially valuable improvements.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "201–205",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch02-s5",
+      "title": "Service relationships in practice",
+      "topics": [
+        {
+          "id": "ch02-t35",
+          "title": "Service relationships in practice",
+          "definition": "Organizations participate in networks of internal, external, and hybrid service relationships, often with several providers and changing provider–consumer roles.",
+          "points": [
+            "Relationships are not confined to an external supplier contract. Teams within the same organization can also provide and consume services.",
+            "The source’s three configurations are internal, external, and hybrid relationships.",
+            "Many organizations consume services from multiple providers at once and must keep the overall experience coherent.",
+            "Provider and consumer are roles in a particular relationship; the same organization can occupy both roles across different relationships."
+          ],
+          "examples": [
+            {
+              "title": "An enterprise service network",
+              "scenario": "A company combines its internal support team, a cloud infrastructure provider, business-software suppliers, and specialist advisers to deliver work for its business units.",
+              "lesson": "The company’s value depends on coordinated relationships rather than a single isolated supplier.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "IT",
+              "full": "Information technology",
+              "meaning": "The internal function or capabilities supporting digital systems and services in the examples.",
+              "memory": "Study hook: internal IT can both consume and provide."
+            }
+          ],
+          "exam": {
+            "alert": "Recognize configuration, multiple providers, and context-dependent roles.",
+            "trap": "Provider and consumer are not permanent mutually exclusive labels for an entire organization.",
+            "questions": [
+              {
+                "q": "Which statement best describes an enterprise’s service relationships?",
+                "options": [
+                  "All service relationships must cross company boundaries.",
+                  "An organization that provides one service cannot consume another.",
+                  "It can have internal, external, and hybrid relationships and be both a provider and a consumer in different links.",
+                  "Every hybrid relationship has only one external provider and no internal work."
+                ],
+                "answer": 2,
+                "explanation": "Relationships occur inside and outside organizations, and roles depend on the link. The source expressly includes hybrid work and multiple providers.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "208–222",
+          "children": [
+            {
+              "id": "ch02-t36",
+              "title": "Internal service relationships",
+              "definition": "An internal service relationship exists when a provider and consumer operate within the same organization.",
+              "points": [
+                "The source’s example is IT providing services to HR within one company.",
+                "Shared ownership does not remove the need to understand needs, agree responsibilities, review performance, and realize outcomes.",
+                "Classify the relationship by organizational boundary rather than whether money is visibly invoiced."
+              ],
+              "examples": [
+                {
+                  "title": "IT serves HR",
+                  "scenario": "The IT department provides services to the HR department inside the same company.",
+                  "lesson": "The provider and consumer are internal organizational units, so this is an internal service relationship.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "IT",
+                  "full": "Information technology",
+                  "meaning": "The department providing internal technology services.",
+                  "memory": "Study hook: the provider can be inside the company."
+                },
+                {
+                  "term": "HR",
+                  "full": "Human resources",
+                  "meaning": "The department consuming services for workforce-related work.",
+                  "memory": "Study hook: HR is the internal consumer in this example."
+                }
+              ],
+              "exam": {
+                "alert": "Recognize provider–consumer relationships inside one organization.",
+                "trap": "A relationship need not involve an external vendor or formal external invoice to be a service relationship.",
+                "questions": [
+                  {
+                    "q": "The IT department supports the HR department in the same company. Which configuration is this?",
+                    "options": [
+                      "External service relationship because IT uses technology.",
+                      "Hybrid relationship merely because two departments exist.",
+                      "No service relationship because the teams share an employer.",
+                      "Internal service relationship."
+                    ],
+                    "answer": 3,
+                    "explanation": "The link is internal because both parties are inside one organization. Two departments alone do not make the relationship hybrid.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "209–210",
+              "children": []
+            },
+            {
+              "id": "ch02-t37",
+              "title": "External service relationships",
+              "definition": "An external service relationship exists when a provider serves a consumer across organizational boundaries.",
+              "points": [
+                "The source’s example is a software as a service vendor serving a customer.",
+                "The provider and consumer still co-create value through delivery, use, and relationship management.",
+                "External sourcing does not make consumption passive or remove the consumer’s agreed responsibilities."
+              ],
+              "examples": [
+                {
+                  "title": "A software subscription vendor serves a customer",
+                  "scenario": "A software as a service vendor provides its application to a customer organization.",
+                  "lesson": "The provider and consumer belong to different organizations, so the relationship is external.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "SaaS",
+                  "full": "Software as a service",
+                  "meaning": "An application delivered as a service by a provider for customers to use.",
+                  "memory": "Study hook: consume the application as a service."
+                }
+              ],
+              "exam": {
+                "alert": "Recognize a supplier–customer link across organizational boundaries.",
+                "trap": "External provision does not imply that all training, configuration, or integration work belongs to the vendor.",
+                "questions": [
+                  {
+                    "q": "A company consumes a hosted application from an independent software vendor. What configuration best describes that provider–consumer link?",
+                    "options": [
+                      "External service relationship.",
+                      "Internal relationship because employees use the software at work.",
+                      "Hybrid relationship solely because the application is digital.",
+                      "No relationship until the first incident occurs."
+                    ],
+                    "answer": 0,
+                    "explanation": "The parties cross organizational boundaries. Employee use within the customer’s office does not make the supplier link internal.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "210–211",
+              "children": []
+            },
+            {
+              "id": "ch02-t38",
+              "title": "Hybrid service relationships",
+              "definition": "A hybrid arrangement combines internal teams and external providers in handling parts of a service.",
+              "points": [
+                "The source says internal teams may handle some things while external providers handle others.",
+                "Clarify hand-offs, responsibilities, and communication so the consumer is not forced to resolve gaps between teams.",
+                "Hybrid describes the combined arrangement. Its individual links can still be internal or external relationships."
+              ],
+              "examples": [
+                {
+                  "title": "Internal first-line support with external hosting",
+                  "scenario": "A company’s internal team supports agent desktops while an external provider operates the underlying cloud infrastructure.",
+                  "lesson": "Internal and external parties handle different parts of the overall service, illustrating the source’s hybrid configuration.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize a split of service work across internal and external parties.",
+                "trap": "Hybrid does not mean that responsibility is undefined or that every individual link crosses both boundaries.",
+                "questions": [
+                  {
+                    "q": "An internal team handles user support while an outside provider manages the hosting platform. What describes the overall arrangement?",
+                    "options": [
+                      "Purely internal because the users are employees.",
+                      "Hybrid.",
+                      "Purely external because any external involvement removes internal work.",
+                      "Not a service relationship because responsibilities are split."
+                    ],
+                    "answer": 1,
+                    "explanation": "The service combines internal and external handling. Clear responsibilities are needed, but splitting work does not invalidate the relationship.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "211–212",
+              "children": []
+            },
+            {
+              "id": "ch02-t39",
+              "title": "The multi-provider ecosystem",
+              "definition": "A multi-provider ecosystem is a network in which an organization relies on different providers for complementary service capabilities.",
+              "points": [
+                "The source’s typical company uses five provider roles: an internal IT team for desktop support; a cloud provider for infrastructure; a SaaS vendor for customer relationship management; a managed service provider for cybersecurity; and a consulting firm for transformation projects.",
+                "Keeping the experience coherent requires coordination across these providers and their hand-offs.",
+                "Assess the end-to-end consumer journey and dependencies rather than assuming that each provider’s isolated targets guarantee a good overall service."
+              ],
+              "examples": [
+                {
+                  "title": "The five-provider company",
+                  "scenario": "A company relies on internal IT for desktop support, cloud infrastructure, a SaaS customer relationship management application, a managed cybersecurity service, and a consulting firm for transformation projects.",
+                  "lesson": "This source example shows why service relationships form an ecosystem and why quality must remain coherent across several providers.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Good local reports, poor end-to-end support",
+                  "scenario": "A contact-centre user cannot access customer records. Desktop, cloud, and application providers each report their own component as healthy, but no one coordinates the full investigation.",
+                  "lesson": "Multi-provider quality requires attention to the integrated consumer service, not just local reports.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "IT",
+                  "full": "Information technology",
+                  "meaning": "The internal team providing desktop support in the source ecosystem.",
+                  "memory": "Study hook: internal IT is one provider among several."
+                },
+                {
+                  "term": "SaaS",
+                  "full": "Software as a service",
+                  "meaning": "The delivery model of the business application vendor in the example.",
+                  "memory": "Study hook: application capability consumed as a service."
+                },
+                {
+                  "term": "CRM",
+                  "full": "Customer relationship management",
+                  "meaning": "The customer-data and interaction application capability supplied by the SaaS vendor.",
+                  "memory": "Study hook: CRM supports customer work, not cloud infrastructure."
+                },
+                {
+                  "term": "MSP",
+                  "full": "Managed service provider",
+                  "meaning": "An external organization managing a defined service, here cybersecurity.",
+                  "memory": "Study hook: a managed specialist service, not merely advice."
+                }
+              ],
+              "exam": {
+                "alert": "Know every provider role in the source example and the need for coherent experience across them.",
+                "trap": "Meeting individual provider targets does not automatically establish end-to-end quality or value.",
+                "questions": [
+                  {
+                    "q": "Which issue is most characteristic of a multi-provider service environment?",
+                    "options": [
+                      "Ensuring every provider offers the same service.",
+                      "Eliminating all internal IT roles.",
+                      "Maintaining a coherent consumer experience across several providers and their hand-offs.",
+                      "Treating each provider’s local measures as conclusive evidence of end-to-end value."
+                    ],
+                    "answer": 2,
+                    "explanation": "Providers contribute different capabilities. Coherence across dependencies matters; identical offerings or isolated metrics do not guarantee it.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Desktop, cloud, and application teams all report healthy components, yet agents cannot complete customer tasks. What should the company assess next?",
+                    "options": [
+                      "Only repeat the same separate component checks indefinitely.",
+                      "Assume users must be mistaken.",
+                      "Remove experience measures because technical reports are healthy.",
+                      "The end-to-end service flow and hand-offs across the providers."
+                    ],
+                    "answer": 3,
+                    "explanation": "Integrated failures can exist between locally healthy components. Consumer task evidence should guide cross-provider investigation.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "212–217",
+              "children": []
+            },
+            {
+              "id": "ch02-t40",
+              "title": "One organization can be provider and consumer",
+              "definition": "Provider and consumer roles depend on the particular service relationship, so an organization can consume one service while providing another.",
+              "points": [
+                "The source’s IT department consumes cloud services from a hyperscaler and provides hosting services to business units.",
+                "The business units consume hosting while providing digital services to external customers.",
+                "Identify the service and the other party before assigning a role. Roles are not fixed by an organization’s name."
+              ],
+              "examples": [
+                {
+                  "title": "IT’s two roles",
+                  "scenario": "An IT department consumes a hyperscaler’s cloud services and uses them to provide hosting to business units.",
+                  "lesson": "IT is the consumer upstream and the provider downstream. Both roles are valid at the same time.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "IT",
+                  "full": "Information technology",
+                  "meaning": "The department consuming cloud services and providing hosting in the chain.",
+                  "memory": "Study hook: look upstream and downstream before naming the role."
+                }
+              ],
+              "exam": {
+                "alert": "Determine roles separately for each link and service.",
+                "trap": "An IT department is not always only the provider simply because it supports technology.",
+                "questions": [
+                  {
+                    "q": "An IT department buys cloud services and supplies hosting to business units. Which role statement is correct?",
+                    "options": [
+                      "It is a consumer of cloud services and a provider of hosting.",
+                      "It must be only a consumer in every relationship.",
+                      "It must be only a provider in every relationship.",
+                      "It cannot have a service relationship with internal business units."
+                    ],
+                    "answer": 0,
+                    "explanation": "Role is relative to the link. Consuming upstream capacity is compatible with providing a downstream service.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "217–220",
+              "children": []
+            },
+            {
+              "id": "ch02-t41",
+              "title": "Chains of providers and consumers",
+              "definition": "A service relationship chain links services so that an upstream service enables downstream providers to serve their own consumers.",
+              "points": [
+                "The source chain has four participant positions: hyperscaler, IT department, business units, and external customers.",
+                "The three service links are hyperscaler cloud services to IT; IT hosting services to business units; and business-unit digital services to external customers.",
+                "Value is enabled and realized through contributions at each link. Downstream services can depend on upstream quality.",
+                "This chapter’s provider–consumer chain is not a claim that its three links are the formal activities of the ITIL Value System’s value chain."
+              ],
+              "examples": [
+                {
+                  "title": "Cloud to external customer",
+                  "scenario": "A hyperscaler supplies cloud services to IT, IT supplies hosting to business units, and the business units supply digital services to external customers.",
+                  "lesson": "The source’s chain shows how one service can enable another and how a participant changes roles between links.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "IT",
+                  "full": "Information technology",
+                  "meaning": "The intermediate department that turns consumed cloud capability into hosting for business units.",
+                  "memory": "Study hook: the middle link consumes and provides."
+                }
+              ],
+              "exam": {
+                "alert": "Trace each provider, consumer, and service rather than memorizing an organization as a fixed role.",
+                "trap": "Do not confuse this example’s provider–consumer dependency chain with a separate formal framework activity set.",
+                "questions": [
+                  {
+                    "q": "In the source’s chain, who consumes IT’s hosting services and then provides digital services to external customers?",
+                    "options": [
+                      "The hyperscaler in its cloud-provider role.",
+                      "The business units.",
+                      "The external customers in their consuming role.",
+                      "The consulting firm from the separate five-provider example."
+                    ],
+                    "answer": 1,
+                    "explanation": "Business units occupy the middle downstream position: hosting consumers and digital-service providers. The consulting firm is not a named participant in this chain.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which sequence faithfully represents the source chain?",
+                    "options": [
+                      "External customers → consulting firm → payroll vendor only.",
+                      "Business units → hyperscaler → desktop support only.",
+                      "Hyperscaler cloud → IT hosting → business-unit digital services → external customers.",
+                      "IT → external customers → hyperscaler → IT, with no service distinctions."
+                    ],
+                    "answer": 2,
+                    "explanation": "The source gives the cloud, hosting, and digital-service links in that order. Role and service distinctions are essential to tracing the dependency.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "217–222",
+              "children": [
+                {
+                  "id": "ch02-t42",
+                  "title": "Downstream consequences of a failed link",
+                  "definition": "A failure in an upstream service relationship can impair dependent downstream services and the value their consumers realize.",
+                  "points": [
+                    "The source warns that if one link fails, everything downstream suffers.",
+                    "Read this as a dependency warning: impact depends on which services rely on the failed capability and on available resilience or alternatives.",
+                    "Know where the organization sits in the chain, identify dependencies, and assess quality and recovery needs from downstream outcomes."
+                  ],
+                  "examples": [
+                    {
+                      "title": "An upstream outage reaches customers",
+                      "scenario": "The cloud capability supporting IT hosting fails. Dependent business-unit digital services become unavailable to their external customers.",
+                      "lesson": "An upstream failure can damage downstream quality and value. This is a worked application of the source’s chain warning.",
+                      "origin": "added"
+                    },
+                    {
+                      "title": "A protected downstream branch",
+                      "scenario": "A business unit has an independent failover arrangement for its critical service, so one upstream hosting interruption does not stop that particular customer journey.",
+                      "lesson": "The source’s “everything downstream” warning is not a literal universal outcome; dependency and resilience determine impact.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize propagation through dependencies and the importance of the organization’s position in the chain.",
+                    "trap": "Do not assume every downstream service must fail identically regardless of dependency or resilience.",
+                    "questions": [
+                      {
+                        "q": "An upstream cloud service fails. Which approach best assesses the downstream effect?",
+                        "options": [
+                          "Assume every unrelated service must also fail.",
+                          "Inspect only the cloud provider’s revenue.",
+                          "Ignore the outage because the downstream provider is a different organization.",
+                          "Trace dependent hosting and digital services and their resilience arrangements."
+                        ],
+                        "answer": 3,
+                        "explanation": "Impact follows real service dependencies and available resilience. Organizational boundaries do not remove dependency, and unrelated services need not be affected.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "220–222",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch02-s6",
+      "title": "Measuring value",
+      "topics": [
+        {
+          "id": "ch02-t43",
+          "title": "Measuring value through balanced quality evidence",
+          "definition": "Balanced measurement combines evidence across utility, warranty, experience, and sustainability to assess whether the service is supporting worthwhile value.",
+          "points": [
+            "The source encourages measurement across all four quality categories rather than selecting one convenient technical measure.",
+            "Utility metrics: feature adoption rates and task completion rates.",
+            "Warranty metrics: availability percentages, incident counts, response times, and recovery times.",
+            "Experience metrics: user satisfaction scores, net promoter scores, and complaint volumes.",
+            "Sustainability metrics: energy consumption per transaction, accessibility compliance, and carbon footprint per user.",
+            "Quality measures inform value assessment. Connect them to outcomes, total costs, risks, and experience rather than assuming that a dashboard alone proves value."
+          ],
+          "examples": [
+            {
+              "title": "The service review dashboard",
+              "scenario": "A contact-centre review compares feature adoption and task completion, availability and incidents, satisfaction and complaints, and energy and accessibility evidence before deciding improvements.",
+              "lesson": "A balanced evidence set exposes trade-offs that a single uptime measure could miss.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Know the complete category-to-metric mapping given in the source.",
+            "trap": "A quality metric is evidence, not a complete universal formula for value.",
+            "questions": [
+              {
+                "q": "Which measurement approach best follows this chapter?",
+                "options": [
+                  "Combine utility, warranty, experience, and sustainability evidence and connect it to consumer value.",
+                  "Track only availability because it covers all quality.",
+                  "Track only feature count because every feature creates value.",
+                  "Replace all measures with the provider’s opinion."
+                ],
+                "answer": 0,
+                "explanation": "The chapter calls for balanced category coverage. A single technical measure or unsupported opinion misses important aspects of value.",
+                "origin": "added"
+              },
+              {
+                "q": "A team’s dashboard has excellent uptime but no user or sustainability evidence. What is the most direct limitation?",
+                "options": [
+                  "It proves all outcomes have been achieved.",
+                  "It omits quality categories that may reveal poor experience or unsustainable service impact.",
+                  "It means uptime is irrelevant and should be removed.",
+                  "It establishes that every consumer has completed its responsibilities."
+                ],
+                "answer": 1,
+                "explanation": "Uptime remains useful warranty evidence. The problem is incomplete coverage, not that availability has no value.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "222–236",
+          "children": [
+            {
+              "id": "ch02-t44",
+              "title": "Utility metrics",
+              "definition": "Utility metrics indicate whether service functionality is being used and whether it enables users to complete relevant tasks.",
+              "points": [
+                "The source’s two metrics are feature adoption rates and task completion rates.",
+                "Feature adoption examines uptake of functionality; task completion examines successful use for relevant work.",
+                "Define the feature, relevant users, tasks, and observation period. High adoption does not prove that tasks are completed or outcomes are worthwhile.",
+                "Task completion may also be influenced by experience. The source groups it under utility, but interpretation should consider the actual cause."
+              ],
+              "examples": [
+                {
+                  "title": "Adoption versus completion",
+                  "scenario": "After an agent-search feature launches, many agents open it, but fewer successfully retrieve the right customer record. The team measures both adoption and successful task completion.",
+                  "lesson": "Both source metric types are needed to distinguish uptake from useful functional support.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Associate feature adoption and task completion with the source’s utility metric group.",
+                "trap": "Do not treat adoption as proof of successful task completion or count unused features as realized value.",
+                "questions": [
+                  {
+                    "q": "Which pair is listed as utility metrics in the chapter?",
+                    "options": [
+                      "Availability percentages and recovery times.",
+                      "Net promoter scores and complaint volumes.",
+                      "Feature adoption rates and task completion rates.",
+                      "Energy per transaction and carbon footprint per user."
+                    ],
+                    "answer": 2,
+                    "explanation": "Adoption and task completion examine functional use. The other pairs belong to warranty, experience, and sustainability respectively.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A new feature is frequently opened, but users rarely finish the intended task. Which conclusion is best?",
+                    "options": [
+                      "High adoption proves the task is being completed.",
+                      "Task completion is irrelevant if the feature exists.",
+                      "The only possible cause is carbon footprint.",
+                      "Adoption and task completion tell different parts of the utility story; investigate completion barriers."
+                    ],
+                    "answer": 3,
+                    "explanation": "Uptake does not guarantee successful use. Completion evidence can reveal functional or journey barriers that require investigation.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "223–224",
+              "children": []
+            },
+            {
+              "id": "ch02-t45",
+              "title": "Warranty metrics",
+              "definition": "Warranty metrics provide operating evidence about service reliability and performance against relevant agreed requirements.",
+              "points": [
+                "The source lists availability percentages, incident counts, response times, and recovery times.",
+                "Availability indicates access over the defined period; incident counts indicate the volume of disruptions; response times indicate the speed of a clearly defined response; recovery times indicate restoration duration.",
+                "Specify the scope and event being timed. The source does not define whether “response time” means system response or a support response, so use the agreement’s definition.",
+                "These four measures are examples, not exhaustive coverage of availability, capacity, security, and continuity. Add appropriate capacity and security evidence when required."
+              ],
+              "examples": [
+                {
+                  "title": "Operational review of agent hosting",
+                  "scenario": "An enterprise measures hosting availability, service incident counts, the agreed response time for priority support requests, and time to recover from outages.",
+                  "lesson": "The four source metric types provide warranty evidence when their scopes and targets are clearly defined.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "SLA",
+                  "full": "Service level agreement",
+                  "meaning": "An agreement defining service levels and relevant provider–consumer commitments; measurement should use its defined scope where applicable.",
+                  "memory": "Study hook: agreed level and clear measurement, not a universal target."
+                }
+              ],
+              "exam": {
+                "alert": "Associate operating availability, incidents, defined response time, and recovery time with warranty evidence.",
+                "trap": "A response-time number must name what is responding; a technical response measure and a user’s perceived responsiveness are not identical.",
+                "questions": [
+                  {
+                    "q": "Which set is listed as warranty metrics?",
+                    "options": [
+                      "Availability percentages, incident counts, response times, recovery times.",
+                      "Feature adoption, task completion, satisfaction, carbon footprint.",
+                      "Accessibility compliance, inclusivity, fair labour, training fees.",
+                      "Subscription costs, integration effort, usability comments, feature count."
+                    ],
+                    "answer": 0,
+                    "explanation": "The four operating measures are the chapter’s warranty examples. The alternatives mix unrelated categories and costs.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A report states only “response time improved” without defining the event, scope, or target. What should be clarified?",
+                    "options": [
+                      "Only the colour of the chart.",
+                      "What response is measured and the relevant agreed requirement.",
+                      "That every response-time metric must mean user satisfaction.",
+                      "That response time cannot be used in a warranty review."
+                    ],
+                    "answer": 1,
+                    "explanation": "Measurement needs an operational definition. The source’s generic term may refer to different responses; perception and objective timing should not be conflated.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "224–225",
+              "children": []
+            },
+            {
+              "id": "ch02-t46",
+              "title": "Experience metrics",
+              "definition": "Experience metrics provide evidence of users’ perceptions, satisfaction, and feedback about their service journey.",
+              "points": [
+                "The source lists user satisfaction scores, net promoter scores, and complaint volumes.",
+                "User satisfaction scores summarize respondents’ evaluations; net promoter score summarizes stated willingness to recommend; complaint volume counts reported dissatisfaction.",
+                "Interpret who responded, when, and how feedback was collected. A lack of complaints can reflect poor feedback access rather than universal satisfaction.",
+                "These indicators do not replace investigation of the journey, especially when different user groups report different experiences."
+              ],
+              "examples": [
+                {
+                  "title": "Few complaints despite unhappy agents",
+                  "scenario": "A support portal receives few complaints, but a user survey reveals dissatisfaction because agents find the complaint form difficult to access.",
+                  "lesson": "Complaint volume and satisfaction evidence can diverge. Review feedback access and the actual journey.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "NPS",
+                  "full": "Net promoter score",
+                  "meaning": "A survey-based indicator of stated willingness to recommend the service, listed here as experience evidence.",
+                  "memory": "Study hook: recommendation sentiment, not uptime."
+                }
+              ],
+              "exam": {
+                "alert": "Recognize the source’s three experience measures and what each indicates.",
+                "trap": "Net promoter score is about recommendation sentiment; it is not an availability measure or a complete direct measure of task success.",
+                "questions": [
+                  {
+                    "q": "Which metric belongs to the source’s experience group?",
+                    "options": [
+                      "Recovery time.",
+                      "Energy consumption per transaction.",
+                      "Net promoter score.",
+                      "Feature adoption rate."
+                    ],
+                    "answer": 2,
+                    "explanation": "Recommendation sentiment concerns experience. Recovery is warranty, energy per transaction is sustainability, and adoption is utility.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Complaint volume drops after the complaint form becomes harder to find, while survey satisfaction remains poor. What is the best interpretation?",
+                    "options": [
+                      "Fewer complaints prove all users are satisfied.",
+                      "Survey responses are automatically wrong when complaint counts fall.",
+                      "Availability must have increased by the same amount.",
+                      "Low complaint volume may reflect inhibited reporting, so use other experience evidence and investigate the journey."
+                    ],
+                    "answer": 3,
+                    "explanation": "Feedback-channel friction can suppress complaints. Triangulating evidence is better than treating one indicator as conclusive.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "225–226",
+              "children": []
+            },
+            {
+              "id": "ch02-t47",
+              "title": "Sustainability metrics",
+              "definition": "Sustainability metrics provide evidence of the service’s environmental and social impacts and support broader responsible, viable service management.",
+              "points": [
+                "The source lists energy consumption per transaction, accessibility compliance, and carbon footprint per user.",
+                "Energy per transaction and carbon per user are environmental intensity measures. Accessibility compliance provides social sustainability evidence.",
+                "Define the transaction or user denominator, time period, and measurement boundary. A falling per-unit footprint can coexist with increasing total consumption.",
+                "The source’s three metrics do not directly cover every sustainability requirement. Add long-term cost, technical-debt, viability, and responsible-resource evidence when assessing economic sustainability."
+              ],
+              "examples": [
+                {
+                  "title": "A sustainability dashboard with a missing area",
+                  "scenario": "A service dashboard reports energy per completed transaction, accessibility compliance, and carbon footprint per user. Its review also examines escalating maintenance costs to cover economic viability.",
+                  "lesson": "The three source metrics are preserved, while the added viability measure prevents economic sustainability from being overlooked.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Know all three source metrics and the areas they most directly address.",
+                "trap": "Accessibility is not a carbon measure; per-unit energy and carbon do not alone show total impact or long-term economic viability.",
+                "questions": [
+                  {
+                    "q": "Which metric is listed as sustainability evidence in this chapter?",
+                    "options": [
+                      "Energy consumption per transaction.",
+                      "Incident count.",
+                      "Task completion rate.",
+                      "Net promoter score."
+                    ],
+                    "answer": 0,
+                    "explanation": "Energy per transaction examines environmental resource intensity. Incidents, task completion, and recommendation sentiment are grouped under warranty, utility, and experience.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A dashboard tracks energy per transaction and carbon per user but nothing about accessibility or viability. What improvement best balances sustainability coverage?",
+                    "options": [
+                      "Declare all sustainability requirements met because carbon is measured.",
+                      "Add social accessibility evidence and economic long-term viability evidence.",
+                      "Replace energy data with only incident counts.",
+                      "Remove user-related measures because sustainability is purely environmental."
+                    ],
+                    "answer": 1,
+                    "explanation": "The source’s sustainability areas are environmental, social, and economic. Environmental intensity alone cannot cover all three.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "226–227; 187–191",
+              "children": []
+            },
+            {
+              "id": "ch02-t48",
+              "title": "Interpreting measures without losing the whole picture",
+              "definition": "Balanced interpretation uses multiple measures to understand trade-offs and investigate whether the service is delivering worthwhile results rather than relying on a single indicator.",
+              "points": [
+                "The source warns that no single metric tells the whole story.",
+                "Its two contrasting cases are excellent availability with terrible experience, and high functionality with environmental unsustainability.",
+                "Compare evidence across categories, relevant consumer groups, and actual outcomes. Use contradictory evidence to guide investigation rather than suppress it.",
+                "Choose measures because they inform decisions. A high score in one category does not automatically compensate for failure of an essential requirement in another."
+              ],
+              "examples": [
+                {
+                  "title": "Excellent availability, terrible experience",
+                  "scenario": "A service has excellent availability but a terrible user experience.",
+                  "lesson": "Strong warranty evidence does not establish satisfactory experience or overall value.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Functional but environmentally unsustainable",
+                  "scenario": "A highly functional service consumes resources in an environmentally unsustainable way.",
+                  "lesson": "Utility strength does not make the service sustainable. Balance across quality categories matters.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A better review decision",
+                  "scenario": "A team sees high uptime, poor satisfaction, and low task completion. Instead of increasing an already sufficient uptime target, it investigates navigation and workflow barriers with users.",
+                  "lesson": "Use the full pattern of evidence to select an improvement tied to the actual value problem.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize why the chapter requires a balanced view and the two explicit contrasting cases.",
+                "trap": "Do not average away a critical requirement failure or conclude that one excellent measure proves value.",
+                "questions": [
+                  {
+                    "q": "A service has excellent availability but users find it extremely frustrating. Which conclusion best fits the chapter?",
+                    "options": [
+                      "Excellent availability proves excellent experience.",
+                      "The service necessarily lacks all required features.",
+                      "Warranty evidence is strong in one respect, but experience still needs investigation.",
+                      "Sustainability is the only possible cause."
+                    ],
+                    "answer": 2,
+                    "explanation": "Availability and experience can diverge. The scenario does not establish a missing feature or a sustainability failure.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A service is highly functional but has an environmentally unsustainable footprint. What does this show?",
+                    "options": [
+                      "Functionality automatically cancels all environmental impact.",
+                      "The four quality categories are mutually exclusive alternatives.",
+                      "Only subscription fees should be measured.",
+                      "Good utility does not establish good sustainability or complete service quality."
+                    ],
+                    "answer": 3,
+                    "explanation": "The source explicitly contrasts functionality and environmental impact. The categories should be assessed together, not chosen as alternatives.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "227–236",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "videoQuestions": [
+    {
+      "q": "Which of utility, efficiency, warranty, and sustainability is not one of the four service quality categories taught in the chapter?",
+      "answer": "Efficiency.",
+      "explanation": "The chapter’s four categories are utility, warranty, experience, and sustainability. Efficiency can support good service management, but it is not a separate member of this four-category set. Source lines 238–240."
+    },
+    {
+      "q": "A user says a service is functional and reliable but extremely hard to navigate. Which quality category is primarily affected?",
+      "answer": "Experience.",
+      "explanation": "Intuitiveness and ease of navigation belong to experience. The scenario states that functionality, associated with utility, and reliability, associated with warranty, are satisfactory. Source lines 241–244."
+    },
+    {
+      "q": "Why is value described as co-created in ITIL version 5?",
+      "answer": "Because providers and consumers must actively contribute for value to be realized through their service relationship.",
+      "explanation": "The provider delivers and improves the service, while the consumer engages, gives feedback, and meets agreed obligations. Neither party’s contribution alone guarantees value in that relationship. Source lines 245–248."
+    }
+  ],
+  "coverage": [
+    {
+      "set": "Service relationship activities",
+      "expected": 3,
+      "items": [
+        "Service provision",
+        "Service consumption",
+        "Service relationship management"
+      ]
+    },
+    {
+      "set": "Provider provision responsibilities",
+      "expected": 5,
+      "items": [
+        "Managing resources",
+        "Deploying technology",
+        "Maintaining infrastructure",
+        "Resolving incidents",
+        "Continually improving"
+      ]
+    },
+    {
+      "set": "Consumer consumption activities",
+      "expected": 5,
+      "items": [
+        "Choosing services",
+        "Managing own users",
+        "Giving feedback",
+        "Integrating the service into daily operations",
+        "Meeting agreement obligations"
+      ]
+    },
+    {
+      "set": "Joint relationship management activities",
+      "expected": 4,
+      "items": [
+        "Regular service reviews",
+        "Performance discussions",
+        "Feedback loops",
+        "Collaborative planning"
+      ]
+    },
+    {
+      "set": "Consumer value factors",
+      "expected": 4,
+      "items": [
+        "Outcomes facilitated",
+        "Costs involved",
+        "Risks managed",
+        "Experience delivered"
+      ]
+    },
+    {
+      "set": "Outcome examples from the video",
+      "expected": 2,
+      "items": [
+        "Employees paid correctly and on time through payroll",
+        "Developers ship faster through a cloud platform"
+      ]
+    },
+    {
+      "set": "Cost directions",
+      "expected": 2,
+      "items": [
+        "Costs removed",
+        "Costs imposed"
+      ]
+    },
+    {
+      "set": "Imposed cost examples",
+      "expected": 3,
+      "items": [
+        "Subscription fees",
+        "Training",
+        "Integration effort"
+      ]
+    },
+    {
+      "set": "Risk directions",
+      "expected": 2,
+      "items": [
+        "Risks addressed or reduced",
+        "Risks introduced"
+      ]
+    },
+    {
+      "set": "Managed security risk examples",
+      "expected": 2,
+      "items": [
+        "Reduced exposure to undetected breaches",
+        "Introduced third-party dependence"
+      ]
+    },
+    {
+      "set": "Service quality categories in the video",
+      "expected": 4,
+      "items": [
+        "Utility",
+        "Warranty",
+        "Experience",
+        "Sustainability"
+      ]
+    },
+    {
+      "set": "Conferencing utility examples",
+      "expected": 3,
+      "items": [
+        "Screen sharing",
+        "Recording",
+        "Chat"
+      ]
+    },
+    {
+      "set": "Warranty aspects",
+      "expected": 4,
+      "items": [
+        "Availability",
+        "Capacity",
+        "Security",
+        "Continuity"
+      ]
+    },
+    {
+      "set": "Conferencing warranty commitments",
+      "expected": 4,
+      "items": [
+        "99.9% availability",
+        "Up to 500 participants",
+        "Encrypted communications",
+        "Recovery within four hours of a major outage"
+      ]
+    },
+    {
+      "set": "Experience journey assessment prompts",
+      "expected": 5,
+      "items": [
+        "Interface intuitiveness",
+        "Response speed",
+        "Ease of getting help",
+        "Integration with other tools",
+        "Consistency across devices"
+      ]
+    },
+    {
+      "set": "Sustainability areas",
+      "expected": 3,
+      "items": [
+        "Environmental",
+        "Social",
+        "Economic"
+      ]
+    },
+    {
+      "set": "Environmental sustainability concerns",
+      "expected": 3,
+      "items": [
+        "Energy use",
+        "Carbon footprint",
+        "Waste reduction"
+      ]
+    },
+    {
+      "set": "Social sustainability concerns",
+      "expected": 3,
+      "items": [
+        "Accessibility",
+        "Inclusivity",
+        "Fair labour practices in the supply chain"
+      ]
+    },
+    {
+      "set": "Economic sustainability concerns",
+      "expected": 3,
+      "items": [
+        "Long-term viability",
+        "Responsible resource use",
+        "Avoiding technical debt or unsustainable costs"
+      ]
+    },
+    {
+      "set": "Provider contributions to co-creation",
+      "expected": 6,
+      "items": [
+        "Understanding consumer needs",
+        "Designing services that address needs",
+        "Delivering at agreed quality levels",
+        "Improving based on feedback",
+        "Managing risks",
+        "Communicating transparently about capabilities and changes"
+      ]
+    },
+    {
+      "set": "Consumer contributions to co-creation",
+      "expected": 6,
+      "items": [
+        "Clearly articulating needs",
+        "Giving timely feedback",
+        "Fulfilling own responsibilities",
+        "Participating in reviews",
+        "Reporting issues promptly",
+        "Staying open to new approaches"
+      ]
+    },
+    {
+      "set": "Consumer responsibility examples",
+      "expected": 2,
+      "items": [
+        "Providing access",
+        "Training users"
+      ]
+    },
+    {
+      "set": "Co-creation breakdown patterns",
+      "expected": 5,
+      "items": [
+        "Provider builds without understanding needs",
+        "Consumer does not communicate changing priorities",
+        "Neither party invests in reviews",
+        "Provider hides problems",
+        "Consumer resists every improvement"
+      ]
+    },
+    {
+      "set": "Relationship configurations",
+      "expected": 3,
+      "items": [
+        "Internal",
+        "External",
+        "Hybrid"
+      ]
+    },
+    {
+      "set": "Typical multi-provider company roles",
+      "expected": 5,
+      "items": [
+        "Internal IT team for desktop support",
+        "Cloud provider for infrastructure",
+        "SaaS vendor for customer relationship management",
+        "Managed service provider for cybersecurity",
+        "Consulting firm for transformation projects"
+      ]
+    },
+    {
+      "set": "Provider–consumer chain participants",
+      "expected": 4,
+      "items": [
+        "Hyperscaler",
+        "IT department",
+        "Business units",
+        "External customers"
+      ]
+    },
+    {
+      "set": "Provider–consumer chain service links",
+      "expected": 3,
+      "items": [
+        "Hyperscaler supplies cloud services to IT",
+        "IT supplies hosting services to business units",
+        "Business units supply digital services to external customers"
+      ]
+    },
+    {
+      "set": "Utility metrics",
+      "expected": 2,
+      "items": [
+        "Feature adoption rates",
+        "Task completion rates"
+      ]
+    },
+    {
+      "set": "Warranty metrics",
+      "expected": 4,
+      "items": [
+        "Availability percentages",
+        "Incident counts",
+        "Response times",
+        "Recovery times"
+      ]
+    },
+    {
+      "set": "Experience metrics",
+      "expected": 3,
+      "items": [
+        "User satisfaction scores",
+        "Net promoter scores",
+        "Complaint volumes"
+      ]
+    },
+    {
+      "set": "Sustainability metrics",
+      "expected": 3,
+      "items": [
+        "Energy consumption per transaction",
+        "Accessibility compliance",
+        "Carbon footprint per user"
+      ]
+    },
+    {
+      "set": "Unbalanced quality examples",
+      "expected": 2,
+      "items": [
+        "Excellent availability but terrible experience",
+        "High functionality but environmental unsustainability"
+      ]
+    },
+    {
+      "set": "Source self-check subjects",
+      "expected": 3,
+      "items": [
+        "Efficiency is not one of the four service quality categories",
+        "Functional and reliable but hard to navigate primarily affects experience",
+        "Value is co-created through active provider and consumer contributions"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "claim": "The video calls outcomes, costs, risks, and experience a value equation, with value positive when outcomes and experience outweigh costs and risks (lines 154–167).",
+      "guidance": "Retain the four factors as a qualitative study model. No official arithmetic formula or common unit is supplied. Consumer context matters, and official Foundation guidance also includes sustainability in assessing value.",
+      "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    },
+    {
+      "claim": "A managed security service “removes the risk of undetected breaches” (lines 161–163).",
+      "guidance": "Interpret this as addressing or reducing that risk. A monitoring service cannot guarantee that no breach remains undetected; residual risk and third-party dependence still need management.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "ITIL version 5 has exactly four formal service quality categories, and sustainability is new as a category (lines 169–195 and 234).",
+      "guidance": "Preserve utility, warranty, experience, and sustainability as the video’s complete teaching set. The supplied official Foundation reference supports experience and sustainability in value assessment, and the official Service page supports experience-led quality, sustainable services, and co-creation. The public official material checked does not explicitly confirm the exact four-category taxonomy or the historical first introduction of sustainability as a category; retain those precise claims as video-based study content.",
+      "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    },
+    {
+      "claim": "Sustainability is “a likely exam topic,” and the exam tests shared responsibility (lines 186 and 205–208).",
+      "guidance": "Treat these as course study advice, not verified predictions of question frequency or guaranteed examination content. The official Foundation scope includes value co-creation and sustainability, but no exact weighting is provided in the public reference.",
+      "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    },
+    {
+      "claim": "The experience prompt is transcribed as “How intuitive is the How fast is the response?” (line 182).",
+      "guidance": "Restore the missing object as interface intuitiveness and retain response speed as a separate assessment prompt. This is an obvious incomplete caption, not a new framework concept.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Warranty is summarized as “how well the service performs” and illustrated by 99.9% availability, 500 participants, encryption, and four-hour recovery (lines 174–180).",
+      "guidance": "Use assurance of meeting agreed requirements, including availability, capacity, security, and continuity. The numbers are scenario commitments rather than universal ITIL standards, and encryption alone does not demonstrate complete security.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "If one link fails, “everything downstream suffers” (lines 220–221).",
+      "guidance": "Retain the warning about downstream dependency. Actual impact depends on which services use the failed capability and on resilience or alternatives; not every downstream service must fail identically.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "If the consumer does not engage, value does not happen; neither side can create value alone (lines 143–144 and 245–248).",
+      "guidance": "Apply this to realized value in the provider–consumer relationship. Engagement may include selection, configuration, appropriate use, or meeting obligations even in an automated service. Shared contributions do not erase provider accountability or imply equal blame for every failure.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Response times are grouped under warranty, while response speed is also discussed under experience (lines 182 and 224–225).",
+      "guidance": "Classify by what is assessed: objective response against an agreed operating requirement is warranty evidence; perceived responsiveness in the user journey is experience evidence. Define the event and scope because the transcript does not specify a universal response-time measure.",
+      "source": "study clarification"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Chapter 2 source course and complete assigned transcript",
+      "url": "https://www.youtube.com/watch?v=aI6ce3dwimA",
+      "supports": "Primary chapter teaching and practical examples, global transcript lines 124–249; six source sections, all named sets, and the three original self-checks. The course is not represented as the entire official syllabus."
+    },
+    {
+      "label": "Official ITIL Foundation (Version 5) public page, as recorded in the supplied checked reference",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154",
+      "supports": "Digital product and service management; provider, consumer, and stakeholder value co-creation; outcomes, costs, risks, experience, and sustainability. Supports the distinction between public scope and unverified exact category or exam-frequency claims."
+    },
+    {
+      "label": "Official ITIL Service (Version 5) public page, read for this chapter",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-service-version-5-4181",
+      "supports": "Service relationships, service levels, operational reliability, measurable customer outcomes, lifecycle co-creation, human-centred experience-led service quality, resilient sustainable adaptable services, and evidence-based continual improvement. This is a separate certification module, not the Foundation examination rules."
+    },
+    {
+      "label": "Official ITIL version 5 evolution page, as recorded in the supplied checked reference",
+      "url": "https://www.itil.com/Itil-News-and-Announcements/itil-version-5-explained",
+      "supports": "Version 5 evolves earlier knowledge, expands digital-first product and service management, and emphasizes end-to-end lifecycle and digital experience; it does not independently verify this chapter’s exact four-category taxonomy."
+    }
+  ]
+}

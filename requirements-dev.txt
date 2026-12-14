@@ -1,0 +1,3 @@
+# Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336.
+# Optional browser testing only; production and local builds use Python standard library.
+playwright==1.65.3

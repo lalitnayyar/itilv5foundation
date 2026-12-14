@@ -1,0 +1,2491 @@
+{
+  "id": "ch07",
+  "number": 7,
+  "title": "Value chain and eight lifecycle activities",
+  "summary": "The ITIL value chain is the operational core of the ITIL Value System. ITIL 5 uses eight connected product and service lifecycle activities: Discover, Design, Acquire, Build, Transition, Operate, Deliver and Support. Each has a distinct purpose and exchanges information and work with other activities. The model supports concurrent, repeated and feedback-driven work rather than a compulsory waterfall. Value streams select and sequence relevant contributions for a particular demand. Urgent fixes can use expedited routes but still require the appropriate authorization, testing, safe transition and release controls. Representative inputs and outputs, added examples and original multiple-choice questions are study aids. Prepared for Lalit for personal learning and revision. This independent study resource is not an official PeopleCert publication. Added examples and questions are study aids, not official exam questions. Check the current official syllabus and examination rules before booking.",
+  "sections": [
+    {
+      "id": "ch07-s1",
+      "title": "The operational core and the evolution from ITIL 4",
+      "topics": [
+        {
+          "id": "ch07-t01",
+          "title": "The value chain is the operational core of the Value System",
+          "definition": "The ITIL value chain describes the key activities through which an organization creates and delivers digital products and services within the ITIL Value System.",
+          "points": [
+            "The Value System provides the wider management architecture; the value chain describes the operational work that puts direction into action.",
+            "Coordinated activities turn demand and opportunities into products, services and value for stakeholders. An activity is not automatically a separate team.",
+            "The source engine-room analogy explains coordinated operational work. It is a memory aid, not an official definition or proof of a fixed sequence.",
+            "The model covers both products and services, rather than only development or only production support."
+          ],
+          "examples": [
+            {
+              "title": "The ship engine room",
+              "scenario": "Passengers experience the voyage above deck while eight coordinated systems below deck keep the ship moving. The source compares these systems with coordinated value chain activities.",
+              "lesson": "The analogy explains operational coordination beneath the visible consumer experience. It does not imply that every activity runs once in a fixed order.",
+              "origin": "video"
+            },
+            {
+              "title": "Enterprise contact-centre value",
+              "scenario": "An organization wants customers to reach the right agent faster. Research, architecture, supplier work, implementation, safe rollout, live management, agent access and assistance collectively support that outcome.",
+              "lesson": "The value chain connects operational work to stakeholder value; source code alone does not deliver the complete outcome.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "ITIL",
+              "full": "Information Technology Infrastructure Library (historical expansion)",
+              "meaning": "The framework name used here for digital product and service management; its historical expansion is not a limit to infrastructure work.",
+              "memory": "Study hook: ITIL connects management work to value; the hook is not an official definition."
+            }
+          ],
+          "exam": {
+            "alert": "Recognize the relationship between Value System and value chain.",
+            "trap": "Do not treat the value chain as the entire Value System or merely as a development pipeline.",
+            "questions": [
+              {
+                "q": "Which description best fits the ITIL value chain?",
+                "options": [
+                  "A financial ledger of supplier costs",
+                  "The operational core that organizes activities for creating and delivering products and services",
+                  "A compulsory sequence of project handovers",
+                  "A replacement for governance and continual improvement"
+                ],
+                "answer": 1,
+                "explanation": "The value chain is the operational core of the Value System. Governance and improvement remain wider framework concerns; the chain is not a compulsory handover sequence.",
+                "origin": "added"
+              },
+              {
+                "q": "A contact-centre system is technically installed, but agents lack access and assistance. What does this show?",
+                "options": [
+                  "Build alone guarantees stakeholder value",
+                  "Support must replace all other activities",
+                  "Deliver and Support can be necessary alongside the technical work",
+                  "The Value System only covers technology"
+                ],
+                "answer": 2,
+                "explanation": "A complete consumer outcome can require access and assistance as well as a built system. The activities contribute different purposes to value creation.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "744–755",
+          "children": []
+        },
+        {
+          "id": "ch07-t02",
+          "title": "From the six ITIL 4 activities to the ITIL 5 model",
+          "definition": "ITIL 5 develops the ITIL 4 service value chain into an eight-activity product and service lifecycle model with more explicit lifecycle distinctions.",
+          "points": [
+            "The ITIL 4 list is Plan, Improve, Engage, Design and transition, Obtain/build, and Deliver and support.",
+            "The ITIL 5 list is Discover, Design, Acquire, Build, Transition, Operate, Deliver, and Support.",
+            "Read the comparison as evolution of established guidance. ITIL 4 knowledge and investments remain relevant.",
+            "Planning, engagement and improvement work still matters even though these are not separate names in the newer eight-activity list.",
+            "The video calls the change a major exam topic. Use the concepts for revision without treating that phrase as verified examination weighting."
+          ],
+          "examples": [
+            {
+              "title": "Updating a study map",
+              "scenario": "Lalit replaces a six-label legacy diagram with eight lifecycle labels. He keeps planning, stakeholder engagement and improvement in the work instead of deleting them.",
+              "lesson": "A new organizational model can clarify activity purposes without abolishing established management needs.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Know both complete lists and the direction of the change.",
+            "trap": "Do not claim that ITIL 5 invented all nonlinear working or invalidated ITIL 4.",
+            "questions": [
+              {
+                "q": "Which list contains all eight ITIL 5 lifecycle activity names?",
+                "options": [
+                  "Plan, Improve, Engage, Design, Obtain, Build, Deliver, Support",
+                  "Discover, Design, Acquire, Build, Transition, Operate, Deliver, Support",
+                  "Discover, Plan, Acquire, Build, Engage, Operate, Deliver, Improve",
+                  "Design, Acquire, Build, Test, Release, Operate, Deliver, Support"
+                ],
+                "answer": 1,
+                "explanation": "The eight names are Discover, Design, Acquire, Build, Transition, Operate, Deliver and Support. Test and Release are useful work descriptions, but not additional activity names in this set.",
+                "origin": "added"
+              },
+              {
+                "q": "What is the safest interpretation of the transition from ITIL 4?",
+                "options": [
+                  "Existing principles and practices are discarded",
+                  "The older model was necessarily a waterfall",
+                  "The model evolves existing guidance and makes product-service lifecycle work more explicit",
+                  "Only the names changed and no distinctions became clearer"
+                ],
+                "answer": 2,
+                "explanation": "Official evolution guidance describes building on existing knowledge. The source highlights clearer lifecycle distinctions; it does not establish that ITIL 4 was necessarily linear.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "752–765, 827–833",
+          "children": [
+            {
+              "id": "ch07-t03",
+              "title": "ITIL 4: Plan",
+              "definition": "Plan is one of the six ITIL 4 service value chain activities and establishes a shared understanding of direction and the current situation.",
+              "points": [
+                "The source names Plan as part of the ITIL 4 comparison, not as a ninth ITIL 5 lifecycle activity.",
+                "Study clarification: planning work remains necessary throughout the ITIL 5 lifecycle even though Plan is not a named member of the eight-activity set.",
+                "Do not infer a mandatory first step from the name."
+              ],
+              "examples": [
+                {
+                  "title": "Planning a contact-centre service",
+                  "scenario": "An architect and service owner agree the current call-routing limitations, the target customer experience and the resources available before choosing improvements.",
+                  "lesson": "This illustrates planning work in the legacy model; ITIL 5 still needs direction and planning across its activities.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify Plan as an ITIL 4 activity name in this comparison.",
+                "trap": "A changed activity label does not remove the need to plan.",
+                "questions": [
+                  {
+                    "q": "Which label belongs to the ITIL 4 six-activity set rather than the ITIL 5 eight-activity set?",
+                    "options": [
+                      "Discover",
+                      "Acquire",
+                      "Operate",
+                      "Plan"
+                    ],
+                    "answer": 3,
+                    "explanation": "Plan is an ITIL 4 activity label. Discover, Acquire and Operate are named ITIL 5 lifecycle activities; planning itself has not become unnecessary.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "756–759",
+              "children": []
+            },
+            {
+              "id": "ch07-t04",
+              "title": "ITIL 4: Improve",
+              "definition": "Improve is the ITIL 4 value chain activity concerned with continual improvement of products, services and management work.",
+              "points": [
+                "Improve is explicitly included in the source six-activity list.",
+                "Study clarification: improvement remains part of the ITIL Value System and can affect any of the ITIL 5 lifecycle activities.",
+                "ITIL 5 has no separate Improve member in its eight-activity list; this is not a ban on improvement work."
+              ],
+              "examples": [
+                {
+                  "title": "Improving request fulfilment",
+                  "scenario": "A service team discovers repeated delays in granting agent access and changes its request checks and knowledge guidance.",
+                  "lesson": "The legacy Improve label describes improvement work; the newer lifecycle still uses feedback to improve delivery and support.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Distinguish an activity list from the wider framework components.",
+                "trap": "Do not read eight activity names as an exhaustive list of everything an organization does.",
+                "questions": [
+                  {
+                    "q": "How should a learner interpret the absence of Improve from the eight ITIL 5 activity names?",
+                    "options": [
+                      "Improvement stops after launch",
+                      "Improvement remains relevant across the lifecycle and Value System",
+                      "Improve has become the only purpose of Build",
+                      "Only Support is allowed to improve"
+                    ],
+                    "answer": 1,
+                    "explanation": "Continual improvement remains relevant. Removing a separate activity label from this list does not remove improvement from management work.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "756–759",
+              "children": []
+            },
+            {
+              "id": "ch07-t05",
+              "title": "ITIL 4: Engage",
+              "definition": "Engage is the ITIL 4 service value chain activity associated with understanding stakeholder needs and maintaining effective stakeholder relationships.",
+              "points": [
+                "Engage is one of the six legacy activity names supplied by the video.",
+                "Study clarification: engagement with consumers, suppliers and other stakeholders continues across the ITIL 5 model.",
+                "Discovery interviews, design reviews and support conversations are examples of engagement work without creating an additional lifecycle activity."
+              ],
+              "examples": [
+                {
+                  "title": "Listening to contact-centre supervisors",
+                  "scenario": "A product designer interviews supervisors about difficult escalation journeys and shares the findings with the service team.",
+                  "lesson": "Engagement contributes to discovery and design; it is not confined to a one-time introductory meeting.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize Engage as a legacy name while retaining the need for stakeholder participation.",
+                "trap": "Do not confuse reorganization of activities with elimination of capabilities.",
+                "questions": [
+                  {
+                    "q": "A team says stakeholder engagement is no longer needed because Engage is absent from the ITIL 5 eight-name list. What is the best response?",
+                    "options": [
+                      "Correct: consumers only participate in Deliver",
+                      "Correct: only suppliers require engagement",
+                      "Incorrect: engagement remains necessary across lifecycle work",
+                      "Incorrect: Engage is a ninth ITIL 5 activity"
+                    ],
+                    "answer": 2,
+                    "explanation": "Engagement remains necessary, but Engage is not a ninth named activity in this model. The changed structure does not remove stakeholder relationships.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "756–759",
+              "children": []
+            },
+            {
+              "id": "ch07-t06",
+              "title": "ITIL 4: Design and transition",
+              "definition": "Design and transition is a combined ITIL 4 service value chain activity name; ITIL 5 names Design and Transition separately.",
+              "points": [
+                "The video gives the combined legacy label as Design and transition.",
+                "In ITIL 5, Design creates specifications and plans, while Transition moves products and services safely into production.",
+                "The comparison illustrates clearer distinctions, not a universal one-to-one migration rule for all organizational processes."
+              ],
+              "examples": [
+                {
+                  "title": "Separating blueprint and rollout",
+                  "scenario": "For a new agent desktop, the designer specifies the interaction and resilience requirements. Later, release staff plan the controlled production rollout and user readiness.",
+                  "lesson": "The ITIL 5 labels make the different purposes explicit even where one team contributes to both.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Separate design intent from safe production introduction.",
+                "trap": "A combined legacy label is not evidence that design and rollout are the same task.",
+                "questions": [
+                  {
+                    "q": "Which pair is separately named in ITIL 5 but appears as one combined ITIL 4 activity in the source?",
+                    "options": [
+                      "Design and Transition",
+                      "Acquire and Deliver",
+                      "Discover and Support",
+                      "Operate and Build"
+                    ],
+                    "answer": 0,
+                    "explanation": "Design and transition is the combined legacy label. ITIL 5 gives Design and Transition distinct purposes and names.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "757–760, 774–779, 790–796",
+              "children": []
+            },
+            {
+              "id": "ch07-t07",
+              "title": "ITIL 4: Obtain/build",
+              "definition": "Obtain/build is the combined ITIL 4 activity named in the source; the ITIL 5 model separately identifies Acquire and Build.",
+              "points": [
+                "Normalize the transcript phrase obtain slash build to Obtain/build.",
+                "Acquire obtains resources, licenses, suppliers and skills; Build constructs, configures and tests components.",
+                "Separate labels help distinguish sourcing from making, while the work remains connected."
+              ],
+              "examples": [
+                {
+                  "title": "License and configure a routing component",
+                  "scenario": "Procurement obtains a licensed routing engine and support contract. Engineers configure call rules and test the resulting component.",
+                  "lesson": "Obtaining a resource and constructing a working component are related but different purposes.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize the legacy Obtain/build label and the newer sourcing-versus-construction distinction.",
+                "trap": "Buying a component does not prove it has been configured and tested for the intended service.",
+                "questions": [
+                  {
+                    "q": "A team purchases a routing engine license and then configures and tests its rules. Which ITIL 5 activities best distinguish these actions?",
+                    "options": [
+                      "Discover and Deliver",
+                      "Acquire and Build",
+                      "Support and Design",
+                      "Transition and Operate"
+                    ],
+                    "answer": 1,
+                    "explanation": "Licensing the technology is Acquire. Configuring and testing the component is Build; procurement is not itself component construction.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "758–760, 779–788",
+              "children": []
+            },
+            {
+              "id": "ch07-t08",
+              "title": "ITIL 4: Deliver and support",
+              "definition": "Deliver and support is a combined ITIL 4 service value chain activity name, while the ITIL 5 model distinguishes Operate, Deliver and Support.",
+              "points": [
+                "The source six-activity list includes the combined label Deliver and support.",
+                "ITIL 5 names production operation, consumer access and assistance separately as Operate, Deliver and Support.",
+                "This is a conceptual comparison, not a claim that every legacy task maps to exactly one newer activity."
+              ],
+              "examples": [
+                {
+                  "title": "Three purposes in one collaboration service",
+                  "scenario": "Engineers maintain production health, onboarding staff provision accounts, and help-desk staff diagnose user issues.",
+                  "lesson": "Operate, Deliver and Support distinguish service health, availability to consumers and help with issues.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Classify an action by its purpose, not by the department name.",
+                "trap": "A live service can need Operate, Deliver and Support at the same time.",
+                "questions": [
+                  {
+                    "q": "Which statement best distinguishes the newer activity labels?",
+                    "options": [
+                      "Operate provisions every user account; Deliver writes all source code",
+                      "Deliver replaces the need for incident assistance",
+                      "Operate maintains production, Deliver enables consumer use, and Support assists with issues",
+                      "Support is the only activity that works after release"
+                    ],
+                    "answer": 2,
+                    "explanation": "The three purposes are distinct and can run concurrently. Support is not the only ongoing activity, and consumer access is not the same as production health.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "758–760, 796–811",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ch07-t09",
+          "title": "Four shifts highlighted by the source",
+          "definition": "The source explains the update through four connected shifts: greater granularity, an explicit lifecycle perspective, a nonlinear ecosystem and a stronger product focus.",
+          "points": [
+            "Greater granularity: six named activities become eight, allowing clearer distinctions between purposes such as sourcing, building and production transition.",
+            "Lifecycle perspective: the model follows products and services from discovery through ongoing support and permits revisiting earlier work.",
+            "Nonlinear ecosystem: activities are interconnected; work and feedback can move in different directions and activities can run together.",
+            "Stronger product focus: digital products and digital services are considered together across a shared lifecycle.",
+            "These are the source four-part teaching comparison, not four additional lifecycle activities or a separate official principles set."
+          ],
+          "examples": [
+            {
+              "title": "A product enhancement while a service remains live",
+              "scenario": "A live contact-centre service continues operating while user feedback leads to discovery and design of an agent desktop enhancement. A supplier is engaged before a component is built.",
+              "lesson": "Granularity identifies distinct work, the lifecycle connects it, the ecosystem supports concurrency, and product-service integration keeps the consumer outcome in view.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Distinguish the four explanatory shifts from the eight named activities.",
+            "trap": "More granular labels do not prescribe more handoffs or a rigid sequence.",
+            "questions": [
+              {
+                "q": "Which statement correctly matches one of the four source shifts?",
+                "options": [
+                  "Granularity means every activity must be a department",
+                  "Lifecycle perspective means support ends when a project closes",
+                  "Nonlinear ecosystem means feedback can cause activities to be revisited",
+                  "Product focus means services are outside the model"
+                ],
+                "answer": 2,
+                "explanation": "Nonlinearity permits revisiting work. The other options replace the source concepts with departmental, project-end or product-only restrictions.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "760–765",
+          "children": []
+        },
+        {
+          "id": "ch07-t10",
+          "title": "The product and service lifecycle model",
+          "definition": "The Product and Service Lifecycle Model is a shared view of eight interconnected activities for managing digital products and services end to end.",
+          "points": [
+            "The complete set is Discover, Design, Acquire, Build, Transition, Operate, Deliver and Support.",
+            "A digital product and the service through which it enables consumer outcomes should be managed with an integrated perspective.",
+            "Different versions of a product or service can occupy different activities simultaneously; a live version can be operated while a new version is designed and built.",
+            "Each activity has its own purpose and identifiable inputs and outputs, but those exchanges depend on the organization and value stream.",
+            "The representative inputs and outputs in this chapter are added practical study illustrations. They are not reproduced official exhaustive interface tables.",
+            "The written activity order is useful for remembering names, not a mandatory waterfall process."
+          ],
+          "examples": [
+            {
+              "title": "Two versions of the same service",
+              "scenario": "Version one of an agent-assistance product is supported in production. Version two is being designed, while a purchased component for that version is being evaluated.",
+              "lesson": "The lifecycle is shared and connected. The organization can work on different versions and purposes concurrently.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "PSLM",
+              "full": "Product and Service Lifecycle Model",
+              "meaning": "The eight interconnected activities used in this chapter to describe the shared lifecycle of digital products and services.",
+              "memory": "Study hook: product and service share one lifecycle; not an official slogan."
+            }
+          ],
+          "exam": {
+            "alert": "Understand end-to-end product-service integration without assuming a prescribed process.",
+            "trap": "An ordered list of names is not a rule that all work must pass through them once.",
+            "questions": [
+              {
+                "q": "A live service is being supported while its next version is being designed. Is this consistent with the lifecycle model?",
+                "options": [
+                  "No, Support is allowed only after all design work ends",
+                  "Yes, versions and activities can coexist in a connected lifecycle",
+                  "No, every product must have a separate service lifecycle",
+                  "Yes, but only if transition controls are removed"
+                ],
+                "answer": 1,
+                "explanation": "The official ecosystem description allows multiple stages and versions simultaneously. Integration and concurrency do not require removing transition controls.",
+                "origin": "added"
+              },
+              {
+                "q": "How should the chapter representative input and output lists be used?",
+                "options": [
+                  "As an exhaustive official interface specification",
+                  "As required artifacts for every value stream",
+                  "As examples for understanding the purpose and exchanges of each activity",
+                  "As evidence that all eight activities must always be performed"
+                ],
+                "answer": 2,
+                "explanation": "The lists are study examples, not official exhaustive tables or mandatory artifacts. Select and adapt work for the actual demand and controls.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "753–755, 761–765, 827–833",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ch07-s2",
+      "title": "The eight product and service lifecycle activities",
+      "topics": [
+        {
+          "id": "ch07-t11",
+          "title": "Discover",
+          "definition": "Discover understands the needs, opportunities and context that drive demand for digital products and services.",
+          "points": [
+            "Purpose: identify what consumers need, what the market demands and where innovation could help.",
+            "Analyze trends, gather evidence and align prospective work with organizational objectives.",
+            "Representative inputs: consumer interviews, market and competitor evidence, organizational objectives, support patterns and operating observations.",
+            "Representative outputs: an understood need or opportunity, context and demand insights, and evidence that can guide design or further investigation.",
+            "Feedback relationships: Support can reveal recurring complaints that trigger Discover; Operate and Deliver can supply performance and experience evidence. Discover insights can feed Design and reshape priorities.",
+            "Discover is continuous. The source phrase where everything begins explains a common starting point, not a compulsory first stage for every value stream."
+          ],
+          "examples": [
+            {
+              "title": "Demand for AI-powered analytics",
+              "scenario": "A SaaS company interviews customers and reviews competitor offerings. It discovers that customers want AI-powered analytics integrated into its platform and passes that understanding to Design.",
+              "lesson": "Discover establishes the need and opportunity; Design translates the insight into actionable specifications.",
+              "origin": "video"
+            },
+            {
+              "title": "Agent complaints become an opportunity",
+              "scenario": "Repeated complaints about finding a customer history are brought from Support into discovery interviews. Lalit investigates whether an integrated history view would address the underlying need.",
+              "lesson": "Feedback can trigger discovery in an already-live service rather than only at project inception.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "SaaS",
+              "full": "Software as a Service",
+              "meaning": "Software accessed as a provider-managed service rather than maintained entirely by each consumer.",
+              "memory": "Study hook: use the software as a service; not an ITIL definition."
+            },
+            {
+              "term": "AI",
+              "full": "Artificial Intelligence",
+              "meaning": "Capabilities such as automated analysis used in the discovery example; business usefulness and risks still need assessment.",
+              "memory": "Study hook: intelligence supports a need; it does not replace discovery."
+            }
+          ],
+          "exam": {
+            "alert": "Match needs, opportunities and contextual research to Discover.",
+            "trap": "A suggested solution is not automatically an understood need, and Discover is not limited to the first project step.",
+            "questions": [
+              {
+                "q": "A SaaS company interviews customers and compares competitors to understand demand for embedded analytics. What is its primary activity?",
+                "options": [
+                  "Build",
+                  "Discover",
+                  "Transition",
+                  "Operate"
+                ],
+                "answer": 1,
+                "explanation": "Understanding consumer needs and market context is Discover. The company is not yet constructing or deploying the analytics component.",
+                "origin": "added"
+              },
+              {
+                "q": "Which exchange best represents an input and output of Discover?",
+                "options": [
+                  "Production deployment package in; server patch out",
+                  "Support complaint patterns in; a clarified consumer need out",
+                  "User account request in; a provisioned account out",
+                  "Code component in; integration test result out"
+                ],
+                "answer": 1,
+                "explanation": "Support patterns can inform understanding of demand, which is a discovery output. The alternatives more closely describe operation, delivery or build work.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "766–774, 814–816, 838",
+          "children": [
+            {
+              "id": "ch07-t12",
+              "title": "Continuous discovery and evidence gathering",
+              "definition": "Discovery continually updates the understanding of needs and opportunities as consumers and markets change.",
+              "points": [
+                "Analyze trends, gather data, interview consumers and examine competing offerings.",
+                "Align opportunities with organizational objectives rather than accepting every feature suggestion without evaluation.",
+                "Discovery continues after launch; incident patterns, operating evidence and consumer experience can reveal new needs.",
+                "An identified opportunity informs design, but discovery can also reveal that an idea should be refined, deferred or rejected."
+              ],
+              "examples": [
+                {
+                  "title": "Checking the analytics need",
+                  "scenario": "After interviews suggest demand for intelligent reporting, Lalit compares the finding with actual agent workflows, market offerings and organizational priorities before shaping the opportunity.",
+                  "lesson": "Evidence turns a feature request into an understood need and continues to refine it as circumstances change.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize ongoing learning, not just a project-start workshop.",
+                "trap": "Gathering data without relating it to consumer needs and objectives is not sufficient discovery.",
+                "questions": [
+                  {
+                    "q": "Which behavior best demonstrates continuous discovery?",
+                    "options": [
+                      "Treating the initial requirements document as permanently complete",
+                      "Reviewing evolving consumer needs and production feedback after launch",
+                      "Replacing interviews with a compulsory procurement exercise",
+                      "Waiting until all support incidents are closed before learning"
+                    ],
+                    "answer": 1,
+                    "explanation": "Discovery continues as needs and context change. Production and support evidence can contribute while operational work continues.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "766–774, 814–816",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ch07-t13",
+          "title": "Design",
+          "definition": "Design translates discovered needs into blueprints, specifications and plans that can be acted on.",
+          "points": [
+            "Purpose: create product and service specifications and plans that meet the understood needs.",
+            "Create product specifications, design user experiences, plan architecture and define service levels.",
+            "Assess feasibility, costs and risks rather than assuming every discovered opportunity should be implemented unchanged.",
+            "Consider all four dimensions so the design includes the conditions for delivery and support.",
+            "Representative inputs: discovery insights, consumer and business requirements, existing architecture, constraints, risk information and operating feedback.",
+            "Representative outputs: product and service specifications, user-experience designs, architecture, service-level commitments, acceptance criteria and feasibility or risk assessments.",
+            "Feedback relationships: Discover informs Design; Build can uncover a design flaw and send work back; Operate can reveal a capacity problem that triggers redesign. Design can generate requirements for Acquire, Build, Transition, Deliver and Support."
+          ],
+          "examples": [
+            {
+              "title": "Designing an analytics capability",
+              "scenario": "After the SaaS team understands the need for embedded analytics, Lalit specifies the report interaction, architecture, service commitments, acceptance criteria and cost constraints.",
+              "lesson": "Design turns the discovery insight into actionable plans rather than merely repeating the request.",
+              "origin": "added"
+            },
+            {
+              "title": "Capacity evidence changes architecture",
+              "scenario": "Production capacity data shows that the existing routing design cannot meet demand. The architect revisits sizing and resilience requirements.",
+              "lesson": "Operating feedback can trigger Design without restarting a complete development lifecycle.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "SLA",
+              "full": "Service Level Agreement",
+              "meaning": "An agreement describing service commitments and responsibilities; used as a practical design and delivery input.",
+              "memory": "Study hook: agreed service commitments, not merely a dashboard target."
+            },
+            {
+              "term": "SaaS",
+              "full": "Software as a Service",
+              "meaning": "Software accessed as a provider-managed service rather than maintained entirely by each consumer.",
+              "memory": "Study hook: use the software as a service; not an ITIL definition."
+            }
+          ],
+          "exam": {
+            "alert": "Recognize specifications and feasible plans, including service levels and all four dimensions.",
+            "trap": "Design is broader than visual styling, and it is distinct from constructing or deploying a component.",
+            "questions": [
+              {
+                "q": "Which action is primarily Design?",
+                "options": [
+                  "Writing and unit-testing a component",
+                  "Creating architecture, experience specifications and service-level plans from discovered needs",
+                  "Provisioning a new user account",
+                  "Executing a production rollback"
+                ],
+                "answer": 1,
+                "explanation": "Design produces actionable specifications and plans. Writing code is Build, provisioning access is Deliver, and rollback during a rollout is Transition.",
+                "origin": "added"
+              },
+              {
+                "q": "A team learns that its proposed architecture is too costly and requires skills it lacks. What should Design do?",
+                "options": [
+                  "Ignore both because Design only covers user-interface screens",
+                  "Assess feasibility, costs, risks and the relevant dimensions before revising the plan",
+                  "Deploy first and ask Support to discover all constraints",
+                  "Call the work Operate because capacity is mentioned"
+                ],
+                "answer": 1,
+                "explanation": "Feasibility, costs, risks and the four dimensions belong in design decisions. A term such as capacity or skills does not change the purpose of creating a viable plan.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "774–779, 816–818",
+          "children": [
+            {
+              "id": "ch07-t14",
+              "title": "Design across all four dimensions",
+              "definition": "Design considers Organizations and People, Information and Technology, Partners and Suppliers, and Value Streams and Processes together.",
+              "points": [
+                "Organizations and People: identify skills and organizational responsibilities.",
+                "Information and Technology: identify the information and technical capabilities needed.",
+                "Partners and Suppliers: identify external contributors and dependencies.",
+                "Value Streams and Processes: identify how work will flow to deliver the service.",
+                "A change in one dimension can require revisiting the others; for example, a supplier limitation can affect technology choices, support skills and the request process."
+              ],
+              "examples": [
+                {
+                  "title": "Design review that catches a service gap",
+                  "scenario": "The contact-centre design has an effective interface and adequate infrastructure, but the review finds no trained support staff or clear onboarding flow. The design is revised before rollout.",
+                  "lesson": "All four dimensions prevent a technology-only design from overlooking the conditions for usable service.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Use all four complete dimension names.",
+                "trap": "The source short questions illustrate the dimensions; they do not replace their complete names.",
+                "questions": [
+                  {
+                    "q": "A design specifies servers and software but omits support skills, external dependencies and onboarding work. What is missing?",
+                    "options": [
+                      "Only more technical testing",
+                      "Consideration of all four dimensions",
+                      "Only a production monitoring dashboard",
+                      "A requirement to outsource the service"
+                    ],
+                    "answer": 1,
+                    "explanation": "Design must consider all four dimensions together. More technical detail alone does not address people, suppliers and work flow.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "776–779",
+              "children": [
+                {
+                  "id": "ch07-t15",
+                  "title": "Design dimension: Organizations and People",
+                  "definition": "Organizations and People considers the skills, responsibilities, capacity and organizational arrangements needed for the designed product and service.",
+                  "points": [
+                    "The source asks what skills the team must have; the full dimension name is Organizations and People.",
+                    "A design should account for user needs, staff capabilities and the responsibilities required to deliver and support the service.",
+                    "Training and staffing needs discovered during design can inform acquisition and transition readiness."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Staff capability for a new agent desktop",
+                      "scenario": "Lalit specifies a new supervisor workflow and checks whether trainers, support staff and supervisors have the skills and time to adopt and maintain it.",
+                      "lesson": "A technically sound design can still fail if people and organizational responsibilities are not addressed.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize capability and responsibility concerns as part of design.",
+                    "trap": "Do not reduce design to technical architecture.",
+                    "questions": [
+                      {
+                        "q": "Which design concern belongs primarily to Organizations and People?",
+                        "options": [
+                          "Whether support staff have the skills and assigned responsibilities to assist users",
+                          "Which supplier owns a software license",
+                          "Which data format an interface accepts",
+                          "How a request travels through process steps"
+                        ],
+                        "answer": 0,
+                        "explanation": "Skills and responsibilities are people and organizational concerns. Supplier ownership, data formats and workflow steps point more directly to other dimensions.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "778–779",
+                  "children": []
+                },
+                {
+                  "id": "ch07-t16",
+                  "title": "Design dimension: Information and Technology",
+                  "definition": "Information and Technology considers the information, systems and technical capabilities needed to meet the discovered needs.",
+                  "points": [
+                    "The source asks what technology is needed; the complete dimension also includes information.",
+                    "Study examples include data requirements, architecture, interfaces, security and the technology that supports the consumer experience.",
+                    "Technology choices must work with people, suppliers and value streams rather than being designed in isolation."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Connecting customer history",
+                      "scenario": "An architect checks the availability, permissions and accuracy of customer records before designing the agent desktop interface that retrieves them.",
+                      "lesson": "The information and the technical interface both shape whether the design can meet the user need.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Include information needs as well as technical components.",
+                    "trap": "The dimension is not simply a shopping list of hardware.",
+                    "questions": [
+                      {
+                        "q": "Which design question best illustrates Information and Technology?",
+                        "options": [
+                          "Who is responsible for training?",
+                          "Which customer data and interface capabilities are required?",
+                          "Which supplier relationship should be negotiated?",
+                          "Which approval steps delay request fulfilment?"
+                        ],
+                        "answer": 1,
+                        "explanation": "Data and technical interface needs belong directly to Information and Technology. Training, supplier relationships and workflow concern the other dimensions.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "778–779",
+                  "children": []
+                },
+                {
+                  "id": "ch07-t17",
+                  "title": "Design dimension: Partners and Suppliers",
+                  "definition": "Partners and Suppliers considers external contributions, dependencies and relationships needed for the designed product and service.",
+                  "points": [
+                    "The source asks which partners will contribute.",
+                    "Design should identify dependencies on external capability and the constraints or responsibilities those dependencies introduce.",
+                    "Acquire is closely connected to this dimension, but supplier considerations are also relevant during design and throughout the lifecycle."
+                  ],
+                  "examples": [
+                    {
+                      "title": "External speech service dependency",
+                      "scenario": "The design depends on a specialist speech service. The architect checks its support arrangements, capacity promises and integration obligations before relying on it.",
+                      "lesson": "External dependencies influence the design and can generate acquisition requirements; they are not merely a later purchasing concern.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Identify external contributions and dependencies in design.",
+                    "trap": "Do not defer all supplier considerations until a contract has already been signed.",
+                    "questions": [
+                      {
+                        "q": "A design relies on an external speech-service provider. Which concern is most directly Partners and Suppliers?",
+                        "options": [
+                          "The provider responsibilities and dependency arrangements",
+                          "The internal designer vacation schedule",
+                          "The color contrast of the interface",
+                          "The sequence of an internal access request"
+                        ],
+                        "answer": 0,
+                        "explanation": "The external provider relationship and dependencies are central to Partners and Suppliers. Internal staffing, interface design and workflow are different concerns.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "778–784",
+                  "children": []
+                },
+                {
+                  "id": "ch07-t18",
+                  "title": "Design dimension: Value Streams and Processes",
+                  "definition": "Value Streams and Processes considers how work, information and decisions combine to deliver the intended product and service outcomes.",
+                  "points": [
+                    "The source asks what processes will deliver the service.",
+                    "Study examples include the flow for onboarding, escalation, approval, service requests and support knowledge updates.",
+                    "A design must consider how people and technology perform work end to end, including important interactions and dependencies."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Designing agent onboarding",
+                      "scenario": "A designer maps how a manager request leads to identity checks, access provisioning, guidance and confirmation that the agent can work.",
+                      "lesson": "The work flow matters to the consumer outcome; screens and infrastructure alone do not define the complete service.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize end-to-end work flow and process interactions.",
+                    "trap": "Do not treat a user interface design as a complete service design.",
+                    "questions": [
+                      {
+                        "q": "Which question most directly addresses Value Streams and Processes during design?",
+                        "options": [
+                          "What is the vendor company name?",
+                          "Which programming language is preferred?",
+                          "How will an approved onboarding request flow to usable agent access?",
+                          "How many trainers can be hired?"
+                        ],
+                        "answer": 2,
+                        "explanation": "The end-to-end flow of work from request to usable access is a value stream and process concern. The other questions focus on suppliers, technology or people.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "778–779, 823–831",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch07-t19",
+          "title": "Acquire",
+          "definition": "Acquire obtains the resources needed to design, build, deliver and support digital products and services.",
+          "points": [
+            "Purpose: obtain the necessary resources and capabilities; not everything is built in-house.",
+            "Procure hardware and software, select and onboard suppliers, license technology, hire talent and negotiate contracts.",
+            "Evaluate build-versus-buy-versus-partner choices and their fit with the intended offering.",
+            "Acquire is closely connected to the Partners and Suppliers dimension, while also obtaining people and technology resources.",
+            "Representative inputs: design and capability requirements, resource gaps, budgets, sourcing criteria, supplier information and contractual or risk constraints.",
+            "Representative outputs: obtained resources, licensed technology, onboarded suppliers, agreed contracts, available talent and documented sourcing decisions.",
+            "Feedback relationships: Design and Build can reveal missing resources; Operate and Support can identify supplier or capability limitations. Acquire can feed Build and other activities, while supplier constraints may send work back to Design."
+          ],
+          "examples": [
+            {
+              "title": "Obtaining contact-centre integration capability",
+              "scenario": "The organization licenses an integration component, onboards the supplier, agrees support responsibilities and hires an engineer with the missing integration skill.",
+              "lesson": "Acquire supplies capability across technology, partners and people rather than only buying a box.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize resource procurement, talent, licensing and supplier work.",
+            "trap": "Acquire is not the same as building a component and is not limited to hardware purchasing.",
+            "questions": [
+              {
+                "q": "Which action is primarily Acquire?",
+                "options": [
+                  "Configuring a purchased component and testing its behavior",
+                  "Selecting a supplier and negotiating the required technology license",
+                  "Resolving an end-user access incident",
+                  "Defining the visual layout of a product"
+                ],
+                "answer": 1,
+                "explanation": "Supplier selection and licensing obtain needed resources. Configuration and testing are Build; assistance is Support; visual specifications are Design.",
+                "origin": "added"
+              },
+              {
+                "q": "A supplier cannot meet a resilience requirement identified during sourcing. What is consistent with the ecosystem?",
+                "options": [
+                  "Acquire must hide the limitation until the final rollout",
+                  "Acquire can feed the constraint back to Design for reassessment",
+                  "The lifecycle requires abandoning all previous work automatically",
+                  "The supplier limitation authorizes deployment without checks"
+                ],
+                "answer": 1,
+                "explanation": "Acquire can provide feedback to Design. Nonlinearity permits reconsidering the plan; it does not require hiding risks or bypassing controls.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "779–784",
+          "children": [
+            {
+              "id": "ch07-t20",
+              "title": "Build, buy or partner decisions",
+              "definition": "Sourcing decisions evaluate whether resources and capabilities should be created internally, purchased or obtained through a partnership.",
+              "points": [
+                "Build option: use internal capability to create what is needed; assess skills, capacity, time and ongoing responsibility.",
+                "Buy option: procure suitable hardware, software or licensed technology and assess fit, costs and contractual obligations.",
+                "Partner option: work with another organization to obtain capability and agree responsibilities and dependencies.",
+                "Acquire includes supplier selection and onboarding, licensing, hiring talent and negotiating contracts, not just purchasing equipment.",
+                "A decision to build does not itself construct the component. The construction and testing still belong to Build."
+              ],
+              "examples": [
+                {
+                  "title": "Routing capability sourcing choice",
+                  "scenario": "Lalit compares writing a routing engine, buying a licensed product and partnering with a specialist provider. He evaluates fit, supplier obligations, team skills and ongoing support before deciding.",
+                  "lesson": "Acquire addresses how resources and capability are obtained; it does not assume in-house construction is always best.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Distinguish the sourcing decision from subsequent construction.",
+                "trap": "The word build in build-versus-buy does not mean that the decision itself is Build.",
+                "questions": [
+                  {
+                    "q": "An organization evaluates an internal build, a licensed product and a supplier partnership. What decision is it making?",
+                    "options": [
+                      "A build-versus-buy-versus-partner sourcing decision within Acquire",
+                      "A production rollback decision within Transition",
+                      "An incident escalation decision within Support",
+                      "A user acceptance result within Build"
+                    ],
+                    "answer": 0,
+                    "explanation": "The decision concerns obtaining resources and capability. Choosing an internal build is not the same as performing the build activity.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which action falls within the source scope of Acquire even when no hardware is purchased?",
+                    "options": [
+                      "Monitoring a live capacity alert",
+                      "Hiring specialist talent and onboarding a supplier",
+                      "Diagnosing a user incident",
+                      "Publishing a user guide to a service portal"
+                    ],
+                    "answer": 1,
+                    "explanation": "Acquire includes talent, supplier onboarding and licensing as well as procurement. It is not limited to physical assets.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "779–784",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ch07-t21",
+          "title": "Build",
+          "definition": "Build constructs, configures and tests the components that make up a digital product or service.",
+          "points": [
+            "Purpose: turn specifications and resources into working physical or digital components.",
+            "Write code, configure systems, provision infrastructure, assemble components and test them.",
+            "Perform unit, integration, system and user acceptance testing as appropriate, and create documentation.",
+            "Representative inputs: design specifications and acceptance criteria, acquired resources, component requirements, defects and change requirements.",
+            "Representative outputs: constructed or configured components, tested assemblies, test evidence, documentation and defects or design issues that require further action.",
+            "Feedback relationships: Design and Acquire supply plans and resources. Build can uncover a design flaw and trigger Design; test findings can also trigger further Build work. Built components and evidence inform Transition.",
+            "Build creates and tests components; Transition safely introduces them into production. Provisioning test infrastructure is not the same purpose as deploying a consumer-facing release.",
+            "Emergency build work can be expedited, but urgency does not waive authorization, testing, safe transition or release controls."
+          ],
+          "examples": [
+            {
+              "title": "A build uncovers a design flaw",
+              "scenario": "While constructing and testing a component, engineers discover that the design cannot handle the required interaction and send the finding back to Design.",
+              "lesson": "Feedback can return work to Design during Build; it is not necessary to wait until the end of a fixed sequence.",
+              "origin": "video"
+            },
+            {
+              "title": "Implementing a routing component",
+              "scenario": "Engineers write a new routing rule, configure the supporting infrastructure, test the relevant behavior and document the configuration for the release team.",
+              "lesson": "These actions create and assess the component. The later controlled production introduction has a different purpose.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Classify construction, configuration and testing as Build.",
+            "trap": "A tested component is not automatically a released, authorized and usable production service.",
+            "questions": [
+              {
+                "q": "Which description most accurately separates Build from Transition?",
+                "options": [
+                  "Build creates and tests components; Transition moves them safely into production",
+                  "Build only buys hardware; Transition writes all code",
+                  "Build provisions user accounts; Transition handles every support question",
+                  "Build and Transition are interchangeable names for the same purpose"
+                ],
+                "answer": 0,
+                "explanation": "The source explicitly distinguishes construction and testing from safe production movement. One team may perform both, but the purposes are different.",
+                "origin": "added"
+              },
+              {
+                "q": "Integration tests reveal that a specified interface cannot support the needed workflow. What should happen?",
+                "options": [
+                  "Keep the design unchanged because Build cannot trigger another activity",
+                  "Send the evidence to Design and revisit the specification as needed",
+                  "Deploy immediately to avoid disturbing the lifecycle order",
+                  "Reclassify every test as Deliver"
+                ],
+                "answer": 1,
+                "explanation": "Build findings can trigger Design. The connected model supports revisiting assumptions rather than preserving a flawed design or deploying unready work.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "784–790, 817–818, 820–822",
+          "children": [
+            {
+              "id": "ch07-t22",
+              "title": "Testing levels and build documentation",
+              "definition": "Build creates evidence about component quality through unit, integration, system and user acceptance testing, and records how the components should be understood and used.",
+              "points": [
+                "The complete source testing list is Unit testing, Integration testing, System testing and User acceptance testing.",
+                "These testing levels have different scopes and can reveal different defects; none should be treated as a universal substitute for the others.",
+                "The source also includes creating documentation during Build.",
+                "Study documentation examples include component behavior, configuration details, test results and information needed by transition or support teams.",
+                "Feedback from testing can send work back to Design or identify resource needs for Acquire."
+              ],
+              "examples": [
+                {
+                  "title": "Evidence package for a routing change",
+                  "scenario": "Engineers record test results at the relevant levels and document the routing configuration, interface assumptions and known limitations for rollout and support staff.",
+                  "lesson": "Build produces both components and evidence. Documentation helps other activities use and manage what was built.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Know all four named testing levels and the role of documentation.",
+                "trap": "More automation or one test level does not remove the need to assess the relevant risks and other testing needs.",
+                "questions": [
+                  {
+                    "q": "Which answer gives the complete testing list explicitly named by the source?",
+                    "options": [
+                      "Unit, integration, system and user acceptance testing",
+                      "Unit, procurement, deployment and monitoring",
+                      "Design, release, operation and support",
+                      "Unit, smoke and production monitoring only"
+                    ],
+                    "answer": 0,
+                    "explanation": "The source names unit, integration, system and user acceptance testing. Procurement and monitoring are not substitutes for this testing enumeration.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "784–790",
+              "children": [
+                {
+                  "id": "ch07-t23",
+                  "title": "Unit testing",
+                  "definition": "Unit testing checks a small component or unit of software against its expected behavior as part of Build.",
+                  "points": [
+                    "Unit testing is one of the four testing levels explicitly named in the source.",
+                    "Study clarification: isolate the component where useful so failures can be located in its own behavior.",
+                    "A passing unit test does not prove that components work together or that the whole service meets user needs."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Testing a routing decision function",
+                      "scenario": "An engineer tests a function that selects an agent skill group from a customer intent. The test checks the expected group and the fallback result for an unknown intent.",
+                      "lesson": "Unit testing targets a small piece of behavior; broader interactions need other testing.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize small-component testing within Build.",
+                    "trap": "Passing unit tests alone is not production readiness.",
+                    "questions": [
+                      {
+                        "q": "A developer tests one routing function with controlled inputs, without running the complete service. Which level best fits?",
+                        "options": [
+                          "System testing",
+                          "User acceptance testing",
+                          "Unit testing",
+                          "Integration testing"
+                        ],
+                        "answer": 2,
+                        "explanation": "Testing the isolated function is unit testing. Integration checks interactions; system testing checks the assembled system; user acceptance focuses on intended user needs.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "784–788",
+                  "children": []
+                },
+                {
+                  "id": "ch07-t24",
+                  "title": "Integration testing",
+                  "definition": "Integration testing checks whether connected components exchange information and work together as intended.",
+                  "points": [
+                    "Integration testing is explicitly named as Build work in the source.",
+                    "Study examples include interface contracts, data flow and failure handling between components.",
+                    "Integration success complements unit testing; it does not automatically prove whole-system behavior or user acceptance."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Agent desktop and customer-history API",
+                      "scenario": "A test connects the agent desktop to the customer-history API and checks request formats, permissions, returned records and behavior when the external service is unavailable.",
+                      "lesson": "Integration testing checks the boundary and interaction between components, including failure behavior.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [
+                    {
+                      "term": "API",
+                      "full": "Application Programming Interface",
+                      "meaning": "A defined interface through which software components exchange requests and data.",
+                      "memory": "Study hook: an interface joins components; not an official ITIL memory rule."
+                    }
+                  ],
+                  "exam": {
+                    "alert": "Match connected-component behavior to integration testing.",
+                    "trap": "An interface that works once is not evidence of complete system or user acceptance.",
+                    "questions": [
+                      {
+                        "q": "Tests focus on whether the agent desktop correctly exchanges requests and responses with a customer-history service. Which level best fits?",
+                        "options": [
+                          "Integration testing",
+                          "Unit testing of an isolated function",
+                          "User acceptance testing of the whole workflow",
+                          "Production monitoring"
+                        ],
+                        "answer": 0,
+                        "explanation": "The focus is component interaction, so integration testing fits. Whole-workflow acceptance and ongoing live monitoring have different purposes.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "786–788",
+                  "children": []
+                },
+                {
+                  "id": "ch07-t25",
+                  "title": "System testing",
+                  "definition": "System testing assesses the behavior of the assembled system against its specified requirements.",
+                  "points": [
+                    "System testing is explicitly included in the source Build testing list.",
+                    "Study examples include end-to-end behavior and specified performance or security characteristics of the assembled system.",
+                    "The focus is the system as a whole, not only an isolated unit or one connection between components."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Testing the assembled call-routing system",
+                      "scenario": "The test team exercises the full configured routing system, including call distribution, failover behavior and the specified workload, before introducing it into production.",
+                      "lesson": "System testing assesses the integrated system against requirements; it remains distinct from the controlled production transition.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize whole-system validation within Build.",
+                    "trap": "Calling a test end-to-end does not automatically make it user acceptance; consider who evaluates what criteria.",
+                    "questions": [
+                      {
+                        "q": "A test team assesses the assembled routing system against its end-to-end requirements and specified workload. Which testing level is most appropriate?",
+                        "options": [
+                          "Unit testing",
+                          "System testing",
+                          "Supplier onboarding",
+                          "Service request fulfilment"
+                        ],
+                        "answer": 1,
+                        "explanation": "System testing considers the assembled system and its requirements. Supplier onboarding and request fulfilment are activities with different purposes.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "786–788",
+                  "children": []
+                },
+                {
+                  "id": "ch07-t26",
+                  "title": "User acceptance testing",
+                  "definition": "User acceptance testing assesses whether the built product or service is fit for agreed user and business needs.",
+                  "points": [
+                    "The source names user acceptance testing as part of Build.",
+                    "Study clarification: use representative users, business workflows and agreed acceptance criteria.",
+                    "Acceptance evidence helps safe transition decisions, but performing acceptance testing does not itself move the offering into production.",
+                    "Transition can also validate readiness and requirements; activity boundaries describe purposes rather than a rule that checks may occur only once."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Supervisors accept an escalation workflow",
+                      "scenario": "Representative supervisors test the new escalation workflow using realistic cases. They check that they can locate context, approve an escalation and meet the agreed acceptance criteria.",
+                      "lesson": "User acceptance tests whether the solution fits intended use, beyond whether its code and interfaces function.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [
+                    {
+                      "term": "UAT",
+                      "full": "User Acceptance Testing",
+                      "meaning": "Testing with representative users or business stakeholders to assess fitness for agreed needs and acceptance criteria.",
+                      "memory": "Study hook: users assess acceptance, not only whether code runs."
+                    }
+                  ],
+                  "exam": {
+                    "alert": "Recognize user and business acceptance as testing, not rollout.",
+                    "trap": "Do not confuse a passed acceptance test with all required production release controls being satisfied.",
+                    "questions": [
+                      {
+                        "q": "Representative supervisors assess whether a built escalation workflow meets agreed business acceptance criteria. What is this?",
+                        "options": [
+                          "User acceptance testing within Build",
+                          "Only unit testing",
+                          "An automatic production deployment authorization",
+                          "Supplier acquisition"
+                        ],
+                        "answer": 0,
+                        "explanation": "User acceptance evaluates fitness for agreed use. Its evidence can inform readiness, but it is not automatic authorization to deploy.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "786–788, 793–796",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch07-t27",
+          "title": "Transition",
+          "definition": "Transition moves digital products and services safely and reliably from development into production.",
+          "points": [
+            "Purpose: bridge the gap between building an offering and making it available in production.",
+            "Plan deployments, execute procedures, manage release packaging, train users, validate requirements and manage rollback arrangements.",
+            "A poorly managed transition can undermine earlier design and build work.",
+            "Representative inputs: built and tested components, release packages, deployment plans, readiness and acceptance evidence, authorization decisions and rollout risks.",
+            "Representative outputs: a safely introduced production product or service, deployment and readiness records, trained users or prepared guidance, and findings or rollback actions when needed.",
+            "Feedback relationships: Build supplies components and evidence; Transition can uncover training needs that update Deliver, or readiness defects that return work to Design or Build. Transition prepares Operate and Support for the live offering.",
+            "The source hotfix example is qualified: a compressed emergency workflow may avoid a full separate formal design cycle, but it does not waive necessary change authorization, testing, safe production transition or release controls."
+          ],
+          "examples": [
+            {
+              "title": "Transition reveals training needs",
+              "scenario": "While preparing or carrying out a transition, the team identifies missing user training and updates the delivery guidance and onboarding arrangements.",
+              "lesson": "Transition can feed Deliver rather than being a one-way gate between Build and Operate.",
+              "origin": "video"
+            },
+            {
+              "title": "Deploying a new application safely",
+              "scenario": "A release team uses approved deployment procedures, readiness evidence and a rollback plan to introduce a new contact-centre application into production.",
+              "lesson": "Moving the application into production is Transition, even when much of the execution is automated.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize the development-to-production purpose and controlled readiness work.",
+            "trap": "Do not confuse deployment with component construction or infer that nonlinear hotfix work may bypass controls.",
+            "questions": [
+              {
+                "q": "Which activity is responsible for moving a new application safely from development into production?",
+                "options": [
+                  "Build",
+                  "Acquire",
+                  "Transition",
+                  "Discover"
+                ],
+                "answer": 2,
+                "explanation": "Transition manages the production introduction. Build creates and tests the application, but those actions are not the production move itself.",
+                "origin": "added"
+              },
+              {
+                "q": "A release is urgent. Which statement remains correct?",
+                "options": [
+                  "Urgency automatically removes transition and change controls",
+                  "Controls should be expedited and proportionate, not silently bypassed",
+                  "All eight activities must be repeated in a full waterfall before any action",
+                  "Automated deployment makes every release a standard change"
+                ],
+                "answer": 1,
+                "explanation": "Urgent work can use an expedited workflow while retaining required controls. Neither full waterfall repetition nor uncontrolled production deployment follows from nonlinearity.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "790–796, 818–822, 835–838",
+          "children": [
+            {
+              "id": "ch07-t28",
+              "title": "Deployment, user readiness and rollback",
+              "definition": "Transition coordinates the production introduction and readiness work needed to make a built offering available safely and reliably.",
+              "points": [
+                "Plan deployments and execute deployment procedures.",
+                "Manage release packaging, train users and validate requirements and readiness.",
+                "Prepare rollback procedures so problems during the production introduction can be managed safely.",
+                "Study clarification: risk-appropriate change authorization, testing evidence and release controls apply to urgent as well as routine work.",
+                "A transition can reveal gaps, such as additional training or consumer guidance, and send feedback to Deliver, Design or Build."
+              ],
+              "examples": [
+                {
+                  "title": "A rollout with a rollback plan",
+                  "scenario": "Before an agent-desktop release, the team prepares the deployment steps, verifies requirements, provides training and rehearses how to restore the previous configuration if the rollout fails.",
+                  "lesson": "Transition protects the investment in design and build by managing the risk and readiness of the production introduction.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize readiness and rollback as part of reliable production introduction.",
+                "trap": "Release packaging and deployment procedures do not replace checking the consumer readiness needed for the service.",
+                "questions": [
+                  {
+                    "q": "Which preparation most directly supports safe Transition?",
+                    "options": [
+                      "Only confirming that the developer has finished coding",
+                      "Planning deployment, validating readiness, training users and preparing rollback",
+                      "Waiting for the first production incident to define rollback",
+                      "Removing authorization for releases handled by automation"
+                    ],
+                    "answer": 1,
+                    "explanation": "Transition includes controlled deployment, readiness and rollback planning. Completed code alone is insufficient; automation does not automatically remove authorization requirements.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "During a rollout rehearsal, users cannot complete onboarding without extra guidance. What is appropriate?",
+                    "options": [
+                      "Update Deliver guidance and training through feedback before proceeding as appropriate",
+                      "Ignore the issue because Transition cannot feed Deliver",
+                      "Treat the missing guidance as proof that all Build tests failed",
+                      "Move straight to production because the model is nonlinear"
+                    ],
+                    "answer": 0,
+                    "explanation": "Transition findings can update Deliver. Nonlinearity enables coordination; it is not permission to ignore readiness gaps.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "790–796, 818–822",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ch07-t29",
+          "title": "Operate",
+          "definition": "Operate maintains and manages digital products and services in production throughout their lifetime.",
+          "points": [
+            "Purpose: keep the live offering running, healthy, secure and able to handle its demands.",
+            "Monitor health and performance, manage infrastructure, respond to alerts, patch, manage capacity and keep security controls effective.",
+            "Operate continues for the lifetime of the service, including while newer versions are being discovered, designed or built.",
+            "Representative inputs: production products and services, configuration and run information, health and performance telemetry, alerts, capacity demands and security requirements.",
+            "Representative outputs: maintained production availability and performance, operational records, managed alerts, capacity or security findings and improvement requirements.",
+            "Feedback relationships: Transition supplies the introduced offering and readiness information. Operate can identify a capacity issue that triggers Design, work with Support on incidents, and reveal resource needs to Acquire.",
+            "Operate keeps the service running; Deliver helps consumers access and use it. Both can be needed at the same time."
+          ],
+          "examples": [
+            {
+              "title": "Operating evidence triggers Design",
+              "scenario": "The operating team identifies a capacity issue in the live service and sends the evidence to Design for changes to the planned capability.",
+              "lesson": "A live operating concern can trigger design work directly; activities do not need to restart in a fixed order.",
+              "origin": "video"
+            },
+            {
+              "title": "The servers behind a collaboration tool",
+              "scenario": "In the source collaboration-tool launch, the operate team keeps the servers running while the deliver team handles consumer onboarding.",
+              "lesson": "Production health and consumer access are separate purposes that support the same service.",
+              "origin": "video"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Classify live-service health and management as Operate.",
+            "trap": "Do not equate running servers with enabling consumer access.",
+            "questions": [
+              {
+                "q": "A team monitors production health, responds to capacity alerts and ensures security controls remain effective. What is the primary activity?",
+                "options": [
+                  "Deliver",
+                  "Operate",
+                  "Discover",
+                  "Acquire"
+                ],
+                "answer": 1,
+                "explanation": "Managing live health, infrastructure, capacity and security is Operate. Deliver focuses on consumer access and use.",
+                "origin": "added"
+              },
+              {
+                "q": "A collaboration tool has healthy servers, but new employees cannot get accounts. Which distinction explains the gap?",
+                "options": [
+                  "Operate can be effective while Deliver still needs attention",
+                  "Build is the only activity needed once servers are healthy",
+                  "Support and Acquire are identical",
+                  "Healthy infrastructure proves all consumers can use the service"
+                ],
+                "answer": 0,
+                "explanation": "Operate covers production health, whereas Deliver includes access provisioning and onboarding. Technical availability alone does not guarantee consumer usability.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "796–808, 816–817",
+          "children": [
+            {
+              "id": "ch07-t30",
+              "title": "Ongoing health, capacity and security management",
+              "definition": "Operate continually manages live health, infrastructure, capacity and effective security controls for the service lifetime.",
+              "points": [
+                "Monitor health and performance and respond to alerts.",
+                "Manage infrastructure, apply patches under the relevant controls and manage capacity.",
+                "Keep security controls effective as the service and its context change.",
+                "Operating evidence can reveal a need for Design or Acquire; routine operation is not limited to reacting after a consumer reports an incident.",
+                "Patching may involve Build or Transition work depending on the situation. Classify the particular action by purpose rather than assuming one activity owns every patch-related task."
+              ],
+              "examples": [
+                {
+                  "title": "Capacity growth prompts redesign",
+                  "scenario": "Monitoring shows that a live service will not meet expected call volume. Operations staff stabilize the immediate situation and share evidence with Design for a capacity change.",
+                  "lesson": "Operate is ongoing and can both protect the live service and trigger longer-term lifecycle work.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize proactive and ongoing live-service management.",
+                "trap": "Operate is broader than fixing incidents and is not a one-time post-release phase.",
+                "questions": [
+                  {
+                    "q": "Which set most closely describes Operate responsibilities?",
+                    "options": [
+                      "Interviews, competitor research and opportunity discovery",
+                      "Health monitoring, alert response, infrastructure, patching, capacity and effective security controls",
+                      "Supplier selection and talent recruitment only",
+                      "User accounts, portals and consumer guides only"
+                    ],
+                    "answer": 1,
+                    "explanation": "The source places these live-service management responsibilities in Operate. Research, procurement and consumer enablement have different primary purposes.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "796–801, 816–817",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ch07-t31",
+          "title": "Deliver",
+          "definition": "Deliver makes products and services available to consumers and ensures they can access and use them.",
+          "points": [
+            "Purpose: enable consumer-facing availability, access and effective use.",
+            "Provision user access, fulfil service requests, manage service catalogs and self-service portals, communicate availability and manage experience across touchpoints.",
+            "The source collaboration example distinguishes server operation from accounts, guides, portals and onboarding.",
+            "Representative inputs: an available offering, consumer entitlements and access requests, service catalog information, guides, availability information and service commitments.",
+            "Representative outputs: provisioned access, fulfilled requests, published service and availability information, onboarding guidance and consumer experience feedback.",
+            "Feedback relationships: Transition can reveal training needs that update Deliver. Deliver can send consumer experience evidence to Discover and Design; Support can identify confusing access or guidance that needs delivery improvement. Operate provides the live capability consumers access.",
+            "Deliver is an activity purpose, not proof that every delivery responsibility belongs to a department with that name."
+          ],
+          "examples": [
+            {
+              "title": "Launching a collaboration tool",
+              "scenario": "A company launches a collaboration tool. The operate team keeps servers running; the deliver team provisions user accounts, publishes guides, configures the self-service portal and enables new employees to start within their first hour.",
+              "lesson": "The consumer-facing delivery work is different from maintaining production infrastructure, although both support the same service.",
+              "origin": "video"
+            },
+            {
+              "title": "Agent access request",
+              "scenario": "A manager requests collaboration access for a newly hired agent. Staff verify the applicable entitlement, provision the account and send the correct service guidance.",
+              "lesson": "Fulfilling an access request illustrates Deliver; authorization checks remain relevant to the fulfilment workflow.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Distinguish consumer access and experience from production operation.",
+            "trap": "Do not assume Deliver only means shipping code; here it enables consumer use.",
+            "questions": [
+              {
+                "q": "Which action is primarily Deliver?",
+                "options": [
+                  "Configuring a self-service portal and provisioning consumer access",
+                  "Constructing and unit-testing a new component",
+                  "Investigating a recurring technical root cause",
+                  "Maintaining server capacity and applying infrastructure patches"
+                ],
+                "answer": 0,
+                "explanation": "Access and self-service enablement are consumer-facing delivery work. Construction is Build; problem investigation is Support in this chapter; live infrastructure management is Operate.",
+                "origin": "added"
+              },
+              {
+                "q": "Transition identifies that users need an updated guide before using the new release. Which feedback relationship fits?",
+                "options": [
+                  "Transition feeds Deliver to update consumer guidance",
+                  "Deliver must restart all eight activities in order",
+                  "Operate replaces every guide with monitoring data",
+                  "The finding proves that Acquire is complete"
+                ],
+                "answer": 0,
+                "explanation": "The source explicitly gives transition training needs as feedback to Deliver. The model supports targeted work rather than compulsory full-sequence repetition.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "801–808, 818",
+          "children": [
+            {
+              "id": "ch07-t32",
+              "title": "Consumer onboarding and experience across touchpoints",
+              "definition": "Delivery work enables consumers to start and continue using the offering through access, guidance, service information and usable touchpoints.",
+              "points": [
+                "Provision user access and fulfil service requests.",
+                "Manage service catalogs and self-service portals so consumers can find and request the available offering.",
+                "Communicate availability and support the consumer experience across touchpoints, not only at the technical login screen.",
+                "Guides and onboarding should be kept aligned with what has actually been introduced and with feedback from users and Support.",
+                "The first-hour onboarding outcome in the source collaboration example is a practical scenario detail, not an official ITIL target."
+              ],
+              "examples": [
+                {
+                  "title": "First-hour onboarding path",
+                  "scenario": "A new employee finds the collaboration service in the portal, obtains the required account and reads a guide that lets them begin work within their first hour.",
+                  "lesson": "The practical outcome joins access, information and consumer experience rather than relying on server uptime alone.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A guide corrected after support feedback",
+                  "scenario": "Support notices that agents repeatedly misunderstand the access instructions. Deliver updates the portal guidance and checks that new agents can complete the onboarding path.",
+                  "lesson": "Support feedback can improve delivery touchpoints while the service remains live.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize access, requests, catalogs, portals and experience as delivery concerns.",
+                "trap": "The source first-hour goal is a scenario outcome, not a mandatory framework service level.",
+                "questions": [
+                  {
+                    "q": "Which outcome most directly tests consumer-facing Deliver work?",
+                    "options": [
+                      "Whether a source-code function passes an isolated test",
+                      "Whether new employees can obtain access and start using the service with clear guidance",
+                      "Whether a supplier has signed its contract",
+                      "Whether a backup server has been patched"
+                    ],
+                    "answer": 1,
+                    "explanation": "Deliver focuses on consumer access and use, including guidance and experience. Code tests, supplier contracts and infrastructure patching have other primary purposes.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "801–808",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ch07-t33",
+          "title": "Support",
+          "definition": "Support resolves issues, answers questions and helps consumers obtain the most value from digital products and services.",
+          "points": [
+            "Purpose: assist consumers when something goes wrong and when they need help using the offering.",
+            "Log incidents and requests, diagnose and resolve, escalate when needed, investigate problems for root causes and manage the knowledge base.",
+            "Support is often highly visible to consumers; its quality influences their perception of the entire service.",
+            "Representative inputs: incidents, user questions and requests, production alerts, recurring complaint patterns, service information and available knowledge.",
+            "Representative outputs: resolved or escalated issues, answers and guidance, knowledge updates, problem investigation findings and improvement or enhancement recommendations.",
+            "Feedback relationships: Support can reveal recurring incident or complaint patterns that trigger Discover. It can work with Operate to restore service, ask Build for a controlled fix, and feed confusing guidance back to Deliver.",
+            "Support feedback can begin targeted work directly, but a production fix still needs the appropriate authorization, testing, transition and release controls."
+          ],
+          "examples": [
+            {
+              "title": "Incident patterns trigger discovery",
+              "scenario": "A support team identifies a recurring incident pattern and recommends investigating an enhancement. Discover examines the need and opportunity before next steps are selected.",
+              "lesson": "Support can trigger Discover after launch; the lifecycle is an ecosystem with feedback.",
+              "origin": "video"
+            },
+            {
+              "title": "Assistance shapes the entire service experience",
+              "scenario": "An agent asks how to share a collaboration document. Support gives clear guidance and updates the knowledge base when it sees the same question repeatedly.",
+              "lesson": "Helping with use can be support work even without a service failure; the experience shapes consumer perceptions.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Identify assistance, issues, knowledge and enhancement feedback as Support.",
+            "trap": "Support is not a terminal lifecycle stage and urgency is not an exemption from safe change controls.",
+            "questions": [
+              {
+                "q": "A support team notices recurring complaints and recommends a product enhancement. Which activity does the source self-check say this triggers?",
+                "options": [
+                  "Acquire",
+                  "Discover",
+                  "Transition",
+                  "Deliver"
+                ],
+                "answer": 1,
+                "explanation": "Discover evaluates the need and opportunity revealed by support feedback. A recommendation is not automatically a purchase or deployment decision.",
+                "origin": "added"
+              },
+              {
+                "q": "A consumer asks how to use a feature although the service is healthy. Which statement is best?",
+                "options": [
+                  "This cannot be Support because no failure occurred",
+                  "Support can answer the question and help the consumer gain value",
+                  "Operate must always redesign the feature immediately",
+                  "Acquire must purchase a new tool before anyone can assist"
+                ],
+                "answer": 1,
+                "explanation": "Support includes questions and assistance as well as issue resolution. A healthy service can still require help with effective use.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "808–816, 820–822, 838",
+          "children": [
+            {
+              "id": "ch07-t34",
+              "title": "Incidents, questions, escalation, problems and knowledge",
+              "definition": "Support combines assistance and issue resolution with investigation, escalation and shared knowledge so consumers can obtain value from the service.",
+              "points": [
+                "Log incidents and requests, diagnose and resolve issues, and escalate when needed.",
+                "Investigate problems for root causes and manage the knowledge base.",
+                "Answer questions and help consumers use the offering well, including when no technical failure has occurred.",
+                "Study clarification: incident handling focuses on the interruption or degradation and restoration; investigation of recurring causes is problem work. Do not merge every incident and problem into the same record or purpose.",
+                "The source says Support logs requests, while Deliver fulfils service requests. These responsibilities can interact; activity purposes are not exclusive organizational job descriptions.",
+                "If using the term known error in study: it is a problem that has been analyzed but not resolved, not necessarily one with a fully proven root cause and workaround."
+              ],
+              "examples": [
+                {
+                  "title": "Recurring login failures and useful guidance",
+                  "scenario": "Support restores an agent login, escalates recurring failures for investigation and records a safe troubleshooting article. It also answers a separate question about using a collaboration feature.",
+                  "lesson": "Support includes restoration, investigation, escalation, knowledge and help with use, not only breakdown repair.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize both reactive assistance and problem or knowledge work.",
+                "trap": "Do not define Support as only technical fault repair or treat an incident and a problem as interchangeable.",
+                "questions": [
+                  {
+                    "q": "Which statement best reflects the source scope of Support?",
+                    "options": [
+                      "It only answers questions after every other activity has ended",
+                      "It logs, diagnoses, resolves, escalates, investigates problems and manages knowledge",
+                      "It is identical to procuring supplier resources",
+                      "It guarantees value without help from any other activity"
+                    ],
+                    "answer": 1,
+                    "explanation": "Support includes the full assistance and issue-management scope given by the source. It interacts with the other activities rather than replacing them.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Support logs an access request that Deliver later fulfils. What is the best interpretation?",
+                    "options": [
+                      "The model is inconsistent because only one activity can touch a request",
+                      "One value stream can involve distinct support and delivery contributions",
+                      "Every request must become a production incident",
+                      "Support must acquire a new product before the request is fulfilled"
+                    ],
+                    "answer": 1,
+                    "explanation": "Activities describe different contributions and can participate in one workflow. Logging and assisting are not necessarily the same purpose as provisioning the requested access.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "808–811, 826",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch07-s3",
+      "title": "Nonlinear work, feedback and controlled hotfixes",
+      "topics": [
+        {
+          "id": "ch07-t35",
+          "title": "The value chain is a nonlinear ecosystem",
+          "definition": "The eight activities form an interconnected ecosystem in which relevant activities may trigger one another, run together and be revisited.",
+          "points": [
+            "Do not memorize the eight names as a mandatory linear process from Discover through Support.",
+            "Any activity can trigger relevant work in another activity, and feedback can flow in different directions.",
+            "Activities can happen simultaneously and can be revisited as new evidence appears.",
+            "The written model supports flexible value streams; it does not eliminate dependencies, authorization, testing or safe transition.",
+            "The source warns that scenarios may present activities outside a typical order. Practice classifying by purpose rather than guessing the next label in a memorized list.",
+            "The four named feedback examples and the urgent hotfix example are preserved and explained in the children."
+          ],
+          "examples": [
+            {
+              "title": "Feedback changes a live product",
+              "scenario": "Support complaints prompt discovery while operations staff maintain the live service. A capacity finding triggers design, and a test finding causes part of that design to be revisited.",
+              "lesson": "Multiple routes and concurrent work are normal in the ecosystem; each response is selected for its actual purpose.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Understand flexibility, concurrency and multidirectional feedback.",
+            "trap": "Do not replace compulsory waterfall with the equally wrong idea of no coordinated process or controls.",
+            "questions": [
+              {
+                "q": "Which statement describes the ITIL 5 value chain?",
+                "options": [
+                  "A single mandatory sequence in which activities cannot repeat",
+                  "An ecosystem in which relevant activities can run together and trigger one another",
+                  "A model limited to new product projects",
+                  "A method for avoiding governance on urgent work"
+                ],
+                "answer": 1,
+                "explanation": "The ecosystem allows concurrent and repeated activity contributions. It covers live services as well as new work, while governance and controls remain relevant.",
+                "origin": "added"
+              },
+              {
+                "q": "A scenario shows Support triggering Build before a new discovery workshop. What should determine your interpretation?",
+                "options": [
+                  "Whether the activities are in their memorized numeric order",
+                  "The purpose of the work and the applicable controls",
+                  "The assumption that every direct link is uncontrolled",
+                  "The assumption that Support is always the final activity"
+                ],
+                "answer": 1,
+                "explanation": "Purpose explains the selected activities. A direct trigger is consistent with nonlinearity, but it does not remove necessary production controls.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "811–822, 829–831, 838",
+          "children": [
+            {
+              "id": "ch07-t36",
+              "title": "Parallel activities and revisiting work",
+              "definition": "The ecosystem model allows multiple activities to run simultaneously and allows work to return to an activity when evidence changes.",
+              "points": [
+                "The eight activities do not have to follow a strict Discover-to-Support sequence.",
+                "Multiple activities can happen concurrently, and each activity can be revisited when needed.",
+                "Parallel work must still coordinate dependencies, responsibilities and controls so one activity does not act on obsolete or unsafe assumptions.",
+                "Different versions of one offering may be operated, supported, designed and built at the same time."
+              ],
+              "examples": [
+                {
+                  "title": "Live service and next release",
+                  "scenario": "Operations maintains the existing collaboration service while designers refine the next release and support staff capture feedback from users. A design change is sent to engineers already building a component.",
+                  "lesson": "Concurrency and revisiting work reflect the connected lifecycle, while coordination keeps the contributions aligned.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize concurrency and revisiting rather than compulsory stages.",
+                "trap": "Nonlinearity does not mean every activity must run continuously or that dependencies disappear.",
+                "questions": [
+                  {
+                    "q": "Which arrangement is most consistent with the ecosystem model?",
+                    "options": [
+                      "Support is forbidden until all future versions have finished design",
+                      "Operations manages a live version while design and build work continue for its next version",
+                      "Each activity must finish permanently before another can start",
+                      "Parallel work is permitted only if authorization is disabled"
+                    ],
+                    "answer": 1,
+                    "explanation": "Parallel activities and versions are consistent with the model. Coordination and controls remain necessary; the model does not require permanent handover completion.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "811–820",
+              "children": []
+            },
+            {
+              "id": "ch07-t37",
+              "title": "Feedback can trigger any other activity",
+              "definition": "Evidence from any lifecycle activity can trigger a relevant activity elsewhere in the model when the need and context justify it.",
+              "points": [
+                "Source relationship 1: Support reveals a pattern of incidents, triggering Discover.",
+                "Source relationship 2: Operate identifies a capacity issue, triggering Design.",
+                "Source relationship 3: Build uncovers a design flaw, sending work back to Design.",
+                "Source relationship 4: Transition reveals training needs, updating Deliver.",
+                "These are four illustrative relationships, not the only permitted connections or compulsory routing rules.",
+                "A feedback trigger identifies needed work; it is not automatic authorization to make an uncontrolled production change."
+              ],
+              "examples": [
+                {
+                  "title": "Support to Discover",
+                  "scenario": "Support identifies repeated incident symptoms and asks for investigation of the need or opportunity behind them.",
+                  "lesson": "Support evidence can initiate discovery rather than waiting for a new project.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Operate to Design",
+                  "scenario": "Operations identifies a capacity problem and sends live evidence to the designers.",
+                  "lesson": "Operating evidence can initiate redesign directly.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Build to Design",
+                  "scenario": "Build work uncovers a flaw in the design and returns it for reconsideration.",
+                  "lesson": "Construction and testing can expose assumptions that need revision.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Transition to Deliver",
+                  "scenario": "Transition finds missing training and causes consumer guidance and onboarding to be updated.",
+                  "lesson": "Readiness findings can improve consumer-facing delivery.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify feedback by the originating evidence and the purpose of the responding work.",
+                "trap": "Any activity can trigger another is a flexibility principle, not a requirement that every trigger activates all eight.",
+                "questions": [
+                  {
+                    "q": "A capacity issue is discovered during live operation and the team revises architecture. Which source feedback link is illustrated?",
+                    "options": [
+                      "Operate to Design",
+                      "Deliver to Acquire",
+                      "Discover to Support only",
+                      "Transition to Build only"
+                    ],
+                    "answer": 0,
+                    "explanation": "The source specifically uses an operating capacity issue to trigger Design. The problem context and response purpose determine the relationship.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which conclusion follows from the four source feedback examples?",
+                    "options": [
+                      "Only those four links are permitted",
+                      "All work must return to Discover before any response",
+                      "Any activity can trigger relevant work in another activity, with appropriate coordination and controls",
+                      "Feedback allows production changes without authorization"
+                    ],
+                    "answer": 2,
+                    "explanation": "The examples illustrate a wider ecosystem, not a closed set of routes. Feedback can initiate work while required controls remain in force.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "811–822, 829–831, 838",
+              "children": []
+            },
+            {
+              "id": "ch07-t38",
+              "title": "A support-triggered hotfix still needs controls",
+              "definition": "A support issue can trigger targeted Build work for an urgent fix, but a nonlinear lifecycle still requires a safe and authorized path into production.",
+              "points": [
+                "The source uses Support directly triggering Build for a hotfix as an example of work occurring outside a typical order.",
+                "Its phrase without formal design and transition is misleading if read as permission to bypass controls. Preserve the targeted-work insight and apply the correction.",
+                "A mature emergency workflow can compress design review and combine activities; the depth and form of work should fit the risk.",
+                "Necessary change authorization, testing, safe production transition, release controls and rollback readiness are still required as applicable.",
+                "Do not equate automation with a standard change. A standard change must be low-risk, pre-authorized, well-understood and documented.",
+                "Support or Operate may verify restored service after rollout and feed lessons into Discover, Design, documentation or future prevention."
+              ],
+              "examples": [
+                {
+                  "title": "The source direct-to-build hotfix",
+                  "scenario": "The video describes a support issue directly triggering Build for a hotfix instead of following the usual activity order.",
+                  "lesson": "This illustrates a targeted trigger. The source bypass wording is corrected: expedited work retains the appropriate design assessment, change authorization, testing, safe transition and release controls.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Controlled urgent routing fix",
+                  "scenario": "Support escalates a severe routing defect. Engineers produce and test a narrow fix; the authorized emergency path checks the risk, deploys with rollback readiness and verifies restoration with operations staff.",
+                  "lesson": "Speed comes from a prepared, proportionate workflow, not from uncontrolled production changes.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Separate flexible activity selection from controlled change execution.",
+                "trap": "A direct Support-to-Build trigger does not imply Build-to-production without Transition controls.",
+                "questions": [
+                  {
+                    "q": "Which response to a severe support defect best applies lifecycle nonlinearity?",
+                    "options": [
+                      "Trigger targeted build work and use an authorized, tested and controlled emergency production path",
+                      "Deploy the first edit immediately without review because Support initiated it",
+                      "Declare every hotfix a standard change because automation executes it",
+                      "Refuse to act unless all eight activities run as separate waterfall stages"
+                    ],
+                    "answer": 0,
+                    "explanation": "Targeted work can be expedited while retaining controls. Neither automatic standard classification nor a full separate waterfall is required.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "An automated pipeline deploys a hotfix. What additional information is needed before classifying it as a standard change?",
+                    "options": [
+                      "Only the pipeline execution speed",
+                      "Evidence that it is low-risk, pre-authorized, well-understood and documented",
+                      "Whether it originated in Support rather than Discover",
+                      "Whether the fix contains fewer than a chosen number of code lines"
+                    ],
+                    "answer": 1,
+                    "explanation": "Standard change status depends on its risk, authorization and defined understanding and documentation, not automation, origin or an invented size threshold.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "818–822",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch07-s4",
+      "title": "Demand-specific value streams",
+      "topics": [
+        {
+          "id": "ch07-t39",
+          "title": "Value streams are built from value chain activities",
+          "definition": "A value stream is a specific sequence and arrangement of work designed to handle a particular type of demand and achieve an intended outcome, drawing on relevant value chain activities.",
+          "points": [
+            "The value chain supplies the common activities; a value stream selects and sequences relevant contributions for a particular purpose.",
+            "New product development might use all eight activities.",
+            "Incident resolution might just use Support and Operate.",
+            "Service request fulfilment might mainly use Deliver.",
+            "Each stream selects only the activities relevant to its purpose, with feedback, repetition or parallel work where needed.",
+            "The source examples are illustrative. A real incident or request can require additional activities and controls depending on its needs and risks."
+          ],
+          "examples": [
+            {
+              "title": "One model, different routes",
+              "scenario": "A service organization uses the same lifecycle activity vocabulary for developing a new product, resolving a simple live incident and granting access. The selected contributions differ because the demands differ.",
+              "lesson": "A value chain is the common model; a value stream is the purposeful route through relevant work.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Recognize relevant selection and purposeful sequencing for demand.",
+            "trap": "Do not confuse the eight-activity model with one mandatory value stream.",
+            "questions": [
+              {
+                "q": "How does a value stream relate to the value chain?",
+                "options": [
+                  "It replaces the activity model with a mandatory project methodology",
+                  "It selects and sequences relevant value chain activities for a particular demand",
+                  "It must include all activities even when they add no relevant contribution",
+                  "It is only the supplier contract portion of Acquire"
+                ],
+                "answer": 1,
+                "explanation": "The source defines value streams by specific demand and relevant activity selection. The common model does not force a one-size-fits-all route.",
+                "origin": "added"
+              },
+              {
+                "q": "Which pair correctly describes the three source examples?",
+                "options": [
+                  "New product: might use all eight; incident: might use Support and Operate; request: mainly Deliver",
+                  "New product: only Build; incident: only Acquire; request: all eight always",
+                  "New product: only Discover; incident: only Design; request: only Build",
+                  "Every demand: the identical eight-step waterfall"
+                ],
+                "answer": 0,
+                "explanation": "These are the three examples given by the source, with their conditional wording preserved. They illustrate different routes rather than fixed universal restrictions.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "823–833",
+          "children": [
+            {
+              "id": "ch07-t40",
+              "title": "Value stream: New product development",
+              "definition": "A new product development value stream can draw on all eight lifecycle activities when its purpose requires a complete new offering and its ongoing service.",
+              "points": [
+                "The source says a new product development value stream might use all eight activities; might is important.",
+                "An illustrative route connects need discovery, design, resource acquisition, construction, safe transition, live operation, consumer access and assistance.",
+                "The activities can overlap or repeat; acquisition constraints or test findings may feed back into design.",
+                "Using all eight in this example is not a requirement for every value stream or a compulsory one-pass order."
+              ],
+              "examples": [
+                {
+                  "title": "The source full-lifecycle example",
+                  "scenario": "The video proposes new product development as a value stream that might use Discover, Design, Acquire, Build, Transition, Operate, Deliver and Support.",
+                  "lesson": "A broad demand can require every activity while preserving flexibility in sequencing and iteration.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A new agent-assistance product",
+                  "scenario": "The organization researches agent needs, designs the product and service, obtains required capability, builds and tests components, introduces them safely, runs the live service, enables agent use and provides assistance. Findings can return work to earlier activities.",
+                  "lesson": "This worked route joins product creation to service value rather than stopping at deployment.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Preserve the conditional nature of the all-eight example.",
+                "trap": "Might use all eight does not mean must use all eight once in the listed order.",
+                "questions": [
+                  {
+                    "q": "Why might new product development use all eight activities?",
+                    "options": [
+                      "Because the model requires every value stream to use all eight",
+                      "Because the demand may require creating, introducing, operating, enabling and supporting a complete offering",
+                      "Because Support can only occur in a new product project",
+                      "Because the order must never be revisited"
+                    ],
+                    "answer": 1,
+                    "explanation": "A broad new-offering purpose can require all eight contributions. The source gives a possibility, not a universal fixed-sequence rule.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "823–830",
+              "children": []
+            },
+            {
+              "id": "ch07-t41",
+              "title": "Value stream: Incident resolution",
+              "definition": "An incident resolution value stream selects the work needed to resolve an interruption or degradation and may primarily involve Support and Operate.",
+              "points": [
+                "The source incident resolution example might just use Support and Operate.",
+                "Support can log, diagnose, coordinate and assist; Operate can investigate and stabilize the production environment.",
+                "Some incidents require other activities. A code defect may trigger Build and a controlled Transition; missing capability could involve Acquire.",
+                "The source two-activity example is a simple illustrative stream, not a rule forbidding other contributions."
+              ],
+              "examples": [
+                {
+                  "title": "The source Support-and-Operate stream",
+                  "scenario": "The video describes an incident resolution value stream that might use only Support and Operate.",
+                  "lesson": "A stream selects relevant activities rather than automatically repeating the complete lifecycle.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Restoring a collaboration-service connection",
+                  "scenario": "Support collects affected-user evidence and coordinates communication. Operations corrects a live infrastructure issue under the relevant controls, and the team checks that consumers can use the service again.",
+                  "lesson": "For this incident, assistance and live-service management can provide the required route without a new product design exercise.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Use the simple two-activity example without turning it into a universal incident rule.",
+                "trap": "An illustrative subset is not a ban on any other activity.",
+                "questions": [
+                  {
+                    "q": "A simple incident is resolved through support diagnosis and a controlled operational correction. Which interpretation is best?",
+                    "options": [
+                      "The stream is invalid because it omitted six activities",
+                      "Support and Operate may be sufficient for that demand",
+                      "All future incidents must now omit Build and Transition",
+                      "Incident resolution is always Discover"
+                    ],
+                    "answer": 1,
+                    "explanation": "The selected activities can be sufficient for this incident. If a later incident needs a code change or production rollout, additional activities and controls may be necessary.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "An incident is traced to a code defect needing a hotfix. What should happen to the value stream?",
+                    "options": [
+                      "It must remain permanently limited to Support and Operate",
+                      "It can include Build and controlled Transition work as needed",
+                      "It must drop authorization because the original example uses two activities",
+                      "It becomes a supplier procurement stream automatically"
+                    ],
+                    "answer": 1,
+                    "explanation": "Value streams select work for the actual demand. A code fix can require Build and safe, authorized production introduction, despite the simpler two-activity example.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "825–827, 820–822",
+              "children": []
+            },
+            {
+              "id": "ch07-t42",
+              "title": "Value stream: Service request fulfilment",
+              "definition": "A service request fulfilment value stream provides an agreed service request outcome and can primarily use Deliver.",
+              "points": [
+                "The source says a service request fulfilment value stream might mainly use Deliver.",
+                "Access provisioning, catalog information and self-service portals are representative delivery contributions.",
+                "Support may help log or clarify the request; other activities can participate if the actual request needs them.",
+                "Required entitlement, authorization, security and service commitments remain applicable to fulfilment."
+              ],
+              "examples": [
+                {
+                  "title": "The source delivery-led stream",
+                  "scenario": "The video uses service request fulfilment as a value stream that might mainly use Deliver.",
+                  "lesson": "The purpose determines the relevant activity contributions; a request does not automatically require all eight.",
+                  "origin": "video"
+                },
+                {
+                  "title": "New-agent collaboration access",
+                  "scenario": "A manager submits an access request through the catalog. The delivery workflow verifies entitlement, provisions the account and confirms that the new agent can start using the service.",
+                  "lesson": "The request is fulfilled through consumer enablement, with appropriate checks rather than unnecessary full-lifecycle repetition.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize request fulfilment as often centered on Deliver.",
+                "trap": "Mainly Deliver does not mean exclusively Deliver or fulfilment without access controls.",
+                "questions": [
+                  {
+                    "q": "Which value stream is most naturally delivery-led in the source examples?",
+                    "options": [
+                      "A service request fulfilment stream for consumer access",
+                      "A complete new product development stream in every case",
+                      "A redesign prompted by a capacity constraint",
+                      "A component integration testing stream"
+                    ],
+                    "answer": 0,
+                    "explanation": "Service request fulfilment can mainly use Deliver because it enables access and use. Complete development, design and test work have other purposes.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "801–808, 825–827",
+              "children": []
+            },
+            {
+              "id": "ch07-t43",
+              "title": "Selecting and sequencing activities for demand",
+              "definition": "A value stream selects and organizes relevant value chain activities for a particular demand and outcome, adapting their sequence and interactions to the context.",
+              "points": [
+                "Identify the demand and intended outcome before choosing activities.",
+                "Select the activity contributions relevant to that purpose; do not include or exclude activities merely to match a generic diagram.",
+                "Determine meaningful sequencing, dependencies, possible parallel work and feedback loops.",
+                "Retain the required authorization, testing, readiness and safe production controls for the work being performed.",
+                "These selection prompts are added study guidance, not a separately named official numbered improvement model.",
+                "A local value stream can have a defined sequence even though the overall lifecycle model is nonlinear. Repetition and branching can be part of that stream."
+              ],
+              "examples": [
+                {
+                  "title": "Choosing a route for three demands",
+                  "scenario": "Lalit distinguishes a new product, a production incident and an access request. He chooses a broad lifecycle route for the product, a support-and-operation route for the simple incident, and a delivery-led route for access, adding other work only when needed.",
+                  "lesson": "The common activity model can support different operational routes because the demand and outcome differ.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Distinguish a reusable activity model from a demand-specific route.",
+                "trap": "Nonlinear lifecycle and purposeful sequencing of a value stream are compatible.",
+                "questions": [
+                  {
+                    "q": "What should determine which activities appear in a value stream?",
+                    "options": [
+                      "A requirement to use the eight names exactly once",
+                      "The particular demand, intended outcome, dependencies and necessary controls",
+                      "The assumption that the fewest activities is always best",
+                      "The department with the largest budget"
+                    ],
+                    "answer": 1,
+                    "explanation": "The purpose and context determine the selected contributions. Neither maximum nor minimum activity count is a universal quality criterion.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Can a value stream have a defined sequence if the lifecycle model is nonlinear?",
+                    "options": [
+                      "No, any sequence would contradict the model",
+                      "Yes, a stream can sequence relevant work while allowing necessary branches, overlaps and feedback",
+                      "Yes, but it must always contain all eight activities",
+                      "No, only unstructured work is permitted"
+                    ],
+                    "answer": 1,
+                    "explanation": "The flexible model supplies activities; a specific stream organizes them for its demand. A defined local sequence is different from a universal compulsory waterfall.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "823–833",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "videoQuestions": [
+    {
+      "q": "How many activities are in the ITIL 5 value chain, and what are they?",
+      "answer": "Eight: Discover, Design, Acquire, Build, Transition, Operate, Deliver and Support.",
+      "explanation": "The source identifies eight activities in the product and service lifecycle model, compared with the six named ITIL 4 service value chain activities."
+    },
+    {
+      "q": "Which activity moves a new application from development into production?",
+      "answer": "Transition.",
+      "explanation": "Transition moves products and services safely and reliably into production. Build constructs and tests the components; the production introduction is a distinct purpose."
+    },
+    {
+      "q": "A support team notices recurring user complaints and recommends a product enhancement. Which activity does this recommendation trigger in the source example?",
+      "answer": "Discover.",
+      "explanation": "Discovery investigates the consumer need and evaluates the opportunity before selecting next steps. Support can trigger discovery because the value chain is an ecosystem, not a compulsory one-way sequence."
+    }
+  ],
+  "coverage": [
+    {
+      "set": "ITIL 5 product and service lifecycle activities",
+      "expected": 8,
+      "items": [
+        "Discover",
+        "Design",
+        "Acquire",
+        "Build",
+        "Transition",
+        "Operate",
+        "Deliver",
+        "Support"
+      ]
+    },
+    {
+      "set": "ITIL 4 service value chain activities",
+      "expected": 6,
+      "items": [
+        "Plan",
+        "Improve",
+        "Engage",
+        "Design and transition",
+        "Obtain/build",
+        "Deliver and support"
+      ]
+    },
+    {
+      "set": "Four shifts highlighted in the source comparison",
+      "expected": 4,
+      "items": [
+        "Greater granularity",
+        "Lifecycle perspective",
+        "Nonlinear ecosystem",
+        "Stronger product focus"
+      ]
+    },
+    {
+      "set": "Four dimensions considered in Design",
+      "expected": 4,
+      "items": [
+        "Organizations and People",
+        "Information and Technology",
+        "Partners and Suppliers",
+        "Value Streams and Processes"
+      ]
+    },
+    {
+      "set": "Build testing levels named in the source",
+      "expected": 4,
+      "items": [
+        "Unit testing",
+        "Integration testing",
+        "System testing",
+        "User acceptance testing"
+      ]
+    },
+    {
+      "set": "Sourcing decision options",
+      "expected": 3,
+      "items": [
+        "Build",
+        "Buy",
+        "Partner"
+      ]
+    },
+    {
+      "set": "Discover work explicitly described in the source",
+      "expected": 6,
+      "items": [
+        "Identify consumer needs, market demand and innovation opportunities",
+        "Analyze trends",
+        "Gather data",
+        "Align strategies with organizational objectives",
+        "Conduct customer interviews",
+        "Review competitor offerings"
+      ]
+    },
+    {
+      "set": "Design work explicitly described in the source",
+      "expected": 6,
+      "items": [
+        "Create product specifications",
+        "Design user experiences",
+        "Plan architecture",
+        "Define service levels",
+        "Assess feasibility, costs and risks",
+        "Consider all four dimensions"
+      ]
+    },
+    {
+      "set": "Acquire work explicitly described in the source",
+      "expected": 7,
+      "items": [
+        "Procure hardware",
+        "Procure software",
+        "Select and onboard suppliers",
+        "License technology",
+        "Hire talent",
+        "Negotiate contracts",
+        "Evaluate build-versus-buy-versus-partner decisions"
+      ]
+    },
+    {
+      "set": "Build work explicitly described in the source",
+      "expected": 6,
+      "items": [
+        "Write code",
+        "Configure systems",
+        "Provision infrastructure",
+        "Assemble and test components",
+        "Perform unit, integration, system and user acceptance testing",
+        "Create documentation"
+      ]
+    },
+    {
+      "set": "Transition work explicitly described in the source",
+      "expected": 6,
+      "items": [
+        "Plan deployments",
+        "Execute procedures",
+        "Manage release packaging",
+        "Train users",
+        "Validate requirements",
+        "Manage rollback procedures"
+      ]
+    },
+    {
+      "set": "Operate work explicitly described in the source",
+      "expected": 6,
+      "items": [
+        "Monitor health and performance",
+        "Manage infrastructure",
+        "Respond to alerts",
+        "Patch",
+        "Manage capacity",
+        "Keep security controls effective"
+      ]
+    },
+    {
+      "set": "Deliver work explicitly described in the source",
+      "expected": 6,
+      "items": [
+        "Provision user access",
+        "Fulfil service requests",
+        "Manage service catalogs",
+        "Manage self-service portals",
+        "Communicate availability",
+        "Manage consumer experience across touchpoints"
+      ]
+    },
+    {
+      "set": "Support work explicitly described in the source",
+      "expected": 7,
+      "items": [
+        "Resolve issues and answer questions",
+        "Help consumers obtain value",
+        "Log incidents and requests",
+        "Diagnose and resolve",
+        "Escalate when needed",
+        "Investigate problems for root causes",
+        "Manage the knowledge base"
+      ]
+    },
+    {
+      "set": "Ecosystem behaviors explicitly named in the source",
+      "expected": 3,
+      "items": [
+        "Any activity can trigger another",
+        "Multiple activities can happen simultaneously with feedback in all directions",
+        "Activities can be revisited at any time"
+      ]
+    },
+    {
+      "set": "Source feedback relationships",
+      "expected": 4,
+      "items": [
+        "Support incident patterns to Discover",
+        "Operate capacity issue to Design",
+        "Build design flaw back to Design",
+        "Transition training needs to Deliver"
+      ]
+    },
+    {
+      "set": "Source value stream examples",
+      "expected": 3,
+      "items": [
+        "New product development: might use all eight activities",
+        "Incident resolution: might use Support and Operate",
+        "Service request fulfilment: might mainly use Deliver"
+      ]
+    },
+    {
+      "set": "Source collaboration-tool delivery actions",
+      "expected": 4,
+      "items": [
+        "Provision user accounts",
+        "Publish user guides",
+        "Configure the self-service portal",
+        "Enable new employees to get started within their first hour"
+      ]
+    },
+    {
+      "set": "Source self-check questions",
+      "expected": 3,
+      "items": [
+        "Number and names of ITIL 5 value chain activities",
+        "Transition moves an application into production",
+        "Recurring support complaints and enhancement recommendation trigger Discover"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "claim": "A support issue may trigger a hotfix without going through formal Design and Transition (source lines 820–822).",
+      "guidance": "Retain the direct Support-to-Build trigger as an example of nonlinear work. A prepared emergency workflow may compress or combine activities and avoid a full separate design cycle, but it must retain necessary change authorization, risk-appropriate testing, safe production transition, release controls and rollback readiness. Nonlinearity is not permission to deploy an uncontrolled hotfix.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "The updated eight-activity model is a major exam topic (source line 756).",
+      "guidance": "Treat this as the course author revision advice, not verified topic weighting or a claim about the exact question distribution. The official Foundation page confirms the lifecycle subject but does not publish exact weights in the public summary supplied for this project.",
+      "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    },
+    {
+      "claim": "Discover is where everything begins (source line 768).",
+      "guidance": "Discovery commonly initiates work on a new offering, but value streams may begin from other activities and discovery continues after launch. The official lifecycle model is neither prescriptive nor rigid and permits movement between activities.",
+      "source": "https://www.itil.com/Itil-News-and-Announcements/itil-product-and-service-lifecycle-model"
+    },
+    {
+      "claim": "The nonlinear ecosystem is presented as a shift from ITIL 4 (source lines 760–764).",
+      "guidance": "Use the four shifts as the source teaching comparison, not as evidence that ITIL 4 required a linear waterfall. Official guidance describes ITIL 4 integration of agile and DevOps and the new model as an evolution of existing approaches.",
+      "source": "https://www.itil.com/Itil-News-and-Announcements/itil-product-and-service-lifecycle-model"
+    },
+    {
+      "claim": "ITIL 5 replaces ITIL 4 six activity model (source lines 828–829).",
+      "guidance": "The newer model has eight named lifecycle activities, but official evolution guidance says it builds upon rather than discards existing guidance and investments. Planning, engagement and continual improvement work remain relevant even though those are not separate names in the eight-activity set.",
+      "source": "https://www.itil.com/Itil-News-and-Announcements/itil-version-5-transition-from-itil-4"
+    },
+    {
+      "claim": "Each activity has distinct inputs and outputs (source lines 831–833), without source input/output inventories.",
+      "guidance": "This chapter supplies representative input and output examples to make the purposes concrete. They are original study illustrations, not reproduced official exhaustive interface specifications or mandatory artifacts for every value stream.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "An incident resolution value stream might just use Support and Operate, and request fulfilment might mainly use Deliver (source line 826).",
+      "guidance": "Preserve the conditional examples. Actual demand may require other activities, including Build and controlled Transition for a code change. The selected subset does not waive controls or forbid additional work.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Possible inference from automated or urgent hotfix examples: automation makes a production change standard.",
+      "guidance": "Automation alone is insufficient. A standard change is low-risk, pre-authorized, well-understood and documented. Urgent changes require their applicable authorization and safe execution path.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Caption uses obtain slash build and a broken or before value streams (source lines 758 and 822–823).",
+      "guidance": "Normalize the legacy name to Obtain/build. Treat Value streams and the value chain as the next topic after the hotfix example; the stray or is transcript noise, not a framework relationship.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "The source describes Support investigating problems for root causes (source line 810).",
+      "guidance": "Keep that responsibility, but do not infer that a known error must have a fully proven root cause and workaround. A known error is a problem that has been analyzed but not resolved.",
+      "source": "study clarification"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Assigned chapter 7 video transcript: ITIL 5 Foundation Full Course, CertCrush",
+      "url": "https://www.youtube.com/watch?v=aI6ce3dwimA",
+      "supports": "Primary chapter content, global transcript lines 744–838; eight activity purposes and tasks, legacy six-activity list, four source shifts, practical examples, ecosystem feedback, value stream examples and three source self-check questions."
+    },
+    {
+      "label": "Official ITIL: The new product and service lifecycle model, a connected ecosystem approach",
+      "url": "https://www.itil.com/Itil-News-and-Announcements/itil-product-and-service-lifecycle-model",
+      "supports": "Shared product-service lifecycle, eight descriptive stages, neither prescriptive nor rigid, movement between activities, multiple versions and stages simultaneously, integrated governance and the existing ITIL 4 agile/DevOps context. Read for this chapter on 14 December 2026."
+    },
+    {
+      "label": "Official ITIL: Evolving with confidence, transitioning from ITIL 4 to ITIL Version 5",
+      "url": "https://www.itil.com/Itil-News-and-Announcements/itil-version-5-transition-from-itil-4",
+      "supports": "Exact eight names Discover, Design, Acquire, Build, Transition, Operate, Deliver and Support; unified product-service lifecycle; evolution that preserves existing guidance and investments. Read for this chapter on 14 December 2026."
+    },
+    {
+      "label": "PeopleCert ITIL Foundation Version 5 public certification page",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154",
+      "supports": "Project official-reference facts checked 14 December 2026: digital product and service management, four dimensions, Value System components, lifecycle scope and examination rules. The supplied public summary does not establish exact topic weighting."
+    }
+  ]
+}

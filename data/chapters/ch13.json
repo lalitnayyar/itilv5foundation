@@ -1,0 +1,2942 @@
+{
+  "id": "ch13",
+  "number": 13,
+  "title": "Continual improvement",
+  "summary": "Continual improvement keeps products, services and ways of working relevant through an organization-wide, evidence-led mindset. This chapter explains its role as a value-system component and management practice, every step of the seven-step improvement cycle, gap analysis, people-side implementation, the improvement register and all its named idea sources, improvement across the value system and all four dimensions, and metrics that lead to insight and action rather than decorative reporting. Worked examples and original questions accompany every topic and subtopic. Prepared for Lalit for personal learning and revision. This independent study resource is not an official PeopleCert publication. Added examples and questions are study aids, not official exam questions. Check the current official syllabus and examination rules before booking.",
+  "sections": [
+    {
+      "id": "ch13-s1",
+      "title": "The continual improvement mindset",
+      "topics": [
+        {
+          "id": "ch13-t06",
+          "title": "Continual improvement: mindset, value-system component and practice",
+          "definition": "Continual improvement keeps digital products, services and organizational ways of working relevant by repeatedly aligning and improving them as needs and circumstances change.",
+          "points": [
+            "The course presents continual improvement both as a component of the ITIL value system and as a management practice; it is also a mindset rather than merely a process.",
+            "Stopping improvement can allow services to become outdated as expectations, technology and operating conditions change; no fixed obsolescence interval is asserted.",
+            "The model provides structure, the improvement register preserves and organizes opportunities, and metrics support the learning cycle.",
+            "The five cultural traits in the child topics make improvement an everyday organizational habit."
+          ],
+          "examples": [
+            {
+              "title": "A service that does not stand still",
+              "scenario": "A contact-centre platform still functions, but customers increasingly expect easier digital self-service and faster hand-offs. The provider continually reviews outcomes and improves journeys instead of waiting for a major failure.",
+              "lesson": "Operational stability alone does not guarantee continuing relevance; changing stakeholder needs justify ongoing improvement.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "ITIL",
+              "full": "Information Technology Infrastructure Library",
+              "meaning": "The established name of the service-management framework, now extended to digital product and service management; the expanded name describes its historical origin, not a restriction to infrastructure.",
+              "memory": "Study hook, not official terminology: ITIL links daily work to value."
+            }
+          ],
+          "exam": {
+            "alert": "Understand the dual structural/practice role and the broader cultural mindset.",
+            "trap": "Do not reduce continual improvement to a separate project or equate it with collecting metrics.",
+            "questions": [
+              {
+                "q": "Which description best captures continual improvement in this chapter?",
+                "options": [
+                  "A value-system component and management practice supported by an organization-wide mindset.",
+                  "A one-time project that ends when current service targets are met.",
+                  "An activity limited to fixing failed technical components.",
+                  "A reporting process whose success is the number of measurements collected."
+                ],
+                "answer": 0,
+                "explanation": "Continual improvement is broader than a project, technical repair or measurement. The source presents its structural role and practical discipline together with an everyday mindset.",
+                "origin": "added"
+              },
+              {
+                "q": "A service is working today. Why might continual improvement still be necessary?",
+                "options": [
+                  "Any service that meets a current target will remain relevant indefinitely.",
+                  "Stakeholder needs and conditions can change even while the existing service remains operational.",
+                  "A working service must be redesigned every day regardless of evidence.",
+                  "Continual improvement is needed only once an outage occurs."
+                ],
+                "answer": 1,
+                "explanation": "Improvement maintains relevance as needs change. This does not require constant redesign without evidence; stable operation is not a guarantee of future value.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "1484–1504; 1580–1588",
+          "children": [
+            {
+              "id": "ch13-t01",
+              "title": "Everyone looks for improvement opportunities",
+              "definition": "Continual improvement is a shared responsibility across the organization, from strategic leadership to front-line work.",
+              "points": [
+                "Boardroom leaders can improve direction and resource allocation; front-line employees can identify recurring friction and unmet needs.",
+                "Do not confine ideas to a specialist improvement team. People who perform or experience the work often see opportunities first.",
+                "Ideas still need evaluation and prioritization; shared responsibility does not mean that everyone can implement any change without authorization."
+              ],
+              "examples": [
+                {
+                  "title": "A suggestion travels from the contact centre to leadership",
+                  "scenario": "A contact-centre adviser reports that agents repeatedly search three systems for customer context. A product designer validates the pain point, an architect proposes a safe integration, and a sponsor funds a small trial.",
+                  "lesson": "Different roles contribute to one improvement; sponsorship and front-line knowledge complement each other.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize participation from the boardroom to the front line.",
+                "trap": "Shared responsibility is not unrestricted permission to change services.",
+                "questions": [
+                  {
+                    "q": "Which arrangement best reflects an organization-wide improvement mindset?",
+                    "options": [
+                      "Only the continual improvement practitioner may identify opportunities.",
+                      "Every employee immediately implements any idea without review.",
+                      "Front-line staff propose evidence-based ideas and leaders help evaluate and enable them.",
+                      "Only executives may identify improvement opportunities."
+                    ],
+                    "answer": 2,
+                    "explanation": "Improvement opportunities should be sought at every level. A dedicated practitioner can support the work, but neither exclusive ownership nor uncontrolled implementation represents shared improvement.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1495–1497",
+              "children": []
+            },
+            {
+              "id": "ch13-t02",
+              "title": "Improvement is woven into daily work",
+              "definition": "An improvement mindset treats better ways of working as part of ordinary work rather than as a disconnected occasional project.",
+              "points": [
+                "Regular service reviews, team conversations and normal delivery work can identify, implement and review improvements.",
+                "A formal improvement project can still be appropriate; the source rejects treating improvement as only a separate project, not the use of projects altogether.",
+                "Allocate time and ownership so improvement ideas lead to action rather than remaining informal observations."
+              ],
+              "examples": [
+                {
+                  "title": "A recurring refinement routine",
+                  "scenario": "At the end of each support shift, a team spends ten minutes identifying one confusing knowledge article. During the normal work cycle, an owner updates it and checks whether repeat questions decline.",
+                  "lesson": "A modest, repeatable routine makes improvement part of daily operations rather than waiting for a transformation programme.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize embedded improvement rather than a one-off initiative.",
+                "trap": "Daily improvement does not remove the need to plan, test or authorize changes when required.",
+                "questions": [
+                  {
+                    "q": "A support team waits for an annual transformation programme before fixing a repeatedly confusing article. What would better reflect the chapter’s mindset?",
+                    "options": [
+                      "Avoid changing operational work until the next annual programme.",
+                      "Create a separate project for every wording correction.",
+                      "Record the confusion but exclude improvement from daily responsibilities.",
+                      "Build a small review-and-improve activity into normal support work."
+                    ],
+                    "answer": 3,
+                    "explanation": "Continual improvement is woven into daily work. Formal projects may be useful for some changes, but making every improvement dependent on an annual programme obstructs this mindset.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1497–1498",
+              "children": []
+            },
+            {
+              "id": "ch13-t03",
+              "title": "Failures are opportunities to learn",
+              "definition": "A learning-oriented improvement culture investigates failures to understand what can be improved instead of automatically treating them as reasons for punishment.",
+              "points": [
+                "Discuss what happened, what evidence shows and what changes would reduce recurrence.",
+                "Share useful lessons so learning benefits more than the team that experienced the failure.",
+                "Learning from failure does not mean ignoring accountability, security obligations, deliberate misconduct or safety controls."
+              ],
+              "examples": [
+                {
+                  "title": "Learning after a failed pilot",
+                  "scenario": "A pilot of a new agent screen increases handling time because an important control is hidden. The team studies observations, redesigns the layout and retests rather than blaming advisers for struggling.",
+                  "lesson": "Failure supplies design feedback that can improve the next increment while responsibility for safe delivery remains intact.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify learning rather than reflexive punishment as the desired cultural response.",
+                "trap": "A learning culture is not a claim that controls and accountability are unnecessary.",
+                "questions": [
+                  {
+                    "q": "A carefully controlled pilot performs worse than expected. Which response best supports continual improvement?",
+                    "options": [
+                      "Investigate the evidence, document lessons and refine the next increment.",
+                      "Punish users for failing to achieve the expected benefit.",
+                      "Suppress the result so the pilot appears successful.",
+                      "Continue unchanged because a plan was already approved."
+                    ],
+                    "answer": 0,
+                    "explanation": "The improvement mindset treats failure as information for learning. Hiding evidence or persisting unchanged blocks learning; accountability is compatible with a constructive investigation.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1498–1499",
+              "children": []
+            },
+            {
+              "id": "ch13-t04",
+              "title": "Data and evidence drive decisions",
+              "definition": "Improvement decisions should be grounded in observed conditions and reliable evidence rather than unsupported assumptions or organizational politics.",
+              "points": [
+                "Use performance data and stakeholder observations to test beliefs about the current state and the expected benefit of an improvement.",
+                "Evidence includes both quantitative measurements and qualitative stakeholder perceptions; numbers alone may miss experience problems.",
+                "A senior opinion or an attractive technology proposal is not a substitute for evidence of the problem and its value."
+              ],
+              "examples": [
+                {
+                  "title": "Testing a popular explanation",
+                  "scenario": "A manager believes slow incident resolution is caused by agent effort. Ticket timestamps and interviews instead show that most delay occurs while waiting for a supplier response. The team targets that hand-off.",
+                  "lesson": "Evidence can reveal a different bottleneck from the politically convenient explanation.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize evidence-led decisions, including relevant stakeholder perceptions.",
+                "trap": "Data collection alone is not evidence-led improvement unless it informs analysis and decisions.",
+                "questions": [
+                  {
+                    "q": "A sponsor says a new tool will solve a service problem, but the team has not established the problem’s cause or current performance. What is the best next move?",
+                    "options": [
+                      "Replace stakeholder observations with assumptions about typical users.",
+                      "Gather and assess current-state evidence before choosing the improvement.",
+                      "Implement the sponsor’s preferred tool because seniority proves value.",
+                      "Choose the most expensive tool to demonstrate commitment."
+                    ],
+                    "answer": 1,
+                    "explanation": "The chapter favors data and evidence over assumptions or politics. A tool might later be selected, but its suitability should be evaluated against the observed problem.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1499–1500",
+              "children": []
+            },
+            {
+              "id": "ch13-t05",
+              "title": "Guiding principle — Progress iteratively with feedback",
+              "definition": "The guiding principle progress iteratively with feedback supports making manageable changes, testing what happens and using feedback to shape subsequent work.",
+              "points": [
+                "Small, frequent improvements are valued alongside large transformation programmes; the two are complementary, not mutually exclusive.",
+                "Test and validate small changes so that improvements can compound into significant results over time.",
+                "Break a large improvement into smaller increments, review the result of each and adjust the next increment.",
+                "Feedback is an input to decisions, not merely an after-the-fact report."
+              ],
+              "examples": [
+                {
+                  "title": "Improving a contact-centre workflow one friction point at a time",
+                  "scenario": "A product team first improves search labels, then tests knowledge-article templates, and then simplifies escalation routing. After each increment it checks adviser feedback and resolution performance before deciding the next change.",
+                  "lesson": "Small validated changes can produce a substantial cumulative improvement while limiting the scope of each trial.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Associate manageable increments plus tested feedback with progress iteratively with feedback.",
+                "trap": "Iterative does not mean unplanned, untested or automatically successful.",
+                "questions": [
+                  {
+                    "q": "Which approach best demonstrates progress iteratively with feedback?",
+                    "options": [
+                      "Collect feedback only after all planned changes are complete.",
+                      "Make frequent changes without testing because small changes cannot cause harm.",
+                      "Deliver a small improvement, assess its effect and adapt the next increment.",
+                      "Plan a large change once and forbid adjustments until the final release."
+                    ],
+                    "answer": 2,
+                    "explanation": "The principle combines iteration with feedback, testing and adjustment. Frequent unvalidated changes provide iteration without a reliable learning loop.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "An organization funds a large transformation. How should it view small improvements?",
+                    "options": [
+                      "Stop all small improvements because transformation replaces continual improvement.",
+                      "Allow small changes only when they have no measurable result.",
+                      "Treat every small improvement as proof that transformation is unnecessary.",
+                      "Value them alongside the transformation and use learning from manageable increments."
+                    ],
+                    "answer": 3,
+                    "explanation": "The source explicitly values small, frequent improvements alongside large programmes. Their coexistence is the key distinction; neither scale automatically replaces the other.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1500–1504; 1533–1535",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch13-s2",
+      "title": "The seven-step continual improvement model",
+      "topics": [
+        {
+          "id": "ch13-t17",
+          "title": "The seven-step continual improvement model",
+          "definition": "The continual improvement model is a structured cycle that takes an improvement from strategic direction through assessment, planning, action, evaluation and sustained momentum.",
+          "points": [
+            "The source presents seven steps in this order: What is the vision?; Where are we now?; Where do we want to be?; How do we get there?; Take action; Did we get there?; How do we keep the momentum going?",
+            "Apply the cycle to any scope, from one process to an entire organization, and at any organizational level.",
+            "Classify scenarios by what the activity is intended to do: align, assess, target, plan, implement, evaluate or sustain.",
+            "Step 7 feeds back into step 1, maintaining a continuous learning cycle.",
+            "The source’s statement that the model is heavily tested is study advice, not verified official exam weighting; learn the distinctions without assuming a guaranteed question distribution."
+          ],
+          "examples": [
+            {
+              "title": "A small design process uses the whole cycle",
+              "scenario": "A product designer aligns an article-template improvement to easier support, measures current article findability, sets a target, plans a small template test, runs it, evaluates results and embeds the successful template while identifying the next issue.",
+              "lesson": "The full model can structure a small process improvement just as it can a broad organizational programme.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "ITIL",
+              "full": "Information Technology Infrastructure Library",
+              "meaning": "The established name of the service-management framework, now extended to digital product and service management; the expanded name describes its historical origin, not a restriction to infrastructure.",
+              "memory": "Study hook, not official terminology: ITIL links daily work to value."
+            }
+          ],
+          "exam": {
+            "alert": "Know all seven named steps and distinguish scenarios by their purpose.",
+            "trap": "An activity’s mention of data or a date is not enough; determine whether it establishes a baseline, defines a target or evaluates an outcome.",
+            "questions": [
+              {
+                "q": "Which sequence correctly moves from the route to the result and then sustained adoption?",
+                "options": [
+                  "How do we get there? → Take action → Did we get there? → How do we keep the momentum going?",
+                  "Take action → What is the vision? → How do we get there? → Where are we now?",
+                  "Did we get there? → Where do we want to be? → Take action → How do we get there?",
+                  "How do we keep the momentum going? → Take action → Where are we now? → How do we get there?"
+                ],
+                "answer": 0,
+                "explanation": "Steps 4 through 7 are plan the route, act, evaluate and sustain. The other sequences confuse planning, target-setting, execution or embedding.",
+                "origin": "added"
+              },
+              {
+                "q": "A team wants to improve only one process rather than the whole enterprise. Is the model suitable?",
+                "options": [
+                  "Only if it replaces the register with an incident record.",
+                  "Yes; the cycle can be applied to a single process or to a wider organizational scope.",
+                  "No; all seven steps are reserved for enterprise-wide transformation.",
+                  "Only if the team omits strategic alignment and evaluation."
+                ],
+                "answer": 1,
+                "explanation": "The source explicitly allows any scope and level. A smaller scope still benefits from alignment, evidence, evaluation and sustaining the result.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "1503–1546; 1569–1570; 1581–1584",
+          "children": [
+            {
+              "id": "ch13-t07",
+              "title": "Step 1 — What is the vision?",
+              "definition": "The first step clarifies strategic direction so that the proposed improvement supports the organization’s mission, objectives, values and priorities.",
+              "points": [
+                "Ask what the organization is trying to achieve and what its goals, values and priorities are.",
+                "Ask: What is the mission? What are the business objectives for this area? How does this improvement contribute to the overall vision?",
+                "Use the answers to align the improvement with business strategy. An improvement unrelated to that direction can distract people or waste resources.",
+                "The vision supplies the rationale for the target state defined later in step 3; it is not the current-performance baseline."
+              ],
+              "examples": [
+                {
+                  "title": "Connecting an improvement to accessible service",
+                  "scenario": "A contact-centre provider’s objective is to make support more accessible and reduce customer effort. Before proposing a triage redesign, the team checks how the redesign will help customers reach suitable support and whether it fits the provider’s priorities.",
+                  "lesson": "Strategic alignment explains why the improvement matters before targets or tools are selected.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Identify mission, strategic direction and alignment as step 1.",
+                "trap": "A strategic goal is not a measured baseline or an implementation plan.",
+                "questions": [
+                  {
+                    "q": "A team asks how a proposed improvement supports the organization’s mission and business priorities. Which step is it performing?",
+                    "options": [
+                      "Step 4 — How do we get there?",
+                      "Step 6 — Did we get there?",
+                      "Step 1 — What is the vision?",
+                      "Step 2 — Where are we now?"
+                    ],
+                    "answer": 2,
+                    "explanation": "Mission and strategic alignment belong to step 1. Step 2 assesses current conditions, step 4 plans the approach and step 6 evaluates achieved results.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A technically impressive redesign would consume resources but has no clear connection to business priorities. What should the team first revisit?",
+                    "options": [
+                      "Only the final performance dashboard after implementation.",
+                      "Whether the redesign uses the newest technology.",
+                      "How to declare the improvement complete without a target.",
+                      "Whether the redesign supports the vision and business objectives."
+                    ],
+                    "answer": 3,
+                    "explanation": "The vision step challenges the purpose and strategic fit. New technology and reported activity cannot compensate for an improvement that does not support the organization’s direction.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1505–1511",
+              "children": []
+            },
+            {
+              "id": "ch13-t08",
+              "title": "Step 2 — Where are we now?",
+              "definition": "The second step establishes an honest, evidence-based understanding of current performance, capability and experience before the team decides how to improve.",
+              "points": [
+                "Gather baseline measurements, assess current capabilities and maturity, understand stakeholder perceptions, and identify existing strengths and weaknesses.",
+                "Apply the guiding principle start where you are: inspect what exists and what already works instead of assuming a blank slate.",
+                "Do not skip the current-state assessment. Plans built on inaccurate assumptions are unreliable.",
+                "Collecting current performance metrics to establish a baseline identifies step 2. A four-hour average incident resolution time is a current-state figure, not a future target.",
+                "Noticing an increase in resolution time is a prompt for current-state assessment; establish enough evidence to understand the baseline rather than treating an unverified impression as a complete assessment."
+              ],
+              "examples": [
+                {
+                  "title": "Performance data establishes a baseline",
+                  "scenario": "A team collects current incident-performance metrics before planning an improvement.",
+                  "lesson": "The purpose is to establish where the team is now, which is step 2.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Four-hour incident baseline",
+                  "scenario": "A team gathers current performance data and finds that its average incident resolution time is four hours.",
+                  "lesson": "A measured current average establishes a baseline. It is step 2, not step 1 strategic direction, step 3 target-setting or step 5 execution.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Resolution time has increased",
+                  "scenario": "In the source’s connected case, a team notices that incident resolution times have increased.",
+                  "lesson": "The source places this in step 2. The observation should be backed by baseline data before planning the improvement.",
+                  "origin": "video"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize baselines, current capabilities, maturity and perceptions as current-state assessment.",
+                "trap": "A current average is not a target simply because it is measurable.",
+                "questions": [
+                  {
+                    "q": "Ticket data shows that the present average incident resolution time is four hours. Which step does establishing this figure represent?",
+                    "options": [
+                      "Step 2 — Where are we now?",
+                      "Step 1 — What is the vision?",
+                      "Step 3 — Where do we want to be?",
+                      "Step 5 — Take action."
+                    ],
+                    "answer": 0,
+                    "explanation": "The figure describes measured current performance, which is a baseline. A target would specify desired future performance, while executing changes belongs to step 5.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A team assumes its current process is unusable and plans a replacement without inspecting strengths, maturity or stakeholder perceptions. Which principle-linked step has it neglected?",
+                    "options": [
+                      "Step 5, implementing the already selected changes.",
+                      "Step 2, applying start where you are.",
+                      "Step 7, applying standardization after verified success.",
+                      "Step 6, comparing actual results with targets."
+                    ],
+                    "answer": 1,
+                    "explanation": "Step 2 examines the current situation, including useful strengths. Start where you are discourages unsupported assumptions and unnecessary replacement; evaluating a completed improvement is a different step.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1511–1519; 1547–1548; 1589–1594",
+              "children": [
+                {
+                  "id": "ch13-t51",
+                  "title": "Guiding principle — Start where you are",
+                  "definition": "Start where you are means assessing existing conditions and using what is already valuable before deciding what must change.",
+                  "points": [
+                    "The source directly links this principle to step 2, Where are we now?",
+                    "Inspect current performance, capabilities, maturity, stakeholder perceptions, strengths and weaknesses rather than relying on assumptions.",
+                    "Retain or build on useful existing strengths; the principle neither requires keeping every current arrangement nor prescribes replacing everything.",
+                    "Use the assessed current state to inform target-setting and a practical improvement plan."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Keep the useful part of an existing process",
+                      "scenario": "Lalit reviews a support hand-off process before redesigning it. The diagnostic checklist works well, but ownership at the next stage is ambiguous. He preserves the checklist and focuses the improvement on the ownership gap.",
+                      "lesson": "Starting where you are avoids unnecessary replacement and lets evidence determine what needs improvement.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Link start where you are to evidence about current conditions and useful existing strengths.",
+                    "trap": "Starting from existing conditions is not the same as refusing change.",
+                    "questions": [
+                      {
+                        "q": "Which action most directly demonstrates start where you are?",
+                        "options": [
+                          "Keep the current process unchanged regardless of its weaknesses.",
+                          "Use only a desired future target to infer present performance.",
+                          "Assess the existing process and preserve its useful strengths while identifying evidenced weaknesses.",
+                          "Select a replacement process before examining the current one."
+                        ],
+                        "answer": 2,
+                        "explanation": "The principle begins with an honest assessment of the current state. It is neither a mandate to replace everything nor a mandate to keep everything; targets cannot substitute for current evidence.",
+                        "origin": "added"
+                      },
+                      {
+                        "q": "Why is start where you are relevant to step 2?",
+                        "options": [
+                          "Step 2 automatically chooses the simplest implementation option.",
+                          "Step 2 verifies achieved benefits after the changes are complete.",
+                          "Step 2 embeds a verified new practice into normal working routines.",
+                          "Step 2 establishes actual current conditions instead of building the plan on assumptions."
+                        ],
+                        "answer": 3,
+                        "explanation": "Current-state assessment is the direct link. Choosing options belongs to step 4, evaluating achieved benefits to step 6 and embedding the new practice to step 7.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1512–1516",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ch13-t10",
+              "title": "Step 3 — Where do we want to be?",
+              "definition": "The third step defines the desired future state in specific, measurable terms aligned with the vision.",
+              "points": [
+                "Set measurable improvement targets that describe what improved will look like.",
+                "Define success criteria and key performance indicators, establish priorities, and create a gap analysis.",
+                "Align the desired state with the vision from step 1 and use the assessed baseline from step 2 to understand the required improvement.",
+                "A target specifies the intended result; choosing how to achieve it is step 4."
+              ],
+              "examples": [
+                {
+                  "title": "A time-bound incident target",
+                  "scenario": "The source team sets a target to reduce average incident resolution time by 25% within three months.",
+                  "lesson": "A measurable desired reduction with a time horizon is step 3 target-setting, not evidence that the result has already occurred.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Outcome-linked success criteria",
+                  "scenario": "A contact-centre team sets an added target to reduce average incident resolution from four hours to three hours within three months while monitoring whether users still receive effective resolution.",
+                  "lesson": "A clearly defined target and supporting indicator make success testable without losing sight of service quality.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "KPI",
+                  "full": "Key performance indicator",
+                  "meaning": "A selected measure used to judge performance against an important objective or improvement target.",
+                  "memory": "Study hook: key means connected to a key objective, not every available number."
+                }
+              ],
+              "exam": {
+                "alert": "Identify target state, success criteria, priorities and KPIs as step 3.",
+                "trap": "Do not confuse a target with either the baseline or the chosen solution.",
+                "questions": [
+                  {
+                    "q": "A team decides to reduce average incident resolution time by 25% within three months. Which step is represented?",
+                    "options": [
+                      "Step 4 — How do we get there?",
+                      "Step 6 — Did we get there?",
+                      "Step 3 — Where do we want to be?",
+                      "Step 2 — Where are we now?"
+                    ],
+                    "answer": 2,
+                    "explanation": "The team defines desired future performance and a time horizon. A baseline describes today, an action plan describes the route and step 6 examines actual results.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which item is most appropriate during step 3?",
+                    "options": [
+                      "Only a list of completed implementation tasks.",
+                      "Only the current-state data with no desired result.",
+                      "A detailed deployment schedule with no success criteria.",
+                      "A measurable desired outcome, success criteria and relevant key performance indicators."
+                    ],
+                    "answer": 3,
+                    "explanation": "Step 3 defines the destination and how success will be judged. Schedules and implementation tasks help with the route in steps 4 and 5 but cannot substitute for a target.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1519–1524; 1548–1549",
+              "children": [
+                {
+                  "id": "ch13-t09",
+                  "title": "Gap analysis: current state versus desired state",
+                  "definition": "A gap analysis identifies the difference between the assessed current state and the desired target state so that the improvement can focus on what must change.",
+                  "points": [
+                    "Use the baseline established in step 2 and the target defined in step 3.",
+                    "For numerical targets, describe the size and direction of the difference; capability and experience gaps may also need qualitative explanation.",
+                    "A gap describes the distance to the target. It is not yet the action plan or evidence that benefits have been achieved.",
+                    "The source locates creation of the gap analysis in step 3; step 6 later identifies any remaining gap between expected and actual results."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A one-hour gap",
+                      "scenario": "In an added worked version of the incident example, the baseline average is four hours and the desired average is three hours. The gap is one hour, equivalent to a 25% reduction from the baseline.",
+                      "lesson": "The gap quantifies what must improve. Selecting templates or triage tools to close it is later planning, not the gap analysis itself.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Distinguish the current-to-target gap from the actions used to close it.",
+                    "trap": "Step 3 identifies the desired gap to close; step 6 checks whether a gap remains after action.",
+                    "questions": [
+                      {
+                        "q": "The current incident average is four hours and the target is three hours. Which statement is the gap analysis?",
+                        "options": [
+                          "Performance must improve by one hour, a 25% reduction from the baseline.",
+                          "The team will deploy a triage tool over six weeks.",
+                          "The team has already achieved a three-hour average.",
+                          "The mission is to create a more accessible support service."
+                        ],
+                        "answer": 0,
+                        "explanation": "The gap is the difference between current and target states: one hour out of four is 25%. A tool deployment is a plan, achieved performance is an evaluation result and a mission is vision.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1521–1524; 1538–1539",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ch13-t11",
+              "title": "Step 4 — How do we get there?",
+              "definition": "The fourth step creates the practical improvement plan that will move the organization from its assessed current state to its chosen target state.",
+              "points": [
+                "Identify and evaluate options, then select the best approach for the target.",
+                "Create a detailed action plan with timelines and responsibilities.",
+                "Assess risks and determine how the change will be tested and validated.",
+                "Apply keep it simple and practical: choose the simplest approach that will achieve the target rather than over-engineering the solution.",
+                "Planning is not execution. Selecting an automated or AI-assisted solution also does not remove the need for safe implementation and applicable controls."
+              ],
+              "examples": [
+                {
+                  "title": "Planning templates and assisted triage",
+                  "scenario": "The source team plans knowledge-article templates and an AI-assisted triage system to help reduce incident resolution time.",
+                  "lesson": "Choosing the approach belongs to step 4. The target was already defined in step 3; deploying the chosen changes comes in step 5.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A practical plan rather than a platform rebuild",
+                  "scenario": "An architect compares a complete support-platform replacement with a smaller change to article structure and routing. The smaller option can achieve the agreed target, so the plan assigns owners, milestones, risks and a controlled test for that option.",
+                  "lesson": "Keep it simple and practical favors a sufficient, workable route, not sophistication for its own sake.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "AI",
+                  "full": "Artificial intelligence",
+                  "meaning": "Technology used here to assist triage by identifying patterns or recommending classifications; human oversight and safe implementation still matter.",
+                  "memory": "Study hook: AI assists the improvement; it is not the improvement objective."
+                }
+              ],
+              "exam": {
+                "alert": "Recognize choosing an approach and preparing actions, owners, timings, risks and tests as step 4.",
+                "trap": "A plan to implement a solution is not the same as implementing it.",
+                "questions": [
+                  {
+                    "q": "The team compares options, assigns responsibilities, creates a timeline and designs validation tests. Which step is it performing?",
+                    "options": [
+                      "Step 7 — How do we keep the momentum going?",
+                      "Step 4 — How do we get there?",
+                      "Step 1 — What is the vision?",
+                      "Step 5 — Take action."
+                    ],
+                    "answer": 1,
+                    "explanation": "Options, actions, responsibilities, timelines and planned tests constitute the improvement plan. Implementing those actions is step 5; embedding verified improvements is step 7.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Two options can meet the target. One adds many unnecessary components; the other is simpler and manages the risks adequately. Which guiding principle is directly relevant?",
+                    "options": [
+                      "Progress iteratively with feedback.",
+                      "Focus on value.",
+                      "Keep it simple and practical.",
+                      "Start where you are."
+                    ],
+                    "answer": 2,
+                    "explanation": "Choosing the simplest sufficient approach is the specific emphasis of keep it simple and practical. Focus on value is broadly relevant, but it is not the closest match to the unnecessary-complexity distinction in this scenario; the other principles emphasize current-state assessment or learning through increments.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1524–1530; 1549–1550",
+              "children": [
+                {
+                  "id": "ch13-t52",
+                  "title": "Guiding principle — Keep it simple and practical",
+                  "definition": "Keep it simple and practical means choosing a workable approach with no unnecessary complexity while still meeting the intended improvement target.",
+                  "points": [
+                    "The source directly links this principle to step 4, How do we get there?",
+                    "Evaluate options and choose the simplest approach that will achieve the target.",
+                    "Avoid over-engineering, but retain necessary testing, validation, risk handling and applicable controls.",
+                    "Simple is not necessarily the cheapest initial purchase, the shortest plan or the removal of every control; the approach must be sufficient and usable."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A sufficient improvement instead of a full rebuild",
+                      "scenario": "A confusing knowledge article can be improved with a clear template and a small review routine. A proposed platform rebuild adds dependencies without a demonstrated benefit for the target, so the team selects the sufficient template improvement and validates it.",
+                      "lesson": "Practical simplicity removes unnecessary complexity while preserving evidence, safe delivery and the intended result.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Link keep it simple and practical to selecting a sufficient improvement approach in step 4.",
+                    "trap": "Do not confuse necessary simplicity with unsafe shortcuts or incomplete planning.",
+                    "questions": [
+                      {
+                        "q": "Which choice best demonstrates keep it simple and practical?",
+                        "options": [
+                          "Choose the least complex workable option that meets the target and handles relevant risks.",
+                          "Choose the option with the fewest steps even if it cannot meet the target.",
+                          "Choose the most technically elaborate option to maximize sophistication.",
+                          "Choose the cheapest initial option without assessing whether it works."
+                        ],
+                        "answer": 0,
+                        "explanation": "The principle seeks a sufficient, usable approach, not minimal steps or purchase cost at any price. Complexity is justified only when necessary to achieve the result or manage the situation.",
+                        "origin": "added"
+                      },
+                      {
+                        "q": "A simple plan omits essential validation because it adds effort. Is that a sound application of the principle?",
+                        "options": [
+                          "No; every improvement must use the most complex available plan.",
+                          "No; simplicity must still support achieving the target safely and reliably.",
+                          "Yes; practical simplicity always overrides testing.",
+                          "Yes; any small improvement is automatically pre-authorized."
+                        ],
+                        "answer": 1,
+                        "explanation": "Keeping a plan simple removes unnecessary complexity, not essential validation or authorization. A simpler sufficient plan is preferable to both unsafe shortcuts and needless elaboration.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1524–1530",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ch13-t13",
+              "title": "Step 5 — Take action",
+              "definition": "The fifth step implements the planned improvement while managing people-related change, communicating progress and learning from early results.",
+              "points": [
+                "Execute the selected changes and manage their human side through organizational change management.",
+                "Communicate progress, adjust based on early results, and document what was done and learned.",
+                "Apply progress iteratively with feedback by breaking larger improvements into increments, testing and refining them.",
+                "Implementation activity is not yet proof that the target or expected benefits have been achieved; step 6 evaluates that.",
+                "Use applicable change, testing, release and safe-transition controls. Iteration and automation do not waive authorization."
+              ],
+              "examples": [
+                {
+                  "title": "An iterative six-week rollout",
+                  "scenario": "The source team deploys its knowledge-article and AI-assisted triage changes iteratively over six weeks.",
+                  "lesson": "Executing the improvement in increments represents step 5, whereas the later three-month benefit check belongs to step 6.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Adjusting after an early result",
+                  "scenario": "After a first rollout to one adviser group, the team finds that triage labels are confusing. It revises the labels, documents the lesson and tests the next increment before extending the rollout.",
+                  "lesson": "Taking action includes feedback-driven adjustment and documentation, not rigidly following the initial plan regardless of evidence.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "AI",
+                  "full": "Artificial intelligence",
+                  "meaning": "Technology used here to assist triage by identifying patterns or recommending classifications; human oversight and safe implementation still matter.",
+                  "memory": "Study hook: AI assists the improvement; it is not the improvement objective."
+                },
+                {
+                  "term": "OCM",
+                  "full": "Organizational change management",
+                  "meaning": "The management of people-related change so that new ways of working are understood, supported and adopted.",
+                  "memory": "Study hook: OCM helps people make the change work."
+                }
+              ],
+              "exam": {
+                "alert": "Identify implementation, communication, feedback-led adjustment and documentation as step 5.",
+                "trap": "Doing the work is not the same as verifying the intended benefit or sustaining adoption.",
+                "questions": [
+                  {
+                    "q": "A team rolls out its planned changes in small increments, communicates progress and adjusts after early testing. Which step is this?",
+                    "options": [
+                      "Step 3 — Where do we want to be?",
+                      "Step 4 — How do we get there?",
+                      "Step 6 — Did we get there?",
+                      "Step 5 — Take action."
+                    ],
+                    "answer": 3,
+                    "explanation": "Implementation with feedback and adjustment is step 5. Step 4 prepares the plan; step 6 determines whether the implemented improvement actually met the target.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "An automated rollout completed successfully. What can the team conclude at this point?",
+                    "options": [
+                      "Implementation has occurred, but achievement of targets and benefits still needs evaluation.",
+                      "The expected business benefits are proven because automation succeeded.",
+                      "No authorization or testing was needed because the rollout was automated.",
+                      "The improvement is permanently embedded because one rollout completed."
+                    ],
+                    "answer": 0,
+                    "explanation": "Step 5 execution is distinct from step 6 benefit evaluation and step 7 sustaining the result. Automation alone proves neither benefit nor that a change is pre-authorized.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1530–1535; 1550–1551",
+              "children": [
+                {
+                  "id": "ch13-t12",
+                  "title": "Managing the human side of improvement",
+                  "definition": "During execution, organizational change management supports people in understanding and adopting the new ways of working required for the improvement.",
+                  "points": [
+                    "Manage people-related change alongside technical implementation rather than treating a deployment as sufficient on its own.",
+                    "Communicate progress and explain how roles or working practices will change.",
+                    "Use early feedback to detect adoption problems and adjust the implementation.",
+                    "This people-side execution supports step 5; embedding the improved way of working over time is emphasized in step 7."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Advisers adopt a new triage workflow",
+                      "scenario": "During a controlled rollout, advisers receive demonstrations of the new triage screen, a clear explanation of changed escalation responsibilities and a route for reporting confusion. The team adjusts guidance when early feedback shows uncertainty.",
+                      "lesson": "Successful execution involves people’s understanding and use of the improvement, not just a technically functioning screen.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [
+                    {
+                      "term": "OCM",
+                      "full": "Organizational change management",
+                      "meaning": "The management of people-related change so that new ways of working are understood, supported and adopted.",
+                      "memory": "Study hook: OCM helps people make the change work."
+                    }
+                  ],
+                  "exam": {
+                    "alert": "Recognize organizational change management as part of taking action.",
+                    "trap": "Technical installation and people’s adoption are related but different needs.",
+                    "questions": [
+                      {
+                        "q": "A new workflow has been deployed, but advisers do not understand changed responsibilities. Which activity directly addresses the people-side execution problem?",
+                        "options": [
+                          "Recording more infrastructure counters without speaking to users.",
+                          "Organizational change management with communication and adoption support.",
+                          "Reclassifying the target as a baseline.",
+                          "Declaring success solely because deployment completed."
+                        ],
+                        "answer": 1,
+                        "explanation": "Organizational change management helps people understand and adopt changes. Deployment completion is not proof of adoption or benefit, and unrelated measurements will not resolve the responsibility confusion.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1530–1533",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ch13-t14",
+              "title": "Step 6 — Did we get there?",
+              "definition": "The sixth step evaluates the improvement by comparing actual results with the targets and success criteria established in step 3.",
+              "points": [
+                "Measure performance against the defined key performance indicators.",
+                "Analyze whether the expected benefits were achieved and identify gaps between expected and actual results.",
+                "Understand why the improvement succeeded or fell short, and document lessons learned.",
+                "Distinguish evaluation of outcomes from reporting that implementation tasks are complete.",
+                "The source’s achieved 30% reduction exceeds its 25% reduction target by five percentage points. Evaluation does not by itself embed the improvement into normal work."
+              ],
+              "examples": [
+                {
+                  "title": "An achieved reduction is checked against the target",
+                  "scenario": "After three months, the source team measures a 30% reduction in average incident resolution time against its target of 25%.",
+                  "lesson": "Comparing the achieved result with the intended target is step 6; the result exceeds the target.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A benefit falls short despite completed tasks",
+                  "scenario": "A team completes every planned configuration task, but its resolution-time reduction is only 10% against a 25% target. It investigates bottlenecks and records lessons instead of calling the initiative successful merely because the tasks are finished.",
+                  "lesson": "Success is judged against improvement targets and benefits, not just delivery activity.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "KPI",
+                  "full": "Key performance indicator",
+                  "meaning": "A selected measure used to judge performance against an important objective or improvement target.",
+                  "memory": "Study hook: key means connected to a key objective, not every available number."
+                }
+              ],
+              "exam": {
+                "alert": "Recognize actual-versus-target comparison, benefit analysis and lessons learned as step 6.",
+                "trap": "Evaluation asks whether targets were met; step 7 asks how to sustain the improvement.",
+                "questions": [
+                  {
+                    "q": "Three months after implementation, a team compares a measured 30% reduction with its 25% target. Which step is it performing?",
+                    "options": [
+                      "Step 5 — Take action.",
+                      "Step 7 — How do we keep the momentum going?",
+                      "Step 6 — Did we get there?",
+                      "Step 3 — Where do we want to be?"
+                    ],
+                    "answer": 2,
+                    "explanation": "A comparison of achieved results with a previously defined target is evaluation in step 6. Step 7 concerns sustaining and spreading the improvement after learning from the result.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "All planned tasks are complete, but the improvement target was not met. What is the appropriate step 6 response?",
+                    "options": [
+                      "Declare the benefit achieved because every task was completed.",
+                      "Replace the original baseline with the target so the numbers match.",
+                      "Skip evaluation and treat standardization as proof of success.",
+                      "Analyze the shortfall, investigate reasons and document lessons learned."
+                    ],
+                    "answer": 3,
+                    "explanation": "Step 6 examines actual benefit and remaining gaps. Task completion is not equivalent to meeting an outcome target, and altering measures to hide a shortfall undermines evidence-based improvement.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1535–1539; 1551–1552; 1603–1604",
+              "children": []
+            },
+            {
+              "id": "ch13-t15",
+              "title": "Step 7 — How do we keep the momentum going?",
+              "definition": "The seventh step sustains the improvement by embedding it into normal working practices and culture and using its learning to initiate further opportunities.",
+              "points": [
+                "Embed the improvement into standard processes and everyday ways of working.",
+                "Share successes and lessons across the organization.",
+                "Identify new opportunities triggered by the improvement and update the improvement register.",
+                "Celebrate achievements to reinforce the culture of improvement.",
+                "Feed learning back into step 1 so the model remains a cycle rather than ending after one change.",
+                "Standardizing a way of working is not automatically the change-management classification standard change; that classification has separate criteria."
+              ],
+              "examples": [
+                {
+                  "title": "Standardize and share the new approach",
+                  "scenario": "After achieving a better incident-resolution result, the source team standardizes its new approach and shares its methodology with other teams.",
+                  "lesson": "Embedding and spreading the improved way of working illustrates step 7, not merely measuring success in step 6.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Preventing a return to the old workflow",
+                  "scenario": "A contact-centre team updates its normal guidance, includes the new workflow in onboarding, shares lessons and celebrates the verified benefit. It records a new supplier-handoff opportunity in the register and checks that the next improvement still supports strategy.",
+                  "lesson": "Sustaining the result and finding the next opportunity close the loop back to the vision.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize embedding, sharing, new opportunities, register updates and celebration as step 7.",
+                "trap": "Did we get there evaluates results; keeping momentum embeds and sustains them.",
+                "questions": [
+                  {
+                    "q": "A team embeds an improved workflow into normal processes, shares lessons and records new improvement ideas. Which step is this?",
+                    "options": [
+                      "Step 7 — How do we keep the momentum going?",
+                      "Step 4 — How do we get there?",
+                      "Step 5 — Take action.",
+                      "Step 6 — Did we get there?"
+                    ],
+                    "answer": 0,
+                    "explanation": "Embedding, sharing and sustaining momentum are step 7. Step 4 plans, step 5 implements and step 6 evaluates results; none alone addresses long-term embedding.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Why does step 7 feed back into step 1?",
+                    "options": [
+                      "The cycle ends permanently once a target is exceeded.",
+                      "Learning and new opportunities must be reconsidered against the organization’s vision as improvement continues.",
+                      "Every completed improvement invalidates all previous evidence.",
+                      "The team must repeat the same implementation regardless of results."
+                    ],
+                    "answer": 1,
+                    "explanation": "Continual improvement is cyclical. Sustained changes create lessons and further opportunities that need strategic alignment; this does not require discarding valid evidence or repeating unchanged work.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1539–1546; 1552–1553; 1600–1605",
+              "children": []
+            },
+            {
+              "id": "ch13-t16",
+              "title": "Worked case: improving incident resolution end to end",
+              "definition": "The source’s connected incident-resolution example demonstrates how different activities map to different improvement steps rather than all being treated as implementation.",
+              "points": [
+                "Step 2: the team notices increasing incident resolution times and establishes its current state.",
+                "Step 3: it targets a 25% reduction in average resolution time within three months.",
+                "Step 4: it plans knowledge-article templates and an AI-assisted triage system.",
+                "Step 5: it deploys changes iteratively over six weeks.",
+                "Step 6: after three months it measures a 30% reduction.",
+                "Step 7: it standardizes the approach and shares the methodology with other teams.",
+                "The narrated case starts at step 2; the source does not state a step 1 vision for this case. A complete application should first establish strategic alignment.",
+                "Do not merge this case with the four-hour self-check baseline as if the source explicitly gave the same starting figure. Combining them for a numerical exercise is an added study enhancement."
+              ],
+              "examples": [
+                {
+                  "title": "The source’s connected incident example",
+                  "scenario": "Incident resolution times rise. The team sets a 25% reduction target for three months, plans knowledge-article templates and AI-assisted triage, deploys iteratively over six weeks, measures a 30% reduction after three months, and then standardizes and shares the approach.",
+                  "lesson": "The observation, target, plan, execution, evaluation and embedding correspond to steps 2 through 7 respectively. The source leaves the strategic vision unstated.",
+                  "origin": "video"
+                },
+                {
+                  "title": "Adding explicit strategic alignment and arithmetic",
+                  "scenario": "In an added extension, the vision is faster, lower-effort support. A four-hour baseline gives a three-hour target for a 25% reduction. An achieved 30% reduction gives a 2.8-hour average, exceeding the target by 0.2 hours. The team still checks adoption, quality and sustainability before embedding the approach.",
+                  "lesson": "This supplies a step 1 rationale and concrete arithmetic for study; the baseline and calculated averages are added, not figures stated in the connected source case.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [
+                {
+                  "term": "AI",
+                  "full": "Artificial intelligence",
+                  "meaning": "Technology used here to assist triage by identifying patterns or recommending classifications; human oversight and safe implementation still matter.",
+                  "memory": "Study hook: AI assists the improvement; it is not the improvement objective."
+                }
+              ],
+              "exam": {
+                "alert": "Map each distinct case activity to its correct step.",
+                "trap": "Do not present the four-hour quiz baseline or an invented mission as an explicit fact in this connected video case.",
+                "questions": [
+                  {
+                    "q": "In the connected case, what distinguishes deploying changes over six weeks from measuring a reduction after three months?",
+                    "options": [
+                      "Deployment is step 7; result measurement is step 1.",
+                      "Both are step 3 because the changes are intended to improve performance.",
+                      "Deployment is step 5 execution; later result measurement against the target is step 6 evaluation.",
+                      "Both are step 4 because they mention time periods."
+                    ],
+                    "answer": 2,
+                    "explanation": "Classify by the activity’s intent, not by the presence of dates. Performing changes is execution; checking the achieved result against a target is evaluation.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "Which statement accurately describes the connected case’s strategic vision?",
+                    "options": [
+                      "The source states that the vision is to deploy artificial intelligence at any cost.",
+                      "The 30% achieved reduction is itself the stated strategic mission.",
+                      "The presence of a target makes strategic alignment unnecessary.",
+                      "The source does not explicitly state step 1 for that case; strategic alignment should be supplied in a complete application."
+                    ],
+                    "answer": 3,
+                    "explanation": "The narrated case begins with current-state observation. Its target and tool choice do not replace a vision; any specific vision added to the case must be labeled as an added example.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1546–1553",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch13-s3",
+      "title": "The improvement register and sources of ideas",
+      "topics": [
+        {
+          "id": "ch13-t29",
+          "title": "The improvement register: purpose and boundaries",
+          "definition": "An improvement register is a database or structured document used to track, manage and prioritize improvement ideas from any source through to their results.",
+          "points": [
+            "Keep good ideas from being lost and make their status, expected value and progress visible.",
+            "Use a database or a structured document; the purpose is more important than choosing a particular software product.",
+            "Capture the record fields, prioritize on value and feasibility, and maintain the register as a living document.",
+            "Do not confuse its purpose with incident records in incident management, configuration item data in a configuration management database under service configuration management, or service level agreements under service level management.",
+            "Linked records may support the idea, but an improvement register does not replace the management records or agreements used by those practices."
+          ],
+          "examples": [
+            {
+              "title": "A lightweight register that does the job",
+              "scenario": "A small team uses a shared structured document to record article-template, hand-off and onboarding improvement ideas with sources, status, benefit, owner/resource needs, timing and results. It reviews priorities every fortnight.",
+              "lesson": "A structured document can meet the register’s purpose; a sophisticated database is not required merely to preserve and manage opportunities.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "CMDB",
+              "full": "Configuration management database",
+              "meaning": "A database of configuration information used in service configuration management; it is not the improvement register.",
+              "memory": "Study hook: configuration facts belong in the CMDB, improvement ideas in the register."
+            },
+            {
+              "term": "CI",
+              "full": "Configuration item",
+              "meaning": "A component or other item that needs to be managed to deliver a service and whose configuration information may be held in a CMDB.",
+              "memory": "Study hook: CI is the managed item, not an improvement idea."
+            },
+            {
+              "term": "SLA",
+              "full": "Service level agreement",
+              "meaning": "A documented agreement between a service provider and a customer identifying required services and their expected service levels.",
+              "memory": "Study hook: SLA states agreed service levels, not an improvement backlog."
+            }
+          ],
+          "exam": {
+            "alert": "Recognize the register’s opportunity-tracking and prioritization purpose.",
+            "trap": "Do not select incident records, the CMDB or SLAs as substitutes for an improvement register.",
+            "questions": [
+              {
+                "q": "What is the primary purpose of the improvement register?",
+                "options": [
+                  "To track and prioritize improvement opportunities from across the organization.",
+                  "To record only incident restoration details.",
+                  "To act as the authoritative store of all configuration-item relationships.",
+                  "To define agreed service levels for customers."
+                ],
+                "answer": 0,
+                "explanation": "The register concerns improvement opportunities. The closest distractors are other management artifacts: incident records, configuration information and service-level agreements.",
+                "origin": "added"
+              },
+              {
+                "q": "A team keeps configuration-item details and agreed service levels in one spreadsheet but records no improvement ideas, statuses or benefits. Is this an adequate improvement register?",
+                "options": [
+                  "No; an improvement register must always be a commercial database.",
+                  "No; those records serve different purposes and do not track improvement opportunities.",
+                  "Yes; any spreadsheet automatically becomes an improvement register.",
+                  "Yes; configuration data is the only required improvement-register content."
+                ],
+                "answer": 1,
+                "explanation": "The artifact must support improvement tracking and prioritization, not just have a tabular format. Either a database or a structured document can work if it records and manages the right information.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "1553–1563; 1583–1584; 1594–1599",
+          "children": [
+            {
+              "id": "ch13-t18",
+              "title": "What an improvement-register entry captures",
+              "definition": "An improvement-register entry holds enough structured information to understand an opportunity, its progress, expected value, resource needs, timing and eventual results.",
+              "points": [
+                "Capture the idea and its source.",
+                "Capture current status: proposed, approved, in progress, or completed.",
+                "Capture expected benefits and priority.",
+                "Capture resources required.",
+                "Capture the timeline.",
+                "Capture results once implemented.",
+                "Use these fields to distinguish intended benefits from actual results and to see whether an idea is only proposed or actively being delivered.",
+                "The four statuses are the source’s examples, not a universal mandated workflow; the organization can use an appropriate controlled scheme."
+              ],
+              "examples": [
+                {
+                  "title": "A complete register entry",
+                  "scenario": "An adviser proposes clearer article templates. The entry records the adviser as the source, an approved status, an expected reduction in repeat searches, a high agreed priority, designer and support-team effort, a six-week rollout timeline, and a later measured result.",
+                  "lesson": "A structured record links an idea to its decision, delivery needs and evidence of benefit rather than storing only an appealing title.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize the complete register fields and the four source-listed statuses.",
+                "trap": "Expected benefits are forecasts; implemented results are evidence after action.",
+                "questions": [
+                  {
+                    "q": "Which set best matches the source’s improvement-register fields?",
+                    "options": [
+                      "Only component relationships and configuration versions.",
+                      "Only agreed service levels and customer signatures.",
+                      "Idea and source; status; expected benefits and priority; resources; timeline; implemented results.",
+                      "Only incident symptoms, urgency and restoration timestamp."
+                    ],
+                    "answer": 2,
+                    "explanation": "The register tracks an opportunity from proposal through results. Incident records, configuration data and service-level agreements serve other management purposes.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "An idea has been authorized but work has not yet started. Which source status best fits?",
+                    "options": [
+                      "Proposed.",
+                      "In progress.",
+                      "Completed.",
+                      "Approved."
+                    ],
+                    "answer": 3,
+                    "explanation": "Approved distinguishes authorization from a proposal awaiting approval. In progress means execution is under way; completed means the planned improvement work has finished under the organization’s scheme.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1554–1557",
+              "children": []
+            },
+            {
+              "id": "ch13-t19",
+              "title": "Prioritization, feasibility and living review",
+              "definition": "The improvement register supports selecting worthwhile, feasible opportunities and maintaining their information through regular review and updates.",
+              "points": [
+                "Prioritize improvements on value and feasibility rather than on loudness of advocacy or novelty alone.",
+                "Expected benefits, priority, resources and timing inform decisions about which opportunities to pursue.",
+                "Review and update the register regularly; it is a living document, not a one-time list.",
+                "Update records as proposals are assessed, work progresses and results become available.",
+                "Step 7 also refreshes the register with opportunities triggered by a completed improvement."
+              ],
+              "examples": [
+                {
+                  "title": "A practical improvement outranks a fashionable one",
+                  "scenario": "A team compares a feasible article-template improvement that benefits many advisers with an expensive tool proposal whose benefit is uncertain. A regular review prioritizes the well-supported option and keeps the tool idea for reassessment if evidence changes.",
+                  "lesson": "Value and feasibility make prioritization defensible, while a living register preserves ideas without promising to implement every one.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize value, feasibility and regular updates as core register uses.",
+                "trap": "A record of an opportunity is not an automatic commitment to implement it.",
+                "questions": [
+                  {
+                    "q": "Two proposals compete for limited resources. Which basis best matches the source’s prioritization guidance?",
+                    "options": [
+                      "Expected value and feasibility, informed by benefits, resources and timing.",
+                      "Whichever was suggested by the most senior person, regardless of evidence.",
+                      "Whichever uses the newest technology, regardless of outcomes.",
+                      "Whichever was entered first, regardless of changed circumstances."
+                    ],
+                    "answer": 0,
+                    "explanation": "The source identifies value and feasibility as the basis for prioritizing improvements. A living review allows priorities to change with evidence rather than fixing them by seniority, novelty or arrival order.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "A team creates a register once and never revisits status, priorities or results. What is missing?",
+                    "options": [
+                      "Treating completed work as proof that no new ideas are needed.",
+                      "Regular review and updates that keep the register a living document.",
+                      "A rule that every proposal must be implemented immediately.",
+                      "Replacing all opportunities with configuration-item records."
+                    ],
+                    "answer": 1,
+                    "explanation": "A register must be reviewed and updated to remain useful. Recording an idea does not compel immediate implementation, and completed work can trigger further opportunities.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1557–1560; 1543–1545",
+              "children": []
+            },
+            {
+              "id": "ch13-t28",
+              "title": "Improvement ideas can come from anywhere",
+              "definition": "The improvement register accepts opportunities from many forms of operational evidence, stakeholder input and organizational learning rather than from one exclusive channel.",
+              "points": [
+                "The source lists eight idea-source categories, all represented in the child topics: incident and problem analysis; service reviews and customer feedback; employee suggestions; benchmarking; audit findings; technology advances; process assessments; value stream mapping.",
+                "These categories contain ten individually named input channels when incident versus problem analysis and service reviews versus customer feedback are counted separately.",
+                "The list illustrates breadth rather than prohibiting other sources. Step 7 can also generate new opportunities from completed improvement work.",
+                "Preserve the idea’s source so evidence and context remain available during prioritization and evaluation."
+              ],
+              "examples": [
+                {
+                  "title": "A mixed-source review",
+                  "scenario": "At its register review, a team considers a customer-feedback opportunity, an employee suggestion and an audit finding together. It assesses each against value and feasibility rather than giving one channel an automatic monopoly.",
+                  "lesson": "A shared register makes opportunities from different sources visible and comparable.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Know all eight source categories and the named channels within their combined labels.",
+                "trap": "The named list is not an exclusive approval rule.",
+                "questions": [
+                  {
+                    "q": "Which statement best describes where registered improvement ideas can originate?",
+                    "options": [
+                      "Only from a dedicated continual improvement team.",
+                      "Only after a new technology is purchased.",
+                      "From diverse sources, including operational analysis, reviews, feedback, suggestions, comparisons and assessments.",
+                      "Only from formal audit findings."
+                    ],
+                    "answer": 2,
+                    "explanation": "The source deliberately says ideas can come from anywhere and names multiple channels. The listed categories illustrate this breadth rather than restricting entry to one source.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1560–1563; 1543–1545",
+              "children": [
+                {
+                  "id": "ch13-t20",
+                  "title": "Idea source — Incident and problem analysis",
+                  "definition": "Analysis of incidents and problems can reveal patterns, recurring failures and working practices that warrant improvement.",
+                  "points": [
+                    "Use incident and problem analysis as an input to improvement opportunities.",
+                    "Move beyond restoring one occurrence to examine repeat friction, underlying patterns and the effectiveness of current ways of working.",
+                    "The improvement register holds the resulting opportunity; it does not replace the underlying incident or problem records."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Repeated access incidents reveal an opportunity",
+                      "scenario": "Analysis finds that a large share of contact-centre access incidents follow incomplete joiner instructions. The team records an opportunity to improve onboarding guidance and the request workflow, linked to the supporting analysis.",
+                      "lesson": "Operational records provide evidence for an improvement while retaining their own incident or problem management purposes.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize incident and problem analysis as a source, not the register’s sole purpose.",
+                    "trap": "Do not confuse restoring an incident with managing the improvement opportunity revealed by its analysis.",
+                    "questions": [
+                      {
+                        "q": "Several incidents reveal the same avoidable onboarding confusion. Where should the proposed workflow improvement be tracked?",
+                        "options": [
+                          "Only in an incident record with no improvement ownership or prioritization.",
+                          "Only as configuration relationships in the configuration management database.",
+                          "Nowhere until the issue becomes an enterprise-wide transformation.",
+                          "In the improvement register, linked to the incident or problem evidence."
+                        ],
+                        "answer": 3,
+                        "explanation": "Incident and problem analysis is a source of ideas; the register tracks the resulting improvement opportunity. The source records should remain available, but they are not a substitute for prioritizing the improvement.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1560–1561; 1597–1598",
+                  "children": []
+                },
+                {
+                  "id": "ch13-t21",
+                  "title": "Idea source — Service reviews and customer feedback",
+                  "definition": "Service reviews and customer feedback identify improvement opportunities by comparing actual service experience and performance with stakeholder needs.",
+                  "points": [
+                    "Use both structured service-review discussions and feedback from customers.",
+                    "Feedback can reveal effort, frustration or unmet needs not visible in a technical dashboard.",
+                    "Record the opportunity and its source so that expected benefit can be assessed and later checked."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A service review exposes repeated customer effort",
+                      "scenario": "Availability reports look healthy, but customer feedback in a service review shows that people repeat their details after every support hand-off. The team records an opportunity to preserve context between channels.",
+                      "lesson": "Customer experience can expose a valuable improvement even when a technical service indicator looks satisfactory.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize formal reviews and customer experience as sources of improvement ideas.",
+                    "trap": "Good technical performance can coexist with poor customer experience.",
+                    "questions": [
+                      {
+                        "q": "A service review finds that customers repeatedly provide the same information at hand-offs despite good availability. What should the team do?",
+                        "options": [
+                          "Capture an experience-improvement opportunity based on the review and customer feedback.",
+                          "Ignore the feedback because an availability measure is green.",
+                          "Assume the current process is optimal because no outage occurred.",
+                          "Change the availability target instead of investigating customer effort."
+                        ],
+                        "answer": 0,
+                        "explanation": "Service reviews and customer feedback are valid idea sources. A green technical measure does not prove good experience, and changing an unrelated target will not address repeated effort.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1561",
+                  "children": []
+                },
+                {
+                  "id": "ch13-t22",
+                  "title": "Idea source — Employee suggestions",
+                  "definition": "Employees can suggest improvements based on their direct knowledge of the work, tools and constraints they encounter.",
+                  "points": [
+                    "Create a way for employees to submit ideas from any organizational level.",
+                    "Capture the employee source and assess the suggestion’s expected benefit and feasibility.",
+                    "A suggestion should be heard and assessed rather than dismissed because of the person’s role; it is still subject to prioritization."
+                  ],
+                  "examples": [
+                    {
+                      "title": "An adviser suggests a clearer error message",
+                      "scenario": "An adviser notices that customers repeatedly misread a portal error and call support. The adviser suggests a clearer message; the product team records and assesses the idea before testing it.",
+                      "lesson": "Front-line experience supplies a concrete design opportunity that a central technology team might not notice.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize suggestions from employees as legitimate improvement inputs.",
+                    "trap": "An idea’s source determines neither automatic rejection nor automatic approval.",
+                    "questions": [
+                      {
+                        "q": "An adviser proposes a clearer portal error message after observing repeated confusion. How should the organization treat the proposal?",
+                        "options": [
+                          "Record it only as a customer service-level agreement.",
+                          "Record and assess it as an employee-sourced improvement opportunity.",
+                          "Reject it because only architects can identify product improvements.",
+                          "Implement it immediately without assessing effects or controls."
+                        ],
+                        "answer": 1,
+                        "explanation": "Employee suggestions are explicitly included as idea sources. Shared participation invites assessment, but does not eliminate feasibility review or appropriate implementation controls.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1496–1497; 1561",
+                  "children": []
+                },
+                {
+                  "id": "ch13-t23",
+                  "title": "Idea source — Benchmarking",
+                  "definition": "Benchmarking compares performance or approaches with relevant reference points to identify possible improvement opportunities.",
+                  "points": [
+                    "Use comparison to identify questions about gaps, capabilities or alternative ways of working.",
+                    "Interpret differences in context rather than assuming another organization’s result can be copied unchanged.",
+                    "Record the opportunity for assessment against the organization’s own vision, current state and feasibility."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Comparing escalation performance",
+                      "scenario": "A support team compares its escalation delay with a similar internal team. The comparison suggests that clearer hand-off ownership might help, so it records an improvement idea and investigates differences in case mix and staffing before setting a target.",
+                      "lesson": "A benchmark is a prompt for context-aware assessment, not proof that the same solution or target will fit every team.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize comparisons with reference performance as benchmarking inputs.",
+                    "trap": "A benchmark is not a universal mandated target or proof of achieved improvement.",
+                    "questions": [
+                      {
+                        "q": "A peer team has a lower escalation delay. What is the best use of this benchmark?",
+                        "options": [
+                          "Treat the benchmark as evidence that local improvement has already succeeded.",
+                          "Ignore it because improvement ideas can come only from incidents.",
+                          "Investigate the difference and assess a suitable improvement in the local context.",
+                          "Copy the peer’s target and tools without assessing differences."
+                        ],
+                        "answer": 2,
+                        "explanation": "Benchmarking is an explicit source of opportunities. It informs investigation but does not replace local baseline assessment, strategic fit or feasibility analysis.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1561–1562",
+                  "children": []
+                },
+                {
+                  "id": "ch13-t24",
+                  "title": "Idea source — Audit findings",
+                  "definition": "Audit findings can reveal weaknesses or gaps that should be assessed and tracked as improvement opportunities.",
+                  "points": [
+                    "Capture relevant findings and their source in the register.",
+                    "Assess the value, risk implications and feasibility of the response; applicable compliance obligations still need appropriate handling.",
+                    "Check results after implementation rather than treating the existence of a remediation plan as proof that a gap has closed."
+                  ],
+                  "examples": [
+                    {
+                      "title": "An audit identifies inconsistent evidence",
+                      "scenario": "An audit finds that support workflow changes lack consistent validation records. The team registers an opportunity to improve the validation checklist and evidence storage, assigns ownership and later checks whether records are complete.",
+                      "lesson": "Audit evidence can generate a practical process improvement whose benefit must still be verified.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize audit findings as improvement inputs.",
+                    "trap": "A remediation plan is not evidence that remediation has produced the intended result.",
+                    "questions": [
+                      {
+                        "q": "An audit finds inconsistent validation records for workflow changes. Which response best supports continual improvement?",
+                        "options": [
+                          "Assume a documented plan alone proves the finding has been resolved.",
+                          "Ignore the finding unless customers complain.",
+                          "Replace the audit record with a service-level agreement.",
+                          "Track a suitable improvement with ownership, expected benefit and later result checks."
+                        ],
+                        "answer": 3,
+                        "explanation": "Audit findings are an idea source. Planning a response is not the same as implementing and evaluating it, and compliance evidence should not be discarded or replaced with unrelated records.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1561–1562",
+                  "children": []
+                },
+                {
+                  "id": "ch13-t25",
+                  "title": "Idea source — Technology advances",
+                  "definition": "Technology advances can create new ways to improve value, but their suitability must be evaluated rather than assumed from novelty.",
+                  "points": [
+                    "Assess a new capability against the strategic vision, the observed current state and the desired result.",
+                    "Consider expected benefits, resources, feasibility and risks before prioritizing the idea.",
+                    "Technology is an enabler, not automatically the objective or evidence of successful improvement."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Assessing AI-assisted triage as an opportunity",
+                      "scenario": "A new AI-assisted classification capability becomes available. The team records an idea to test whether it can reduce support-routing delay, checks data and human-oversight needs, and compares it with a simpler workflow change.",
+                      "lesson": "A technology advance is a source of ideas; evidence and feasibility determine whether it is a worthwhile improvement.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [
+                    {
+                      "term": "AI",
+                      "full": "Artificial intelligence",
+                      "meaning": "Technology used here to assist triage by identifying patterns or recommending classifications; human oversight and safe implementation still matter.",
+                      "memory": "Study hook: AI assists the improvement; it is not the improvement objective."
+                    }
+                  ],
+                  "exam": {
+                    "alert": "Recognize technology advances as inputs to evaluation, not automatic approval.",
+                    "trap": "Installing a new capability is not itself proof of improved outcomes.",
+                    "questions": [
+                      {
+                        "q": "A newly available AI capability might help triage incidents. What is the best first treatment of this opportunity?",
+                        "options": [
+                          "Assess its fit, expected benefit, feasibility and risks against the improvement objective.",
+                          "Adopt it immediately because all newer technologies improve value.",
+                          "Declare the reduction target achieved when the feature is purchased.",
+                          "Skip current-state assessment because automation makes baselines unnecessary."
+                        ],
+                        "answer": 0,
+                        "explanation": "Technology advances can produce ideas, but novelty is not proof of value. Benefits require assessment and later measurement, while AI or automation does not remove baseline or risk needs.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1562; 1549–1550",
+                  "children": []
+                },
+                {
+                  "id": "ch13-t26",
+                  "title": "Idea source — Process assessments",
+                  "definition": "Process assessments examine how work currently operates and identify strengths, weaknesses or capability gaps that may warrant improvement.",
+                  "points": [
+                    "Inspect the process rather than assuming that a documented procedure matches real working practice.",
+                    "Use findings as evidence for a registered opportunity and link them to current-state assessment where relevant.",
+                    "Build on useful strengths as well as addressing weaknesses."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Assessing the escalation process",
+                      "scenario": "A process assessment finds that escalation guidance is clear but ownership becomes ambiguous when an incident crosses teams. The organization records a focused improvement to clarify responsibility at the hand-off rather than replacing the whole process.",
+                      "lesson": "Assessments identify both strengths and weaknesses and can support a simple, targeted improvement.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize process assessments as evidence for improvement opportunities.",
+                    "trap": "A documented process is not proof of effective execution.",
+                    "questions": [
+                      {
+                        "q": "An assessment finds a useful process with one ambiguous cross-team hand-off. What is the most appropriate improvement response?",
+                        "options": [
+                          "Treat assessment findings as completed benefits without taking action.",
+                          "Record a focused opportunity that preserves the useful parts and addresses the hand-off weakness.",
+                          "Replace the entire process without examining its strengths.",
+                          "Assume the documented procedure proves that no problem exists."
+                        ],
+                        "answer": 1,
+                        "explanation": "Process assessment is an opportunity source and connects to start where you are. Preserving useful strengths and addressing an evidenced gap is more defensible than an assumed wholesale replacement.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1562; 1512–1515",
+                  "children": []
+                },
+                {
+                  "id": "ch13-t27",
+                  "title": "Idea source — Value stream mapping",
+                  "definition": "Value stream mapping examines the flow of work toward value so that waste and bottlenecks can be identified as improvement opportunities.",
+                  "points": [
+                    "Use mapping to reveal waste and bottlenecks across the flow rather than looking only at one team’s task.",
+                    "Capture the resulting opportunity in the register, including its source and expected benefit.",
+                    "Improvement can involve a hand-off or constraint between teams even when each local activity appears efficient."
+                  ],
+                  "examples": [
+                    {
+                      "title": "The delay is between activities",
+                      "scenario": "A team maps a support journey and finds that active diagnosis is short but cases wait for approval between diagnosis and specialist action. It records an opportunity to reduce the waiting bottleneck while retaining necessary controls.",
+                      "lesson": "Mapping reveals flow-level waste that isolated task metrics may miss; reducing delay does not imply removing needed authorization.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize value stream mapping as a way to find waste and bottlenecks.",
+                    "trap": "Improving one activity in isolation may not improve the flow to value.",
+                    "questions": [
+                      {
+                        "q": "A map shows that most elapsed support time is waiting between two otherwise efficient activities. What improvement opportunity does this reveal?",
+                        "options": [
+                          "A requirement to remove every approval regardless of risk.",
+                          "Evidence that all later benefits have already been achieved.",
+                          "A flow bottleneck or waste at the hand-off that should be assessed and tracked.",
+                          "Proof that no improvement is needed because both activities are locally efficient."
+                        ],
+                        "answer": 2,
+                        "explanation": "Value stream mapping identifies waste and bottlenecks across the flow. Local efficiency does not guarantee end-to-end effectiveness, and a waiting issue should be addressed safely rather than by indiscriminately removing controls.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1562–1563",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch13-s4",
+      "title": "Improvement throughout the value system",
+      "topics": [
+        {
+          "id": "ch13-t41",
+          "title": "Continual improvement across the entire value system",
+          "definition": "Every component of the ITIL value system can be examined and improved; continual improvement is not confined to service delivery or to one organizational level.",
+          "points": [
+            "The chapter names seven application areas: services; value chain activities; management practices; governance; the four dimensions; guiding principles; value streams.",
+            "For value chain activities, ask whether they are efficient and effective; for management practices, ask whether they deliver expected results.",
+            "Use the same model at any scope and any level, with suitable depth for the situation.",
+            "Improving the framework’s organizational application is different from claiming that an organization can alter official framework definitions."
+          ],
+          "examples": [
+            {
+              "title": "A portfolio of improvements",
+              "scenario": "An organization’s register includes a customer-service journey issue, a practice capability gap, a supplier hand-off problem and an unhelpful governance report. Each uses strategic alignment, current evidence, a target, action and evaluation suited to its scope.",
+              "lesson": "The improvement discipline applies across structural, operational and oversight aspects rather than only to customer-facing services.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "ITIL",
+              "full": "Information Technology Infrastructure Library",
+              "meaning": "The established name of the service-management framework, now extended to digital product and service management; the expanded name describes its historical origin, not a restriction to infrastructure.",
+              "memory": "Study hook, not official terminology: ITIL links daily work to value."
+            }
+          ],
+          "exam": {
+            "alert": "Recognize the complete named application set and broad scope.",
+            "trap": "The continual improvement practice does not monopolize all improvement work.",
+            "questions": [
+              {
+                "q": "Which statement best expresses continual improvement’s scope in this chapter?",
+                "options": [
+                  "It is confined to customer-facing services.",
+                  "It applies only to technology operations at the front line.",
+                  "It applies only after an organization replaces its governance arrangements.",
+                  "It applies to services, activities, practices, governance, dimensions, principles’ application and value streams."
+                ],
+                "answer": 3,
+                "explanation": "The source explicitly extends improvement across the value system and allows any scope or level. Governance and other structural elements are included, not prerequisites to be discarded.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "1563–1570; 1584–1586",
+          "children": [
+            {
+              "id": "ch13-t30",
+              "title": "Application — Digital products and services",
+              "definition": "Continual improvement applies to the value and experience delivered by products and services, not just to the internal routines supporting them.",
+              "points": [
+                "Review how well services support stakeholder outcomes, costs, risks and experience.",
+                "Use the model for service improvements without restricting it to incident repair or technical reliability.",
+                "The source uses services as a familiar starting point and explicitly states that improvement is not confined to them."
+              ],
+              "examples": [
+                {
+                  "title": "Improving the support experience",
+                  "scenario": "A service remains available, but customers find escalation confusing. The team aligns an improvement with reduced effort, assesses the current journey, tests clearer escalation guidance and measures customer experience as well as time.",
+                  "lesson": "A service can require improvement even without an outage, and outcomes matter beyond internal task completion.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize service improvement as one application, not the entire scope.",
+                "trap": "A healthy technical indicator does not prove that a service delivers a good experience.",
+                "questions": [
+                  {
+                    "q": "A service has high availability but customers struggle to reach the right support channel. Is continual improvement relevant?",
+                    "options": [
+                      "Yes; service outcomes and experience can be improved even when technical availability is satisfactory.",
+                      "No; continual improvement applies only after a technical outage.",
+                      "No; experience is outside service improvement.",
+                      "Yes, but only if the team ignores the business vision."
+                    ],
+                    "answer": 0,
+                    "explanation": "The framework’s service-management scope includes value and experience, and the chapter does not limit improvement to incidents. Availability alone is not a complete account of service value.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1563–1564; 1584–1586",
+              "children": []
+            },
+            {
+              "id": "ch13-t31",
+              "title": "Application — Value chain activities",
+              "definition": "Continual improvement can assess whether value chain activities are efficient and effective in supporting value creation.",
+              "points": [
+                "Ask whether activities use resources sensibly and achieve their intended results.",
+                "Review how activities connect as well as their individual performance.",
+                "Apply the model to an activity or a broader set of activities at an appropriate scope.",
+                "The source does not enumerate the value chain activities in this chapter, so this node covers the application rather than inventing an activity list."
+              ],
+              "examples": [
+                {
+                  "title": "Improving a design-to-delivery hand-off",
+                  "scenario": "A product group finds that useful design decisions are lost before implementation. It improves the hand-off format, tests whether developers receive the necessary information and checks whether rework falls.",
+                  "lesson": "Improvement can increase both the effectiveness of an activity’s output and the efficiency of its connection to the next activity.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize efficiency and effectiveness as the questions for value chain activities.",
+                "trap": "An efficient activity can still produce an ineffective result or a poor hand-off.",
+                "questions": [
+                  {
+                    "q": "A team checks whether a value chain activity achieves its intended result with sensible resource use. Which improvement application is this?",
+                    "options": [
+                      "Only reducing an activity’s resource use regardless of its result.",
+                      "Improvement of value chain activity effectiveness and efficiency.",
+                      "Only recording whether an activity’s procedure was followed.",
+                      "Only increasing an activity’s output count regardless of usefulness."
+                    ],
+                    "answer": 1,
+                    "explanation": "The assessment includes both intended results and sensible resource use, which are effectiveness and efficiency. Compliance, output count or cost reduction alone does not establish that both are improving.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1564–1565",
+              "children": []
+            },
+            {
+              "id": "ch13-t32",
+              "title": "Application — Management practices",
+              "definition": "Continual improvement applies to management practices by examining whether they deliver their expected results and how they can work better.",
+              "points": [
+                "Review a practice’s intended result rather than assuming that following a procedure proves effectiveness.",
+                "Use evidence to identify capability, process or adoption improvements within a practice.",
+                "The continual improvement practice itself can also be improved; no practice is exempt from examination."
+              ],
+              "examples": [
+                {
+                  "title": "Improving incident management’s working approach",
+                  "scenario": "A support group finds that its incident management approach restores service but often loses diagnostic knowledge. It registers and tests a better knowledge-capture step, then checks whether repeat diagnosis effort declines.",
+                  "lesson": "A management practice can meet one immediate need and still have meaningful opportunities to improve its expected results.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize practices as objects of improvement as well as sources of improvement work.",
+                "trap": "Procedure compliance alone is not proof that a practice achieves its intended result.",
+                "questions": [
+                  {
+                    "q": "A team examines whether a management practice is delivering the results it was intended to deliver. What is it applying?",
+                    "options": [
+                      "A replacement of all practice records with the improvement register.",
+                      "Only step 1, with no possibility of assessing actual practice performance.",
+                      "Continual improvement to the management practice.",
+                      "A rule that practices cannot be changed once documented."
+                    ],
+                    "answer": 2,
+                    "explanation": "The source expressly includes management practices and asks whether they deliver expected results. Documentation alone does not exempt a practice from assessment or improvement.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1565–1566; 1584–1586",
+              "children": []
+            },
+            {
+              "id": "ch13-t33",
+              "title": "Application — Governance",
+              "definition": "Continual improvement can improve the way organizational direction, oversight and accountability support value and responsible decisions.",
+              "points": [
+                "The source explicitly includes governance among the components subject to continual improvement.",
+                "Assess whether governance arrangements provide appropriate direction and useful oversight without avoidable friction.",
+                "Improving governance is not removing governance. Maintain suitable decision rights, authorization and accountability.",
+                "When reasoning about governance, classify evaluating options or context separately from monitoring performance or compliance against direction."
+              ],
+              "examples": [
+                {
+                  "title": "Making oversight more useful",
+                  "scenario": "A steering group receives a long dashboard but no explanation of benefit shortfalls. It improves the review format to connect measures with objectives, decisions and corrective actions while keeping required oversight.",
+                  "lesson": "Governance itself can become more effective through better information and decision routines without abandoning control.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize governance as an improvement subject while retaining its direction and oversight purpose.",
+                "trap": "Reducing unnecessary friction does not waive necessary authorization or accountability.",
+                "questions": [
+                  {
+                    "q": "A governance group replaces an unhelpful report with objective-linked evidence and clearer decision ownership while preserving oversight. What does this show?",
+                    "options": [
+                      "Continual improvement requires removing all governance controls.",
+                      "Governance can only monitor technology and cannot improve its own methods.",
+                      "A new report proves that every expected benefit has already been achieved.",
+                      "Governance arrangements themselves can be subject to continual improvement."
+                    ],
+                    "answer": 3,
+                    "explanation": "The source includes governance in the improvement scope. Making oversight more useful is not the same as removing it, and producing a report is not proof of improved outcomes.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1566–1568; 1584–1586",
+              "children": []
+            },
+            {
+              "id": "ch13-t38",
+              "title": "Application — All four dimensions",
+              "definition": "Continual improvement applies across all four dimensions of product and service management so that improvements are considered holistically.",
+              "points": [
+                "The four official names are Organizations and People; Value Streams and Processes; Information and Technology; Partners and Suppliers.",
+                "The source refers to the four dimensions collectively without listing their names here; the official public Foundation reference supplies the complete names.",
+                "Assess both the dimension where a problem is most visible and its dependencies on other dimensions.",
+                "Do not treat a technology-only improvement as necessarily complete if people, workflow or supplier effects have been ignored."
+              ],
+              "examples": [
+                {
+                  "title": "A balanced triage improvement",
+                  "scenario": "A team introduces better triage knowledge and tooling, trains advisers, revises the hand-off workflow and coordinates supplier escalation. It checks the combined effect on resolution rather than claiming success from the tool alone.",
+                  "lesson": "Information/technology, people, workflow and suppliers can all influence one improvement.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Know the complete four-dimension set and apply a holistic view to improvements.",
+                "trap": "Dimensions are complementary perspectives, not four isolated improvement silos.",
+                "questions": [
+                  {
+                    "q": "A team changes triage tooling but ignores adviser skills, hand-off design and supplier response. What is the best critique?",
+                    "options": [
+                      "It has not considered the improvement holistically across the four dimensions.",
+                      "Only technology belongs in continual improvement.",
+                      "The four dimensions replace the need for targets and metrics.",
+                      "Supplier relationships cannot be improved through the model."
+                    ],
+                    "answer": 0,
+                    "explanation": "The dimensions provide complementary perspectives. Tool changes may need people, workflow and supplier changes; they do not remove the need to define and evaluate targets.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1566–1568; 1584–1586",
+              "children": [
+                {
+                  "id": "ch13-t34",
+                  "title": "Dimension — Organizations and People",
+                  "definition": "Organizations and People is the dimension concerned with organizational arrangements and the people, skills, roles, culture and collaboration needed for effective product and service management.",
+                  "points": [
+                    "The official public Foundation page names this as one of the four dimensions; the source chapter refers to the four dimensions collectively.",
+                    "Assess improvement needs in responsibilities, skills, communication, collaboration or the improvement culture itself.",
+                    "Consider impacts on the other dimensions rather than treating a people change as isolated."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Clarifying support ownership",
+                      "scenario": "A team finds that incidents circulate because no one knows who owns a cross-team hand-off. It clarifies responsibilities and checks whether people understand and use the new arrangement.",
+                      "lesson": "An ownership and collaboration improvement principally concerns Organizations and People, while related processes also need consideration.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize roles, skills and culture as Organizations and People concerns.",
+                    "trap": "A dimension label highlights a perspective; it does not forbid cross-dimensional effects.",
+                    "questions": [
+                      {
+                        "q": "An improvement focuses on unclear roles, insufficient skills and weak collaboration. Which dimension is most directly involved?",
+                        "options": [
+                          "Value Streams and Processes only, excluding people.",
+                          "Organizations and People.",
+                          "Information and Technology.",
+                          "Partners and Suppliers."
+                        ],
+                        "answer": 1,
+                        "explanation": "Roles, skills and collaboration point most directly to Organizations and People. Other dimensions can interact, but a process-only interpretation would miss the people issue.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1566–1568",
+                  "children": []
+                },
+                {
+                  "id": "ch13-t35",
+                  "title": "Dimension — Information and Technology",
+                  "definition": "Information and Technology is the dimension concerned with the information and technological capabilities needed to manage and deliver products and services.",
+                  "points": [
+                    "The official public Foundation page supplies this exact dimension name.",
+                    "Assess information usefulness, accessibility and reliability alongside the fitness of supporting tools.",
+                    "An improvement to knowledge content or triage technology must still connect to a worthwhile outcome and account for people, process and supplier impacts."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Reliable triage knowledge",
+                      "scenario": "A support team improves outdated knowledge content and the search tool that exposes it to advisers. It checks whether the information is accurate and accessible before claiming faster resolution.",
+                      "lesson": "Information quality and usable technology jointly enable the desired improvement; a new tool alone may not solve the problem.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize information and enabling tools as Information and Technology concerns.",
+                    "trap": "Tool acquisition does not automatically improve information quality or outcomes.",
+                    "questions": [
+                      {
+                        "q": "A team improves the accuracy of knowledge content and the tool used to retrieve it. Which dimension is most directly involved?",
+                        "options": [
+                          "Partners and Suppliers.",
+                          "Value Streams and Processes.",
+                          "Information and Technology.",
+                          "Organizations and People."
+                        ],
+                        "answer": 2,
+                        "explanation": "The focus on knowledge information and its retrieval tool points directly to Information and Technology. Skills, external relationships and workflow can interact with the improvement, but are not the main focus stated here.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1566–1568",
+                  "children": []
+                },
+                {
+                  "id": "ch13-t36",
+                  "title": "Dimension — Partners and Suppliers",
+                  "definition": "Partners and Suppliers is the dimension concerned with external relationships and contributions that help the organization deliver products and services.",
+                  "points": [
+                    "The official public Foundation page supplies this exact dimension name.",
+                    "Assess whether external hand-offs, commitments and collaboration support the desired outcomes.",
+                    "Supplier-dependent improvement needs joint evidence, feasible responsibilities and a clear route to evaluating results."
+                  ],
+                  "examples": [
+                    {
+                      "title": "Improving a supplier escalation hand-off",
+                      "scenario": "Incident analysis shows repeated delay when cases pass to a telephony supplier. The provider and supplier agree clearer information requirements and response ownership, pilot the hand-off and measure the resulting delay.",
+                      "lesson": "An external relationship is a meaningful improvement scope, not a reason to assume the delay is outside the value system.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize external relationships and contributions as Partners and Suppliers concerns.",
+                    "trap": "A supplier-dependent bottleneck is still relevant to end-to-end improvement.",
+                    "questions": [
+                      {
+                        "q": "An improvement addresses delays and unclear commitments between the provider and an external telephony vendor. Which dimension is most directly involved?",
+                        "options": [
+                          "Information and Technology.",
+                          "Organizations and People.",
+                          "Value Streams and Processes.",
+                          "Partners and Suppliers."
+                        ],
+                        "answer": 3,
+                        "explanation": "The most direct issue is the relationship and commitments between a provider and its external vendor, so Partners and Suppliers is the best match. Tools, people and process flow may also matter, but do not replace the external-relationship perspective.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1566–1568",
+                  "children": []
+                },
+                {
+                  "id": "ch13-t37",
+                  "title": "Dimension — Value Streams and Processes",
+                  "definition": "Value Streams and Processes is the dimension concerned with how activities and workflows are arranged and connected to create value.",
+                  "points": [
+                    "The official public Foundation page supplies this exact dimension name.",
+                    "Assess process effectiveness and the flow of work across activities, including waste and bottlenecks.",
+                    "A local process change should be checked for its effect on the end-to-end value stream.",
+                    "The dimension is a holistic perspective; a particular value stream is also a concrete object to which the improvement model can be applied."
+                  ],
+                  "examples": [
+                    {
+                      "title": "A queue between support stages",
+                      "scenario": "Mapping shows that incidents wait between first-line diagnosis and specialist assessment. The team improves the hand-off and measures total elapsed resolution time rather than only the speed of one stage.",
+                      "lesson": "The arrangement and flow of activities concern Value Streams and Processes; end-to-end measures help prevent local optimization.",
+                      "origin": "added"
+                    }
+                  ],
+                  "abbreviations": [],
+                  "exam": {
+                    "alert": "Recognize workflow and connected value creation as Value Streams and Processes concerns.",
+                    "trap": "A faster local task is not necessarily a faster or more effective end-to-end stream.",
+                    "questions": [
+                      {
+                        "q": "An improvement focuses on how work flows between diagnosis, escalation and resolution, including waiting bottlenecks. Which dimension is most directly involved?",
+                        "options": [
+                          "Value Streams and Processes.",
+                          "Partners and Suppliers.",
+                          "Information and Technology.",
+                          "Organizations and People."
+                        ],
+                        "answer": 0,
+                        "explanation": "Connected activities, flow and waiting bottlenecks directly concern Value Streams and Processes. The other dimensions may influence them, but the stated focus is the arrangement and movement of work.",
+                        "origin": "added"
+                      }
+                    ]
+                  },
+                  "sourceLines": "1566–1568; 1562–1563",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "ch13-t39",
+              "title": "Application — The use of guiding principles",
+              "definition": "Continual improvement can examine how well the organization understands and applies its guiding principles in real decisions and working practices.",
+              "points": [
+                "The source includes the guiding principles themselves in its broad list of components subject to improvement.",
+                "For study, interpret this as improving their organizational interpretation and application; it is not permission to claim that a team can rewrite the officially defined framework principles.",
+                "This chapter explicitly connects start where you are to step 2, keep it simple and practical to step 4, and progress iteratively with feedback to the mindset and step 5.",
+                "All three chapter-named principles have substantive coverage under those relevant topics; this chapter does not enumerate the full framework principle set."
+              ],
+              "examples": [
+                {
+                  "title": "Improving how a principle is applied",
+                  "scenario": "A team says it uses iterative feedback but waits until the end of a large rollout to ask users anything. It changes its working approach to test smaller increments and use feedback before the next increment.",
+                  "lesson": "The team improves its application of an existing principle rather than inventing a replacement principle.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize the three chapter-specific principle links and improvement of their application.",
+                "trap": "Do not confuse improving organizational application with changing official framework definitions.",
+                "questions": [
+                  {
+                    "q": "What is the safest interpretation of improving the guiding principles in an organization?",
+                    "options": [
+                      "Treat a poster listing principles as proof that they are applied effectively.",
+                      "Improve how the organization understands and applies them in its working practices.",
+                      "Rewrite official framework principle definitions whenever a team finds them inconvenient.",
+                      "Use the principles to skip evidence, authorization and testing."
+                    ],
+                    "answer": 1,
+                    "explanation": "The source’s broad claim is best applied to organizational use and interpretation. Merely displaying or arbitrarily rewriting principles is not evidence of improved practice.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1501–1503; 1514–1515; 1528–1530; 1533–1535; 1567–1568",
+              "children": []
+            },
+            {
+              "id": "ch13-t40",
+              "title": "Application — Value streams",
+              "definition": "A value stream can be improved by examining the connected flow of activities through which stakeholders receive value and addressing its end-to-end constraints.",
+              "points": [
+                "The source explicitly includes value streams in the scope of continual improvement.",
+                "Use mapping to find waste and bottlenecks, then apply the model to prioritize, plan, test and evaluate a suitable change.",
+                "Check whether the whole stream’s outcomes improve rather than only one team’s activity count or speed.",
+                "Value chain activities and value streams are related but not interchangeable: an activity is a building block, while a stream connects work toward a particular result."
+              ],
+              "examples": [
+                {
+                  "title": "From customer issue to useful resolution",
+                  "scenario": "A contact-centre team examines the full flow from a customer raising an issue to receiving a working resolution. It reduces repeated information entry and unnecessary hand-off waiting, then checks elapsed time and customer effort across the whole journey.",
+                  "lesson": "End-to-end improvement can produce value that isolated activity optimization would miss.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Distinguish improvement of a connected value stream from isolated activity optimization.",
+                "trap": "A green local metric can coexist with a bottleneck elsewhere in the stream.",
+                "questions": [
+                  {
+                    "q": "One team closes tickets faster, but customers spend longer waiting for useful resolution across the full journey. What should improvement focus on?",
+                    "options": [
+                      "Removing all measurement because indicators can be misleading.",
+                      "Only purchasing a new tool without mapping the flow.",
+                      "The end-to-end value stream and its actual outcomes, not only local closure speed.",
+                      "Only the local team’s closure count because that is green."
+                    ],
+                    "answer": 2,
+                    "explanation": "The value stream perspective checks connected work and stakeholder results. Local productivity can improve while end-to-end value worsens, so measurement must be aligned rather than abandoned.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1562–1563; 1568–1570; 1584–1586",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch13-s5",
+      "title": "Improvement metrics, insight and action",
+      "topics": [
+        {
+          "id": "ch13-t49",
+          "title": "Metrics fuel the improvement cycle",
+          "definition": "Improvement metrics provide the evidence needed to understand the current state, define meaningful targets and evaluate achieved results.",
+          "points": [
+            "Metrics support baselines in step 2, targets and success indicators in step 3, feedback during action, and result evaluation in step 6.",
+            "Effective metrics are aligned with objectives, actionable, balanced across multiple perspectives, timely and accurate.",
+            "The source combines timely and accurate in one phrase; they are separately covered because being fast and being correct are distinct properties.",
+            "Avoid impressive-looking measurements that do not inform action or connect to business outcomes.",
+            "Measurement must feed analysis, insight and action; metrics alone do not improve a service."
+          ],
+          "examples": [
+            {
+              "title": "One objective, a coherent evidence cycle",
+              "scenario": "A support team defines average incident resolution time clearly, measures the current state, sets a three-month target, watches early rollout feedback and compares the final result with the target while checking quality and experience.",
+              "lesson": "Metrics connect several improvement steps and need both sound measurement and a purposeful use.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [
+            {
+              "term": "KPI",
+              "full": "Key performance indicator",
+              "meaning": "A selected measure used to judge performance against an important objective or improvement target.",
+              "memory": "Study hook: key means connected to a key objective, not every available number."
+            }
+          ],
+          "exam": {
+            "alert": "Know all five metric qualities and the baseline–target–result connection.",
+            "trap": "Measurement is an enabler, not a substitute for improvement.",
+            "questions": [
+              {
+                "q": "Which set contains all the source-listed qualities of effective improvement metrics?",
+                "options": [
+                  "Aligned with objectives, numerous, balanced, timely and accurate.",
+                  "Aligned with objectives, actionable, technical-only, timely and accurate.",
+                  "Aligned with objectives, actionable, balanced, timely and permanently green.",
+                  "Aligned with objectives, actionable, balanced, timely and accurate."
+                ],
+                "answer": 3,
+                "explanation": "The source lists alignment, actionability, balance, timeliness and accuracy. Having numerous indicators does not replace actionability, a technical-only view is not balanced, and a permanently green status is not evidence of accuracy.",
+                "origin": "added"
+              },
+              {
+                "q": "How do metrics support the model?",
+                "options": [
+                  "They help establish baselines, define targets and evaluate results, while informing useful feedback and action.",
+                  "They replace the need to act on improvement plans.",
+                  "They make strategic alignment unnecessary.",
+                  "They guarantee benefit whenever a dashboard is green."
+                ],
+                "answer": 0,
+                "explanation": "Metrics provide evidence across the cycle, but cannot replace alignment, decisions, implementation or sustaining work. A green display is only meaningful if its measures are relevant and reliable.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "1570–1580; 1586–1587",
+          "children": [
+            {
+              "id": "ch13-t42",
+              "title": "Metric quality — Aligned with objectives",
+              "definition": "An aligned improvement metric measures something meaningfully connected to the objective and desired stakeholder or business outcome.",
+              "points": [
+                "Select measures because they help judge the agreed improvement objective, not simply because the system can produce them.",
+                "Connect the baseline, target and result comparison so that the measure supports the same improvement question over time.",
+                "A technically accurate metric may still be irrelevant if it does not help assess the intended outcome."
+              ],
+              "examples": [
+                {
+                  "title": "Resolution outcome rather than article output",
+                  "scenario": "The objective is faster useful incident resolution. The team measures average resolution time and relevant quality feedback rather than declaring success solely from the number of articles published.",
+                  "lesson": "Publication count is activity evidence; resolution measures are more directly connected to the improvement objective.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize objective linkage as essential to improvement metrics.",
+                "trap": "Availability or output counts are not automatically suitable for a different outcome target.",
+                "questions": [
+                  {
+                    "q": "The objective is to reduce incident resolution time. Which metric is most directly aligned?",
+                    "options": [
+                      "Availability of the ticket-management platform.",
+                      "Average incident resolution time measured consistently before and after the improvement.",
+                      "Number of knowledge articles published during the rollout.",
+                      "Number of tickets closed by the support team each week."
+                    ],
+                    "answer": 1,
+                    "explanation": "Average incident resolution time directly tests the objective. Article output and ticket throughput may provide context but do not establish the time taken to resolve an incident; platform availability addresses a different performance question.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1571–1576; 1586–1587",
+              "children": []
+            },
+            {
+              "id": "ch13-t43",
+              "title": "Metric quality — Actionable",
+              "definition": "An actionable metric provides information that can inform a decision or guide a useful response when performance differs from what is needed.",
+              "points": [
+                "Choose measures that support investigation, prioritization or adjustment.",
+                "Explain what the measure indicates and how it relates to decisions; a number with no decision relevance is not enough.",
+                "A metric need not dictate one automatic action; it can trigger analysis that identifies the right action."
+              ],
+              "examples": [
+                {
+                  "title": "A measure points to a hand-off decision",
+                  "scenario": "A team tracks waiting time at the supplier escalation hand-off. When waiting rises, it investigates missing information and adjusts the hand-off checklist with the supplier.",
+                  "lesson": "The measure supports a concrete investigation and response rather than merely decorating a report.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize decision usefulness rather than cosmetic reporting.",
+                "trap": "Actionable does not mean every threshold must automatically trigger an unreviewed technical change.",
+                "questions": [
+                  {
+                    "q": "Which measure is most actionable for an improvement aimed at reducing hand-off delay?",
+                    "options": [
+                      "The number of reports published about the hand-off, without analysis of delay.",
+                      "The cumulative number of tickets ever received, without a breakdown of waiting.",
+                      "Waiting time at the hand-off, reviewed to investigate and adjust the causes of delay.",
+                      "A company-wide support score that cannot be traced to the hand-off."
+                    ],
+                    "answer": 2,
+                    "explanation": "Waiting at the hand-off directly supports investigation of the targeted delay. An untraceable aggregate score or counts of reports and historical tickets do not show where or why the hand-off is delayed.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1572–1573; 1576–1580",
+              "children": []
+            },
+            {
+              "id": "ch13-t44",
+              "title": "Metric quality — Balanced across multiple perspectives",
+              "definition": "Balanced improvement measurement uses complementary perspectives so that apparent progress in one area does not conceal harm or failure elsewhere.",
+              "points": [
+                "The source calls for metrics balanced across multiple perspectives without mandating one specific scorecard.",
+                "Select relevant perspectives for the objective, such as performance, customer experience, quality and resource use.",
+                "Avoid optimizing a single number at the expense of the intended stakeholder outcome."
+              ],
+              "examples": [
+                {
+                  "title": "Fast closure is not always useful resolution",
+                  "scenario": "Ticket closure time falls after a workflow change, but customer feedback and reopening data show that some incidents were closed prematurely. The team uses the combined evidence to adjust the workflow.",
+                  "lesson": "Balanced measures reveal a false improvement that a single speed measure might hide.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize complementary perspectives and unintended consequences.",
+                "trap": "Balanced does not mean adding many unrelated indicators or mandating one universal metric set.",
+                "questions": [
+                  {
+                    "q": "Closure speed improves but users report unresolved issues and more cases reopen. What does this illustrate?",
+                    "options": [
+                      "Proof that the improvement succeeded because one metric improved.",
+                      "A rule that experience data must be excluded from measurement.",
+                      "A reason to keep only the green metric and remove the others.",
+                      "The need for balanced measures across speed, quality and experience."
+                    ],
+                    "answer": 3,
+                    "explanation": "Balanced perspectives help detect trade-offs and unintended consequences. A faster activity does not prove better outcomes if useful resolution or experience deteriorates.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1572–1573",
+              "children": []
+            },
+            {
+              "id": "ch13-t45",
+              "title": "Metric quality — Timely",
+              "definition": "Timely improvement information is available soon enough to inform the decisions and adjustments for which it is needed.",
+              "points": [
+                "Match reporting timing to the improvement’s decision cycle and feedback needs.",
+                "Early implementation feedback can support step 5 adjustments; later result measurement supports step 6 benefit evaluation.",
+                "Timely does not automatically mean every measure must be real-time; information must arrive in time for its relevant purpose."
+              ],
+              "examples": [
+                {
+                  "title": "Feedback before the next increment",
+                  "scenario": "A six-week rollout is divided into increments. The team receives pilot feedback before deciding the next increment instead of receiving a consolidated report only after the entire rollout is over.",
+                  "lesson": "Information is timely when it can still influence the next decision.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize data availability in time for relevant decisions.",
+                "trap": "Fast reporting is useful only if the information is also relevant and reliable.",
+                "questions": [
+                  {
+                    "q": "A pilot-feedback report arrives only after all rollout decisions are complete. Which metric-quality concern is most directly affected?",
+                    "options": [
+                      "Timeliness.",
+                      "Accuracy of the recorded observations.",
+                      "Alignment with the objective being reviewed.",
+                      "Balance across performance and experience perspectives."
+                    ],
+                    "answer": 0,
+                    "explanation": "The stated problem is that useful feedback arrives too late for rollout decisions. It might still be accurate, relevant and balanced, but those qualities would not remedy its lack of timeliness.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1573; 1531–1535",
+              "children": []
+            },
+            {
+              "id": "ch13-t46",
+              "title": "Metric quality — Accurate",
+              "definition": "Accurate improvement information represents the performance being measured reliably enough to support trustworthy baseline, target and result comparisons.",
+              "points": [
+                "Use clear definitions and dependable collection so reported performance reflects the intended phenomenon.",
+                "Check for misleading or inconsistent calculations before drawing conclusions.",
+                "For comparisons, make the measurement basis clear and sufficiently consistent; changed definitions or case mix may require explanation.",
+                "Accuracy alone does not make a metric aligned, actionable, balanced or timely."
+              ],
+              "examples": [
+                {
+                  "title": "A misleading resolution-time calculation",
+                  "scenario": "A dashboard claims improved resolution time because reopened cases are excluded after the change but included in the baseline. The team corrects the definition and recalculates before judging benefit.",
+                  "lesson": "Inconsistent measurement can create a false improvement; reliable comparison requires understanding what the numbers actually represent.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize trustworthy definitions and collection as accuracy concerns.",
+                "trap": "A precise-looking number can still be misleading, and accurate irrelevant data still lacks alignment.",
+                "questions": [
+                  {
+                    "q": "The baseline includes reopened cases, but the post-change average silently excludes them. What should the team do before claiming improvement?",
+                    "options": [
+                      "Replace the target with the reported result without explanation.",
+                      "Check and correct the measurement basis so the comparison is trustworthy.",
+                      "Declare success because the post-change figure is lower.",
+                      "Ignore the definition because a green dashboard guarantees accuracy."
+                    ],
+                    "answer": 1,
+                    "explanation": "A changed definition can make the apparent improvement misleading. Accurate evidence and an explained comparison are necessary before assessing achieved benefit; color or a lower number is not proof.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1573",
+              "children": []
+            },
+            {
+              "id": "ch13-t47",
+              "title": "Avoid vanity metrics and disconnected green dashboards",
+              "definition": "A metric can look impressive yet be useless for improvement if it does not connect to outcomes or inform decisions.",
+              "points": [
+                "Avoid metrics that look good but do not inform action.",
+                "The source’s dashboard with 50 green indicators is meaningless for improvement if none connects to business outcomes.",
+                "The warning concerns relevance and decision value, not a universal maximum dashboard size or a claim that green status is inherently wrong.",
+                "Use a defensible, outcome-linked set rather than rewarding the volume of displayed indicators."
+              ],
+              "examples": [
+                {
+                  "title": "Fifty green indicators with no outcome connection",
+                  "scenario": "The source describes a dashboard containing 50 green indicators, none of which connects to business outcomes.",
+                  "lesson": "The impressive-looking display does not demonstrate improvement because the indicators have no relevant outcome or action link.",
+                  "origin": "video"
+                },
+                {
+                  "title": "A smaller decision-focused view",
+                  "scenario": "A contact-centre report replaces decorative counts with resolution performance, customer effort and bottleneck information tied to specific improvement decisions. The team keeps supporting detail available but makes the main view useful.",
+                  "lesson": "Dashboard usefulness depends on meaning and decision relevance rather than size or visual polish.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Recognize the 50-green-indicator scenario as an alignment/actionability warning.",
+                "trap": "Do not invent a numerical limit or assume appearance proves business value.",
+                "questions": [
+                  {
+                    "q": "A dashboard displays 50 green indicators, but none links to business outcomes or decisions. What is the main problem?",
+                    "options": [
+                      "Green indicators can never be used in a valid dashboard.",
+                      "Dashboards are prohibited by the continual improvement model.",
+                      "The indicators are disconnected from meaningful outcomes and action.",
+                      "Fifty indicators violates an official maximum of ten."
+                    ],
+                    "answer": 2,
+                    "explanation": "The source criticizes disconnected vanity measurement. It does not prescribe a numeric dashboard limit or prohibit dashboards; relevant, actionable indicators can be useful regardless of color.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1573–1576",
+              "children": []
+            },
+            {
+              "id": "ch13-t48",
+              "title": "Measurement is necessary but not sufficient for improvement",
+              "definition": "Measurement supports improvement only when data is analyzed, useful insights are generated and action is taken to improve the situation.",
+              "points": [
+                "Without measurement the team cannot establish baselines, set grounded targets or evaluate results.",
+                "Collecting data is necessary but is not itself improvement.",
+                "Move from data collection to analysis, insight and action, then use the model to evaluate and sustain the result.",
+                "An organization that measures everything but improves nothing wastes effort.",
+                "More data does not automatically create better insight; choose information that is relevant, reliable and actionable."
+              ],
+              "examples": [
+                {
+                  "title": "Everything measured, nothing improved",
+                  "scenario": "The source describes an organization that measures everything but improves nothing.",
+                  "lesson": "Measurement effort without analysis, insight and action does not constitute improvement and can be wasteful.",
+                  "origin": "video"
+                },
+                {
+                  "title": "From a queue chart to an improvement",
+                  "scenario": "A team sees rising escalation waiting time, analyzes the hand-off, learns that required context is missing, plans and tests a clearer checklist, and then checks whether waiting falls.",
+                  "lesson": "The data becomes useful through analysis, insight, action and result verification rather than through reporting alone.",
+                  "origin": "added"
+                }
+              ],
+              "abbreviations": [],
+              "exam": {
+                "alert": "Distinguish measurement effort from the improvement that evidence can enable.",
+                "trap": "Necessary does not mean sufficient: collecting a baseline is step 2, not proof of achieved benefit.",
+                "questions": [
+                  {
+                    "q": "A team collects extensive performance data but never analyzes it or changes anything. Which statement is correct?",
+                    "options": [
+                      "The amount of collected data proves continual improvement is complete.",
+                      "Data collection alone is step 7 embedding and sustaining.",
+                      "Measurement is unnecessary because improvement can always rely on intuition.",
+                      "It is measuring, but has not turned measurement into improvement."
+                    ],
+                    "answer": 3,
+                    "explanation": "The source separates measurement from improvement. Data is necessary for baselines, targets and evaluation, but it must lead to analysis, insight and action.",
+                    "origin": "added"
+                  },
+                  {
+                    "q": "What is the best next move after relevant data has been collected?",
+                    "options": [
+                      "Analyze it, generate useful insights and take appropriate improvement action.",
+                      "Add more indicators regardless of what the existing data shows.",
+                      "Declare the target achieved because data exists.",
+                      "Remove all evidence and use senior opinion instead."
+                    ],
+                    "answer": 0,
+                    "explanation": "The chapter’s learning chain is data, analysis, insight and action. Adding indicators or treating collection as success avoids the decision and change work that improvement requires.",
+                    "origin": "added"
+                  }
+                ]
+              },
+              "sourceLines": "1570–1580; 1586–1587",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch13-s6",
+      "title": "Apply the chapter to your own work",
+      "topics": [
+        {
+          "id": "ch13-t50",
+          "title": "Personal application: improve one small thing this week",
+          "definition": "A small personal or team improvement is a practical way to begin using the continual improvement mindset and model immediately.",
+          "points": [
+            "The source closes by asking the learner to find one small thing to improve this week.",
+            "Choose a real friction point relevant to your work and connect it to a meaningful objective.",
+            "Use a suitable current-state observation, target, practical action and feedback rather than making an arbitrary change.",
+            "Evaluate the result and, if worthwhile, embed the improved habit and identify the next opportunity.",
+            "A small scope makes the model manageable; it does not require skipping evidence or applicable controls."
+          ],
+          "examples": [
+            {
+              "title": "The source’s weekly challenge",
+              "scenario": "The instructor asks the learner to find one small thing to improve this week.",
+              "lesson": "Improvement begins with a manageable action in daily work rather than remaining a concept to memorize.",
+              "origin": "video"
+            },
+            {
+              "title": "Lalit improves a design-to-development hand-off",
+              "scenario": "Lalit chooses one ambiguous requirement in a contact-centre screen specification. He checks recent clarification requests, aims to reduce avoidable back-and-forth, adds a concise example and acceptance criterion, gathers developer feedback and retains the pattern if it works.",
+              "lesson": "A product designer, developer or architect can apply the model to a small artifact while preserving a measurable learning loop.",
+              "origin": "added"
+            }
+          ],
+          "abbreviations": [],
+          "exam": {
+            "alert": "Apply the mindset to a manageable real-world improvement.",
+            "trap": "Small scope is not a reason to abandon learning or safe working practices.",
+            "questions": [
+              {
+                "q": "Which action best answers the chapter’s final challenge?",
+                "options": [
+                  "Collect unrelated measures for a week and call that improvement.",
+                  "Select one real work friction point, make a small evidence-informed improvement and review its effect.",
+                  "Memorize the seven names but postpone all practical use indefinitely.",
+                  "Change a production system without testing because the change is small."
+                ],
+                "answer": 1,
+                "explanation": "The challenge invites a small real improvement. Evidence, safe action and feedback distinguish it from memorization alone, uncontrolled changes or measurement with no improvement action.",
+                "origin": "added"
+              }
+            ]
+          },
+          "sourceLines": "1604–1605; 1497–1503",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "videoQuestions": [
+    {
+      "q": "If you stopped improving today, how long might it take for your services to become outdated?",
+      "answer": "The source suggests probably not very long; it gives no fixed interval.",
+      "explanation": "This opening reflection motivates the mindset: needs and conditions change, so a service that works today can lose relevance without improvement. The suggested speed is rhetorical rather than a measured universal forecast."
+    },
+    {
+      "q": "A team collects current performance data and finds that average incident resolution time is four hours. Which step of the continual improvement model is this?",
+      "answer": "Step 2 — Where are we now?",
+      "explanation": "The team is establishing a measured current-state baseline. Step 1 concerns strategic direction, step 3 defines the future target and step 5 executes the improvement."
+    },
+    {
+      "q": "What is the purpose of the improvement register?",
+      "answer": "To track and prioritize improvement opportunities from across the organization.",
+      "explanation": "It captures ideas from all sources and supports managing their status, benefits, resources, timing and results. Incident records belong to incident management; configuration item data belongs in configuration information such as the CMDB; service level agreements belong to service level management."
+    },
+    {
+      "q": "Which step ensures that improvements are sustained and embedded into the organization?",
+      "answer": "Step 7 — How do we keep the momentum going?",
+      "explanation": "Step 7 embeds improvements into normal ways of working, shares learning and maintains momentum. Step 4 plans, step 5 executes and step 6 evaluates whether targets were met; evaluating alone does not ensure sustained adoption."
+    }
+  ],
+  "coverage": [
+    {
+      "set": "Roles of continual improvement described by the course",
+      "expected": 3,
+      "items": [
+        "ITIL value-system component",
+        "Management practice",
+        "Organizational mindset"
+      ]
+    },
+    {
+      "set": "Five improvement-culture traits",
+      "expected": 5,
+      "items": [
+        "Everyone from boardroom to front line looks for opportunities",
+        "Improvement is woven into daily work",
+        "Failures are learning opportunities rather than automatic reasons for punishment",
+        "Data and evidence drive decisions rather than assumptions or politics",
+        "Small, frequent improvements are valued alongside large transformation programmes"
+      ]
+    },
+    {
+      "set": "Seven steps of the continual improvement model, in order",
+      "expected": 7,
+      "items": [
+        "What is the vision?",
+        "Where are we now?",
+        "Where do we want to be?",
+        "How do we get there?",
+        "Take action",
+        "Did we get there?",
+        "How do we keep the momentum going?"
+      ]
+    },
+    {
+      "set": "Step 1 strategic context",
+      "expected": 3,
+      "items": [
+        "Goals",
+        "Values",
+        "Priorities"
+      ]
+    },
+    {
+      "set": "Step 1 reflection questions",
+      "expected": 3,
+      "items": [
+        "What is the mission?",
+        "What are the business objectives for this area?",
+        "How does this improvement contribute to the overall vision?"
+      ]
+    },
+    {
+      "set": "Step 2 current-state assessment activities",
+      "expected": 4,
+      "items": [
+        "Gather baseline measurements",
+        "Assess current capabilities and maturity",
+        "Understand stakeholder perceptions",
+        "Identify existing strengths and weaknesses"
+      ]
+    },
+    {
+      "set": "Step 3 target-state activities",
+      "expected": 4,
+      "items": [
+        "Set measurable improvement targets",
+        "Define success criteria and key performance indicators",
+        "Establish priorities",
+        "Create a gap analysis"
+      ]
+    },
+    {
+      "set": "Step 4 planning activities",
+      "expected": 5,
+      "items": [
+        "Identify and evaluate options",
+        "Select the best approach",
+        "Create a detailed action plan with timelines and responsibilities",
+        "Assess risks",
+        "Determine how to test and validate"
+      ]
+    },
+    {
+      "set": "Step 5 execution activities",
+      "expected": 5,
+      "items": [
+        "Implement changes",
+        "Manage the human side through organizational change management",
+        "Communicate progress",
+        "Adjust based on early results",
+        "Document what was done and learned"
+      ]
+    },
+    {
+      "set": "Iterative improvement actions",
+      "expected": 3,
+      "items": [
+        "Break large improvements into smaller increments",
+        "Test increments",
+        "Refine increments using feedback"
+      ]
+    },
+    {
+      "set": "Step 6 evaluation activities",
+      "expected": 5,
+      "items": [
+        "Measure against key performance indicators",
+        "Analyze whether expected benefits were achieved",
+        "Identify gaps between expected and actual results",
+        "Understand why things succeeded or fell short",
+        "Document lessons learned"
+      ]
+    },
+    {
+      "set": "Step 7 momentum activities",
+      "expected": 5,
+      "items": [
+        "Embed improvement into standard processes",
+        "Share successes and lessons across the organization",
+        "Identify new opportunities triggered by the improvement",
+        "Update the improvement register",
+        "Celebrate achievements to reinforce the culture"
+      ]
+    },
+    {
+      "set": "Guiding principles explicitly named in this chapter",
+      "expected": 3,
+      "items": [
+        "Progress iteratively with feedback",
+        "Start where you are",
+        "Keep it simple and practical"
+      ]
+    },
+    {
+      "set": "Step 3 gap-analysis reference states",
+      "expected": 2,
+      "items": [
+        "Current state",
+        "Desired target state"
+      ]
+    },
+    {
+      "set": "Connected incident-resolution case activities",
+      "expected": 6,
+      "items": [
+        "Rising resolution times: step 2",
+        "25% reduction target within three months: step 3",
+        "Knowledge-article templates and AI-assisted triage plan: step 4",
+        "Iterative deployment over six weeks: step 5",
+        "Measured 30% reduction after three months: step 6",
+        "Standardize and share methodology: step 7"
+      ]
+    },
+    {
+      "set": "Solutions in the source incident-improvement plan",
+      "expected": 2,
+      "items": [
+        "Knowledge-article templates",
+        "AI-assisted triage system"
+      ]
+    },
+    {
+      "set": "Improvement-register formats",
+      "expected": 2,
+      "items": [
+        "Database",
+        "Structured document"
+      ]
+    },
+    {
+      "set": "Improvement-register field groups",
+      "expected": 6,
+      "items": [
+        "Idea and its source",
+        "Current status",
+        "Expected benefits and priority",
+        "Resources required",
+        "Timeline",
+        "Results once implemented"
+      ]
+    },
+    {
+      "set": "Improvement-register statuses listed in the source",
+      "expected": 4,
+      "items": [
+        "Proposed",
+        "Approved",
+        "In progress",
+        "Completed"
+      ]
+    },
+    {
+      "set": "Improvement prioritization criteria",
+      "expected": 2,
+      "items": [
+        "Value",
+        "Feasibility"
+      ]
+    },
+    {
+      "set": "Improvement idea-source categories",
+      "expected": 8,
+      "items": [
+        "Incident and problem analysis",
+        "Service reviews and customer feedback",
+        "Employee suggestions",
+        "Benchmarking",
+        "Audit findings",
+        "Technology advances",
+        "Process assessments",
+        "Value stream mapping"
+      ]
+    },
+    {
+      "set": "Individually named improvement input channels within those categories",
+      "expected": 10,
+      "items": [
+        "Incident analysis",
+        "Problem analysis",
+        "Service reviews",
+        "Customer feedback",
+        "Employee suggestions",
+        "Benchmarking",
+        "Audit findings",
+        "Technology advances",
+        "Process assessments",
+        "Value stream mapping"
+      ]
+    },
+    {
+      "set": "Value stream mapping findings",
+      "expected": 2,
+      "items": [
+        "Waste",
+        "Bottlenecks"
+      ]
+    },
+    {
+      "set": "Named application areas across the value system",
+      "expected": 7,
+      "items": [
+        "Services",
+        "Value chain activities",
+        "Management practices",
+        "Governance",
+        "Four dimensions",
+        "Guiding principles",
+        "Value streams"
+      ]
+    },
+    {
+      "set": "Value chain activity assessment questions",
+      "expected": 2,
+      "items": [
+        "Are activities efficient?",
+        "Are activities effective?"
+      ]
+    },
+    {
+      "set": "Four dimensions, names supplied by the official public reference",
+      "expected": 4,
+      "items": [
+        "Organizations and People",
+        "Value Streams and Processes",
+        "Information and Technology",
+        "Partners and Suppliers"
+      ]
+    },
+    {
+      "set": "Source-stated endpoints illustrating model scope",
+      "expected": 2,
+      "items": [
+        "Single process",
+        "Entire organization"
+      ]
+    },
+    {
+      "set": "Essential measurement uses",
+      "expected": 3,
+      "items": [
+        "Establish baselines",
+        "Set targets",
+        "Evaluate results"
+      ]
+    },
+    {
+      "set": "Effective improvement metric qualities",
+      "expected": 5,
+      "items": [
+        "Aligned with objectives",
+        "Actionable",
+        "Balanced across multiple perspectives",
+        "Timely",
+        "Accurate"
+      ]
+    },
+    {
+      "set": "From measurement to improvement",
+      "expected": 4,
+      "items": [
+        "Collect data",
+        "Analyze data",
+        "Generate insights",
+        "Take action"
+      ]
+    },
+    {
+      "set": "Artifacts contrasted with the improvement register",
+      "expected": 3,
+      "items": [
+        "Incident records — incident management",
+        "Configuration item data in the CMDB — service configuration management",
+        "Service level agreements — service level management"
+      ]
+    },
+    {
+      "set": "Source closing self-check questions",
+      "expected": 3,
+      "items": [
+        "Identify the step for a four-hour current incident-resolution baseline",
+        "State the purpose of the improvement register",
+        "Identify the step that sustains and embeds improvements"
+      ]
+    },
+    {
+      "set": "Source practical examples and application prompts",
+      "expected": 6,
+      "items": [
+        "Generic performance-metric baseline",
+        "Connected incident-resolution improvement case with steps 2–7",
+        "Dashboard with 50 green indicators disconnected from business outcomes",
+        "Organization measuring everything but improving nothing",
+        "Four-hour average incident-resolution baseline in the self-check",
+        "Find one small thing to improve this week"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "claim": "The continual improvement model is heavily tested.",
+      "guidance": "Retain this as the instructor’s study advice, not verified official exam weighting. The official public Foundation page confirms the model is in scope but does not establish this chapter’s exact frequency or weight. Scenario identification is a useful study activity, not a guaranteed exam distribution.",
+      "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    },
+    {
+      "claim": "A team notices that incident resolution times have increased; that is step 2.",
+      "guidance": "The source uses the observation to illustrate Where are we now? A defensible step 2 assessment also gathers baseline measurements and considers capabilities, maturity, stakeholder perceptions, strengths and weaknesses. An unverified impression is a starting signal, not by itself a complete current-state assessment.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Continual improvement applies to the guiding principles themselves.",
+      "guidance": "Interpret this as improving organizational understanding and application of the principles. Do not imply that a local team can rewrite the official framework’s defined principles.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "The register has statuses proposed, approved, in progress and completed.",
+      "guidance": "These are the source-listed statuses, fully preserved for study. They are not presented here as a universally mandated workflow or an exhaustive prohibition on other appropriate statuses.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "The connected incident case runs from rising resolution time through standardizing the new approach.",
+      "guidance": "The narrated case explicitly illustrates steps 2–7 and does not state a step 1 vision or four-hour starting average. Added strategic alignment and calculations are labeled added, and the separate four-hour source quiz example remains distinct.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Standardize the new approach in step 7.",
+      "guidance": "Embedding a standard way of working is not automatically the change-management classification standard change. That classification requires a low-risk, pre-authorized, well-understood and documented change; neither iteration nor automation alone is sufficient. Safe implementation and appropriate controls still apply.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "Without measurement you cannot establish baselines, set targets or evaluate results.",
+      "guidance": "Use this as the source’s emphasis on evidence-based improvement. Quantitative measures and relevant qualitative evidence can both inform the cycle; measurement alone must lead to analysis, insight and action.",
+      "source": "study clarification"
+    },
+    {
+      "claim": "The source references four dimensions but does not list their names in this chapter.",
+      "guidance": "The complete four-dimension names have been supplied from the previously checked official public Foundation page and clearly identified as reference-supported expansion.",
+      "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    },
+    {
+      "claim": "The improvement register keeps good ideas from slipping through the [caption truncation].",
+      "guidance": "The incomplete caption at global line 1491 has been rendered as preventing ideas from being lost, matching the explicit explanation at lines 1557–1559; no new substantive claim has been inferred.",
+      "source": "study clarification"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Primary chapter source — CertCrush, ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours",
+      "url": "https://www.youtube.com/watch?v=aI6ce3dwimA",
+      "supports": "Assigned chapter transcript, global lines 1484–1605: cultural traits, the seven-step model and step activities, incident-resolution examples, improvement-register fields and statuses, all named idea-source categories, value-system application areas, metric qualities and warnings, the opening reflection, closing self-checks and weekly challenge. No invented timestamps."
+    },
+    {
+      "label": "Official PeopleCert — ITIL Foundation (Version 5), previously checked public page",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154",
+      "supports": "Official scope includes digital product and service management, the ITIL value system, the continual improvement model, value stream mapping and management, and the four dimensions: Organizations and People; Value Streams and Processes; Information and Technology; Partners and Suppliers. Supports scope and exact dimension names, but is not used to claim verification of every detailed seven-step description or exact topic weighting."
+    },
+    {
+      "label": "Official ITIL — ITIL Version 5 explained, previously checked public page",
+      "url": "https://www.itil.com/Itil-News-and-Announcements/itil-version-5-explained",
+      "supports": "Version 5 extends established service-management knowledge into product-centric, digital-first and AI-enabled work, with responsible governance and maintained trust and control. Context for safe, outcome-linked technology improvements; not a source of official exam weighting."
+    }
+  ]
+}
