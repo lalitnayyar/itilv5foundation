@@ -13,6 +13,7 @@ PROJECT=itilv5foundation
 YES=0; PULL=0; NO_CACHE=0; NO_MENU=0
 DEV_PORT=0; DEV_BIND=127.0.0.1
 PORT_OPTION=0; BIND_OPTION=0; OUTPUT_OPTION=0; OUTPUT_FILE=''
+MODE_OPTION=''
 COMMAND=''; ARGS=()
 trap 'printf "\nInterrupted; returning from the current action.\n" >&2' INT
 trap 'exit 143' TERM
@@ -44,6 +45,7 @@ Options: --help, -h; --no-menu; --yes (restore/rollback/clean-redeploy only);
          --pull, --no-cache (install/deploy/update/clean-redeploy only).
          --port N|auto (develop/install/deploy/update/clean-redeploy; 0 = auto).
          --bind IP (develop/deployment; default development 127.0.0.1).
+         --mode direct|traefik (deployment only; persisted after healthy startup).
          --output FILE (logs-export only).
 info shows deployed site addresses and the cached development URL without a daemon.
 Noninteractive destructive operations require an exact command/target and --yes.
@@ -517,6 +519,7 @@ run_action() {
             if [ "$PULL" -eq 1 ] || [ "$action" = update ]; then deploy_args+=(--pull); fi
             if [ "$NO_CACHE" -eq 1 ]; then deploy_args+=(--no-cache); fi
             if [ "$YES" -eq 1 ]; then deploy_args+=(--yes); fi
+            if [ -n "$MODE_OPTION" ]; then deploy_args+=(--mode "$MODE_OPTION"); fi
             if [ "$PORT_OPTION" -eq 1 ]; then deploy_args+=(--port "$DEV_PORT"); fi
             if [ "$BIND_OPTION" -eq 1 ]; then deploy_args+=(--bind "$DEV_BIND"); fi
             if [ "$action" = deploy ]; then action=install; fi
@@ -598,7 +601,7 @@ guided_action() {
                 if [ "$action" = install ]; then
                     menu_yes_no 'Fetch/pull GitHub origin/main with fast-forward-only safety?' || return 1; PULL="$REPLY"
                 elif [ "$action" = update ]; then
-                    printf 'Update explicitly fetches/pulls GitHub origin/main fast-forward-only, then rebuilds; dirty/diverged trees are refused.\n'
+                    printf 'Update fetches GitHub main; already-current commits skip pull. Actual pulls require a clean main checkout and fast-forward-only safety.\n'
                 fi
             fi
             printf 'Review: %s; mode=%s; bind=%s; port=%s; no-cache=%s; pull=%s.\n' "$action" "$mode" "$DEV_BIND" "$DEV_PORT" "$NO_CACHE" "$PULL"
@@ -634,7 +637,7 @@ guided_action() {
     esac
     menu_read 'Press Enter to continue, or c to cancel: ' || return 1
     if [ -n "$REPLY" ]; then printf 'Cancelled; press Enter to confirm an action.\n'; return 1; fi
-    if [ "$set_direct" -eq 1 ] && [ "$action" != develop ]; then files direct-mode || return 1; fi
+    if [ "$set_direct" -eq 1 ] && [ "$action" != develop ]; then MODE_OPTION=direct; fi
     run_action "$action"
 }
 menu() {
@@ -668,6 +671,7 @@ MENU
         # Destructive menu actions ALWAYS require fresh confirmation, regardless of flags.
         YES=0; PULL=0; NO_CACHE=0; ARGS=()
         PORT_OPTION=0; BIND_OPTION=0; OUTPUT_OPTION=0; OUTPUT_FILE=''; DEV_PORT=0; DEV_BIND=127.0.0.1
+        MODE_OPTION=''
         guided_action "$action"; code=$?
         if [ "$code" -ne 0 ]; then printf 'Action ended with exit %s; review the message and retry.\n' "$code" >&2; fi
     done
@@ -681,6 +685,10 @@ while [ "$#" -gt 0 ]; do
             [ "$#" -ge 2 ] || { error "$1 needs a value."; exit 2; }
             if [ "$1" = --port ]; then PORT_OPTION=1; DEV_PORT="$2"; else BIND_OPTION=1; DEV_BIND="$2"; fi
             shift ;;
+        --mode)
+            [ "$#" -ge 2 ] || { error '--mode needs direct or traefik.'; exit 2; }
+            case "$2" in direct|traefik) MODE_OPTION="$2" ;; *) error '--mode needs direct or traefik.'; exit 2 ;; esac
+            shift ;;
         --output)
             [ "$#" -ge 2 ] && [ -n "$2" ] && [[ "$2" != --* ]] || { error '--output needs a file path.'; exit 2; }
             OUTPUT_OPTION=1; OUTPUT_FILE="$2"
@@ -691,13 +699,13 @@ while [ "$#" -gt 0 ]; do
     shift
 done
 if [ -z "$COMMAND" ]; then
-    if [ "$YES" -ne 0 ] || [ "$PULL" -ne 0 ] || [ "$NO_CACHE" -ne 0 ] || [ "$PORT_OPTION" -ne 0 ] || [ "$BIND_OPTION" -ne 0 ] || [ "$OUTPUT_OPTION" -ne 0 ]; then error 'Options require an explicit command.'; exit 2; fi
+    if [ "$YES" -ne 0 ] || [ "$PULL" -ne 0 ] || [ "$NO_CACHE" -ne 0 ] || [ "$PORT_OPTION" -ne 0 ] || [ "$BIND_OPTION" -ne 0 ] || [ "$OUTPUT_OPTION" -ne 0 ] || [ -n "$MODE_OPTION" ]; then error 'Options require an explicit command.'; exit 2; fi
     if [ "$NO_MENU" -eq 1 ]; then info; exit $?; fi
     menu; exit $?
 fi
 case "$COMMAND" in
     install|deploy|update|clean-redeploy) ;;
-    *) if [ "$PULL" -ne 0 ] || [ "$NO_CACHE" -ne 0 ]; then error 'Build flags apply only to deployment actions.'; exit 2; fi ;;
+    *) if [ "$PULL" -ne 0 ] || [ "$NO_CACHE" -ne 0 ] || [ -n "$MODE_OPTION" ]; then error 'Build/mode flags apply only to deployment actions.'; exit 2; fi ;;
 esac
 case "$COMMAND" in
     restore|rollback|clean-redeploy) ;;

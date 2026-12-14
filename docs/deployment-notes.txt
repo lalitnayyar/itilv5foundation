@@ -38,8 +38,8 @@ Python is needed only inside the builder image, not on the deployment host.
 The Docker build runs "python3 scripts/build.py" using Python's standard library.
 It checks dist/index.html, version.json, healthz.txt and the downloads directory.
 The runtime contains static files and nginx, without Python, a database or an
-application data volume. The final image is itilv5foundation:2.0.1 for VERSION
-2.0.1. Each build carries OCI version/revision labels and an application label.
+application data volume. The final image is itilv5foundation:2.0.2 for VERSION
+2.0.2. Each build carries OCI version/revision labels and an application label.
 
 LOCALHOST AND PUBLIC ACCESS
 
@@ -112,8 +112,10 @@ VERSION AND UPDATE PROCEDURE
   bash scripts/patch.sh
   bash scripts/patch.sh --no-cache
 
-update is an explicit request to fetch origin/main and pull --ff-only before
-building. The script prints source VERSION, source commit, deployed container
+update explicitly fetches origin/main. Identical commits on main skip a needless
+pull and rebuild the current checkout, preserving/reporting local edits. Otherwise
+an actual update requires a clean checkout and uses --ff-only before building.
+The script prints source VERSION, source commit, deployed container
 labels, local app image labels, and HEAD versus origin/main commit differences.
 It then rereads VERSION and exports APP_VERSION and VCS_REF after the pull, so
 the tag, build arguments and OCI labels describe the updated source. A stale
@@ -125,13 +127,22 @@ install does not modify the Git checkout unless --pull is explicitly supplied:
   bash scripts/deploy.sh install --pull
   bash scripts/deploy.sh install --no-cache
 
-The script refuses pulls on dirty working trees (including untracked files),
+The script refuses actual pulls on dirty working trees (including untracked files),
 on non-main branches, or when a fast-forward is impossible. It never runs
 reset, checkout-overwrite, stash, a force pull, or a push. Review "git status
 --short"; commit your intended changes or move local files out of the checkout
 before retrying. Keep .env ignored by Git. Local commits ahead of origin/main
 are not discarded; --ff-only may report already up to date. Compare the printed
 commit counts to understand which source you are deploying.
+
+Version 2.0.2's manager forwards --mode direct instead of saving .env before the
+Git check; mode/port/bind are persisted only after healthy direct startup. For an
+older dirty checkout blocking this update, download scripts/fix-install.sh outside
+the repository and use --repo DIRECTORY --check. Explicit --apply temporarily
+preserves tracked/untracked changes in a retained recovery stash, fast-forwards,
+and reapplies the exact stash with staging. Ignored runtime settings stay in place.
+Conflicts stop for manual resolution; recovery evidence/stash are never dropped.
+This separate helper never deploys or changes Traefik. See vps-deployment-guide.md.
 
 Builds always refresh supported base images with "docker compose build --pull".
 --no-cache also disables reuse of build layers. The runtime uses the current

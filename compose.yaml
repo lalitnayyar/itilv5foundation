@@ -2,12 +2,12 @@
 name: itilv5foundation
 services:
   atlas:
-    image: itilv5foundation:${APP_VERSION:-2.0.1}
+    image: itilv5foundation:${APP_VERSION:-2.0.2}
     build:
       context: .
       dockerfile: Dockerfile
       args:
-        APP_VERSION: ${APP_VERSION:-2.0.1}
+        APP_VERSION: ${APP_VERSION:-2.0.2}
         VCS_REF: ${VCS_REF:-unknown}
     ports:
       - target: 8080

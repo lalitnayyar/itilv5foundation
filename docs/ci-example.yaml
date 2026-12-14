@@ -24,7 +24,7 @@ jobs:
         run: python3 scripts/build.py
       - name: Test content and administrative scripts
         run: |
-          bash -n scripts/deploy.sh scripts/manage.sh scripts/patch.sh scripts/traefik.sh
+          bash -n scripts/deploy.sh scripts/manage.sh scripts/patch.sh scripts/traefik.sh scripts/fix-install.sh
           python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Build and run the Docker deployment
         run: |

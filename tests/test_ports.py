@@ -133,6 +133,40 @@ class PortTests(unittest.TestCase):
         self.assertEqual((self.repo / '.envbackup').read_text(), original)
         self.assertIn('http://[::1]:9135', result.stdout)
 
+    def test_direct_mode_is_saved_only_after_healthy_startup(self):
+        original = 'DEPLOY_MODE=traefik\nPORT=9090\nBIND_ADDRESS=127.0.0.1\nTRAEFIK_NETWORK=edge\nSITE_DOMAIN=study.example.com\nNOTE=keep\n'
+        (self.repo / '.env').write_text(original)
+        result = self.run_script('install', '--mode', 'direct', '--port', '9090', '--bind', '0.0.0.0')
+        self.assert_success(result)
+        saved = (self.repo / '.env').read_text()
+        self.assertIn('DEPLOY_MODE=direct\n', saved)
+        self.assertIn('BIND_ADDRESS=0.0.0.0\n', saved)
+        self.assertIn('TRAEFIK_NETWORK=edge\nSITE_DOMAIN=study.example.com\nNOTE=keep\n', saved)
+        self.assertEqual((self.repo / '.envbackup').read_text(), original)
+        self.assertNotIn(str(self.repo / 'compose.traefik.yaml'), self.docker_command('up')[0]['args'])
+
+    def test_direct_mode_failure_or_dirty_actual_pull_does_not_change_settings(self):
+        original = 'DEPLOY_MODE=traefik\nPORT=9090\nBIND_ADDRESS=127.0.0.1\nNOTE=keep\n'
+        for mock in ({'MOCK_HEALTH_FAIL': 1}, {'MOCK_BUILD_FAIL': 1}, {'MOCK_DIRTY': ' M local.txt\n'}):
+            with self.subTest(mock=mock):
+                for marker in ('.pulled', '.started', 'calls.jsonl'):
+                    (self.repo / marker).unlink(missing_ok=True)
+                (self.repo / 'VERSION').write_text('2.0.0\n')
+                (self.repo / '.env').write_text(original)
+                result = self.run_script('install', '--pull', '--mode', 'direct', '--port', 'auto', '--bind', '0.0.0.0', **mock)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual((self.repo / '.env').read_text(), original)
+                self.assertFalse((self.repo / '.envbackup').exists())
+
+    def test_explicit_traefik_mode_persists_without_publishing_host_port(self):
+        original = 'DEPLOY_MODE=direct\nTRAEFIK_NETWORK=edge\nSITE_DOMAIN=study.example.com\nPORT=9090\n'
+        (self.repo / '.env').write_text(original)
+        result = self.run_script('install', '--mode', 'traefik')
+        self.assert_success(result)
+        self.assertIn('DEPLOY_MODE=traefik\n', (self.repo / '.env').read_text())
+        self.assertEqual((self.repo / '.envbackup').read_text(), original)
+        self.assertEqual(self.docker_command('port'), [])
+
     def test_patch_forwards_bind_and_port(self):
         result = self.run_script('--port', '9136', '--bind', '0.0.0.0', script='patch.sh')
         self.assert_success(result)

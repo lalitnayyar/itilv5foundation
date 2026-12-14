@@ -53,9 +53,12 @@ access controls and actual routing/DNS yourself. It is allowed, not silently ref
 Direct deployment then asks for auto/manual/numeric/keep port, cache choice, and,
 for install, an optional safe GitHub pull. Update explicitly explains its GitHub
 fast-forward-only action. A final review requires Enter; c returns without deploying.
-An explicit local/public choice saves only DEPLOY_MODE=direct after final review,
-preserving other .env settings. Selected direct bind and port are passed to deploy.sh
-as --bind IP and --port N|auto, avoiding duplicate core port/bind prompts.
+An explicit local/public choice passes --mode direct after final review without
+editing .env before the Git update check. Selected bind/port are passed as --bind IP
+and --port N|auto, avoiding duplicate core prompts. Direct mode and actual mapping
+are persisted by deploy.sh only after healthy startup; failed pulls/builds/health
+checks preserve existing settings. Identical GitHub/main commits skip a needless
+pull, preserving local edits; an actual pull still refuses a dirty checkout.
 
 Traefik mode delegates interactive configuration to scripts/traefik.sh. That helper
 owns domain, existing network, entrypoint, resolver, redirect, validation and its

@@ -110,6 +110,8 @@ if sys.argv[1:2] == ['clean-redeploy'] and '--yes' not in sys.argv:
 if sys.argv[1:2] == ['site-status']:
     print('Saved site URL: http://127.0.0.1:45678/ (cached; not current health)')
 print('Mock deployment completed')
+if sys.argv[1:2] != ['site-status']:
+    sys.exit(int(os.environ.get('MOCK_DEPLOY_EXIT', '0')))
 ''')
         (self.root / 'scripts/deploy.sh').write_text(
             '#!/usr/bin/env bash\n"' + str(self.bin / 'deploy-mock') + '" "$@"\n')
@@ -499,10 +501,21 @@ with open(os.environ['MANAGE_CALLS'], 'a') as stream:
             (self.root / '.env').write_text('DEPLOY_MODE=traefik\nDOMAIN=keep.test\nPORT=8080\n')
             result = self.run_manager(input='5\n' + access + '\nauto\ny\nn\n\n0\n')
             self.successful(result)
-            self.assertEqual(self.records('deploy')[-1], ['deploy', 'install', '--no-cache', '--port', 'auto', '--bind', bind])
-            self.assertIn('DEPLOY_MODE=direct\nDOMAIN=keep.test\n', (self.root / '.env').read_text())
+            self.assertEqual(self.records('deploy')[-1], ['deploy', 'install', '--no-cache', '--mode', 'direct', '--port', 'auto', '--bind', bind])
+            self.assertEqual((self.root / '.env').read_text(), 'DEPLOY_MODE=traefik\nDOMAIN=keep.test\nPORT=8080\n')
             if access == 'public':
                 self.assertIn('NO AUTHENTICATION', result.stdout)
+
+    def test_failed_guided_install_does_not_write_direct_mode_before_pull(self):
+        original = 'DEPLOY_MODE=traefik\nPORT=9090\nBIND_ADDRESS=127.0.0.1\nTOKEN=keep-private\n'
+        (self.root / '.env').write_text(original)
+        self.env['MOCK_DEPLOY_EXIT'] = '1'
+        result = self.run_manager(input='5\n2\nauto\ny\ny\n\n0\n')
+        self.successful(result)  # The menu returns normally after reporting action failure.
+        self.assertIn('Action ended with exit 1', result.stderr)
+        self.assertEqual((self.root / '.env').read_text(), original)
+        self.assertFalse((self.root / '.envbackup').exists())
+        self.assertEqual(self.records('deploy')[-1], ['deploy', 'install', '--pull', '--no-cache', '--mode', 'direct', '--port', 'auto', '--bind', '0.0.0.0'])
 
     def test_guided_invalid_choice_reprompts_and_cancel_makes_no_changes(self):
         result = self.run_manager(input='5\ninvalid\npublic\ninvalid\nauto\nn\nn\nc\n0\n')
@@ -549,7 +562,7 @@ with open(os.environ['MANAGE_CALLS'], 'a') as stream:
                         break
                 process.wait(timeout=2)
                 self.assertEqual(process.returncode, 0, output.decode(errors='replace'))
-                self.assertEqual(self.records('deploy')[-1], ['deploy', 'install', '--port', 'auto', '--bind', bind])
+                self.assertEqual(self.records('deploy')[-1], ['deploy', 'install', '--mode', 'direct', '--port', 'auto', '--bind', bind])
             finally:
                 if process.poll() is None:
                     process.kill()

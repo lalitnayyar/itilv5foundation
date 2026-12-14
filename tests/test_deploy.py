@@ -25,7 +25,7 @@ if name == 'git':
     if args == ['rev-parse', '--is-inside-work-tree']:
         print('true')
     elif args[:2] == ['rev-parse', '--verify']:
-        print('2222222' if args[2] == 'origin/main' else head)
+        print(('1111111' if os.environ.get('MOCK_SYNC') else '2222222') if args[2] == 'origin/main' else head)
     elif args[:2] == ['remote', 'get-url']:
         print('https://github.com/lalitnayyar/itilv5foundation.git')
     elif args[:1] == ['fetch']:
@@ -232,11 +232,38 @@ class DeployTests(unittest.TestCase):
         self.assertEqual(self.docker_command('build')[0]['version'], '2.1.0')
         self.assertTrue(any(c['args'] == ['pull', '--ff-only', 'origin', 'main'] for c in self.calls()))
 
+    def test_already_current_dirty_install_skips_pull_and_preserves_local_work(self):
+        local = self.repo / 'local-study-notes.txt'
+        local.write_text('Keep this local file unchanged.\n')
+        result = self.run_script('install', '--pull', '--mode', 'direct', '--bind', '0.0.0.0', '--port', 'auto', '--no-cache',
+                                 MOCK_SYNC=1, MOCK_COUNTS='0\t0', MOCK_DIRTY=' M scripts/build.py\n?? local-study-notes.txt\n')
+        self.assert_success(result)
+        self.assertIn('Already at the latest GitHub main commit; no pull is needed', result.stdout)
+        self.assertIn('Local changes are preserved', result.stdout)
+        self.assertEqual(local.read_text(), 'Keep this local file unchanged.\n')
+        self.assertEqual(self.docker_command('build')[0]['version'], '2.0.0')
+        self.assertFalse(any(c['tool'] == 'git' and c['args'][:1] in (['pull'], ['stash'], ['reset'], ['clean']) for c in self.calls()))
+
+    def test_already_current_clean_update_skips_redundant_pull(self):
+        result = self.run_script('update', MOCK_SYNC=1, MOCK_COUNTS='0\t0')
+        self.assert_success(result)
+        self.assertEqual(self.docker_command('build')[0]['version'], '2.0.0')
+        self.assertFalse(any(c['tool'] == 'git' and c['args'][:1] == ['pull'] for c in self.calls()))
+
+    def test_already_current_non_main_checkout_is_still_refused(self):
+        result = self.run_script('update', MOCK_SYNC=1, MOCK_COUNTS='0\t0', MOCK_BRANCH='rollback')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('outside branch main', result.stdout)
+        self.assertEqual(self.docker_command('build'), [])
+
     def test_dirty_tree_refuses_pull_without_force_or_rebuild(self):
         original = (self.repo / 'VERSION').read_bytes()
         result = self.run_script('update', '--yes', MOCK_DIRTY=' M src/atlas.html\n?? notes.txt\n')
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('working tree is dirty', result.stdout)
+        self.assertIn(' M src/atlas.html', result.stdout)
+        self.assertIn('?? notes.txt', result.stdout)
+        self.assertIn('fix-install.sh --repo', result.stdout)
         self.assertEqual((self.repo / 'VERSION').read_bytes(), original)
         self.assertEqual(self.docker_command('build'), [])
         self.assertFalse(any(c['args'][:1] in (['pull'], ['reset'], ['stash'], ['checkout']) for c in self.calls() if c['tool'] == 'git'))

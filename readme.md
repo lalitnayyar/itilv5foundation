@@ -2,11 +2,11 @@
 
 **A personal study space for understanding the course, practising recall, and taking one clear step each day.**
 
-ITIL 5 Study Atlas brings the supplied 16-chapter video into a searchable, interactive learning application. Explore a mind map, read practical examples, answer original study questions, and keep your notes and progress in your own browser. Version **2.0.1** adds guided deployment choices, user-selected or automatically allocated host ports, remembered site addresses, diagnostic-log export, and integration with an existing Docker Traefik HTTPS proxy. The study home, daily goals, focus sessions, and saved topics remain available.
+ITIL 5 Study Atlas brings the supplied 16-chapter video into a searchable, interactive learning application. Explore a mind map, read practical examples, answer original study questions, and keep your notes and progress in your own browser. Version **2.0.2** fixes guided installation when GitHub main is already current but local files are dirty, delays direct-mode settings until healthy startup, and adds a preservation-first recovery helper. Guided ports, remembered URLs, log export, and existing-Traefik HTTPS remain available.
 
 ![Study home on a desktop: progress, daily goals, focus timer, and next topic](docs/screenshots/study-home-desktop.png)
 
-[Source course](https://www.youtube.com/watch?v=aI6ce3dwimA) · [Current downloads](downloads/) · [Marketing copy](docs/marketing.md) · [Deployment notes](docs/deployment-notes.txt)
+[Source course](https://www.youtube.com/watch?v=aI6ce3dwimA) · [Current downloads](downloads/) · [Step-by-step VPS guide](docs/vps-deployment-guide.md) · [Marketing copy](docs/marketing.md) · [Deployment notes](docs/deployment-notes.txt)
 
 ## Content at a glance
 
@@ -45,7 +45,7 @@ The application is static. It has **no account system, authentication, backend, 
 | `src/atlas.html` | Editable application HTML, CSS, and JavaScript template |
 | `data/chapters/ch01.json` … `ch16.json` | Structured content for all 16 chapters |
 | `scripts/build.py` | Portable Python standard-library builder and content validation |
-| `VERSION` | Source release version; currently `2.0.1` |
+| `VERSION` | Source release version; currently `2.0.2` |
 | `dist/` | Built website, version/health metadata, PWA assets, and `dist/downloads/*` |
 | `downloads/` | Exported current standalone HTML, `.mm`, and ZIP downloads |
 | `artifacts/original/` | Preserved original HTML, FreeMind `.mm`, and ZIP artifacts |
@@ -54,6 +54,7 @@ The application is static. It has **no account system, authentication, backend, 
 | `.env.example` | Localhost-first deployment settings; copied only when `.env` is absent |
 | `scripts/deploy.sh`, `scripts/patch.sh` | Installation, update, status, logs, stop, and narrow clean redeployment |
 | `scripts/manage.sh` | Guided local/public/Traefik development, deployment, and administration |
+| `scripts/fix-install.sh` | Standalone check/apply recovery for an older dirty checkout; keeps a recovery stash |
 | `scripts/traefik.sh`, `compose.traefik*.yaml` | Existing-proxy HTTPS setup, optional certificate resolver and HTTP redirect |
 | `.runtime/`, `.logs/` | Private remembered endpoints and exported diagnostics; never committed |
 | `tests/` | Content/build and deployment checks; optional browser smoke tests |
@@ -61,6 +62,7 @@ The application is static. It has **no account system, authentication, backend, 
 | `docs/ci-example.yaml` | Ready-to-enable content, shell, Docker-health, and browser-matrix CI example |
 | `docs/screenshots/` | Screenshots of the actual application |
 | `docs/marketing.md` | Product description, launch draft, and onboarding copy |
+| `docs/vps-deployment-guide.md` | Ordered VPS recovery, Docker, existing-Traefik HTTPS, verification, and maintenance steps |
 
 The archived edition retains the original course content; its personal attribution was updated to the requested full name. Do not replace it with current builds. Make product changes in `src/` or `data/`, then rebuild. The current downloads and the archived originals serve different purposes.
 
@@ -214,6 +216,8 @@ The responsive interface is intended for desktop and mobile browser use. This is
 
 This repository is **prepared for deployment; it is not a live VPS deployment**. No VPS credentials were provided. Run the following steps on your own host through your usual SSH access.
 
+For your existing Docker Traefik setup, follow the [step-by-step VPS deployment guide](docs/vps-deployment-guide.md). It starts with recovering the reported dirty-checkout error, then walks through the existing network, DNS/certificate settings, menu 24 configuration, installation, HTTPS checks, and logs.
+
 1. Install Docker Engine and the Compose v2 plugin using the instructions for your Linux distribution. Install Git and Bash. Check `docker info` and `docker compose version`.
 2. Clone the repository and run `bash scripts/deploy.sh install`.
 3. For a host-level reverse proxy, choose a stable localhost port. The following `9090` is an example you can replace, not a requirement:
@@ -352,9 +356,24 @@ bash scripts/deploy.sh update
 bash scripts/deploy.sh status
 ```
 
-The updater fetches `origin/main`, prints local/remote commit differences, and uses `git pull --ff-only origin main`. It requires a clean checkout on `main`. It rereads `VERSION` after the pull, rebuilds, recreates the application, and waits for health. Existing `.env` settings are preserved. Builds refresh base images; `--no-cache` also bypasses cached build layers.
+The updater fetches `origin/main` and prints local/remote commit differences. On `main`, identical commits skip the unnecessary pull and rebuild the current checkout, preserving and identifying any local changes. An **actual update** requires a clean checkout and uses `git pull --ff-only origin main`; a dirty checkout prints the blocking file paths and stops before settings changes or rebuilding. The updater rereads `VERSION`, recreates the application, and waits for health. Builds refresh base images; `--no-cache` also bypasses cached build layers.
 
-It does not force-reset, force-pull, stash, discard changes, or push. A failed build does not trigger a destructive rollback. If health fails after recreation, inspect status and logs before retrying.
+Normal deployment/update commands do not force-reset, force-pull, stash, discard changes, or push. Direct-mode selection is passed as `--mode direct` instead of editing `.env` before the Git check; mode, binding, and allocated port are saved only after healthy direct startup. A failed build does not trigger a destructive rollback. If health fails after recreation, inspect status and logs before retrying.
+
+### Recover an older dirty checkout
+
+Do not download a repair script into the checkout itself: that creates another untracked file. From your VPS, download the standalone helper to `/tmp`, inspect its report, then explicitly apply recovery:
+
+```bash
+curl --fail --location --show-error \
+  https://raw.githubusercontent.com/lalitnayyar/itilv5foundation/main/scripts/fix-install.sh \
+  --output /tmp/itil-fix-install.sh
+bash /tmp/itil-fix-install.sh --repo /root/itilv5foundation --check
+# Explicitly permits temporary preservation of tracked/untracked changes:
+bash /tmp/itil-fix-install.sh --repo /root/itilv5foundation --apply
+```
+
+Replace the repository path if yours differs. Check mode makes no working-tree changes. Apply mode preserves dirty tracked/untracked work in a retained Git stash, fast-forwards, and reapplies that exact stash with staging state. Ignored `.env`, logs, and backups stay in place. Conflicts stop recovery with the saved stash/evidence retained; resolve them before deployment. This helper does not deploy Docker or change Traefik. See the [VPS guide](docs/vps-deployment-guide.md) for the complete sequence.
 
 ### Backup and restore
 
@@ -499,8 +518,12 @@ Edit `src/atlas.html` for UI behaviour or `data/chapters/` for content. Keep sta
 ```bash
 python3 scripts/build.py
 python3 -m unittest discover -s tests -p 'test_*.py'
-bash -n scripts/deploy.sh scripts/patch.sh scripts/manage.sh scripts/traefik.sh
+bash -n scripts/deploy.sh scripts/patch.sh scripts/manage.sh scripts/traefik.sh scripts/fix-install.sh
 ```
+
+The version 2.0.2 suite passed **150 tests** after rebuilding the matching release artifacts. It includes 33 real-Git recovery-helper tests and three real-Git/mocked-Docker reproductions of the reported public/automatic-port/no-cache/pull installation. These check preservation of staged and untracked changes, already-current pulls, blocked actual updates, and deferred settings writes. Syntax checks passed for all five Bash scripts. Version 2.0.2 has not been separately rerun against a real Docker daemon; the runtime evidence below is from earlier releases.
+
+The rebuilt version 2.0.2 also passed Chromium, Firefox, and WebKit smoke suites on Linux at desktop, tablet, and phone viewport sizes. Chromium's service-worker offline reload passed. All engines retained the 15,034-node logical map and reported no JavaScript runtime errors. The temporary test server was stopped afterward.
 
 The version 2.0.1 standard-library suite passed **107 tests**. It covers content integrity, safe GitHub updates, app-scoped cleanup, private backups, restore/rollback confirmation, port persistence, log export, Traefik wizard/overlays, HTTPS-health selection, and legacy IPv6 normalization. Four preview tests use real sockets; other deployment tests use command mocks or real Compose configuration without a daemon. Bash syntax checks passed for all four shell scripts. Shell files use LF line endings through `.gitattributes`.
 
@@ -534,7 +557,7 @@ Version 2.0.1 also passed real Docker tests for automatic allocation, remembered
 
 | Symptom | What to check |
 | --- | --- |
-| Update refuses a dirty checkout | Run `git status --short`. Commit intended changes or move unrelated local files outside the checkout. Keep `.env` ignored. Do not force-reset or overwrite work. |
+| Update refuses a dirty checkout | Run `git status --short` and `git diff --summary`. Version 2.0.2 skips an already-current pull; an actual update still needs preserved changes. Use the recovery helper in the VPS guide for an older blocked checkout. Keep `.env` ignored; do not force-reset or clean away work. |
 | Branch diverged or not on main | Compare `HEAD` and `origin/main`. Preserve changes before resolving the history. Use `install` without `--pull` for an intentional rollback checkout. |
 | Docker permission or daemon error | Start Docker Engine/Desktop and run `docker info`. On Linux, authorised Docker-group membership is root-equivalent; grant it only to trusted operators and reconnect after membership changes. |
 | Compose lacks `--wait` | Upgrade the Compose v2 plugin or Docker Desktop. Check `docker compose up --help`. |
@@ -549,6 +572,12 @@ Version 2.0.1 also passed real Docker tests for automatic allocation, remembered
 | Install control is absent | Use HTTPS/localhost and a supported browser. Safari installation uses browser menus where available. Public HTTP, an already installed app, or an unsupported browser may have no prompt. |
 | Deployment is unhealthy | Run `bash scripts/deploy.sh status` and `bash scripts/deploy.sh logs`; verify `.env`, available memory/disk, port mapping, and container `/healthz`. Correct the reported failure and retry. |
 | CRLF breaks shell scripts on Windows | Keep `.sh` files in LF format; use Git Bash or WSL. Do not overwrite uncommitted changes while converting line endings. |
+
+## Version 2.0.2 changes
+
+Fixes the reported public/automatic-port/no-cache installation when the local and remote Git commits are identical but the checkout contains local changes. The updater now skips that no-op pull, reports preserved local edits, and rebuilds the current source. Dirty checkouts still block actual pulls; their file paths are shown. Non-main and divergent update safeguards remain.
+
+Guided local/public choices no longer save `DEPLOY_MODE=direct` before the Git update guard. Deployment mode is selected in memory and persisted after healthy startup. A failed actual update, build, or health wait keeps the existing settings. The standalone recovery helper and step-by-step VPS guide let an older blocked checkout obtain this fix without discarding local work.
 
 ## Version 2.0.1 changes
 

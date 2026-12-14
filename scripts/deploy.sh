@@ -9,7 +9,7 @@ if command -v cygpath >/dev/null 2>&1; then DOCKER_ROOT="$(cygpath -m "$ROOT")";
 cd "$ROOT"
 PROJECT=itilv5foundation
 COMMAND=install COMMAND_SET=0 PULL=0 NO_CACHE=0 YES=0
-PORT_OPTION='' BIND_OPTION='' OUTPUT=''
+PORT_OPTION='' BIND_OPTION='' MODE_OPTION='' OUTPUT=''
 WAIT_TIMEOUT="${DEPLOY_WAIT_TIMEOUT:-120}"
 usage() {
     cat <<'HELP'
@@ -25,6 +25,7 @@ stop             Stop only this app, preserving its containers/images.
 
 --port N|auto    Build actions only. Docker allocates a free port for auto (0 alias).
 --bind IP        Build actions only. Literal IPv4/IPv6; default localhost 127.0.0.1.
+--mode MODE      Build actions only. direct or traefik; saved after healthy startup.
 --pull           Fetch/fast-forward before install/clean-redeploy too.
 --no-cache       Build actions only; rebuild without cached layers.
 --yes            Skip ONLY clean-redeploy's app-specific confirmation.
@@ -78,11 +79,12 @@ while [ "$#" -gt 0 ]; do
         install|update|status|site-status|logs|logs-export|stop|clean-redeploy)
             [ "$COMMAND_SET" -eq 0 ] || fail 'Specify exactly one command. Try --help.'
             COMMAND="$1"; COMMAND_SET=1 ;;
-        --port|--bind|--output)
+        --port|--bind|--mode|--output)
             flag="$1"; [ "$#" -ge 2 ] && [ -n "$2" ] || fail "$flag requires a value."
             case "$flag" in
                 --port) PORT_OPTION="$(normalize_port "$2")" ;;
                 --bind) valid_bind "$2" || fail '--bind requires a literal IPv4 or hexadecimal IPv6 address (no hostname/zone).'; BIND_OPTION="$2" ;;
+                --mode) case "$2" in direct|traefik) MODE_OPTION="$2" ;; *) fail '--mode must be direct or traefik.' ;; esac ;;
                 --output) OUTPUT="$2" ;;
             esac
             shift ;;
@@ -94,7 +96,7 @@ while [ "$#" -gt 0 ]; do
 done
 case "$COMMAND" in
     install|update|clean-redeploy) [ -z "$OUTPUT" ] || fail '--output applies only to logs-export.' ;;
-    *) [ "$PULL" -eq 0 ] && [ "$NO_CACHE" -eq 0 ] && [ "$YES" -eq 0 ] && [ -z "$PORT_OPTION" ] && [ -z "$BIND_OPTION" ] || fail 'Build/cleanup/port/bind flags apply only to install, update or clean-redeploy.'
+    *) [ "$PULL" -eq 0 ] && [ "$NO_CACHE" -eq 0 ] && [ "$YES" -eq 0 ] && [ -z "$PORT_OPTION" ] && [ -z "$BIND_OPTION" ] && [ -z "$MODE_OPTION" ] || fail 'Build/cleanup/port/bind/mode flags apply only to install, update or clean-redeploy.'
        [ "$COMMAND" = logs-export ] || [ -z "$OUTPUT" ] || fail '--output applies only to logs-export.' ;;
 esac
 # Read only supported scalar dotenv values; never source/eval the file.
@@ -119,7 +121,7 @@ env_value() {
 configure_compose() {
     COMPOSE=(docker compose --project-directory "$DOCKER_ROOT" --file "$DOCKER_ROOT/compose.yaml" --project-name "$PROJECT")
     if [ -f "$ROOT/.env" ]; then COMPOSE+=(--env-file "$DOCKER_ROOT/.env"); fi
-    DEPLOY_MODE="$(env_value DEPLOY_MODE)"; DEPLOY_MODE="${DEPLOY_MODE:-direct}"
+    DEPLOY_MODE="${MODE_OPTION:-$(env_value DEPLOY_MODE)}"; DEPLOY_MODE="${DEPLOY_MODE:-direct}"
     case "$DEPLOY_MODE" in direct) ;; traefik)
         COMPOSE+=(--file "$DOCKER_ROOT/compose.traefik.yaml")
         if [ "$(env_value TRAEFIK_REDIRECT_HTTP)" = true ]; then COMPOSE+=(--file "$DOCKER_ROOT/compose.traefik-http.yaml"); fi
@@ -286,9 +288,20 @@ fast_forward_main() {
     counts="$(git rev-list --left-right --count HEAD...origin/main)"
     printf 'Repository HEAD: %s\nGitHub origin/main: %s\nCommit difference (local-only remote-only): %s\n' "$local_head" "$remote_head" "$counts"
     dirty="$(git status --porcelain)"
-    [ -z "$dirty" ] || fail 'Refusing pull: working tree is dirty, including untracked files. Run git status --short; commit your intended changes or move local files outside the checkout, then rerun. Do not force/reset. Ensure .env is ignored by Git.'
     branch="$(git symbolic-ref --quiet --short HEAD 2>/dev/null || true)"
     [ "$branch" = main ] || fail 'Refusing pull outside branch main. Preserve changes first; use git switch main for updates. For a rollback checkout, use install WITHOUT --pull.'
+    if [ "$local_head" = "$remote_head" ]; then
+        printf 'Already at the latest GitHub main commit; no pull is needed.\n'
+        if [ -n "$dirty" ]; then
+            printf 'Local changes are preserved; rebuilding the CURRENT checkout, including local edits:\n%s\n' "$dirty"
+        fi
+        read_source_version
+        return 0
+    fi
+    if [ -n "$dirty" ]; then
+        printf 'Files blocking the actual Git update (status/paths only, no file contents):\n%s\n' "$dirty" >&2
+        fail 'Refusing pull: working tree is dirty, including untracked files. Preserve changes before the actual update. Run git status --short and git diff --summary. Use bash scripts/fix-install.sh --repo "$PWD" --check for recovery guidance; no force/reset, clean or stash was attempted.'
+    fi
     git pull --ff-only origin main
     read_source_version
     printf 'After fast-forward: source VERSION=%s; commit=%s\n' "$APP_VERSION" "$VCS_REF"
@@ -335,10 +348,11 @@ ensure_env() {
     "${COMPOSE[@]}" config --quiet
 }
 persist_network() {
-    local temp
+    local temp saved_mode
     [ ! -L .env ] && [ ! -L .envbackup ] || fail 'Refusing symlink .env or .envbackup.'
     # No rewrite is needed on an ordinary update retaining the same settings.
-    if [ "$(env_value PORT)" = "$ACTUAL_PORT" ] && [ "$(env_value BIND_ADDRESS)" = "$BIND_ADDRESS" ]; then chmod 600 .env; return; fi
+    saved_mode="$(env_value DEPLOY_MODE)"; saved_mode="${saved_mode:-direct}"
+    if [ "$(env_value PORT)" = "$ACTUAL_PORT" ] && [ "$(env_value BIND_ADDRESS)" = "$BIND_ADDRESS" ] && [ "$saved_mode" = direct ]; then chmod 600 .env; return; fi
     chmod 600 .env
     if [ -e .envbackup ]; then chmod 600 .envbackup; fi
     (umask 077; cp .env .envbackup); chmod 600 .envbackup
@@ -346,11 +360,28 @@ persist_network() {
     awk -v port="$ACTUAL_PORT" -v bind="$BIND_ADDRESS" '
       /^[[:space:]]*(export[[:space:]]+)?PORT[[:space:]]*=/ {if (!p++) print "PORT=" port; next}
       /^[[:space:]]*(export[[:space:]]+)?BIND_ADDRESS[[:space:]]*=/ {if (!b++) print "BIND_ADDRESS=" bind; next}
+      /^[[:space:]]*(export[[:space:]]+)?DEPLOY_MODE[[:space:]]*=/ {if (!m++) print "DEPLOY_MODE=direct"; next}
       {print}
-      END {if (!p) print "PORT=" port; if (!b) print "BIND_ADDRESS=" bind}
+      END {if (!p) print "PORT=" port; if (!b) print "BIND_ADDRESS=" bind; if (!m) print "DEPLOY_MODE=direct"}
     ' .env > "$temp"
     chmod 600 "$temp"; mv "$temp" .env
     printf 'Saved actual host port %s and binding %s in .env; previous settings in .envbackup.\n' "$ACTUAL_PORT" "$BIND_ADDRESS"
+}
+persist_proxy_mode() {
+    local temp
+    [ ! -L .env ] && [ ! -L .envbackup ] || fail 'Refusing symlink .env or .envbackup.'
+    if [ "$(env_value DEPLOY_MODE)" = traefik ]; then chmod 600 .env; return; fi
+    chmod 600 .env
+    if [ -e .envbackup ]; then chmod 600 .envbackup; fi
+    (umask 077; cp .env .envbackup); chmod 600 .envbackup
+    temp="$(umask 077; mktemp "$ROOT/.env-edit-XXXXXX")"
+    awk '
+      /^[[:space:]]*(export[[:space:]]+)?DEPLOY_MODE[[:space:]]*=/ {if (!m++) print "DEPLOY_MODE=traefik"; next}
+      {print}
+      END {if (!m) print "DEPLOY_MODE=traefik"}
+    ' .env > "$temp"
+    chmod 600 "$temp"; mv "$temp" .env
+    printf 'Saved DEPLOY_MODE=traefik after healthy startup; other settings preserved.\n'
 }
 cache_success() {
     local temp
@@ -393,7 +424,8 @@ rebuild_and_start() {
     printf 'Recreating app and waiting up to %s seconds for healthy /healthz...\n' "$WAIT_TIMEOUT"
     "${COMPOSE[@]}" up --detach --force-recreate --wait --wait-timeout "$WAIT_TIMEOUT" atlas
     get_mapping || fail 'Healthy startup completed but no valid nonzero published port could be retrieved: docker compose port atlas 8080. Settings/cache not saved.'
-    if [ "$DEPLOY_MODE" = direct ]; then persist_network; PORT="$ACTUAL_PORT"; export PORT; fi
+    if [ "$DEPLOY_MODE" = direct ]; then persist_network; PORT="$ACTUAL_PORT"; export PORT;
+    else persist_proxy_mode; fi
     load_saved; cache_success
     show_versions
     "${COMPOSE[@]}" ps --all
