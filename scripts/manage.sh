@@ -51,9 +51,11 @@ info shows deployed site addresses and the cached development URL without a daem
 Noninteractive destructive operations require an exact command/target and --yes.
 No shell input evaluation, system pruning, dependency installs or global Git changes.
 Browser progress must be exported/imported in the UI; it is not stored on the server.
+Normal update retains saved mode/bind/port. Browser progress is specific to the site
+origin (scheme/host/port); changing the origin affects access to saved progress.
 Examples:
   bash scripts/manage.sh
-  bash scripts/manage.sh update --no-cache --port auto
+  bash scripts/manage.sh update --no-cache
   bash scripts/manage.sh config 8080 127.0.0.1
   bash scripts/manage.sh logs-export --output .logs/support.log
   bash scripts/manage.sh restore 20261214T103000Z-abc123 --yes
@@ -114,7 +116,7 @@ import datetime, ipaddress, json, os, re, shutil, stat, subprocess, sys, tempfil
 from pathlib import Path
 root = Path(sys.argv[1]).resolve()
 op, *args = sys.argv[2:]
-allowed = ('.env', 'VERSION', 'data/chapters', 'src/atlas.html', 'dist', 'artifacts', 'downloads')
+allowed = ('.env', 'VERSION', 'data/chapters', 'src/atlas.html', 'src/progress-storage.js', 'dist', 'artifacts', 'downloads')
 
 def safe(path):
     if not path.is_relative_to(root):
@@ -187,7 +189,7 @@ def snapshot(name):
         src = safe(path / entry)
         if not src.exists():
             raise ValueError('Backup is incomplete: ' + entry)
-        if (entry in ('.env', 'VERSION', 'src/atlas.html')) != src.is_file():
+        if (entry in ('.env', 'VERSION', 'src/atlas.html', 'src/progress-storage.js')) != src.is_file():
             raise ValueError('Invalid backup entry type')
         safe(root / entry)
     return path, entries
@@ -487,7 +489,7 @@ diagnostics() {
     for tool in python3 git docker; do
         if command -v "$tool" >/dev/null 2>&1; then "$tool" --version; else printf '%s: missing\n' "$tool"; fi
     done
-    for path in VERSION compose.yaml Dockerfile scripts/build.py scripts/deploy.sh src/atlas.html data/chapters dist; do
+    for path in VERSION compose.yaml Dockerfile scripts/build.py scripts/deploy.sh src/atlas.html src/progress-storage.js data/chapters dist; do
         if [ -e "$ROOT/$path" ] && [ ! -L "$ROOT/$path" ]; then printf 'present: %s\n' "$path"; else printf 'missing or symlink: %s\n' "$path"; fi
     done
     if command -v git >/dev/null 2>&1; then
@@ -583,16 +585,24 @@ guided_action() {
             case "$DEV_BIND" in 127.*|::1) : ;;
                 *) printf 'WARNING: public/non-loopback deployment has NO AUTHENTICATION. Arrange firewall, HTTPS/reverse proxy and access controls; binding alone does not configure public routing or DNS.\n' ;; esac
             while :; do
-                menu_read 'Port: auto (OS/Docker free port), manual, keep, numeric port, or c: ' || return 1
+                if [ "$action" = develop ]; then
+                    menu_read 'Port: auto (default), manual, keep, numeric port, or c: ' || return 1
+                else
+                    menu_read 'Port: Enter keeps existing (auto only if none), auto, manual, keep, numeric port, or c: ' || return 1
+                fi
+                PORT_OPTION=1
                 case "$REPLY" in
-                    auto|'') DEV_PORT=auto; break ;;
-                    keep) DEV_PORT="$saved_port"; break ;;
+                    auto) DEV_PORT=auto; break ;;
+                    ''|keep)
+                        if [ "$action" = develop ]; then DEV_PORT=auto;
+                        elif [ "$saved_port" -ne 0 ]; then DEV_PORT="$saved_port";
+                        else DEV_PORT=keep; PORT_OPTION=0; fi
+                        break ;;
                     manual) menu_read 'Manual port (1-65535; c cancels): ' || return 1 ;;
                 esac
                 if [[ "$REPLY" =~ ^[0-9]{1,5}$ ]] && [ "$((10#$REPLY))" -le 65535 ]; then DEV_PORT="$REPLY"; break; fi
                 printf 'Choose auto, keep, or a port from 0 to 65535 (0 = auto).\n'
             done
-            PORT_OPTION=1
             else
                 printf 'Traefik HTTPS uses the existing proxy network and internal port 8080; no host --port/--bind flags are sent.\n'
             fi

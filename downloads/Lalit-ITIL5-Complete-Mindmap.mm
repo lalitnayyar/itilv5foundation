@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.0.1">
-  <node TEXT="ITIL 5 Foundation | Complete 16-chapter study atlas | Prepared for Lalit Nayyar" ID="root" COLOR="#153d36">
+  <node TEXT="ITIL 5 Foundation | Complete 16-chapter study atlas | Prepared by Trainer" ID="root" COLOR="#153d36">
     <font NAME="SansSerif" SIZE="18" BOLD="true" />
-    <node TEXT="Prepared for Lalit Nayyar for personal learning and revision. Contact: lalitnayyar@gmail.com; +971508320336; +919595353336. This independent study resource is not an official PeopleCert publication. Added examples and questions are study aids, not official exam questions. Check the current official syllabus and examination rules before booking." ID="node-2" FOLDED="true" />
+    <node TEXT="Prepared by Trainer for personal learning and revision. Contact: lalitnayyar@gmail.com; +971508320336; +919595353336. This independent study resource is not an official PeopleCert publication. Added examples and questions are study aids, not official exam questions. Check the current official syllabus and examination rules before booking." ID="node-2" FOLDED="true" />
     <node TEXT="Source video: CertCrush — ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours" ID="node-3" FOLDED="true" LINK="https://www.youtube.com/watch?v=aI6ce3dwimA" />
     <node TEXT="Coverage: 1041 topic nodes; 1298 examples; 1279 original questions; all 34 practices" ID="node-4" FOLDED="true" />
     <node TEXT="01 | Digital product and service management" ID="ch01" FOLDED="true" COLOR="#467a65" POSITION="left">

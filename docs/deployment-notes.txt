@@ -1,4 +1,5 @@
-ITIL 5 Foundation Study Atlas: Docker deployment
+Trainer — ITIL 5 Foundation Study Atlas: Docker deployment
+Current release: 2.0.3
 Prepared for Lalit Nayyar
 lalitnayyar@gmail.com | +971508320336 | +919595353336
 Independent personal study resource; not an official certification publication.
@@ -8,10 +9,11 @@ CURRENT OWNER-SUPPLIED TEST ADDRESS
   http://76.13.187.193:32773/
 
 This is a direct public HTTP test endpoint, not a Traefik HTTPS hostname or a
-fixed default port. No VPS deployment or proxy change was performed by Manus.
-Use the actual saved mapping if it changes, and export browser progress before
-moving to a different hostname, protocol or port. Use your existing HTTPS proxy
-for regular access; the atlas has no application authentication.
+fixed default port. Latest read-only health/version requests could not connect;
+current live health and release are unverified. No VPS deployment or proxy change
+was performed by Manus. Keep the saved port when upgrading. Export browser progress
+before moving to a different hostname, protocol or port. Use your existing HTTPS
+proxy for regular access; the atlas has no application authentication.
 
 FIRST DEPLOYMENT ON YOUR OWN VPS OR DESKTOP
 
@@ -47,13 +49,16 @@ an asynchronous container. The default wait limit is 120 seconds. To extend:
 Python is needed only inside the builder image, not on the deployment host.
 The Docker build runs "python3 scripts/build.py" using Python's standard library.
 It checks dist/index.html, version.json, healthz.txt and the downloads directory.
-The runtime contains static files and nginx, without Python, a database or an
-application data volume. The final image is itilv5foundation:2.0.2 for VERSION
-2.0.2. Each build carries OCI version/revision labels and an application label.
+The runtime contains static files and nginx, without Python or a server database.
+IndexedDB is in the learner's browser; no SQLite server, Node.js runtime, separate
+Docker database, application volumes or new infrastructure are needed. The final
+image is itilv5foundation:2.0.3 for VERSION 2.0.3. Each build carries OCI version/
+revision labels and an application label.
 
 LOCALHOST AND PUBLIC ACCESS
 
-The first build copies .env.example to a private .env only if absent. Defaults:
+The first healthy startup copies .env.example to a private .env only if absent.
+Failed builds do not create settings/cache. Defaults:
 
   DEPLOY_MODE=direct
   BIND_ADDRESS=127.0.0.1
@@ -71,8 +76,9 @@ fallback. Use the printed actual URL, not an assumed :8080 address.
 
   bash scripts/deploy.sh install --port auto
   bash scripts/deploy.sh install --port 9090 --bind 127.0.0.1
-  bash scripts/deploy.sh update --port 9091
-  bash scripts/patch.sh --port auto --bind 127.0.0.1
+
+These install examples deliberately select a port for a new deployment. For an
+existing site, use the update procedure below without --port auto or port overrides.
 
 --port accepts auto, 0 (alias), or 1-65535. --bind accepts literal IPv4 and
 hexadecimal IPv6, without hostnames, zones or embedded IPv4. These flags apply
@@ -117,10 +123,20 @@ not at this HTTP-only nginx service.
 
 VERSION AND UPDATE PROCEDURE
 
-  bash scripts/deploy.sh update
-  bash scripts/deploy.sh update --no-cache
-  bash scripts/patch.sh
+  git status --short
+  bash scripts/manage.sh update --no-cache
+  bash scripts/manage.sh status
+  bash scripts/manage.sh health
+
+Prefer the manager command on the VPS: it pulls and rebuilds while retaining saved
+mode and port. Do not add --port auto during an upgrade; a new port changes browser
+origin and makes existing progress appear absent. Do not use Git reset/clean.
+The existing patch.sh wrapper is an optional pull-and-rebuild alternative:
+
   bash scripts/patch.sh --no-cache
+
+Verify /version.json identifies 2.0.3 and check the UI after deployment. Updating
+GitHub alone does not redeploy a running VPS container.
 
 update explicitly fetches origin/main. Identical commits on main skip a needless
 pull and rebuild the current checkout, preserving/reporting local edits. Otherwise
@@ -215,8 +231,9 @@ NARROW CLEAN-REDEPLOY
 
 The command displays container names, image names/IDs and versions. Without
 --yes it requires a terminal and the exact confirmation text "clean-redeploy".
-It removes only containers in this Compose project, then removes this app's
-labeled itilv5foundation image tags and labeled dangling images. Non-application
+After a successful replacement build, it removes only containers in this Compose
+project and eligible captured old labeled app images. The new image is protected,
+including same-version rebuilt tags and cached/abbreviated IDs. Non-application
 tags are left untouched. No volumes, global prune or forced removal is used.
 Docker may refuse to delete an image still used elsewhere; inspect it rather
 than force-delete it. Cleanup interrupts service until the fresh build is ready.
@@ -224,9 +241,32 @@ than force-delete it. Cleanup interrupts service until the fresh build is ready.
 Study progress is stored in the browser on each device and origin, not in the
 container. Redeploying/deleting images does not erase it. Changing hostname,
 protocol or port changes the browser origin and may make old progress appear
-absent. Browser reset/clear-site-data actions can erase progress. Back up using
-the app's progress export if available. Refresh an old offline PWA or unregister
-its service worker if needed; do not clear all browser storage just to update.
+absent. Existing lalit-itil-* keys remain unchanged for same-origin compatibility.
+Browser reset/clear-site-data actions can erase localStorage and IndexedDB data.
+Back up using the app's global progress export from any view. Refresh an old offline
+PWA or unregister its service worker if needed; do not clear browser storage to update.
+
+V2.0.3 LEARNER CHANGES AND PROGRESS
+
+Trainer is the learner-facing name in the header, title, avatar, footer, course
+disclaimer, mind-map root and manifest. Documentation contacts and source attribution
+retain Lalit Nayyar. Existing download filenames and archived originals are retained.
+1. Read a topic. Opening, scrolling or revealing content never completes it.
+2. Submit every question DIRECTLY attached to the topic for automatic completion;
+   child-topic questions do not complete the parent. Wrong submissions count as
+   attempted review, not mastery.
+3. For a reading-only finish, use Complete topic in the header or at the bottom,
+   including for a topic without direct questions.
+4. Home/sidebar/chapter reviewed progress updates immediately without closing the
+   topic. Course progress uses 0.1% precision, showing 0.1% after the first topic.
+5. Continue to next unreviewed topic. The completed topic’s header undo control
+   reduces current reviewed totals without deleting historical daily activity.
+
+Progress and notes autosave to localStorage with an IndexedDB browser-database
+mirror/fallback. Check visible save status; a warning offers export when both stores
+are unavailable. Global Export progress and Import progress work from every
+view. Export before changing devices/browsers or site origin, and import to continue.
+There is no student account or automatic cross-device sync.
 
 MANUAL FULL APPLICATION-IMAGE DELETION AND FRESH DEPLOY
 
@@ -286,7 +326,7 @@ Local checks (Python standard library; no test dependencies):
   bash scripts/manage.sh build
   bash scripts/manage.sh validate
   bash scripts/manage.sh test
-  bash -n scripts/deploy.sh scripts/patch.sh scripts/manage.sh scripts/traefik.sh scripts/fix-install.sh
+  for script in scripts/*.sh; do bash -n "$script" || exit; done
 
 The build regenerates current HTML, FreeMind and ZIP files in downloads/ and
 the ignored dist/ website/PWA assets. Keep tracked downloads and intended source
@@ -312,7 +352,10 @@ Run shell tests on macOS; add Windows Git Bash/WSL smoke tests if available.
 Scan the image and inspect pinned/moving base tags before publishing a release.
 Do not include .env, credentials or secrets in CI artifacts or image layers.
 
-SANDBOX VALIDATION RECORD (14 DECEMBER 2026)
+HISTORICAL SANDBOX VALIDATION RECORD (14 DECEMBER 2026)
+
+The records below describe earlier releases, not 2.0.3 validation. Record new
+results only after checking the matching release build and tests.
 
 The earlier v2.0.0 deployment mock tests and Bash syntax checks passed. "docker compose
 config --quiet" validated the real Compose specification. Docker Engine 29.1.3
@@ -365,3 +408,32 @@ host publications, shared network/labels, and remembered HTTPS site status.
 curl used --cacert, not disabled certificate validation. Public DNS/ACME and the
 user's VPS were not tested or changed. Only isolated test containers/networks
 were cleaned. Official proxy/Compose references are in proxy-reference-notes.txt.
+
+HISTORICAL V2.0.2 VALIDATION
+
+The matching 2.0.2 build passed 150 tests, including 33 real-Git recovery-helper
+tests and three real-Git/mocked-Docker installation reproductions. All five Bash
+scripts passed syntax checks. Chromium, Firefox and WebKit Linux desktop/tablet/
+phone smoke suites passed, with Chromium offline reload. These are historical
+results, not 2.0.3 evidence; 2.0.2 was not separately rerun with a real Docker daemon.
+
+V2.0.3 PORT OWNERSHIP AND SAFE RECREATION
+A blank manager deployment port response keeps existing, not auto. Explicit auto/0
+still requests a new allocation. With no explicit override and saved auto/missing,
+core recovers the existing valid unique atlas host port before building. Unknown
+container lookup or malformed/ambiguous mappings stop safely; no container or no
+publication permits auto. Saved concrete ports and explicit selections take priority.
+Normal install/update builds first, then Compose recreates ONLY atlas, releasing its
+old binding and reusing the selected port. No extra down/stop/process kill is added.
+An occupied selected port fails, with no fallback or termination of unrelated apps.
+Confirmed clean-redeploy also builds before its existing app-only cleanup.
+For a first upgrade from an older script, type keep at its port prompt. If its saved
+port is auto/missing but live atlas port is 32773, use manage.sh update --no-cache
+--port 32773 for that first direct-mode upgrade. Never send port flags in Traefik mode.
+
+VERIFIED V2.0.3 RELEASE — 15 DECEMBER 2026
+The final release passed 200 tests and all five Bash syntax checks. Chromium,
+Firefox and WebKit each passed nine progress scenarios plus responsive smoke
+checks with no JavaScript runtime errors. Chromium offline reload passed. All
+nine actual product screenshots were refreshed. New port/recreation/cleanup tests
+use mocks and PTYs; no new real-Docker or VPS deployment was performed for 2.0.3.

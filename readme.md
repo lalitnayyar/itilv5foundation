@@ -1,8 +1,8 @@
-# ITIL 5 Study Atlas
+# Trainer — ITIL 5 Study Atlas
 
 **A personal study space for understanding the course, practising recall, and taking one clear step each day.**
 
-ITIL 5 Study Atlas brings the supplied 16-chapter video into a searchable, interactive learning application. Explore a mind map, read practical examples, answer original study questions, and keep your notes and progress in your own browser. Version **2.0.2** fixes guided installation when GitHub main is already current but local files are dirty, delays direct-mode settings until healthy startup, and adds a preservation-first recovery helper. Guided ports, remembered URLs, log export, and existing-Traefik HTTPS remain available.
+Trainer brings the supplied 16-chapter ITIL 5 video into a searchable, interactive learning application. Explore a mind map, read practical examples, answer original study questions, and keep your notes and progress in your own browser. Version **2.0.3** adds automatic direct-question completion, a reading-only completion control, immediate progress updates, and browser autosave with an IndexedDB mirror/fallback. The learner-facing name is Trainer; source attribution and documentation contacts remain Lalit Nayyar. Guided ports, remembered URLs, log export, and existing-Traefik HTTPS remain available.
 
 ![Study home on a desktop: progress, daily goals, focus timer, and next topic](docs/screenshots/study-home-desktop.png)
 
@@ -10,9 +10,32 @@ ITIL 5 Study Atlas brings the supplied 16-chapter video into a searchable, inter
 
 ## Test deployment
 
-Open the study atlas at **[http://76.13.187.193:32773/](http://76.13.187.193:32773/)**.
+The owner-supplied test address remains **[http://76.13.187.193:32773/](http://76.13.187.193:32773/)**.
 
-This is the test URL supplied by Lalit Nayyar. It uses public HTTP without authentication; use an HTTPS domain through your existing Traefik proxy for regular access. The address may change if a new automatic host port is requested. Export browser progress before moving to a different address.
+This is the test URL supplied by Lalit Nayyar. Latest read-only health/version requests could not connect; current live health and release are unverified. No VPS deployment or proxy change was performed by Manus. It uses public HTTP without authentication; use an HTTPS domain through your existing Traefik proxy for regular access. Keep the saved port during upgrades; requesting a new automatic port changes the browser origin. Export browser progress before moving to a different address.
+
+## Change management
+
+**Current source release: 2.0.3 — 15 December 2026.** The release version is maintained in `VERSION`. Docker build labels, Compose defaults, the application, generated downloads, and `/version.json` use the same release. A GitHub push publishes the deployment package; running the manager's update action on the VPS installs it.
+
+| Version | Changes and features |
+| --- | --- |
+| **2.0.3** | Trainer learner-facing branding; automatic completion after all direct topic questions are attempted; reading-only completion and undo; immediate course/chapter progress; 0.1% course precision; global export/import; browser autosave with IndexedDB mirror/fallback and visible failure status; existing-port reuse for redeployment; storage-module backup/restore coverage; refreshed product screenshots and browser regressions. |
+| **2.0.2** | Safe already-current GitHub updates; clearer dirty-checkout diagnostics; preservation-first recovery helper; guided installation that defers runtime settings until successful deployment; synchronized downloads and VPS guidance. |
+| **2.0.1** | Selected or Docker-allocated ports with persistence and site status; retained-log export; existing-Traefik HTTPS integration; direct-port and proxy verification. |
+| **2.0.0** | Study home, daily goals, completed focus sessions, activity-based streaks, resume and saved topics; responsive navigation and themes; offline/PWA assets; Docker deployment and management tooling. |
+
+### Upgrade impact and controls
+
+The application still serves static files from the same nginx container. IndexedDB is a local database in the learner's browser; this release adds no server database, application volume, student account, or cloud synchronization.
+
+Existing topic IDs, `lalit-itil-*` storage keys, and downloadable filenames are retained. Same-origin upgrades preserve browser progress. The archived originals remain unchanged, and all existing course content stays included.
+
+Normal installation/redeployment and update reuse the existing atlas port. Recreation releases the old atlas container's binding and binds the replacement to the same selected port. An explicit `auto` choice deliberately requests a new allocation. The manager does not kill unrelated processes or stop other applications to obtain a port.
+
+Before an upgrade, export browser progress and review `git status --short`. Use [Update safely from GitHub](#update-safely-from-github), then check manager status, health, and the served `/version.json`. Check Trainer branding and complete one topic in the browser. Do not clear site data to update the application.
+
+If a release needs to be reversed, use the [separate-worktree rollback procedure](#roll-back-without-discarding-work). Keep `.env` and browser progress backups. Rollback does not use force-reset or global Docker pruning.
 
 ## Content at a glance
 
@@ -35,12 +58,12 @@ These counts describe coverage of the **provided video**, including all its chap
 - **Study home:** resume the last topic, choose the next unreviewed topic, edit daily topic/question goals, and see course and chapter progress. The streak uses recorded study activity; opening the page alone does not earn a study day.
 - **Focused sessions:** choose 15, 25, or 45 minutes, then start, pause, or reset. Focus minutes are recorded only after a session completes while the page remains open.
 - **Mind map and outline:** expand or collapse branches, focus a branch, pan, zoom, fit the map, or pinch on touch devices. The full logical tree has 15,034 nodes, including detail branches beyond the 1,041 topic nodes. Viewport-virtualized SVG painting avoids drawing every off-screen node at once. Use the outline for a linear reading route.
-- **Topic details:** read definitions, key points, practical examples, source clarifications, study alerts, and common traps. Save a topic, mark it reviewed, add a note, or practise its questions.
+- **Topic details:** read definitions, key points, practical examples, source clarifications, study alerts, and common traps. Complete topic in the header or at the bottom records a reading-only review. Automatic completion requires submitted answers to every question directly attached to that topic; wrong answers count as attempts, not mastery. Opening, scrolling, or revealing content never completes a topic. Home, sidebar, and chapter reviewed totals update without closing the topic, with 0.1% precision so the first reviewed topic is visible.
 - **Active recall:** use the whole original question bank or filter by chapter, selected topic, or incorrect answers. Read the reasoning, retry questions, shuffle, and move to the next unanswered item. Stored-answer accuracy is a study measure, not an official exam prediction.
 - **Acronym recall:** search contextual expansion cards and use their meaning and memory cues. Some acronyms have several contextual cards, which explains the difference between unique acronyms and card counts.
 - **Coverage and sources:** inspect chapter inventories, complete named sets, source questions/reflections, corrections, and attributed reference links.
 - **Everyday use:** light/dark theme starts from the system preference; `/` focuses search and `Escape` clears search or closes topic/menu overlays. Touch navigation and responsive layouts support narrow screens.
-- **Portable learning:** download the standalone HTML, the `.mm` mind map, or the ZIP. Export and import progress when moving between browsers, devices, or site addresses.
+- **Portable learning:** download the standalone HTML, the `.mm` mind map, or the ZIP. Global Export progress and Import progress controls work from any view. Progress autosaves to localStorage with an IndexedDB browser-database mirror/fallback. A visible save status reports persistence; if both stores are unavailable, a warning and export action let you save a JSON backup.
 
 The application is static. It has **no account system, authentication, backend, cloud sync, or application telemetry**. A VPS administrator may still have ordinary web-server access logs. An “admin” option in the management shell means deployment administration, not student accounts or access control.
 
@@ -49,9 +72,10 @@ The application is static. It has **no account system, authentication, backend, 
 | Path | Purpose |
 | --- | --- |
 | `src/atlas.html` | Editable application HTML, CSS, and JavaScript template |
+| `src/progress-storage.js` | Browser-only autosave, IndexedDB mirror/fallback, and save-status module, embedded by the builder |
 | `data/chapters/ch01.json` … `ch16.json` | Structured content for all 16 chapters |
 | `scripts/build.py` | Portable Python standard-library builder and content validation |
-| `VERSION` | Source release version; currently `2.0.2` |
+| `VERSION` | Source release version; currently `2.0.3` |
 | `dist/` | Built website, version/health metadata, PWA assets, and `dist/downloads/*` |
 | `downloads/` | Exported current standalone HTML, `.mm`, and ZIP downloads |
 | `artifacts/original/` | Preserved original HTML, FreeMind `.mm`, and ZIP artifacts |
@@ -74,7 +98,7 @@ The archived edition retains the original course content; its personal attributi
 
 ### Current study artifacts
 
-Use the [interactive standalone HTML](downloads/Lalit-ITIL5-Interactive-Study-Atlas.html), [complete FreeMind mind map](downloads/Lalit-ITIL5-Complete-Mindmap.mm), or [study ZIP containing both](downloads/Lalit-ITIL5-Study-Atlas.zip). The current HTML and hosted site identify release **2.0.2**; the mind map retains the same full course content. The VPS guide, operator notes, and marketing copy use the test URL supplied above. Archived originals remain unchanged.
+Use the [interactive standalone HTML](downloads/Lalit-ITIL5-Interactive-Study-Atlas.html), [complete FreeMind mind map](downloads/Lalit-ITIL5-Complete-Mindmap.mm), or [study ZIP containing both](downloads/Lalit-ITIL5-Study-Atlas.zip). The current release is **2.0.3**; verify the served version after upgrading your VPS. The learner-facing name is Trainer, including the header, page title, avatar, footer, course disclaimer, mind-map root, and manifest. Existing download filenames and `lalit-itil-*` storage keys stay unchanged for compatibility and preserve existing progress. Archived originals remain unchanged.
 
 To regenerate and check the current artifacts from the checked-out source, use the management script:
 
@@ -164,6 +188,22 @@ An interactive installation asks for the deployment mode and the port choice. Ex
 
 Successful deployment prints its address and saves a timestamped summary under private `.runtime/site-status.txt`. Status distinguishes saved settings, live Docker mappings, and a cached last-successful deployment. A remembered URL is not evidence that an unavailable or stopped service is currently healthy. Development previews record their actual temporary address separately.
 
+### System-administrator port management
+
+For `install`, `update`, and `clean-redeploy`, a blank port response now means **keep existing**, not allocate another port. Explicit `auto` or `0` still deliberately requests a new allocation. Development previews retain their automatic-port default.
+
+The core deployer uses a saved concrete port first. If the saved port is automatic or absent and no override was given, it checks only this Compose project's `atlas` container and recovers its valid published port before recreation. IPv4 and IPv6 bindings sharing one port are accepted. Multiple atlas containers or malformed/different-port mappings stop the update rather than guessing. No container or no host publication allows automatic allocation; Traefik mode uses no application host port.
+
+The image is built before the running application is recreated. Compose releases the old atlas binding while replacing that container, then binds the replacement to the same selected port. Normal redeployment does not run a separate `down`, kill processes, or stop unrelated services. If another service owns the selected port, deployment fails with no fallback to another port. Settings and the remembered URL are saved only after healthy startup and a matching mapping.
+
+Use `bash scripts/manage.sh status` to compare saved and live addresses. To inspect other Docker port owners without changing them, run:
+
+```bash
+docker ps --format 'table {{.Names}}\t{{.Ports}}'
+```
+
+If settings were lost, select the correct binding explicitly; the script does not infer a public binding. Export progress before deliberately changing any hostname, protocol, or port.
+
 **Local-only** binds to loopback. **Public direct-port** binds to the host interfaces and requires deliberate selection; anyone who can reach it can read the app. **Traefik HTTPS** routes through your existing proxy and shared Docker network without publishing an application host port. No script invents the VPS's public IP address. For remote direct access, use your real VPS address and firewall rules; loopback addresses refer to the browser's own machine.
 
 Changing ports, hostnames, or HTTP/HTTPS origins changes browser-local storage. Export progress before changing the public address. A stable HTTPS domain through Traefik avoids exposing the automatically selected internal host port as the student's browser origin.
@@ -215,7 +255,7 @@ Default exports and remembered endpoint summaries are private local files under 
 | Linux/VPS | Use Docker Engine with the Compose v2 plugin, Git, and Bash. Grant Docker access only to trusted administrators. |
 | Phone or tablet | Open the hosted HTTPS address in a current browser. The app uses touch navigation, responsive topic details, and map pinch zoom. |
 
-Chromium, Firefox, and WebKit smoke suites passed on Linux at desktop, tablet, and phone viewport sizes. Chromium also passed a service-worker offline reload check. These are browser-engine and responsive-layout checks, not tests on actual Mac, Windows, iPhone, or Android hardware.
+Version 2.0.3 Chromium, Firefox, and WebKit smoke and progress suites passed on Linux at desktop, tablet, and phone viewport sizes. Chromium also passed a service-worker offline reload check. These are browser-engine and responsive-layout checks, not tests on actual Mac, Windows, iPhone, or Android hardware.
 
 PowerShell equivalent for a Docker launch:
 
@@ -302,7 +342,7 @@ Study data stays in each user's browser, not on the server. Never put credential
 
 ### Runtime and health
 
-The runtime uses unprivileged nginx on container port `8080`, running as UID/GID `101`. It has a read-only root filesystem, an ephemeral `/tmp`, dropped capabilities, and `no-new-privileges`. There is no database, application volume, or host-directory mount. Logs rotate, and the container restarts unless stopped.
+The runtime uses unprivileged nginx on container port `8080`, running as UID/GID `101`. It has a read-only root filesystem, an ephemeral `/tmp`, dropped capabilities, and `no-new-privileges`. IndexedDB is a database inside the learner's browser, not a server service. There is no SQLite server, Node.js runtime, separate Docker database, application volume, host-directory mount, or new infrastructure. Logs rotate, and the container restarts unless stopped.
 
 ```bash
 bash scripts/deploy.sh status
@@ -357,7 +397,7 @@ The deployment interface is also available directly:
 | Install after fast-forwarding main | `bash scripts/deploy.sh install --pull` |
 | Update from GitHub main | `bash scripts/deploy.sh update` |
 | Update without cached build layers | `bash scripts/deploy.sh update --no-cache` |
-| Update wrapper | `bash scripts/patch.sh` |
+| Optional pull-and-rebuild wrapper | `bash scripts/patch.sh --no-cache` |
 | Compare versions and view current/remembered site URLs | `bash scripts/deploy.sh status` |
 | Show site settings even without Docker | `bash scripts/deploy.sh site-status` |
 | Export application diagnostics and logs | `bash scripts/deploy.sh logs-export` |
@@ -370,11 +410,25 @@ The deployment interface is also available directly:
 
 ### Update safely from GitHub
 
+Before updating, use the application's global **Export progress** control to keep a private browser-data backup. A normal same-origin update preserves progress, but the export also protects against accidental storage clearing.
+
+On the VPS, run the following from the existing checkout. Replace `/root/itilv5foundation` if your repository is elsewhere:
+
 ```bash
+cd /root/itilv5foundation
 git status --short
-bash scripts/deploy.sh update
-bash scripts/deploy.sh status
+bash scripts/manage.sh update --no-cache
+bash scripts/manage.sh status
+bash scripts/manage.sh health
+SITE_URL="http://76.13.187.193:32773"
+curl --fail --show-error "$SITE_URL/version.json"
 ```
+
+This pulls and rebuilds release 2.0.3 while retaining the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied test origin; if you use Traefik HTTPS, set `SITE_URL` to your actual saved HTTPS origin instead. The version response should identify 2.0.3. Do **not** add `--port auto` during an upgrade: a new port changes the browser origin and makes existing progress appear absent. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. Check the UI afterward; a GitHub sync alone does not deploy the running container.
+
+For the interactive route, run `bash scripts/manage.sh`, choose **6 — Update GitHub latest**, then **4 — keep existing** deployment mode/settings. At the port prompt, type **`keep`**; version 2.0.3 also accepts Enter to keep. Answer **`y`** to the no-cache build option, review the saved settings, and press **Enter** to confirm. Do not select automatic port allocation for this upgrade. Run status, health, and the version URL check afterward.
+
+For the first upgrade from an older script, typing `keep` avoids its old blank-means-auto menu default. If status shows an automatic/missing saved port but the actual atlas mapping is your supplied **32773**, use `bash scripts/manage.sh update --no-cache --port 32773` for that first direct-mode upgrade. Use the actual live port if different; do not send port flags in Traefik mode. The new live-port recovery applies when the updated script is next launched.
 
 The updater fetches `origin/main` and prints local/remote commit differences. On `main`, identical commits skip the unnecessary pull and rebuild the current checkout, preserving and identifying any local changes. An **actual update** requires a clean checkout and uses `git pull --ff-only origin main`; a dirty checkout prints the blocking file paths and stops before settings changes or rebuilding. The updater rereads `VERSION`, recreates the application, and waits for health. Builds refresh base images; `--no-cache` also bypasses cached build layers.
 
@@ -399,8 +453,8 @@ Replace the repository path if yours differs. Check mode makes no working-tree c
 
 There are two separate backups:
 
-- **Study backup:** use the application's Export progress & notes action in every browser that holds important work. The export includes reviewed topics, answers, notes, saved topics, daily activity/goals, and the resume topic. Keep it private.
-- **Application backup:** retain `.env`, intended source changes, and source/original artifacts outside the checkout. Git records committed source, not browser progress. An administrator's file backup cannot capture users' `localStorage`.
+- **Study backup:** use the application's Export progress action in every browser that holds important work. The export includes reviewed topics, answers, notes, saved topics, daily activity/goals, and the resume topic. Keep it private.
+- **Application backup:** retain `.env`, intended source changes, and source/original artifacts outside the checkout. Git records committed source, not browser progress. An administrator's file backup cannot capture users' localStorage or IndexedDB study data.
 
 The manager can create a timestamped private snapshot under `backups/`:
 
@@ -410,7 +464,7 @@ bash scripts/manage.sh backups
 bash scripts/manage.sh restore BACKUP_NAME
 ```
 
-Replace `BACKUP_NAME` with a listed snapshot name, not a filesystem path. The snapshot includes existing `.env`, `VERSION`, chapter data, the source template, `dist/`, `artifacts/`, and `downloads/`. It excludes browser data, Docker state, and Git history. Do not commit or publish `backups/`, `.env`, or `.envbackup`.
+Replace `BACKUP_NAME` with a listed snapshot name, not a filesystem path. The snapshot includes existing `.env`, `VERSION`, chapter data, the source template and `src/progress-storage.js`, `dist/`, `artifacts/`, and `downloads/`. Older snapshots without the storage module still restore their listed files and leave a newer local module untouched. It excludes browser data, Docker state, and Git history. Do not commit or publish `backups/`, `.env`, or `.envbackup`.
 
 Restore displays its allowed application-file scope and requires confirmation. It makes a safety snapshot first, then overwrites matching saved files and merges saved directories without deleting newer files. Review the restored source, validate/build, and run `install` **without `--pull`**. Restoring files alone does not redeploy containers. For a complete older source state, use the worktree rollback below rather than assuming a merged snapshot is a release rollback.
 
@@ -449,7 +503,7 @@ bash scripts/deploy.sh status
 bash scripts/deploy.sh clean-redeploy --no-cache
 ```
 
-Review the displayed versions, container names, and image candidates. Type **`clean-redeploy`** when prompted. The command removes this Compose project's containers and its labelled `itilv5foundation` image tags, including previous application versions and labelled dangling images. It then rebuilds and deploys from the current source without cached build layers.
+Review the displayed versions, container names, and image candidates. Type **`clean-redeploy`** when prompted. Version 2.0.3 builds the replacement first, without cached layers, so a build failure leaves the running application in place. After a successful build, it removes this Compose project's containers and eligible old labelled application images, then deploys the replacement on the selected existing port. The newly built image is protected; same-version old images are identified by their captured old image ID rather than deleting the new tag.
 
 This interrupts service until the new build is healthy. It preserves `.env`, repository artifacts, and browser study data. It does not delete unrelated images, base images, volumes, or other applications. Docker may refuse removal of an image used elsewhere; inspect that reference instead of forcing deletion.
 
@@ -481,9 +535,13 @@ Use branch toggles to expand/collapse. Select a node to open its details, and us
 
 ### 4. Read, save, and review a topic
 
-Read the definition and key points, then work through the examples. Check the study alert, common trap, and any source correction. Explain the distinction in your own words before answering a question.
+1. Open a topic and read its definition, key points, examples, study alert, common trap, and any source correction. Opening, scrolling, or revealing content does not mark it reviewed.
+2. For question-based completion, submit an answer to **every question directly attached to that topic**. Questions attached to child topics do not complete the parent. Wrong submissions count as attempted review; revisit their explanations because reviewed status is not mastery.
+3. For a deliberate reading-only finish, use **Complete topic** in the topic header or at the bottom. This also works for topics without direct questions.
+4. Check the reviewed count and percentage: Study home, sidebar, and chapter progress update immediately while the topic stays open. Course progress uses 0.1% precision, showing the first reviewed topic as 0.1%.
+5. Choose **Continue to next unreviewed topic** to keep studying. Use the completed topic’s **undo** control in the header to remove its reviewed state. Undo reduces current reviewed totals but preserves recorded historical daily activity.
 
-Use Mark reviewed after a deliberate review. Press it again to undo the reviewed state. Use Save topic to keep a revision bookmark on Study home. Type in the topic note field; notes save locally as you type when browser storage is available. Opening a topic updates the resume location.
+Use Save topic to keep a revision bookmark on Study home. Type in the topic note field; notes and progress autosave to localStorage with an IndexedDB mirror/fallback. Check the visible save status. If both stores are unavailable, use the warning's export action before leaving or refreshing. Opening a topic updates the resume location, not the reviewed count.
 
 ### 5. Practise and learn from mistakes
 
@@ -503,9 +561,9 @@ The initial light/dark theme follows your system preference. Use the theme contr
 
 ### 8. Export, import, and move devices
 
-Use Export progress & notes from Study home or the application tools. Save the JSON file somewhere private. In the destination browser, use Import progress and select that JSON. Import replaces the destination's saved study state with the imported state, so export that browser first if it has work to keep.
+Use the global **Export progress** control from any view, including an open topic, and save the JSON file somewhere private. In the destination browser, use the global **Import progress** control and select that JSON. Import replaces the destination's saved study state with the imported state, so export that browser first if it has work to keep.
 
-Progress belongs to a **browser and origin**: protocol, hostname, and port. Changing from HTTP to HTTPS, changing domains, or changing ports creates a different storage origin. Export **before** changing the VPS address or switching browser/device. There is no automatic cross-device synchronisation.
+Progress belongs to a **browser and origin**: protocol, hostname, and port. Stable-origin updates reuse existing `lalit-itil-*` keys and preserve saved progress. Changing from HTTP to HTTPS, changing domains, or changing ports creates a different storage origin. Export **before** changing the VPS address or switching browser/device. There is no account or automatic cross-device synchronisation. Clearing browser site data can erase both localStorage and IndexedDB.
 
 ### 9. Download or install for offline study
 
@@ -533,12 +591,22 @@ These are views of the application, not proposed design mockups.
 
 ## Development and tests
 
+### Verified version 2.0.3 — 15 December 2026
+
+The matching release passed **200 tests**, including content/build integrity, browser-storage unit regressions, backup/restore compatibility, safe Git updates, port recovery and recreation, and app-scoped cleanup. All five Bash scripts passed syntax checks. Port/deployment regressions use command mocks and PTYs; this release was not separately run against a real Docker daemon or the owner's VPS.
+
+Chromium, Firefox, and WebKit each passed **nine progress scenarios** on the rebuilt release. They verify Trainer branding, manual and automatic completion, immediate progress refresh, reload/export/import, real IndexedDB fallback, blocked-storage warnings, malformed saved data, and the all-completed state. No JavaScript runtime errors were reported.
+
+All three engines also passed responsive smoke suites at desktop, tablet, and phone viewport sizes. Chromium passed service-worker offline reload. Full map expansion retained all 15,034 logical nodes. All nine gallery screenshots were regenerated from version 2.0.3. These are Linux browser-engine checks, not tests on physical Mac, Windows, iPhone, or Android devices.
+
+The version 2.0.2 and earlier records below are historical. Their real-Docker evidence does not describe a new 2.0.3 runtime test.
+
 Edit `src/atlas.html` for UI behaviour or `data/chapters/` for content. Keep stable topic IDs so exported progress can still match topics. Build outputs are derived files; rebuilding them is not a substitute for editing source.
 
 ```bash
 python3 scripts/build.py
 python3 -m unittest discover -s tests -p 'test_*.py'
-bash -n scripts/deploy.sh scripts/patch.sh scripts/manage.sh scripts/traefik.sh scripts/fix-install.sh
+for script in scripts/*.sh; do bash -n "$script" || exit; done
 ```
 
 The version 2.0.2 suite passed **150 tests** after rebuilding the matching release artifacts. It includes 33 real-Git recovery-helper tests and three real-Git/mocked-Docker reproductions of the reported public/automatic-port/no-cache/pull installation. These check preservation of staged and untracked changes, already-current pulls, blocked actual updates, and deferred settings writes. Syntax checks passed for all five Bash scripts. Version 2.0.2 has not been separately rerun against a real Docker daemon; the runtime evidence below is from earlier releases.
@@ -559,9 +627,17 @@ python3 tests/browser_smoke.py --url http://127.0.0.1:YOUR_PREVIEW_PORT --engine
 python3 tests/browser_smoke.py --url http://127.0.0.1:YOUR_PREVIEW_PORT --engine webkit
 ```
 
-Linux browser engines may also require Playwright's documented system libraries. Use `--screenshots` only when intentionally regenerating the product screenshots. The script defaults to `http://127.0.0.1:8765` if no `--url` or `ATLAS_URL` is supplied; it does not start a server itself.
+For completion, persistence, and blocked-storage regressions, run the following separately. Each command starts and stops its own temporary loopback server:
 
-Confirmed browser suites passed for Chromium, Firefox, and WebKit **on Linux** at `1536×1050`, `1280×720`, `768×1024`, and `390×844`. Chromium's offline service-worker reload passed. Full expansion retained all `15,034` logical nodes with viewport-limited SVG painting. All nine gallery screenshots come from the application; the dark-theme capture was taken after its colour transition settled.
+```bash
+python3 tests/browser_progress.py --engine chromium
+python3 tests/browser_progress.py --engine firefox
+python3 tests/browser_progress.py --engine webkit
+```
+
+Linux browser engines may also require Playwright's documented system libraries. Use `--screenshots` only when intentionally regenerating the product screenshots. `browser_smoke.py` defaults to `http://127.0.0.1:8765` if no `--url` or `ATLAS_URL` is supplied; unlike `browser_progress.py`, it does not start a server itself.
+
+Historical version 2.0.2 browser suites passed for Chromium, Firefox, and WebKit **on Linux** at `1536×1050`, `1280×720`, `768×1024`, and `390×844`. Chromium's offline service-worker reload passed. Full expansion retained all `15,034` logical nodes with viewport-limited SVG painting. All nine gallery screenshots come from the application; the dark-theme capture was taken after its colour transition settled.
 
 Use a local HTTP preview to check home goals, notes/export/import, map expansion and touch-scale behaviour, question retry/mistakes, theme, and narrow-screen navigation. Check browser console/network errors. A Linux browser-engine test is useful evidence; it does not certify physical macOS, Windows, iPhone, or Android devices.
 
@@ -592,6 +668,18 @@ Version 2.0.1 also passed real Docker tests for automatic allocation, remembered
 | Install control is absent | Use HTTPS/localhost and a supported browser. Safari installation uses browser menus where available. Public HTTP, an already installed app, or an unsupported browser may have no prompt. |
 | Deployment is unhealthy | Run `bash scripts/deploy.sh status` and `bash scripts/deploy.sh logs`; verify `.env`, available memory/disk, port mapping, and container `/healthz`. Correct the reported failure and retry. |
 | CRLF breaks shell scripts on Windows | Keep `.sh` files in LF format; use Git Bash or WSL. Do not overwrite uncommitted changes while converting line endings. |
+
+## Version 2.0.3 changes
+
+Trainer replaces personal branding in the learner-facing header, title, avatar, footer, course disclaimer, mind-map root, and manifest. Documentation contacts and source attribution remain Lalit Nayyar. Existing download filenames, `lalit-itil-*` storage keys, saved progress, and archived originals are retained.
+
+Topic completion now requires all direct questions to be submitted, or an explicit Complete topic reading-only finish. Wrong answers count as attempts, not mastery; opening, scrolling, or revealing content never completes a topic. Reviewed totals update immediately across home, sidebar, and chapter views. Continue to next unreviewed topic supports the next step, and course progress shows 0.1% precision.
+
+Browser autosave uses localStorage with an IndexedDB mirror/fallback, visible save status, and a warning with export when both stores are unavailable. Global export/import works from every view. There is no server database, new infrastructure, account, or cross-device sync.
+
+The deployment menu now defaults to keeping the existing port. The core recovers a valid existing atlas port when saved automatic/missing settings would otherwise allocate another one. App-scoped recreation releases the old binding and reuses the selected port after a successful build. Explicit auto remains available; unrelated port owners are not stopped. Confirmed clean-redeploy builds first and protects its replacement image.
+
+The versioned change-management record, upgrade effects, first-upgrade compatibility instructions, test evidence, and refreshed gallery are published together with the source and current downloads.
 
 ## Version 2.0.2 changes
 

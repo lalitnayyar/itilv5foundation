@@ -70,10 +70,13 @@ jobs:
             sleep 1
           done
           python3 tests/browser_smoke.py --engine ${{ matrix.engine }}
+          python3 tests/browser_progress.py --engine ${{ matrix.engine }}
       - name: Upload browser test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: browser-${{ matrix.engine }}-results
-          path: dist/browser-*-results.json
+          path: |
+            dist/browser-*-results.json
+            dist/progress-*-results.json
           if-no-files-found: ignore

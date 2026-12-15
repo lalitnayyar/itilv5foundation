@@ -25,6 +25,7 @@ with sync_playwright() as p:
     def load():
         page.goto(args.url,wait_until='load',timeout=90000)
         page.wait_for_function('window.ATLAS_TEST !== undefined',timeout=60000)
+        page.evaluate('ATLAS_STORAGE.ready')
     def shot(name):
         if args.screenshots:
             page.screenshot(path=str(shots/name))
@@ -91,7 +92,7 @@ with sync_playwright() as p:
     page.locator('[data-action="clear-search"]').click()
     with page.expect_download() as event:
         page.locator('#download-mm').click()
-    path=ROOT/'dist/browser-download-check.mm';event.value.save_as(str(path))
+    path=ROOT/'dist'/f'browser-download-check-{args.engine}.mm';event.value.save_as(str(path))
     assert path.read_bytes()==(ROOT/'downloads/Lalit-ITIL5-Complete-Mindmap.mm').read_bytes()
     # Logical coverage remains complete while large SVG trees are viewport virtualized.
     page.locator('#overview-button').click()
@@ -104,7 +105,7 @@ with sync_playwright() as p:
     page.locator('[data-action="collapse"]').click()
     assert page.locator('.map-node').count()==17
     # Clean state for an honest dark-mode product screenshot.
-    page.evaluate('localStorage.clear()');load()
+    page.evaluate('''async()=>{for(const [key,value] of Object.entries({'lalit-itil-reviewed':[],'lalit-itil-notes':{},'lalit-itil-answers':{},'lalit-itil-bookmarks':[],'lalit-itil-activity':{},'lalit-itil-goals':{topics:5,questions:10},'lalit-itil-last-topic':null,'lalit-itil-theme':'system'}))ATLAS_STORAGE.set(key,value);await ATLAS_STORAGE.flush();}''');load()
     if page.evaluate('document.documentElement.dataset.theme')!='dark':page.locator('#theme-button').click()
     assert page.evaluate('document.documentElement.dataset.theme')=='dark'
     page.wait_for_timeout(250)

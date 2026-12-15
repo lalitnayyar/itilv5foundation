@@ -11,7 +11,7 @@ OUT = BASE / 'downloads'
 DIST = BASE / 'dist'
 DIST.mkdir(exist_ok=True)
 OUT.mkdir(exist_ok=True)
-DISCLAIMER = ('Prepared for Lalit Nayyar for personal learning and revision. Contact: lalitnayyar@gmail.com; +971508320336; +919595353336. This independent study resource is not an official PeopleCert publication. '
+DISCLAIMER = ('Prepared by Trainer for personal learning and revision. Contact: lalitnayyar@gmail.com; +971508320336; +919595353336. This independent study resource is not an official PeopleCert publication. '
               'Added examples and questions are study aids, not official exam questions. Check the current official syllabus and examination rules before booking.')
 chapters = [json.loads((BASE / 'data' / 'chapters' / f'ch{i:02d}.json').read_text()) for i in range(1, 17)]
 ids = set()
@@ -94,7 +94,7 @@ def node(parent, text, folded=True, color=None, node_id=None, link=None):
     return el
 
 
-r = node(mindmap, 'ITIL 5 Foundation | Complete 16-chapter study atlas | Prepared for Lalit Nayyar', False, '#153d36', 'root')
+r = node(mindmap, 'ITIL 5 Foundation | Complete 16-chapter study atlas | Prepared by Trainer', False, '#153d36', 'root')
 ET.SubElement(r, 'font', {'NAME':'SansSerif', 'SIZE':'18', 'BOLD':'true'})
 node(r, DISCLAIMER)
 node(r, 'Source video: CertCrush — ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours', link='https://www.youtube.com/watch?v=aI6ce3dwimA')
@@ -181,12 +181,14 @@ sources = [{'label':'Source video · CertCrush', 'url':'https://www.youtube.com/
             'supports':'Official public learning areas, four dimensions, value co-creation, ITIL value system, lifecycle thinking, value stream mapping, and exam essentials: 40 questions, 60 minutes, closed book, 65% pass.'},
            {'label':'ITIL · Understanding the evolution of ITIL', 'url':'https://www.itil.com/Itil-News-and-Announcements/itil-version-5-explained',
             'supports':'Version 5 broadens the framework to digital product-centric, AI-enabled work, experience, responsible adoption and an end-to-end lifecycle; it builds on existing ITIL knowledge.'}]
-data = {'title':'ITIL 5 Foundation · Complete Study Atlas','version':VERSION,'date':'14 December 2026','disclaimer':DISCLAIMER,
+data = {'title':'ITIL 5 Foundation · Complete Study Atlas','version':VERSION,'date':'15 December 2026','disclaimer':DISCLAIMER,
         'video':'https://www.youtube.com/watch?v=aI6ce3dwimA','chapters':chapters,'sources':sources,'stats':stats,'mm':mm}
 payload = json.dumps(data, ensure_ascii=False, separators=(',',':')).replace('<', '\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
 template = (BASE / 'src' / 'atlas.html').read_text()
 assert template.count('__ATLAS_DATA__') == 1
-html = template.replace('__ATLAS_DATA__', payload).replace('__APP_VERSION__', VERSION)
+storage = (BASE / 'src' / 'progress-storage.js').read_text()
+assert template.count('__ATLAS_STORAGE__') == 1
+html = template.replace('__ATLAS_DATA__', payload).replace('__APP_VERSION__', VERSION).replace('__ATLAS_STORAGE__', storage)
 html_path = OUT / 'Lalit-ITIL5-Interactive-Study-Atlas.html'
 html_path.write_text(html)
 assert '__ATLAS_DATA__' not in html
@@ -206,9 +208,9 @@ site_downloads.mkdir(exist_ok=True)
 for artifact in OUT.iterdir():
     if artifact.is_file():
         shutil.copy2(artifact, site_downloads / artifact.name)
-(DIST / 'version.json').write_text(json.dumps({'version':VERSION,'name':'ITIL 5 Study Atlas','author':'Lalit Nayyar','content':stats},indent=2)+'\n')
+(DIST / 'version.json').write_text(json.dumps({'version':VERSION,'name':'ITIL 5 Study Atlas','author':'Trainer','content':stats},indent=2)+'\n')
 (DIST / 'healthz.txt').write_text('ok\n')
-(DIST / 'manifest.webmanifest').write_text(json.dumps({'id':'./','name':"Lalit Nayyar’s ITIL 5 Study Atlas",'short_name':'ITIL 5 Atlas','start_url':'./','scope':'./','display':'standalone','background_color':'#f4f7f6','theme_color':'#132d35','description':'All 16 source-video chapters, 34 practices and personal revision tools.','icons':[{'src':'icon.svg','sizes':'any','type':'image/svg+xml','purpose':'any maskable'}]},indent=2)+'\n')
+(DIST / 'manifest.webmanifest').write_text(json.dumps({'id':'./','name':"Trainer’s ITIL 5 Study Atlas",'short_name':'ITIL 5 Atlas','start_url':'./','scope':'./','display':'standalone','background_color':'#f4f7f6','theme_color':'#132d35','description':'All 16 source-video chapters, 34 practices and personal revision tools.','icons':[{'src':'icon.svg','sizes':'any','type':'image/svg+xml','purpose':'any maskable'}]},indent=2)+'\n')
 (DIST / 'icon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><!-- Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336. Independent study aid. --><rect width="192" height="192" rx="40" fill="#132d35"/><g fill="none" stroke="#a5dcc5" stroke-width="9"><path d="M54 52h42v43h42M96 95v43M54 52v86"/></g><g fill="#a5dcc5"><circle cx="54" cy="52" r="12"/><circle cx="54" cy="138" r="10"/><circle cx="96" cy="95" r="12"/><circle cx="138" cy="95" r="10"/><circle cx="96" cy="138" r="10"/></g></svg>\n')
 sw = """// Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336.
 // Independent personal-study resource, not an official PeopleCert publication.

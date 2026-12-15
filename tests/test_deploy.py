@@ -64,7 +64,9 @@ elif name == 'docker':
             print('<none>:<none>|sha256:dangling')
             print('unrelated:latest|sha256:unrelated')
     elif args[:2] == ['image', 'inspect']:
-        print('sha256:appimage | tags=itilv5foundation:2.0.0 | version=2.0.0 | revision=1111111')
+        if args[args.index('--format') + 1] == '{{.Id}}':
+            print(os.environ.get('MOCK_BUILT_ID', 'sha256:builtimage'))
+        else: print('sha256:appimage | tags=itilv5foundation:2.0.0 | version=2.0.0 | revision=1111111')
     elif args[:2] == ['image', 'rm']:
         pass
     elif args[:1] == ['compose']:
@@ -82,13 +84,20 @@ elif name == 'docker':
             else: print('  --wait Wait for services healthy\n  --wait-timeout int Timeout')
         elif command == 'ps':
             if '--quiet' in options:
-                if os.environ.get('MOCK_INSTALLED') or (root / '.started').exists(): print('appcontainer')
+                if os.environ.get('MOCK_PS_FAIL') and options[-1:] == ['atlas']: sys.exit(1)
+                if (root / '.started').exists() or (os.environ.get('MOCK_INSTALLED') != '0' and
+                        (os.environ.get('MOCK_INSTALLED') or 'MOCK_MAPPING' in os.environ)):
+                    print(os.environ.get('MOCK_CONTAINER_IDS', 'appcontainer'))
             else: print('NAME itilv5foundation-atlas-1 STATUS healthy')
         elif command == 'build':
             if os.environ.get('MOCK_BUILD_FAIL'):
                 print('mock build failed', file=sys.stderr); sys.exit(1)
+            (root / '.built').write_text('true')
         elif command == 'port':
             if os.environ.get('MOCK_PORT_FAIL'): sys.exit(1)
+            if not (root / '.started').exists() and os.environ.get('MOCK_LIVE_PORT_FAIL'): sys.exit(1)
+            if not (root / '.started').exists() and 'MOCK_LIVE_MAPPING' in os.environ:
+                print(os.environ['MOCK_LIVE_MAPPING']); sys.exit(0)
             port = os.environ.get('PORT')
             if not port:
                 for line in (root / '.env').read_text().splitlines() if (root / '.env').exists() else []:
@@ -100,10 +109,12 @@ elif name == 'docker':
             if os.environ.get('MOCK_HEALTH_FAIL'):
                 print('container unhealthy', file=sys.stderr); sys.exit(1)
             (root / '.started').write_text('true')
+            (root / '.running').write_text('true')
         elif command == 'logs':
             print('atlas | retained log entry')
-        elif command in ['config', 'down', 'stop']:
-            pass
+        elif command in ['down', 'stop']:
+            (root / '.running').unlink(missing_ok=True)
+        elif command == 'config': pass
     else:
         print('unexpected docker call: '+repr(args), file=sys.stderr); sys.exit(92)
 '''
@@ -357,12 +368,15 @@ class DeployTests(unittest.TestCase):
         self.assertNotIn('--volumes', down['args'])
         self.assertNotIn('--rmi', down['args'])
         removed = [c['args'][-1] for c in self.calls() if c['args'][:2] == ['image', 'rm']]
-        self.assertEqual(removed, ['itilv5foundation:2.0.0', 'itilv5foundation:1.9.0', 'sha256:dangling'])
+        self.assertEqual(removed, ['sha256:appimage', 'itilv5foundation:1.9.0', 'sha256:dangling'])
+        self.assertNotIn('itilv5foundation:2.0.0', removed)  # Never delete the freshly built tag.
         self.assertNotIn('unrelated:latest', removed)
         self.assertTrue(all('label=io.itilv5foundation.application=itilv5foundation' in c['args'] for c in self.calls() if c['args'][:2] == ['image', 'ls']))
         self.assertFalse(any('prune' in c['args'] or '-f' in c['args'] or '--force' in c['args'] for c in self.calls()))
         self.assertIn('--no-cache', self.docker_command('build')[0]['args'])
         self.assertIn('Leaving non-application tag untouched', result.stdout)
+        self.assertLess(self.calls().index(self.docker_command('build')[0]), self.calls().index(down))
+        self.assertLess(self.calls().index(down), self.calls().index(self.docker_command('up')[0]))
 
     def test_clean_pull_updates_before_deletion_and_build(self):
         result = self.run_script('clean-redeploy', '--pull', '--yes', MOCK_IMAGES=1)
@@ -436,6 +450,278 @@ class DeployTests(unittest.TestCase):
         result = self.run_script('install')
         self.assert_success(result)
         self.assertTrue(all(c['msys'] == '1' for c in self.calls() if c['tool'] == 'docker'))
+
+    def test_live_port_recovered_when_saved_auto_zero_missing_or_no_env(self):
+        path = self.repo / '.env'
+        for saved in ('0', 'auto', None, 'no-file'):
+            with self.subTest(saved=saved):
+                for marker in ('.started', '.built', 'calls.jsonl'):
+                    (self.repo / marker).unlink(missing_ok=True)
+                if saved == 'no-file':
+                    path.unlink(missing_ok=True)
+                else:
+                    path.write_text('BIND_ADDRESS=127.0.0.1\n' +
+                                    ('' if saved is None else 'PORT=' + saved + '\n'))
+                result = self.run_script('install', MOCK_INSTALLED=1, MOCK_LIVE_MAPPING='127.0.0.1:32773',
+                                         COMPOSE_PROJECT_NAME='unrelated')
+                self.assert_success(result)
+                self.assertIn('Keeping existing atlas published host port 32773', result.stdout)
+                self.assertEqual(self.docker_command('build')[0]['port'], '32773')
+                self.assertEqual(self.docker_command('up')[0]['port'], '32773')
+                self.assertIn('PORT=32773\n', path.read_text())
+                self.assertEqual(self.docker_command('down'), [])
+                before_build = self.calls()[:self.calls().index(self.docker_command('build')[0])]
+                lookup = next(c for c in before_build if c['tool'] == 'docker' and 'port' in c['args'])
+                self.assertEqual(lookup['args'][-3:], ['port', 'atlas', '8080'])
+                self.assertEqual(lookup['args'][lookup['args'].index('--project-name') + 1], 'itilv5foundation')
+
+    def test_same_port_dual_stack_mappings_preserve_selected_ipv6_bind(self):
+        (self.repo / '.env').write_text('PORT=0\nBIND_ADDRESS=[::1]\n')
+        result = self.run_script('install', MOCK_INSTALLED=1,
+                                 MOCK_LIVE_MAPPING='0.0.0.0:32773\n[::]:32773')
+        self.assert_success(result)
+        self.assertEqual(self.docker_command('up')[0]['port'], '32773')
+        self.assertEqual(self.docker_command('up')[0]['bind'], '::1')
+        self.assertIn('BIND_ADDRESS=::1\n', (self.repo / '.env').read_text())
+
+    def test_recovered_port_does_not_override_explicit_bind(self):
+        (self.repo / '.env').write_text('PORT=auto\nBIND_ADDRESS=::1\n')
+        result = self.run_script('install', '--bind', '0.0.0.0', MOCK_INSTALLED=1,
+                                 MOCK_LIVE_MAPPING='[::1]:32773')
+        self.assert_success(result)
+        self.assertEqual(self.docker_command('build')[0]['port'], '32773')
+        self.assertEqual(self.docker_command('up')[0]['bind'], '0.0.0.0')
+        self.assertIn('BIND_ADDRESS=0.0.0.0\n', (self.repo / '.env').read_text())
+
+    def test_explicit_auto_and_zero_do_not_recover_live_port(self):
+        for port in ('auto', '0'):
+            with self.subTest(port=port):
+                for marker in ('.started', 'calls.jsonl'):
+                    (self.repo / marker).unlink(missing_ok=True)
+                (self.repo / '.env').write_text('PORT=32773\nBIND_ADDRESS=127.0.0.1\n')
+                result = self.run_script('install', '--port', port, MOCK_INSTALLED=1,
+                                         MOCK_LIVE_MAPPING='malformed mapping')
+                self.assert_success(result)
+                self.assertEqual(self.docker_command('build')[0]['port'], '0')
+                self.assertEqual(self.docker_command('up')[0]['port'], '0')
+                self.assertEqual(len(self.docker_command('port')), 1)  # Only post-start validation.
+                self.assertIn('PORT=49152\n', (self.repo / '.env').read_text())
+
+    def test_concrete_saved_and_explicit_numeric_ports_take_precedence(self):
+        for saved, args, expected in (('32773', (), '32773'),
+                                      ('32773', ('--port', '9123'), '9123'),
+                                      ('0', ('--port', '9124'), '9124')):
+            with self.subTest(saved=saved, args=args):
+                for marker in ('.started', 'calls.jsonl'):
+                    (self.repo / marker).unlink(missing_ok=True)
+                (self.repo / '.env').write_text('PORT=' + saved + '\nBIND_ADDRESS=127.0.0.1\n')
+                result = self.run_script('install', *args, MOCK_INSTALLED=1,
+                                         MOCK_LIVE_MAPPING='127.0.0.1:32774\n[::1]:32775')
+                self.assert_success(result)
+                self.assertEqual(self.docker_command('build')[0]['port'], expected)
+                self.assertEqual(self.docker_command('up')[0]['port'], expected)
+                self.assertEqual(len(self.docker_command('port')), 1)
+
+    def test_malformed_or_ambiguous_live_mapping_refuses_new_port_or_recreation(self):
+        original = 'PORT=0\nBIND_ADDRESS=127.0.0.1\nTOKEN=keep\n'
+        (self.repo / '.env').write_text(original)
+        for mapping in ('not a mapping', '127.0.0.1:0', '127.0.0.1:65536',
+                        '999.0.0.1:32773', '[::1:32773', '::1]:32773',
+                        '127.0.0.1:32773\n[::1]:32774',
+                        '127.0.0.1:32773\ninvalid',
+                        '127.0.0.1:32773\n\n[::1]:32773'):
+            with self.subTest(mapping=mapping):
+                (self.repo / 'calls.jsonl').unlink(missing_ok=True)
+                result = self.run_script('install', MOCK_INSTALLED=1, MOCK_LIVE_MAPPING=mapping)
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertIn('Cannot safely recover the existing atlas port', result.stdout)
+                self.assertEqual(self.docker_command('build'), [])
+                self.assertEqual(self.docker_command('up'), [])
+                self.assertEqual(self.docker_command('down'), [])
+                self.assertEqual(self.docker_command('config'), [])
+                self.assertEqual((self.repo / '.env').read_text(), original)
+                self.assertFalse((self.repo / '.envbackup').exists())
+                self.assertFalse((self.repo / '.runtime/site-status.txt').exists())
+
+    def test_no_container_does_not_invent_existing_mapping(self):
+        result = self.run_script('install', MOCK_INSTALLED=0, MOCK_LIVE_MAPPING='127.0.0.1:32773')
+        self.assert_success(result)
+        self.assertEqual(self.docker_command('build')[0]['port'], '0')
+        self.assertEqual(self.docker_command('up')[0]['port'], '0')
+        self.assertEqual(len(self.docker_command('port')), 1)
+        self.assertNotIn('Keeping existing atlas published host port', result.stdout)
+
+    def test_existing_container_without_host_publication_can_use_auto(self):
+        (self.repo / '.env').write_text('PORT=0\nBIND_ADDRESS=127.0.0.1\n')
+        result = self.run_script('install', MOCK_INSTALLED=1, MOCK_LIVE_MAPPING='')
+        self.assert_success(result)
+        self.assertEqual(self.docker_command('build')[0]['port'], '0')
+        self.assertEqual(self.docker_command('up')[0]['port'], '0')
+        self.assertIn('PORT=49152\n', (self.repo / '.env').read_text())
+
+    def test_prior_traefik_no_published_port_can_switch_to_direct_auto(self):
+        original = 'DEPLOY_MODE=traefik\nPORT=0\nBIND_ADDRESS=127.0.0.1\nSITE_DOMAIN=study.example.com\n'
+        (self.repo / '.env').write_text(original)
+        result = self.run_script('install', '--mode', 'direct', MOCK_INSTALLED=1, MOCK_LIVE_PORT_FAIL=1)
+        self.assert_success(result)
+        self.assertEqual(self.docker_command('build')[0]['port'], '0')
+        self.assertEqual(self.docker_command('up')[0]['port'], '0')
+        self.assertNotIn(str(self.repo / 'compose.traefik.yaml'), self.docker_command('up')[0]['args'])
+        self.assertIn('DEPLOY_MODE=direct\n', (self.repo / '.env').read_text())
+        self.assertEqual((self.repo / '.envbackup').read_text(), original)
+
+    def test_multiple_existing_atlas_containers_fail_before_mapping_or_build(self):
+        (self.repo / '.env').write_text('PORT=0\nBIND_ADDRESS=127.0.0.1\n')
+        result = self.run_script('install', MOCK_INSTALLED=1,
+                                 MOCK_CONTAINER_IDS='atlas-one\natlas-two',
+                                 MOCK_LIVE_MAPPING='127.0.0.1:32773')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Cannot safely recover the existing atlas port', result.stdout)
+        self.assertEqual(self.docker_command('port'), [])
+        self.assertEqual(self.docker_command('build'), [])
+        self.assertEqual(self.docker_command('up'), [])
+
+    def test_site_status_does_not_report_imaginary_mapping_without_container(self):
+        result = self.run_script('site-status', MOCK_INSTALLED=0, MOCK_MAPPING='127.0.0.1:32773')
+        self.assert_success(result)
+        self.assertIn('Live Docker mapping unavailable', result.stdout)
+        self.assertNotIn('Actual published mappings', result.stdout)
+        self.assertNotIn('http://127.0.0.1:32773', result.stdout)
+        self.assertEqual(self.docker_command('port'), [])
+
+    def test_live_container_lookup_failure_does_not_select_new_port(self):
+        result = self.run_script('install', MOCK_PS_FAIL=1)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Cannot safely recover the existing atlas port', result.stdout)
+        self.assertEqual(self.docker_command('port'), [])
+        self.assertEqual(self.docker_command('build'), [])
+        self.assertEqual(self.docker_command('up'), [])
+        self.assertFalse((self.repo / '.env').exists())
+
+    def test_recovered_occupied_port_never_falls_back(self):
+        original = 'PORT=0\nBIND_ADDRESS=127.0.0.1\n'
+        (self.repo / '.env').write_text(original)
+        result = self.run_script('install', MOCK_INSTALLED=1,
+                                 MOCK_LIVE_MAPPING='127.0.0.1:32773', MOCK_OCCUPIED=1)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('port is already allocated', result.stdout)
+        self.assertEqual(len(self.docker_command('up')), 1)
+        self.assertEqual(self.docker_command('up')[0]['port'], '32773')
+        self.assertEqual(self.docker_command('down'), [])
+        self.assertEqual(self.docker_command('stop'), [])
+        self.assertEqual((self.repo / '.env').read_text(), original)
+        self.assertFalse((self.repo / '.envbackup').exists())
+        self.assertFalse((self.repo / '.runtime/site-status.txt').exists())
+
+    def test_build_failure_leaves_existing_app_running_for_all_build_actions(self):
+        original = 'PORT=0\nBIND_ADDRESS=127.0.0.1\n'
+        for command in ('install', 'update', 'clean-redeploy'):
+            with self.subTest(command=command):
+                (self.repo / 'calls.jsonl').unlink(missing_ok=True)
+                (self.repo / '.env').write_text(original)
+                (self.repo / '.running').write_text('existing app')
+                result = self.run_script(command, *(['--yes'] if command == 'clean-redeploy' else []),
+                                         MOCK_INSTALLED=1, MOCK_BUILD_FAIL=1,
+                                         MOCK_SYNC=1, MOCK_COUNTS='0\t0',
+                                         MOCK_LIVE_MAPPING='127.0.0.1:32773')
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('mock build failed', result.stdout)
+                self.assertEqual(self.docker_command('build')[0]['port'], '32773')
+                self.assertEqual(self.docker_command('up'), [])
+                self.assertEqual(self.docker_command('down'), [])
+                self.assertEqual(self.docker_command('stop'), [])
+                self.assertFalse(any(c['args'][:2] == ['image', 'rm'] for c in self.calls()))
+                self.assertEqual((self.repo / '.running').read_text(), 'existing app')
+                self.assertEqual((self.repo / '.env').read_text(), original)
+                self.assertFalse((self.repo / '.envbackup').exists())
+                self.assertFalse((self.repo / '.runtime/site-status.txt').exists())
+
+    def test_failed_new_build_does_not_create_settings_or_cache(self):
+        result = self.run_script('install', MOCK_BUILD_FAIL=1)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.docker_command('up'), [])
+        self.assertFalse((self.repo / '.env').exists())
+        self.assertFalse((self.repo / '.envbackup').exists())
+        self.assertFalse((self.repo / '.runtime/site-status.txt').exists())
+
+    def test_post_start_ambiguous_mapping_does_not_persist_config_or_cache(self):
+        original = 'PORT=32773\nBIND_ADDRESS=127.0.0.1\n'
+        (self.repo / '.env').write_text(original)
+        result = self.run_script('install', '--port', 'auto',
+                                 MOCK_MAPPING='127.0.0.1:32774\n[::1]:32775')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Settings/cache not saved', result.stdout)
+        self.assertNotIn('Deployment healthy.', result.stdout)
+        self.assertEqual((self.repo / '.env').read_text(), original)
+        self.assertFalse((self.repo / '.envbackup').exists())
+        self.assertFalse((self.repo / '.runtime/site-status.txt').exists())
+
+    def test_unexpected_concrete_post_start_port_preserves_existing_records(self):
+        original = 'PORT=32773\nBIND_ADDRESS=127.0.0.1\n'
+        (self.repo / '.env').write_text(original)
+        (self.repo / '.envbackup').write_text('older settings\n')
+        (self.repo / '.runtime').mkdir()
+        (self.repo / '.runtime/site-status.txt').write_text('historical success\n')
+        result = self.run_script('install', MOCK_INSTALLED=1, MOCK_MAPPING='127.0.0.1:32774')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('differs from selected port 32773', result.stdout)
+        self.assertNotIn('Deployment healthy.', result.stdout)
+        self.assertEqual(len(self.docker_command('up')), 1)
+        self.assertEqual(self.docker_command('up')[0]['port'], '32773')
+        self.assertEqual((self.repo / '.env').read_text(), original)
+        self.assertEqual((self.repo / '.envbackup').read_text(), 'older settings\n')
+        self.assertEqual((self.repo / '.runtime/site-status.txt').read_text(), 'historical success\n')
+
+    def test_git_preflight_finishes_before_live_port_recovery(self):
+        result = self.run_script('update', MOCK_INSTALLED=1, MOCK_LIVE_MAPPING='127.0.0.1:32773')
+        self.assert_success(result)
+        calls = self.calls()
+        pull = next(i for i, c in enumerate(calls) if c['tool'] == 'git' and c['args'][:1] == ['pull'])
+        self.assertLess(pull, calls.index(self.docker_command('port')[0]))
+        for marker in ('.started', '.pulled', 'calls.jsonl'):
+            (self.repo / marker).unlink(missing_ok=True)
+        (self.repo / 'VERSION').write_text('2.0.0\n')
+        result = self.run_script('update', MOCK_INSTALLED=1, MOCK_DIRTY=' M local.txt\n',
+                                 MOCK_LIVE_MAPPING='malformed')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.docker_command('port'), [])
+        self.assertEqual(self.docker_command('build'), [])
+
+    def test_clean_retains_candidate_image_if_build_reuses_its_id(self):
+        result = self.run_script('clean-redeploy', '--yes', MOCK_INSTALLED=1, MOCK_IMAGES=1,
+                                 MOCK_BUILT_ID='sha256:appimage')
+        self.assert_success(result)
+        removed = [c['args'][-1] for c in self.calls() if c['args'][:2] == ['image', 'rm']]
+        self.assertEqual(removed, ['itilv5foundation:1.9.0', 'sha256:dangling'])
+        self.assertIn('Retaining successfully built app image: itilv5foundation:2.0.0', result.stdout)
+        self.assertLess(self.calls().index(self.docker_command('build')[0]),
+                        self.calls().index(self.docker_command('down')[0]))
+        self.assertEqual(self.docker_command('up')[0]['args'][-1], 'atlas')
+
+    @unittest.skipUnless(hasattr(os, 'openpty'), 'A POSIX terminal is required')
+    def test_interactive_blank_recovers_live_port_and_explicit_auto_is_honored(self):
+        for answer, expected in (('', '32773'), ('auto', '0'), ('9123', '9123')):
+            with self.subTest(answer=answer):
+                for marker in ('.started', 'calls.jsonl'):
+                    (self.repo / marker).unlink(missing_ok=True)
+                (self.repo / '.env').write_text('PORT=0\nBIND_ADDRESS=127.0.0.1\n')
+                master, slave = os.openpty()
+                try:
+                    process = subprocess.Popen(['bash', str(self.repo / 'scripts/deploy.sh'), 'install'],
+                                               cwd=self.repo, env=dict(self.env, MOCK_INSTALLED='1',
+                                               MOCK_LIVE_MAPPING='127.0.0.1:32773'), stdin=slave,
+                                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                    os.close(slave)
+                    slave = None
+                    os.write(master, ('\n' + answer + '\n').encode())
+                    output, _ = process.communicate(timeout=15)
+                    self.assertEqual(process.returncode, 0, output)
+                    self.assertEqual(self.docker_command('up')[0]['port'], expected)
+                    self.assertEqual(len(self.docker_command('port')), 2 if answer == '' else 1)
+                finally:
+                    if slave is not None:
+                        os.close(slave)
+                    os.close(master)
 
 
 if __name__ == '__main__':

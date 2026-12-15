@@ -1,8 +1,13 @@
 ITIL 5 FOUNDATION APPLICATION MANAGER
+Current release: 2.0.3; learner-facing site name: Trainer
 Author: Lalit Nayyar
 Email: lalitnayyar@gmail.com
 Phones: +971508320336 and +919595353336
 Personal learning and revision resource, not an official PeopleCert publication.
+
+Owner-supplied test URL remains http://76.13.187.193:32773/ (direct public HTTP).
+Latest read-only health/version requests could not connect; current live health
+and release are unverified. Manus has not deployed to or changed the owner's VPS.
 
 FILES AND OWNERSHIP
 scripts/manage.sh is the Bash manager. scripts/preview.py is its temporary stdlib
@@ -32,10 +37,18 @@ bash scripts/manage.sh --no-menu
 bash scripts/manage.sh info
 bash scripts/manage.sh develop --port auto
 bash scripts/manage.sh install --port auto --bind 127.0.0.1
-bash scripts/manage.sh update --port 9090 --bind 0.0.0.0 --no-cache
+bash scripts/manage.sh update --no-cache
 bash scripts/manage.sh config auto 127.0.0.1
 bash scripts/manage.sh logs-export --output .logs/support.log
 bash scripts/manage.sh traefik configure
+
+For a VPS upgrade, prefer update --no-cache with no port/bind/mode override:
+it pulls and rebuilds while keeping the saved mode and concrete port. Do not add
+--port auto, because changing the origin makes existing browser progress appear
+absent. bash scripts/patch.sh --no-cache is an optional pull-and-rebuild wrapper.
+Verify status, health and /version.json after deployment; do not use Git reset
+or clean. The auto install/config examples above deliberately allocate a new port
+and are not the normal upgrade procedure.
 
 INTERACTIVE MENU
 No command opens a repeating numbered menu; --no-menu alone prints info. Named
@@ -50,7 +63,8 @@ Install/update/clean-redeploy guide you through local direct (127.0.0.1), public
 direct (0.0.0.0), existing Traefik HTTPS, or keep existing mode/settings. Public or
 non-loopback access displays a NO AUTHENTICATION warning: arrange firewall, HTTPS,
 access controls and actual routing/DNS yourself. It is allowed, not silently refused.
-Direct deployment then asks for auto/manual/numeric/keep port, cache choice, and,
+Direct deployment then asks for auto/manual/numeric/keep port (Enter now keeps
+existing for deployment; development remains auto), cache choice, and,
 for install, an optional safe GitHub pull. Update explicitly explains its GitHub
 fast-forward-only action. A final review requires Enter; c returns without deploying.
 An explicit local/public choice passes --mode direct after final review without
@@ -113,6 +127,7 @@ test: Python unittest discovery over tests/test_*.py.
 install / deploy: deploy.sh install. update: deploy.sh update --pull exactly once;
 Git fast-forward safety and deployment wait/readiness remain the core's responsibility.
 clean-redeploy: strong app-only confirmation and labeled cleanup in deploy.sh;
+replacement build completes before app-only down/image cleanup; new image retained;
 explicit clean-redeploy --yes permits unattended cleanup, never system-wide pruning.
 start / restart: Compose start/restart only existing atlas in itilv5foundation;
 install creates/rebuilds containers or applies changed mappings/settings.
@@ -152,7 +167,9 @@ evaluation, dependency installation, global Git change, commit or push is perfor
 
 BACKUP AND RESTORE SCOPE
 Private timestamped snapshots under backups/ contain existing .env, VERSION,
-source commit metadata, dist, data/chapters, src/atlas.html, artifacts and downloads.
+source commit metadata, dist, data/chapters, src/atlas.html, src/progress-storage.js
+when present, artifacts and downloads. Older snapshots without the module still
+restore their listed files and leave a newer local module untouched.
 No .git history, unrelated applications, system paths, home files, Docker containers/
 images/volumes or browser storage. Directories use 700, files 600 where supported.
 Manifest records app identity, creation time, version, commit and allowed scope.
@@ -166,8 +183,31 @@ are executed. Backups can contain credentials; keep all private paths out of Git
 
 APPLICATION LIMIT
 This static atlas's progress is browser-local, not in Docker, Git, server files or
-these backups. Export/import progress in the UI before switching devices/browsers
-or clearing storage. The manager cannot read or synchronize browser storage.
+these backups. localStorage autosaves with an IndexedDB browser-database mirror/
+fallback. Visible save status warns and offers export if both stores are unavailable.
+Global Export progress and Import progress work in every view. Export before
+switching devices/browsers or hostname/protocol/port, or clearing site data. There
+is no account or cross-device sync. The manager cannot read or synchronize browser
+storage. No SQLite server, Node.js runtime, separate Docker database, application
+volumes or new infrastructure are needed. Existing lalit-itil-* keys and download
+filenames remain unchanged to preserve same-origin progress and compatibility.
+
+V2.0.3 LEARNER CHANGES AND RECORDING PROGRESS
+Trainer replaces personal branding in the learner-facing header, title, avatar,
+footer, course disclaimer, mind-map root and manifest. Source attribution and
+documentation contact disclaimers retain Lalit Nayyar and the contacts above.
+Archived original artifacts remain unchanged.
+1. Open/read a topic; opening, scrolling or revealing content never completes it.
+2. Submit every question DIRECTLY attached to that topic for automatic completion.
+   Child-topic questions do not complete the parent. Wrong answers count as
+   attempted review, not mastery; revisit their explanations.
+3. For a reading-only finish, use Complete topic in the header or at the bottom,
+   including on topics without direct questions.
+4. Home/sidebar/chapter reviewed progress updates immediately without closing the
+   topic. Course percentage uses 0.1% precision so the first topic shows 0.1%.
+5. Continue to next unreviewed topic. Use the completed topic’s header undo control
+   to reduce current reviewed totals while keeping historical daily activity.
+Check the visible save status and use export before leaving if saving is unavailable.
 
 INDEPENDENT VERIFICATION
 bash -n scripts/manage.sh
@@ -182,6 +222,11 @@ Preview tests bind real temporary loopback sockets, request the actual selected
 URL, check shutdown/private cached records and reject occupied ports and symlinks.
 No physical macOS/Windows/VPS or live existing-Traefik validation is claimed here.
 
+HISTORICAL V2.0.2 EVIDENCE
+The matching 2.0.2 build passed 150 tests and Chromium, Firefox and WebKit Linux
+smoke checks, including Chromium offline reload. These are historical records,
+not 2.0.3 test results. Add current results only after verifying the matching build.
+
 PUBLISHING AND ROLLBACK
 Ensure .env, .envbackup, .env-edit-*, backups/, .runtime/, .logs/
 and Python caches are ignored/protected before publishing. Core deployment owns
@@ -189,3 +234,22 @@ mode-aware compose, healthy chosen-port persistence, site-status caching and saf
 single-file retained app log export. The Traefik helper owns its settings/network
 checks. The manager reads VERSION rather than hardcoding a release. Rollback to
 an older release may remove these scripts. No manager command commits or pushes Git.
+
+V2.0.3 PORT OWNERSHIP AND REDEPLOYMENT
+Normal install/update/clean-redeploy retains a saved concrete port. With no explicit
+override and saved auto/zero/missing, the core recovers a validated unique port from
+ONLY this Compose project’s atlas container. Dual IPv4/IPv6 bindings sharing a port
+are accepted; malformed/ambiguous mappings and failed container lookups stop safely.
+No container or no publication permits auto. Explicit auto/numeric choices win.
+Build precedes recreation; Compose releases the old atlas binding and reuses the
+selected port. No unrelated app/process is stopped, and occupied ports have no
+fallback. Settings/cache are saved only after healthy startup and matching mapping.
+For first upgrade from an older menu, type keep (not blank). If saved auto but live
+port is 32773, pass --port 32773 for that first DIRECT upgrade; never for Traefik.
+Inspect status and docker ps port mappings; do not kill port owners blindly.
+
+VERIFIED V2.0.3 RELEASE — 15 DECEMBER 2026
+Full suite: 200 tests passed. All five Bash scripts passed syntax checks. Chromium,
+Firefox and WebKit each passed nine progress scenarios and responsive smoke checks;
+Chromium offline reload passed. Nine actual product screenshots were regenerated.
+Port/deployment behavior is covered by mocks and PTYs, not a new real-Docker/VPS test.

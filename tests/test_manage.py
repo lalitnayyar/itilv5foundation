@@ -379,6 +379,49 @@ elif 'ps' in args and '--quiet' in args:
         self.assertIn(target.name, result.stdout)
         self.assertNotIn('never-echo-this', result.stdout + result.stderr)
 
+    def test_backup_includes_and_restores_progress_storage_module(self):
+        module = self.root / 'src/progress-storage.js'
+        original = 'export const storageVersion = 1;\n'
+        module.write_text(original)
+        (self.root / 'src/unrelated.js').write_text('do not back up\n')
+        target = self.make_backup()
+        meta = json.loads((target / 'manifest.json').read_text())
+        self.assertIn('src/progress-storage.js', meta['entries'])
+        saved = target / 'src/progress-storage.js'
+        self.assertTrue(saved.is_file())
+        self.assertEqual(saved.read_text(), original)
+        self.assertEqual(stat.S_IMODE(saved.stat().st_mode), 0o600)
+        self.assertFalse((target / 'src/unrelated.js').exists())
+        diagnostics = self.run_manager('diagnostics')
+        self.successful(diagnostics)
+        self.assertIn('present: src/progress-storage.js', diagnostics.stdout)
+        module.write_text('changed\n')
+        result = self.run_manager('restore', target.name, '--yes')
+        self.successful(result)
+        self.assertIn('src/progress-storage.js', result.stdout)
+        self.assertEqual(module.read_text(), original)
+        self.assertFalse(self.records('deploy'))
+        saved.unlink()
+        saved.mkdir()
+        result = self.run_manager('restore', target.name, '--yes')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Invalid backup entry type', result.stderr)
+
+    def test_legacy_snapshot_without_progress_storage_module_still_restores(self):
+        target = self.make_backup()
+        meta = json.loads((target / 'manifest.json').read_text())
+        self.assertNotIn('src/progress-storage.js', meta['entries'])
+        self.assertFalse((target / 'src/progress-storage.js').exists())
+        module = self.root / 'src/progress-storage.js'
+        module.write_text('new module absent from old snapshot\n')
+        (self.root / 'dist/index.html').write_text('changed\n')
+        result = self.run_manager('restore', target.name, '--yes')
+        self.successful(result)
+        self.assertEqual((self.root / 'dist/index.html').read_text(), '<html>original</html>\n')
+        self.assertEqual(module.read_text(), 'new module absent from old snapshot\n')
+        self.assertEqual(len(list((self.root / 'backups').iterdir())), 2)
+        self.assertFalse(self.records('deploy'))
+
     def test_backup_refuses_symlinked_scope_and_backup_directory(self):
         outside = Path(self.temporary.name) / 'outside'
         outside.mkdir()
@@ -535,6 +578,61 @@ with open(os.environ['MANAGE_CALLS'], 'a') as stream:
         call = next(row for row in self.records('python3') if row[1].endswith('/scripts/preview.py'))
         self.assertEqual(call[2:6], ['--port', '9123', '--bind', '0.0.0.0'])
         self.assertIn('TOKEN=keep', (self.root / '.env').read_text())
+
+    def test_guided_blank_port_keeps_saved_port_for_all_deploy_actions(self):
+        original = 'DEPLOY_MODE=direct\nPORT=32773\nBIND_ADDRESS=::1\nTOKEN=keep\n'
+        (self.root / '.env').write_text(original)
+        for choice, command, questions in (('5', 'install', 'n\nn\n'),
+                                            ('6', 'update', 'n\n'),
+                                            ('18', 'clean-redeploy', 'n\n')):
+            with self.subTest(command=command):
+                result = self.run_manager(input=choice + '\n4\n\n' + questions + '\n0\n')
+                self.successful(result)
+                expected = ['deploy', command]
+                if command == 'update':
+                    expected.append('--pull')
+                expected += ['--port', '32773', '--bind', '::1']
+                self.assertEqual(self.records('deploy')[-1], expected)
+                self.assertIn('Enter keeps existing', result.stdout)
+                self.assertNotIn('--yes', self.records('deploy')[-1])
+                self.assertEqual((self.root / '.env').read_text(), original)
+
+    def test_guided_blank_or_keep_unsaved_port_delegates_live_recovery(self):
+        path = self.root / '.env'
+        for saved in ('0', 'auto', None, 'no-file'):
+            for reply in ('', 'keep'):
+                with self.subTest(saved=saved, reply=reply):
+                    if saved == 'no-file':
+                        path.unlink(missing_ok=True)
+                        original = None
+                    else:
+                        original = 'BIND_ADDRESS=127.0.0.1\n'
+                        if saved is not None:
+                            original += 'PORT=' + saved + '\n'
+                        path.write_text(original)
+                    result = self.run_manager(input='5\n4\n' + reply + '\nn\nn\n\n0\n')
+                    self.successful(result)
+                    self.assertEqual(self.records('deploy')[-1], ['deploy', 'install', '--bind', '127.0.0.1'])
+                    self.assertIn('port=keep', result.stdout)
+                    if original is None:
+                        self.assertFalse(path.exists())
+                    else:
+                        self.assertEqual(path.read_text(), original)
+
+    def test_guided_explicit_port_choices_override_saved_port(self):
+        (self.root / '.env').write_text('PORT=32773\nBIND_ADDRESS=127.0.0.1\n')
+        for response, expected in (('auto', 'auto'), ('0', '0'), ('9123', '9123'),
+                                   ('manual\n9124', '9124')):
+            with self.subTest(response=response):
+                self.successful(self.run_manager(input='5\n4\n' + response + '\nn\nn\n\n0\n'))
+                self.assertEqual(self.records('deploy')[-1], ['deploy', 'install', '--port', expected, '--bind', '127.0.0.1'])
+
+    def test_guided_development_blank_port_still_uses_auto(self):
+        (self.root / '.env').write_text('PORT=32773\nBIND_ADDRESS=::1\n')
+        self.successful(self.run_manager(input='1\nlocal\n\n\n0\n'))
+        server = next(row for row in self.records('python3') if row[1].endswith('/scripts/preview.py'))
+        self.assertEqual(server[2:6], ['--port', 'auto', '--bind', '127.0.0.1'])
+        self.assertFalse(self.records('deploy'))
 
     @unittest.skipUnless(os.name == 'posix', 'PTY tests run on POSIX hosts')
     def test_guided_local_and_public_choices_through_terminal(self):

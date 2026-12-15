@@ -150,18 +150,23 @@ show_optional_url() {
     if [[ "$url" =~ $pattern ]]; then printf 'Optional configured SITE_URL (not verified): %s\n' "$url"; fi
 }
 get_mapping() {
-    local mapping bind port
+    # 0 = valid mapping; 1 = no container/publication; 2 = invalid/ambiguous or unknown.
+    local mapping bind port ids
+    MAPPINGS=''; ACTUAL_PORT=''
+    ids="$("${COMPOSE[@]}" ps --all --quiet atlas 2>/dev/null)" || return 2
+    [ -n "$ids" ] || return 1
+    [[ "$ids" != *$'\n'* ]] || return 2
     if [ "$DEPLOY_MODE" = traefik ]; then
         MAPPINGS="Traefik network $(env_value TRAEFIK_NETWORK), internal atlas:8080 (no host publication)"
-        "${COMPOSE[@]}" ps --all atlas >/dev/null 2>&1 || return 1
-        ACTUAL_PORT=""; return 0
+        return 0
     fi
-    MAPPINGS="$("${COMPOSE[@]}" port atlas 8080 2>/dev/null)" || return 1
+    MAPPINGS="$("${COMPOSE[@]}" port atlas 8080 2>/dev/null)" || { [ -z "$MAPPINGS" ] && return 1; return 2; }
     [ -n "$MAPPINGS" ] || return 1
-    ACTUAL_PORT=''
     while IFS= read -r mapping; do
-        port="${mapping##*:}"; bind="${mapping%:*}"; bind="${bind#[}"; bind="${bind%]}"
-        valid_port "$port" && valid_bind "$bind" || return 1
+        port="${mapping##*:}"; bind="${mapping%:*}"
+        case "$bind" in \[*\]) bind="${bind#[}"; bind="${bind%]}" ;; \[*|*\]) return 2 ;; esac
+        valid_port "$port" && valid_bind "$bind" || return 2
+        [ -z "$ACTUAL_PORT" ] || [ "$ACTUAL_PORT" = "$((10#$port))" ] || return 2
         [ -n "$ACTUAL_PORT" ] || ACTUAL_PORT="$((10#$port))"
     done <<< "$MAPPINGS"
 }
@@ -307,7 +312,7 @@ fast_forward_main() {
     printf 'After fast-forward: source VERSION=%s; commit=%s\n' "$APP_VERSION" "$VCS_REF"
 }
 select_network() {
-    local answer
+    local answer mapping_status port_selected=0
     load_saved
     if [ "$DEPLOY_MODE" = traefik ]; then
         [ -z "$PORT_OPTION" ] && [ -z "$BIND_OPTION" ] || fail '--port/--bind are not used in Traefik mode; use direct mode or the Traefik wizard.'
@@ -315,10 +320,12 @@ select_network() {
         network="$(env_value TRAEFIK_NETWORK)"; domain="$(env_value SITE_DOMAIN)"
         [ -n "$network" ] && [ -n "$domain" ] || fail 'Traefik mode requires TRAEFIK_NETWORK and SITE_DOMAIN; use the Traefik wizard.'
         docker network inspect "$network" >/dev/null 2>&1 || fail "Existing Traefik network unavailable: $network. No network is created automatically."
+        printf 'Port plan: existing Traefik network only; atlas publishes no host port.\n'
         return
     fi
     BIND_ADDRESS="${BIND_OPTION:-$SAVED_BIND}"
     PORT="${PORT_OPTION:-${SAVED_PORT:-0}}"
+    [ -z "$PORT_OPTION" ] || port_selected=1
     if [ -t 0 ]; then
         if [ -z "$BIND_OPTION" ]; then
             printf 'Deployment access: local / public / literal IP (Enter keeps %s): ' "$BIND_ADDRESS"
@@ -326,26 +333,44 @@ select_network() {
             case "$answer" in '') ;; local|LOCAL) BIND_ADDRESS=127.0.0.1 ;; public|PUBLIC) BIND_ADDRESS=0.0.0.0 ;; *) BIND_ADDRESS="$answer" ;; esac
         fi
         if [ -z "$PORT_OPTION" ]; then
-            printf 'Host port (Enter keeps %s; auto selects a new free port; or 1-65535): ' "$PORT"
+            printf 'Host port (Enter keeps existing, auto only if none; saved %s; auto selects a new free port; or 1-65535): ' "$PORT"
             IFS= read -r answer
-            [ -z "$answer" ] || PORT="$answer"
+            if [ -n "$answer" ]; then PORT="$answer"; port_selected=1; fi
         fi
     fi
     valid_bind "$BIND_ADDRESS" || fail 'Invalid saved/selected BIND_ADDRESS; use a literal IPv4 or hexadecimal IPv6 address.'
     PORT="$(normalize_port "$PORT")"
+    if [ "$port_selected" -eq 0 ] && [ "$PORT" = 0 ]; then
+        if get_mapping; then
+            PORT="$ACTUAL_PORT"
+            printf 'Keeping existing atlas published host port %s (saved port was auto/missing).\n' "$PORT"
+        else
+            mapping_status=$?
+            [ "$mapping_status" -eq 1 ] || fail 'Cannot safely recover the existing atlas port: malformed/ambiguous mapping or Compose lookup failure. No recreation or new port allocation attempted; inspect docker compose port atlas 8080 or explicitly select --port.'
+        fi
+    fi
     case "$BIND_ADDRESS" in 127.*|::1) ;; *) printf 'WARNING: non-loopback/public binding %s exposes this NO-AUTHENTICATION app. Review firewall, HTTPS and access controls.\n' "$BIND_ADDRESS" ;; esac
+    if [ "$PORT" = 0 ]; then printf 'Port plan: Docker auto allocation was selected or no existing atlas host publication exists.\n';
+    else printf 'Port plan: bind %s on host port %s; no fallback to a different port if occupied.\n' "$BIND_ADDRESS" "$PORT"; fi
     export PORT BIND_ADDRESS
 }
 ensure_env() {
     [ ! -L .env ] || fail 'Refusing symlink .env.'
     if [ ! -f .env ]; then
         [ -f .env.example ] || fail '.env.example is missing; restore it from the repository before deploying.'
-        (umask 077; cp .env.example .env)
-        chmod 600 .env
-        printf 'Created private .env from .env.example. Default bind is localhost.\n'
+        printf 'New private .env will be created only after healthy startup.\n'
     else printf 'Preserving existing .env unchanged until healthy startup.\n'; fi
     configure_compose
     "${COMPOSE[@]}" config --quiet
+}
+create_env_after_success() {
+    [ ! -L .env ] || fail 'Refusing symlink .env.'
+    if [ ! -f .env ]; then
+        (umask 077; cp .env.example .env)
+        chmod 600 .env
+        printf 'Created private .env from .env.example after healthy startup.\n'
+    fi
+    configure_compose
 }
 persist_network() {
     local temp saved_mode
@@ -395,35 +420,59 @@ cache_success() {
     } > "$temp"
     chmod 600 "$temp"; mv "$temp" .runtime/site-status.txt
 }
-clean_application() {
-    local refs ref id answer
+prepare_clean_application() {
+    local answer
     printf '\nCLEAN-REDEPLOY SCOPE: ONLY Compose project %s containers and images with\n' "$PROJECT"
     printf 'label io.itilv5foundation.application=%s and itilv5foundation tags.\n' "$PROJECT"
     printf 'No global prune, no volumes, no unrelated apps, no forced image removal.\n'
-    printf 'This briefly interrupts the atlas. Study progress stays in each browser, not Docker.\n'
+    printf 'Cleanup runs only AFTER a successful build; the new image is retained. This briefly interrupts the atlas. Study progress stays in each browser, not Docker.\n'
     "${COMPOSE[@]}" ps --all
-    refs="$(docker image ls --filter "label=io.itilv5foundation.application=$PROJECT" --format '{{.Repository}}:{{.Tag}}|{{.ID}}')"
-    printf 'Candidate app image names/IDs (versions were displayed above):\n%s\n' "${refs:-  (none)}"
+    CLEAN_REFS="$(docker image ls --filter "label=io.itilv5foundation.application=$PROJECT" --format '{{.Repository}}:{{.Tag}}|{{.ID}}')"
+    printf 'Candidate app image names/IDs (versions were displayed above):\n%s\n' "${CLEAN_REFS:-  (none)}"
     if [ "$YES" -ne 1 ]; then
         [ -t 0 ] || fail 'clean-redeploy needs interactive confirmation or explicit --yes. Retry: bash scripts/deploy.sh clean-redeploy --yes --no-cache'
         printf 'Type clean-redeploy to confirm this application-only cleanup: '
         IFS= read -r answer
         [ "$answer" = clean-redeploy ] || fail 'Cleanup cancelled. No containers/images were removed.'
     fi
+}
+clean_application() {
+    local ref id built_id candidate_id
+    built_id="$(docker image inspect --format '{{.Id}}' "itilv5foundation:$APP_VERSION")"
+    [ -n "$built_id" ] || fail 'Cannot identify the successfully built image; cleanup not attempted.'
+    built_id="${built_id#sha256:}"
     "${COMPOSE[@]}" down --remove-orphans
     while IFS='|' read -r ref id; do
         [ -n "$ref" ] || continue
-        case "$ref" in itilv5foundation:*) docker image rm "$ref" ;; '<none>:<none>') docker image rm "$id" ;; *) printf 'Leaving non-application tag untouched: %s\n' "$ref" ;; esac
-    done <<< "$refs"
+        # image ls abbreviates IDs; protect the build even when it reused cached layers.
+        candidate_id="${id#sha256:}"
+        if [[ "$built_id" = "$candidate_id"* ]]; then printf 'Retaining successfully built app image: %s\n' "$ref"; continue; fi
+        case "$ref" in
+            "itilv5foundation:$APP_VERSION") docker image rm "$id" ;; # Old ID, not the freshly rebuilt tag.
+            itilv5foundation:*) docker image rm "$ref" ;;
+            '<none>:<none>') docker image rm "$id" ;;
+            *) printf 'Leaving non-application tag untouched: %s\n' "$ref" ;;
+        esac
+    done <<< "$CLEAN_REFS"
 }
 rebuild_and_start() {
     local args=(build --pull)
     if [ "$NO_CACHE" -eq 1 ]; then args+=(--no-cache); fi
     printf '\nBuilding itilv5foundation:%s from source VERSION (refreshing supported base images)...\n' "$APP_VERSION"
     "${COMPOSE[@]}" "${args[@]}" atlas
-    printf 'Recreating app and waiting up to %s seconds for healthy /healthz...\n' "$WAIT_TIMEOUT"
+    if [ "$COMMAND" = clean-redeploy ]; then clean_application; fi
+    if [ "$DEPLOY_MODE" = direct ]; then
+        printf 'Recreating ONLY atlas after successful build; Compose releases its old binding and rebinds the selected port. No unrelated processes/apps are stopped.\n'
+    else
+        printf 'Recreating ONLY atlas after successful build on the existing Traefik network; no host port is published. The proxy and unrelated apps remain untouched.\n'
+    fi
+    printf 'Waiting up to %s seconds for healthy /healthz...\n' "$WAIT_TIMEOUT"
     "${COMPOSE[@]}" up --detach --force-recreate --wait --wait-timeout "$WAIT_TIMEOUT" atlas
     get_mapping || fail 'Healthy startup completed but no valid nonzero published port could be retrieved: docker compose port atlas 8080. Settings/cache not saved.'
+    if [ "$DEPLOY_MODE" = direct ] && [ "$PORT" != 0 ] && [ "$ACTUAL_PORT" != "$PORT" ]; then
+        fail "Published atlas port $ACTUAL_PORT differs from selected port $PORT. Settings/cache not saved; inspect the app mapping before retrying."
+    fi
+    create_env_after_success
     if [ "$DEPLOY_MODE" = direct ]; then persist_network; PORT="$ACTUAL_PORT"; export PORT;
     else persist_proxy_mode; fi
     load_saved; cache_success
@@ -441,7 +490,7 @@ case "$COMMAND" in
     install|update|clean-redeploy)
         # Selection/configuration changes occur only AFTER the safe Git pull.
         select_network; ensure_env
-        if [ "$COMMAND" = clean-redeploy ]; then clean_application; fi
+        if [ "$COMMAND" = clean-redeploy ]; then prepare_clean_application; fi
         rebuild_and_start ;;
     status) "${COMPOSE[@]}" ps --all; show_site_status ;;
     logs) "${COMPOSE[@]}" logs --follow --tail 100 atlas ;;

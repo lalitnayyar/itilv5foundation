@@ -1,29 +1,29 @@
-# ITIL 5 Study Atlas — marketing material
+# Trainer — ITIL 5 Study Atlas marketing material
 
-**Product:** ITIL 5 Study Atlas<br>
-**Edition:** Lalit's learning edition, version 2.0.2<br>
+**Product:** Trainer — ITIL 5 Study Atlas<br>
+**Edition:** Independent learning edition, version 2.0.3<br>
 **Repository:** https://github.com/lalitnayyar/itilv5foundation<br>
 **Owner-supplied test URL:** http://76.13.187.193:32773/
 
-The owner-supplied address is a direct HTTP test endpoint, not production HTTPS. Manus has not verified this endpoint, deployed to the owner's VPS, or altered the VPS or existing proxy.
+The owner-supplied address is a direct HTTP test endpoint, not production HTTPS. Latest read-only health/version requests could not connect; current live health and release are unverified. Manus has not deployed to the owner's VPS or altered the VPS or existing proxy.
 
 The copy below is prepared for a product page, repository description, or personal launch announcement. The social post is a draft; it has not been published. The repository provides a deployment package.
 
 ## Product one-liner
 
-ITIL 5 Study Atlas is a personal study application that turns a 16-chapter source course into interactive maps, practical examples, original recall questions, and a manageable daily learning routine.
+Trainer is a personal ITIL 5 study application that turns a 16-chapter source course into interactive maps, practical examples, original recall questions, and a manageable daily learning routine.
 
 ## Short product description
 
-Read a topic, connect it to the wider course, and check your understanding. ITIL 5 Study Atlas combines a searchable mind map with practical examples and original study questions. Daily goals, saved topics, notes, and a focus timer help you return to the next useful step. Your study data stays in your browser, and you can export it when changing devices.
+Read a topic, connect it to the wider course, and check your understanding. Trainer combines a searchable mind map with practical examples and original study questions. Complete a topic deliberately, then continue to the next unreviewed topic. Daily goals, saved topics, notes, and a focus timer help you return to the next useful step. Your study data autosaves in your browser, and global export/import controls work from every view.
 
 The atlas covers all chapters of the supplied CertCrush video and all 34 practices presented in that course. It is an independent learning companion, not an official PeopleCert product or a claim to cover the entire current official syllabus.
 
 ## Builder introduction
 
-ITIL 5 Study Atlas is Lalit Nayyar's personal learning edition. The project brings course material, source attribution, and original revision aids into one place. Its purpose is practical: make the course easier to navigate, give each topic a useful study route, and make progress visible without requiring a student account.
+Trainer is the learner-facing name of Lalit Nayyar's independent ITIL 5 Study Atlas. Source attribution and documentation contacts retain Lalit Nayyar. The project brings course material and original revision aids into one place, with a useful study route and visible progress without a student account.
 
-The repository preserves the earlier HTML, mind-map, and ZIP artifacts alongside the current application. A portable Python build and Docker deployment let Lalit run the study space locally or host it on his own VPS.
+The repository preserves the earlier HTML, mind-map, and ZIP artifacts alongside the current application. Existing download filenames and `lalit-itil-*` storage keys remain compatible, preserving saved progress at the same browser origin. A portable Python build and static Docker deployment let the owner run the study space locally or host it on his own VPS.
 
 ## Landing-page copy
 
@@ -59,11 +59,17 @@ Set daily topic and question goals that fit your schedule. Resume the last topic
 
 **Supporting copy:** Goals guide your pace. They do not lock or limit the course content.
 
+### Record a deliberate review
+
+Submit all questions directly attached to a topic, or choose Complete topic in its header or at the bottom for a reading-only finish. Continue to next unreviewed topic keeps the session moving. Home, sidebar, and chapter reviewed totals update immediately while the topic stays open; course progress shows 0.1% precision.
+
+**Supporting copy:** Wrong answers count as attempted review, not mastery. Opening, scrolling, or revealing content never completes a topic. Using the completed topic’s header undo control changes current totals but preserves historical daily activity.
+
 ### Take your study space with you
 
 Use the responsive application on a desktop, phone, or tablet browser. Choose light or dark mode. Download the standalone HTML for offline reading or install the hosted HTTPS application where your browser supports it.
 
-**Supporting copy:** Study state stays in the current browser and site origin. Export your progress before moving to a new device or address; automatic cloud synchronisation is not included.
+**Supporting copy:** localStorage autosave has an IndexedDB browser-database mirror/fallback and visible save status. If both stores are unavailable, a warning offers export. Study state stays in the current browser and site origin; export before moving to a new device or address. There is no account or automatic cloud synchronisation.
 
 ### See where the material comes from
 
@@ -99,11 +105,11 @@ Start with chapter 1, continue where you left off, or revisit a saved topic. Exp
 | Source checks | 48 source-video questions and reflections |
 | Privacy model | No student account, backend, cloud sync, or application telemetry; study state is browser-local |
 | Offline choices | Standalone HTML download; hosted offline cache after an online visit in a supported secure context |
-| Hosting | Static Docker deployment prepared for the owner's VPS |
+| Hosting | Static Docker deployment with existing-port reuse and app-scoped recreation on the owner's VPS |
 
 ## Social launch post — draft, not published
 
-> I've put my ITIL 5 revision material into ITIL 5 Study Atlas: a personal study application with an interactive mind map, practical examples, and original questions with explanations.
+> I've put my ITIL 5 revision material into Trainer, an independent study atlas with an interactive mind map, practical examples, and original questions with explanations.
 >
 > It covers all 16 chapters of the supplied CertCrush course. The new study home adds daily goals, saved topics, a resume action, and short focus sessions, so I can start with one useful step rather than a long revision list.
 >
@@ -130,9 +136,9 @@ Choose a daily goal, open a topic, and check what you understand. You can explor
 
 **Read, explain, then answer.**
 
-Read the definition and example. Try explaining the idea in your own words, then practise its question. Save the topic if you want to revisit it.
+Read the definition and example. Explain the idea in your own words, then submit each direct topic question to record attempted review. For a reading-only finish, choose Complete topic in the header or at the bottom. Save the topic if you want to revisit it, then continue to the next unreviewed topic.
 
-**Actions:** Mark reviewed · Save topic · Practice topic
+**Actions:** Complete topic · Continue to next unreviewed topic · Undo completion · Save topic · Practice topic
 
 ### First incorrect answer
 
@@ -160,9 +166,9 @@ Open a topic and choose Save topic. It will appear here when you return to Study
 
 **Your work stays in this browser.**
 
-Reviewed topics, answers, notes, saved topics, and daily activity are stored locally. Export your study JSON before changing browser, device, domain, protocol, or port. Import it into the next browser to continue.
+Reviewed topics, answers, notes, saved topics, and daily activity autosave locally with a visible save status. Export your study JSON from any view before changing browser, device, domain, protocol, or port. Import it into the next browser to continue; there is no cross-device sync. If saving fails in both browser stores, use the warning's export action before leaving.
 
-**Actions:** Export progress & notes · Import progress
+**Actions:** Export progress · Import progress
 
 ### Offline or install prompt
 
@@ -188,9 +194,11 @@ Use screenshots of the shipped application. Do not replace them with aspirationa
 
 ## Publication guardrails
 
-Describe the product as an independent personal study resource. State full coverage of the supplied video, not universal coverage of every current official learning outcome. Do not claim official approval, accreditation, exam guarantees, automatic cross-device sync, or universal app installation.
+Describe Trainer as an independent personal study resource. The 2.0.3 learner-facing header, title, avatar, footer, course disclaimer, mind-map root, and manifest use Trainer; source attribution and documentation contacts retain Lalit Nayyar. State full coverage of the supplied video, not universal coverage of every current official learning outcome. Do not claim official approval, accreditation, exam guarantees, automatic cross-device sync, or universal app installation.
 
 Use the real repository and downloads. Label the owner-supplied VPS link as an unverified direct HTTP test endpoint. Publish a production HTTPS link only after the owner has deployed and verified it. Responsive screenshots show layout behaviour; they do not prove certification on every Mac, Windows PC, or mobile device.
+
+Version 2.0.3 passed 200 tests and all five Bash syntax checks. Chromium, Firefox, and WebKit each passed nine progress scenarios and responsive smoke checks; Chromium offline reload passed. These are Linux checks, not a new VPS deployment or physical-device certification. Trainer remains static: IndexedDB is browser-local, with no SQLite server, Node.js runtime, separate Docker database, volumes, or new infrastructure.
 
 Credit the primary source wherever the product is introduced: **CertCrush, “ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours”**, https://www.youtube.com/watch?v=aI6ce3dwimA. Direct learners to [PeopleCert's current Foundation page](https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154) for official certification details.
 

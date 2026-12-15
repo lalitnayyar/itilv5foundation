@@ -1,10 +1,12 @@
-# Deploy ITIL 5 Study Atlas on your VPS with Docker and existing Traefik
+# Deploy Trainer — ITIL 5 Study Atlas on your VPS with Docker and existing Traefik
 
 Prepared for **Lalit Nayyar** — **lalitnayyar@gmail.com** — **+971508320336** — **+919595353336**.
 
 **Owner-supplied test URL:** http://76.13.187.193:32773/
 
-This is a direct HTTP test endpoint, not production HTTPS. Manus has not verified this endpoint, deployed to your VPS, or altered your VPS or existing proxy.
+**Current release:** 2.0.3. The learner-facing site name is Trainer; documentation contacts and source attribution remain Lalit Nayyar.
+
+This is a direct HTTP test endpoint, not production HTTPS. Latest read-only health/version requests could not connect, so current live health and release are unverified. Manus has not deployed to your VPS or altered your VPS or existing proxy.
 
 This guide uses the checkout shown in your error, `/root/itilv5foundation`, and your already running Docker Traefik HTTPS proxy. Replace example domains, container names, network names, and SSH addresses with your own values. Run the commands on your VPS.
 
@@ -32,11 +34,13 @@ git diff --summary
 
 `git diff --summary` identifies permission-only changes, such as making a tracked Python file executable. Do not use `chmod +x scripts/*`: the Python files need not be executable when invoked with `python3`.
 
-If the checkout is clean, update normally:
+If the checkout is clean and the required tools are installed, update the existing deployment while keeping its saved mode and port:
 
 ```bash
-git pull --ff-only origin main
+bash scripts/manage.sh update --no-cache
 ```
+
+Do not add `--port auto` for an upgrade. A new host port changes the browser origin and makes saved progress appear absent. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative.
 
 If it is dirty and the old installer blocks the update, download the recovery helper **outside the repository**:
 
@@ -64,7 +68,7 @@ cat VERSION
 bash scripts/manage.sh --help
 ```
 
-`VERSION` should show `2.0.2` or a later release. Do not run `git reset --hard`, `git clean -fd`, or delete the repository to solve this error.
+`VERSION` should show `2.0.3` for this release. Do not run `git reset --hard`, `git clean -fd`, or delete the repository to solve this error.
 
 **Fresh VPS checkout only:** if the directory does not already exist, clone instead of running the recovery procedure:
 
@@ -86,7 +90,7 @@ docker info
 docker compose up --help | grep -- --wait
 ```
 
-The manager needs Bash and Python **3.9 or newer**. Docker needs Engine/Desktop access and a current Compose **v2** plugin with `--wait`, `--wait-timeout`, and support for the overlay's `!reset` tag. The Docker image builds the site itself; Node.js, npm, a database, and host Python packages are not required.
+The manager needs Bash and Python **3.9 or newer**. Docker needs Engine/Desktop access and a current Compose **v2** plugin with `--wait`, `--wait-timeout`, and support for the overlay's `!reset` tag. The Docker image builds the site itself. IndexedDB is in the learner's browser; it requires no SQLite server, Node.js, npm, separate Docker database, persistent application volume, or new infrastructure.
 
 Your earlier log already reached Docker and Git successfully. Do not reinstall Docker or Traefik merely to fix the Git error. If a tool is missing or too old, follow its official instructions for your VPS distribution. Preserve the existing proxy configuration while upgrading.
 
@@ -234,9 +238,36 @@ If there is no atlas container, do not run the inspect command with an empty ID.
 
 ## 10. Future updates and browser progress
 
-Run `bash scripts/manage.sh`, choose **6 — Update GitHub latest**, keep the existing Traefik mode, choose the cache option, review, and confirm. An actual pull uses fast-forward-only safety. Inspect `/version.json` after the update.
+Before updating, use the application's global **Export progress** control to keep a private backup. Same-origin updates preserve progress, but this backup protects against accidental browser storage clearing.
 
-Progress and notes are stored in each browser, not in Docker. Export progress from the app before changing the domain, protocol, port, or browser, and import it at the new address. HTTPS does not provide authentication; use your existing access restrictions if the study site should be private.
+Prefer these commands on the VPS from your existing checkout:
+
+```bash
+cd /root/itilv5foundation
+bash scripts/manage.sh update --no-cache
+bash scripts/manage.sh status
+bash scripts/manage.sh health
+SITE_URL="http://76.13.187.193:32773"
+curl --fail --show-error "$SITE_URL/version.json"
+```
+
+This retains the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied HTTP test origin; for Traefik, set `SITE_URL` to your actual saved HTTPS origin instead. Verify `/version.json` identifies 2.0.3. Do not request `--port auto` or use Git reset/clean during an upgrade. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. An actual pull uses fast-forward-only safety.
+
+For the interactive route, run `bash scripts/manage.sh`, choose **6 — Update GitHub latest**, then **4 — keep existing** deployment mode/settings. Type **`keep`** at the port prompt, answer **`y`** to building without Docker cache, review the saved settings, and press **Enter** to confirm. Version 2.0.3 also accepts Enter at the port prompt to keep existing; older menus treated a blank port response as auto. Run status, health, and the version URL check afterward.
+
+On a first upgrade from an older script, if the saved port is automatic/missing but status shows the atlas actually serving your supplied port **32773**, use `bash scripts/manage.sh update --no-cache --port 32773` for that first direct-mode update. Substitute the actual live atlas port if different. Traefik mode must not receive a port flag. Newly launched 2.0.3 scripts recover a valid existing atlas port when the saved port is automatic/missing.
+
+### Port ownership and redeployment
+
+Version 2.0.3 builds the image before recreating only the atlas application. Compose releases the old atlas container's binding and reuses the selected existing port. Normal redeployment does not run a separate `down` or stop unrelated services. Explicit `auto` still requests a new allocation; no container or no published host port also permits automatic allocation. Invalid/ambiguous atlas mappings stop recovery. If another service owns the selected port, deployment fails instead of choosing a different port or killing that service.
+
+Use `bash scripts/manage.sh status` to compare saved and live mappings. Inspect Docker port owners without changing them with `docker ps --format 'table {{.Names}}\t{{.Ports}}'`. Keep the saved binding and mode; if settings were lost, choose the correct binding explicitly. Configuration and remembered URLs are persisted only after healthy startup and a matching port. Confirmed clean-redeploy also builds first, then removes only this application's containers and eligible old images while retaining the replacement image.
+
+Progress and notes autosave to localStorage with an IndexedDB browser-database mirror/fallback, not Docker. The visible save status warns and offers export if both stores are unavailable. Global Export progress and Import progress work from every view. Existing `lalit-itil-*` keys and download filenames are retained; a stable browser origin preserves existing progress. Export before changing the domain, protocol, port, browser, or device. There is no account or automatic cross-device sync. HTTPS does not provide authentication; use existing access restrictions if the site should be private.
+
+In 2.0.3, submitting every question directly attached to a topic records reviewed completion, including wrong attempts; it does not indicate mastery. Opening, scrolling, or revealing content never completes a topic. Complete topic in the header/bottom provides a manual reading-only finish, followed by Continue to next unreviewed topic. Reviewed totals update on home, sidebar, and chapter views while the topic stays open, with 0.1% course precision. The completed topic’s header undo control removes current completion without erasing historical daily activity. See the README's student guide for the full steps.
+
+Version 2.0.3 passed 200 tests and all five Bash syntax checks. Chromium, Firefox, and WebKit passed nine progress scenarios each and responsive smoke suites; Chromium also passed offline reload. Port/deployment regressions use mocks and PTYs, not a new real-Docker or VPS test. The README records matching release evidence and separates older runtime tests.
 
 ### Optional direct-port testing instead of Traefik
 
@@ -247,7 +278,7 @@ bash scripts/manage.sh install --mode direct --bind 127.0.0.1 --port auto
 bash scripts/manage.sh status
 ```
 
-For a deliberately public direct HTTP test, select **public direct** in the install wizard and choose automatic or manual port. Use the actual saved port with your VPS IP, not the printed loopback address on another device. Review the firewall and access controls. Return to Traefik by configuring it through menu 24 and reinstalling in that mode.
+These commands are for a new test deployment, not an upgrade of the supplied test URL. For a deliberately public direct HTTP test, select **public direct** in the install wizard and choose automatic or manual port. Use the actual saved port with your VPS IP, not the printed loopback address on another device. Review the firewall and access controls. Return to Traefik by configuring it through menu 24 and reinstalling in that mode.
 
 ## References and disclaimer
 
