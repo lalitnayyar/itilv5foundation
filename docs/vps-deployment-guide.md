@@ -4,7 +4,7 @@ Prepared for **Lalit Nayyar** — **lalitnayyar@gmail.com** — **+971508320336*
 
 **Owner-supplied test URL:** http://76.13.187.193:32773/
 
-**Current release:** 2.0.3. The learner-facing site name is Trainer; documentation contacts and source attribution remain Lalit Nayyar.
+**Current release:** 2.0.4. The learner-facing site name is Trainer; documentation contacts and source attribution remain Lalit Nayyar.
 
 This is a direct HTTP test endpoint, not production HTTPS. Latest read-only health/version requests could not connect, so current live health and release are unverified. Manus has not deployed to your VPS or altered your VPS or existing proxy.
 
@@ -68,7 +68,7 @@ cat VERSION
 bash scripts/manage.sh --help
 ```
 
-`VERSION` should show `2.0.3` for this release. Do not run `git reset --hard`, `git clean -fd`, or delete the repository to solve this error.
+`VERSION` should show `2.0.4` for this release. Do not run `git reset --hard`, `git clean -fd`, or delete the repository to solve this error.
 
 **Fresh VPS checkout only:** if the directory does not already exist, clone instead of running the recovery procedure:
 
@@ -251,15 +251,15 @@ SITE_URL="http://76.13.187.193:32773"
 curl --fail --show-error "$SITE_URL/version.json"
 ```
 
-This retains the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied HTTP test origin; for Traefik, set `SITE_URL` to your actual saved HTTPS origin instead. Verify `/version.json` identifies 2.0.3. Do not request `--port auto` or use Git reset/clean during an upgrade. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. An actual pull uses fast-forward-only safety.
+This retains the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied HTTP test origin; for Traefik, set `SITE_URL` to your actual saved HTTPS origin instead. Verify `/version.json` identifies 2.0.4. Do not request `--port auto` or use Git reset/clean during an upgrade. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. An actual pull uses fast-forward-only safety.
 
-For the interactive route, run `bash scripts/manage.sh`, choose **6 — Update GitHub latest**, then **4 — keep existing** deployment mode/settings. Type **`keep`** at the port prompt, answer **`y`** to building without Docker cache, review the saved settings, and press **Enter** to confirm. Version 2.0.3 also accepts Enter at the port prompt to keep existing; older menus treated a blank port response as auto. Run status, health, and the version URL check afterward.
+For the interactive route, run `bash scripts/manage.sh`, choose **6 — Update GitHub latest**, then **4 — keep existing** deployment mode/settings. Type **`keep`** at the port prompt, answer **`y`** to building without Docker cache, review the saved settings, and press **Enter** to confirm. Version 2.0.3 and later accept Enter at the port prompt to keep existing; older menus treated a blank port response as auto. Run status, health, and the version URL check afterward.
 
-On a first upgrade from an older script, if the saved port is automatic/missing but status shows the atlas actually serving your supplied port **32773**, use `bash scripts/manage.sh update --no-cache --port 32773` for that first direct-mode update. Substitute the actual live atlas port if different. Traefik mode must not receive a port flag. Newly launched 2.0.3 scripts recover a valid existing atlas port when the saved port is automatic/missing.
+On a first upgrade from an older script, if the saved port is automatic/missing but status shows the atlas actually serving your supplied port **32773**, use `bash scripts/manage.sh update --no-cache --port 32773` for that first direct-mode update. Substitute the actual live atlas port if different. Traefik mode must not receive a port flag. Newly launched 2.0.3 and later scripts recover a valid existing atlas port when the saved port is automatic/missing.
 
 ### Port ownership and redeployment
 
-Version 2.0.3 builds the image before recreating only the atlas application. Compose releases the old atlas container's binding and reuses the selected existing port. Normal redeployment does not run a separate `down` or stop unrelated services. Explicit `auto` still requests a new allocation; no container or no published host port also permits automatic allocation. Invalid/ambiguous atlas mappings stop recovery. If another service owns the selected port, deployment fails instead of choosing a different port or killing that service.
+Version 2.0.3 and later build the image before recreating only the atlas application. Compose releases the old atlas container's binding and reuses the selected existing port. Normal redeployment does not run a separate `down` or stop unrelated services. Explicit `auto` still requests a new allocation; no container or no published host port also permits automatic allocation. Invalid/ambiguous atlas mappings stop recovery. If another service owns the selected port, deployment fails instead of choosing a different port or killing that service.
 
 Use `bash scripts/manage.sh status` to compare saved and live mappings. Inspect Docker port owners without changing them with `docker ps --format 'table {{.Names}}\t{{.Ports}}'`. Keep the saved binding and mode; if settings were lost, choose the correct binding explicitly. Configuration and remembered URLs are persisted only after healthy startup and a matching port. Confirmed clean-redeploy also builds first, then removes only this application's containers and eligible old images while retaining the replacement image.
 
@@ -267,7 +267,7 @@ Progress and notes autosave to localStorage with an IndexedDB browser-database m
 
 In 2.0.3, submitting every question directly attached to a topic records reviewed completion, including wrong attempts; it does not indicate mastery. Opening, scrolling, or revealing content never completes a topic. Complete topic in the header/bottom provides a manual reading-only finish, followed by Continue to next unreviewed topic. Reviewed totals update on home, sidebar, and chapter views while the topic stays open, with 0.1% course precision. The completed topic’s header undo control removes current completion without erasing historical daily activity. See the README's student guide for the full steps.
 
-Version 2.0.3 passed 200 tests and all five Bash syntax checks. Chromium, Firefox, and WebKit passed nine progress scenarios each and responsive smoke suites; Chromium also passed offline reload. Port/deployment regressions use mocks and PTYs, not a new real-Docker or VPS test. The README records matching release evidence and separates older runtime tests.
+Historical version 2.0.3 passed 200 tests and all five Bash syntax checks. Chromium, Firefox, and WebKit passed nine progress scenarios each and responsive smoke suites; Chromium also passed offline reload. Port/deployment regressions use mocks and PTYs, not a new real-Docker or VPS test. The README records matching release evidence and separates older runtime tests.
 
 ### Optional direct-port testing instead of Traefik
 
@@ -285,3 +285,11 @@ These commands are for a new test deployment, not an upgrade of the supplied tes
 Repository: https://github.com/lalitnayyar/itilv5foundation. The operator README and `scripts/manage.sh --help` describe the application-specific commands. Official Traefik Docker routing documentation: https://doc.traefik.io/traefik/reference/routing-configuration/other-providers/docker/.
 
 Prepared for **Lalit Nayyar** — **lalitnayyar@gmail.com** — **+971508320336** — **+919595353336**. The atlas is a personal, independent study resource, not an official PeopleCert publication or examination product. This guide prepares your deployment; it is not evidence of a deployment or public certificate issuance on your VPS.
+
+## Version 2.0.4 map verification
+
+After the safe manager update, open **Mind map → Open large mind map**. Check that the dialog fills the window, select **Readable size**, and inspect a long node label. Close the topic reader for more canvas space. Close the pop-up or press Escape to return to the existing study page. Check progress without clearing site data.
+
+This is a static UI enhancement; Docker services, volumes, port defaults, and proxy settings are unchanged. The current release verification is recorded in [the README](../readme.md#development-and-tests). No owner VPS deployment is claimed.
+
+Version 2.0.4 passed 201 core tests and all five Bash syntax checks. Chromium, Firefox, and WebKit each passed 10 map scenarios, nine progress scenarios, and responsive smoke checks. Chromium offline reload passed. All twelve screenshots were refreshed from the matching build. The tests used Linux browser engines and mocked deployment commands, not a new owner-VPS or real-Docker deployment.

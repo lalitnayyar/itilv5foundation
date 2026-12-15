@@ -2,9 +2,9 @@
 
 **A personal study space for understanding the course, practising recall, and taking one clear step each day.**
 
-Trainer brings the supplied 16-chapter ITIL 5 video into a searchable, interactive learning application. Explore a mind map, read practical examples, answer original study questions, and keep your notes and progress in your own browser. Version **2.0.3** adds automatic direct-question completion, a reading-only completion control, immediate progress updates, and browser autosave with an IndexedDB mirror/fallback. The learner-facing name is Trainer; source attribution and documentation contacts remain Lalit Nayyar. Guided ports, remembered URLs, log export, and existing-Traefik HTTPS remain available.
+Trainer brings the supplied 16-chapter ITIL 5 video into a searchable, interactive learning application. Explore a mind map, read practical examples, answer original study questions, and keep your notes and progress in your own browser. Version **2.0.4** adds a full-window mind-map pop-up and complete wrapped node labels. Use **Readable size** for full-size text or **Fit** for an overview. Automatic topic completion and browser autosave remain available. The learner-facing name is Trainer; source attribution and documentation contacts remain Lalit Nayyar. Guided ports, remembered URLs, log export, and existing-Traefik HTTPS remain available.
 
-![Study home on a desktop: progress, daily goals, focus timer, and next topic](docs/screenshots/study-home-desktop.png)
+![Full-window mind map with room to explore and read complete node labels](docs/screenshots/mind-map-popup-desktop.png)
 
 [Source course](https://www.youtube.com/watch?v=aI6ce3dwimA) · [Current downloads](downloads/) · [Step-by-step VPS guide](docs/vps-deployment-guide.md) · [Marketing copy](docs/marketing.md) · [Deployment notes](docs/deployment-notes.txt)
 
@@ -16,10 +16,11 @@ This is the test URL supplied by Lalit Nayyar. Latest read-only health/version r
 
 ## Change management
 
-**Current source release: 2.0.3 — 15 December 2026.** The release version is maintained in `VERSION`. Docker build labels, Compose defaults, the application, generated downloads, and `/version.json` use the same release. A GitHub push publishes the deployment package; running the manager's update action on the VPS installs it.
+**Current source release: 2.0.4 — 15 December 2026.** The release version is maintained in `VERSION`. Docker build labels, Compose defaults, the application, generated downloads, and `/version.json` use the same release. A GitHub push publishes the deployment package; running the manager's update action on the VPS installs it.
 
 | Version | Changes and features |
 | --- | --- |
+| **2.0.4** | Full-window mind-map pop-up on desktop and mobile; complete wrapped labels with variable-height nodes and matching branch geometry; Readable size control and fast structural Fit overview; close/Escape and focus restoration; same topic reader and browser progress; refreshed screenshots, map regressions, and portable downloads. |
 | **2.0.3** | Trainer learner-facing branding; automatic completion after all direct topic questions are attempted; reading-only completion and undo; immediate course/chapter progress; 0.1% course precision; global export/import; browser autosave with IndexedDB mirror/fallback and visible failure status; existing-port reuse for redeployment; storage-module backup/restore coverage; refreshed product screenshots and browser regressions. |
 | **2.0.2** | Safe already-current GitHub updates; clearer dirty-checkout diagnostics; preservation-first recovery helper; guided installation that defers runtime settings until successful deployment; synchronized downloads and VPS guidance. |
 | **2.0.1** | Selected or Docker-allocated ports with persistence and site status; retained-log export; existing-Traefik HTTPS integration; direct-port and proxy verification. |
@@ -33,7 +34,7 @@ Existing topic IDs, `lalit-itil-*` storage keys, and downloadable filenames are 
 
 Normal installation/redeployment and update reuse the existing atlas port. Recreation releases the old atlas container's binding and binds the replacement to the same selected port. An explicit `auto` choice deliberately requests a new allocation. The manager does not kill unrelated processes or stop other applications to obtain a port.
 
-Before an upgrade, export browser progress and review `git status --short`. Use [Update safely from GitHub](#update-safely-from-github), then check manager status, health, and the served `/version.json`. Check Trainer branding and complete one topic in the browser. Do not clear site data to update the application.
+Before an upgrade, export browser progress and review `git status --short`. Use [Update safely from GitHub](#update-safely-from-github), then check manager status, health, and the served `/version.json`. Open Mind map → Open large mind map, check Readable size and the complete node text, then complete one topic in the browser. Do not clear site data to update the application.
 
 If a release needs to be reversed, use the [separate-worktree rollback procedure](#roll-back-without-discarding-work). Keep `.env` and browser progress backups. Rollback does not use force-reset or global Docker pruning.
 
@@ -57,7 +58,7 @@ These counts describe coverage of the **provided video**, including all its chap
 
 - **Study home:** resume the last topic, choose the next unreviewed topic, edit daily topic/question goals, and see course and chapter progress. The streak uses recorded study activity; opening the page alone does not earn a study day.
 - **Focused sessions:** choose 15, 25, or 45 minutes, then start, pause, or reset. Focus minutes are recorded only after a session completes while the page remains open.
-- **Mind map and outline:** expand or collapse branches, focus a branch, pan, zoom, fit the map, or pinch on touch devices. The full logical tree has 15,034 nodes, including detail branches beyond the 1,041 topic nodes. Viewport-virtualized SVG painting avoids drawing every off-screen node at once. Use the outline for a linear reading route.
+- **Mind map and outline:** choose **Open large mind map** for a full-window pop-up, with the study navigation out of the way. Complete labels wrap into variable-height nodes instead of being cut to two lines. **Readable size** shows full-size text; **Fit** shows the current overview. Expand or collapse branches, focus a branch, pan, zoom, fit the map, or pinch on touch devices. The full logical tree has 15,034 nodes, including detail branches beyond the 1,041 topic nodes. Viewport-virtualized SVG painting avoids drawing every off-screen node at once. Use the outline for a linear reading route.
 - **Topic details:** read definitions, key points, practical examples, source clarifications, study alerts, and common traps. Complete topic in the header or at the bottom records a reading-only review. Automatic completion requires submitted answers to every question directly attached to that topic; wrong answers count as attempts, not mastery. Opening, scrolling, or revealing content never completes a topic. Home, sidebar, and chapter reviewed totals update without closing the topic, with 0.1% precision so the first reviewed topic is visible.
 - **Active recall:** use the whole original question bank or filter by chapter, selected topic, or incorrect answers. Read the reasoning, retry questions, shuffle, and move to the next unanswered item. Stored-answer accuracy is a study measure, not an official exam prediction.
 - **Acronym recall:** search contextual expansion cards and use their meaning and memory cues. Some acronyms have several contextual cards, which explains the difference between unique acronyms and card counts.
@@ -75,7 +76,7 @@ The application is static. It has **no account system, authentication, backend, 
 | `src/progress-storage.js` | Browser-only autosave, IndexedDB mirror/fallback, and save-status module, embedded by the builder |
 | `data/chapters/ch01.json` … `ch16.json` | Structured content for all 16 chapters |
 | `scripts/build.py` | Portable Python standard-library builder and content validation |
-| `VERSION` | Source release version; currently `2.0.3` |
+| `VERSION` | Source release version; currently `2.0.4` |
 | `dist/` | Built website, version/health metadata, PWA assets, and `dist/downloads/*` |
 | `downloads/` | Exported current standalone HTML, `.mm`, and ZIP downloads |
 | `artifacts/original/` | Preserved original HTML, FreeMind `.mm`, and ZIP artifacts |
@@ -98,7 +99,7 @@ The archived edition retains the original course content; its personal attributi
 
 ### Current study artifacts
 
-Use the [interactive standalone HTML](downloads/Lalit-ITIL5-Interactive-Study-Atlas.html), [complete FreeMind mind map](downloads/Lalit-ITIL5-Complete-Mindmap.mm), or [study ZIP containing both](downloads/Lalit-ITIL5-Study-Atlas.zip). The current release is **2.0.3**; verify the served version after upgrading your VPS. The learner-facing name is Trainer, including the header, page title, avatar, footer, course disclaimer, mind-map root, and manifest. Existing download filenames and `lalit-itil-*` storage keys stay unchanged for compatibility and preserve existing progress. Archived originals remain unchanged.
+Use the [interactive standalone HTML](downloads/Lalit-ITIL5-Interactive-Study-Atlas.html), [complete FreeMind mind map](downloads/Lalit-ITIL5-Complete-Mindmap.mm), or [study ZIP containing both](downloads/Lalit-ITIL5-Study-Atlas.zip). The current release is **2.0.4**; verify the served version after upgrading your VPS. The learner-facing name is Trainer, including the header, page title, avatar, footer, course disclaimer, mind-map root, and manifest. Existing download filenames and `lalit-itil-*` storage keys stay unchanged for compatibility and preserve existing progress. Archived originals remain unchanged.
 
 To regenerate and check the current artifacts from the checked-out source, use the management script:
 
@@ -255,7 +256,7 @@ Default exports and remembered endpoint summaries are private local files under 
 | Linux/VPS | Use Docker Engine with the Compose v2 plugin, Git, and Bash. Grant Docker access only to trusted administrators. |
 | Phone or tablet | Open the hosted HTTPS address in a current browser. The app uses touch navigation, responsive topic details, and map pinch zoom. |
 
-Version 2.0.3 Chromium, Firefox, and WebKit smoke and progress suites passed on Linux at desktop, tablet, and phone viewport sizes. Chromium also passed a service-worker offline reload check. These are browser-engine and responsive-layout checks, not tests on actual Mac, Windows, iPhone, or Android hardware.
+Version 2.0.4 Chromium, Firefox, and WebKit map, smoke, and progress suites passed on Linux at desktop, tablet, and phone viewport sizes. Chromium also passed a service-worker offline reload check. These are browser-engine and responsive-layout checks, not tests on actual Mac, Windows, iPhone, or Android hardware.
 
 PowerShell equivalent for a Docker launch:
 
@@ -424,9 +425,9 @@ SITE_URL="http://76.13.187.193:32773"
 curl --fail --show-error "$SITE_URL/version.json"
 ```
 
-This pulls and rebuilds release 2.0.3 while retaining the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied test origin; if you use Traefik HTTPS, set `SITE_URL` to your actual saved HTTPS origin instead. The version response should identify 2.0.3. Do **not** add `--port auto` during an upgrade: a new port changes the browser origin and makes existing progress appear absent. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. Check the UI afterward; a GitHub sync alone does not deploy the running container.
+This pulls and rebuilds release 2.0.4 while retaining the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied test origin; if you use Traefik HTTPS, set `SITE_URL` to your actual saved HTTPS origin instead. The version response should identify 2.0.4. Do **not** add `--port auto` during an upgrade: a new port changes the browser origin and makes existing progress appear absent. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. Check the UI afterward; a GitHub sync alone does not deploy the running container.
 
-For the interactive route, run `bash scripts/manage.sh`, choose **6 — Update GitHub latest**, then **4 — keep existing** deployment mode/settings. At the port prompt, type **`keep`**; version 2.0.3 also accepts Enter to keep. Answer **`y`** to the no-cache build option, review the saved settings, and press **Enter** to confirm. Do not select automatic port allocation for this upgrade. Run status, health, and the version URL check afterward.
+For the interactive route, run `bash scripts/manage.sh`, choose **6 — Update GitHub latest**, then **4 — keep existing** deployment mode/settings. At the port prompt, type **`keep`**; version 2.0.3 and later accept Enter to keep. Answer **`y`** to the no-cache build option, review the saved settings, and press **Enter** to confirm. Do not select automatic port allocation for this upgrade. Run status, health, and the version URL check afterward.
 
 For the first upgrade from an older script, typing `keep` avoids its old blank-means-auto menu default. If status shows an automatic/missing saved port but the actual atlas mapping is your supplied **32773**, use `bash scripts/manage.sh update --no-cache --port 32773` for that first direct-mode upgrade. Use the actual live port if different; do not send port flags in Traefik mode. The new live-port recovery applies when the updated script is next launched.
 
@@ -503,7 +504,7 @@ bash scripts/deploy.sh status
 bash scripts/deploy.sh clean-redeploy --no-cache
 ```
 
-Review the displayed versions, container names, and image candidates. Type **`clean-redeploy`** when prompted. Version 2.0.3 builds the replacement first, without cached layers, so a build failure leaves the running application in place. After a successful build, it removes this Compose project's containers and eligible old labelled application images, then deploys the replacement on the selected existing port. The newly built image is protected; same-version old images are identified by their captured old image ID rather than deleting the new tag.
+Review the displayed versions, container names, and image candidates. Type **`clean-redeploy`** when prompted. Version 2.0.3 and later build the replacement first, without cached layers, so a build failure leaves the running application in place. After a successful build, it removes this Compose project's containers and eligible old labelled application images, then deploys the replacement on the selected existing port. The newly built image is protected; same-version old images are identified by their captured old image ID rather than deleting the new tag.
 
 This interrupts service until the new build is healthy. It preserves `.env`, repository artifacts, and browser study data. It does not delete unrelated images, base images, volumes, or other applications. Docker may refuse removal of an image used elsewhere; inspect that reference instead of forcing deletion.
 
@@ -531,7 +532,11 @@ Choose Mind map to see relationships or Outline to browse the full course in rea
 
 ### 3. Navigate the map
 
-Use branch toggles to expand/collapse. Select a node to open its details, and use Focus this branch to concentrate on one area. Drag the map background to pan; use the zoom controls, mouse wheel, or touch pinch to adjust scale. Fit brings the current map into view. Expand all exposes every branch; Collapse reduces visual clutter. Map nodes also support keyboard activation and left/right branch controls.
+Choose **Mind map → Open large mind map**. The pop-up uses the browser viewport without the study sidebar, masthead, and bottom navigation. It also works from the standalone HTML and public HTTP; it does not require a browser pop-up window or Fullscreen permission. Use the visible close control or **Escape** to return to the study page. The same map and topic reader are reused, so selected topics and progress stay together. On a phone, close an existing inline topic reader first if it covers the map toolbar.
+
+Choose **Readable size** to view full-size text around the selected node or focused branch. Every visible label wraps in full, including long text; node height and connecting branches adapt to it. **Fit** scales the current tree into view for orientation. Expanding all 15,034 logical nodes and fitting them cannot make every label readable at once: focus a chapter or branch, then return to Readable size and pan to explore. At very small overview scales, the app paints the course structure rather than thousands of unreadable detail boxes. All logical nodes stay available; zoom in or use Readable size to reveal the detailed labels.
+
+Use branch toggles to expand/collapse. Select a node to open its details; close the reader when you want more map space. Use Focus this branch to concentrate on one area. Drag the background to pan, and use zoom controls, the mouse wheel, or touch pinch to adjust scale. Collapse reduces visual clutter. Map nodes support keyboard activation and left/right branch controls. The inline map remains available when a pop-up is not needed.
 
 ### 4. Read, save, and review a topic
 
@@ -575,12 +580,15 @@ An Install app control appears only when the browser provides an installation pr
 
 ## Screenshot gallery
 
-These are views of the application, not proposed design mockups.
+These screenshots are captured from the rebuilt version **2.0.4** application, not design mockups. The gallery includes the full-window pop-up, long wrapped text, and its mobile layout.
 
 | View | Screenshot |
 | --- | --- |
 | Study home | ![Desktop study home](docs/screenshots/study-home-desktop.png) |
-| Mind map | ![Desktop mind map](docs/screenshots/mind-map-desktop.png) |
+| Inline mind map | ![Desktop inline mind map](docs/screenshots/mind-map-desktop.png) |
+| Full-window mind map | ![Desktop full-window mind-map pop-up](docs/screenshots/mind-map-popup-desktop.png) |
+| Full node text | ![Full wrapped node labels at readable size](docs/screenshots/mind-map-full-text-desktop.png) |
+| Mobile mind-map pop-up | ![Full-window mind map on a phone-size viewport](docs/screenshots/mind-map-popup-mobile.png) |
 | Topic detail | ![Desktop topic detail with examples and study actions](docs/screenshots/topic-detail-desktop.png) |
 | Question practice | ![Desktop original study-question practice](docs/screenshots/exam-practice-desktop.png) |
 | Acronym recall | ![Desktop contextual abbreviation cards](docs/screenshots/abbreviations-desktop.png) |
@@ -591,13 +599,23 @@ These are views of the application, not proposed design mockups.
 
 ## Development and tests
 
-### Verified version 2.0.3 — 15 December 2026
+### Verified version 2.0.4 — 15 December 2026
+
+The finished release passed **201 core tests**, including content/build integrity, browser-storage regressions, backup/restore compatibility, safe Git updates, port recovery/recreation, and app-scoped cleanup. All five Bash scripts passed syntax checks.
+
+Chromium, Firefox, and WebKit each passed **10 mind-map scenarios**. They check the native full-window dialog, complete long labels and long-token wrapping, variable-height geometry, focus trapping and close/Escape lifecycle, world-space camera continuity, shared reader/progress, mobile/tablet resize, absent Fullscreen APIs, and standalone `file://` operation. Full-course Fit uses a fast structural overview and retains all **15,034 logical nodes**; Readable size restores detailed viewport painting.
+
+All three engines also passed **nine progress scenarios each** and the responsive smoke suites. Chromium passed the service-worker offline reload check. All **12 gallery screenshots** were regenerated from this rebuilt version 2.0.4, including the desktop pop-up, a complete long node label, and the mobile pop-up. The current FreeMind file retains all **31,713 nodes** and is byte-identical to version 2.0.3.
+
+These checks used Linux browser engines and temporary loopback servers, which were stopped afterward. Port/deployment regressions use mocks and PTYs. Version 2.0.4 was not separately tested with a real Docker daemon, on the owner's VPS, or on physical Mac/Windows/phone hardware. Earlier real-container evidence below is historical.
+
+### Historical version 2.0.3 — 15 December 2026
 
 The matching release passed **200 tests**, including content/build integrity, browser-storage unit regressions, backup/restore compatibility, safe Git updates, port recovery and recreation, and app-scoped cleanup. All five Bash scripts passed syntax checks. Port/deployment regressions use command mocks and PTYs; this release was not separately run against a real Docker daemon or the owner's VPS.
 
 Chromium, Firefox, and WebKit each passed **nine progress scenarios** on the rebuilt release. They verify Trainer branding, manual and automatic completion, immediate progress refresh, reload/export/import, real IndexedDB fallback, blocked-storage warnings, malformed saved data, and the all-completed state. No JavaScript runtime errors were reported.
 
-All three engines also passed responsive smoke suites at desktop, tablet, and phone viewport sizes. Chromium passed service-worker offline reload. Full map expansion retained all 15,034 logical nodes. All nine gallery screenshots were regenerated from version 2.0.3. These are Linux browser-engine checks, not tests on physical Mac, Windows, iPhone, or Android devices.
+All three engines also passed responsive smoke suites at desktop, tablet, and phone viewport sizes. Chromium passed service-worker offline reload. Full map expansion retained all 15,034 logical nodes. At that release, the nine gallery screenshots were regenerated from version 2.0.3. These are Linux browser-engine checks, not tests on physical Mac, Windows, iPhone, or Android devices.
 
 The version 2.0.2 and earlier records below are historical. Their real-Docker evidence does not describe a new 2.0.3 runtime test.
 
@@ -635,6 +653,16 @@ python3 tests/browser_progress.py --engine firefox
 python3 tests/browser_progress.py --engine webkit
 ```
 
+For the large-map pop-up, full-label geometry, focus/close lifecycle, mobile layout, and standalone HTML checks, run the separate self-hosting suite:
+
+```bash
+python3 tests/browser_mindmap.py --engine chromium
+python3 tests/browser_mindmap.py --engine firefox
+python3 tests/browser_mindmap.py --engine webkit
+```
+
+Use `python3 tests/browser_mindmap.py --engine chromium --screenshots` to refresh the three pop-up screenshots. The smoke suite's Chromium `--screenshots` run refreshes the other nine gallery images.
+
 Linux browser engines may also require Playwright's documented system libraries. Use `--screenshots` only when intentionally regenerating the product screenshots. `browser_smoke.py` defaults to `http://127.0.0.1:8765` if no `--url` or `ATLAS_URL` is supplied; unlike `browser_progress.py`, it does not start a server itself.
 
 Historical version 2.0.2 browser suites passed for Chromium, Firefox, and WebKit **on Linux** at `1536×1050`, `1280×720`, `768×1024`, and `390×844`. Chromium's offline service-worker reload passed. Full expansion retained all `15,034` logical nodes with viewport-limited SVG painting. All nine gallery screenshots come from the application; the dark-theme capture was taken after its colour transition settled.
@@ -668,6 +696,14 @@ Version 2.0.1 also passed real Docker tests for automatic allocation, remembered
 | Install control is absent | Use HTTPS/localhost and a supported browser. Safari installation uses browser menus where available. Public HTTP, an already installed app, or an unsupported browser may have no prompt. |
 | Deployment is unhealthy | Run `bash scripts/deploy.sh status` and `bash scripts/deploy.sh logs`; verify `.env`, available memory/disk, port mapping, and container `/healthz`. Correct the reported failure and retry. |
 | CRLF breaks shell scripts on Windows | Keep `.sh` files in LF format; use Git Bash or WSL. Do not overwrite uncommitted changes while converting line endings. |
+
+## Version 2.0.4 changes
+
+The mind map now opens in a full-window dialog, leaving the study navigation outside the map area. Close and Escape return to the existing study layout. The same map canvas and topic reader move into the dialog instead of creating a second application or duplicate progress state.
+
+Node labels are no longer restricted to two lines. Complete text wraps, long tokens split safely, and node height grows to fit. Branch spacing, connectors, viewport painting, and fit bounds use the new dimensions. A structural overview keeps full-course Fit responsive without discarding logical nodes; normal zoom restores full detail. Readable size returns to full-size text around the current selection; Fit remains the overview control.
+
+All course material, topic IDs, browser-storage keys, FreeMind content, and existing-port deployment behaviour are retained. There is no new service or database. Current downloads, desktop/mobile screenshots, operator notes, and this change-management record accompany the release.
 
 ## Version 2.0.3 changes
 

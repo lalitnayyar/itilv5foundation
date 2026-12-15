@@ -1,5 +1,5 @@
 ITIL 5 FOUNDATION APPLICATION MANAGER
-Current release: 2.0.3; learner-facing site name: Trainer
+Current release: 2.0.4; learner-facing site name: Trainer
 Author: Lalit Nayyar
 Email: lalitnayyar@gmail.com
 Phones: +971508320336 and +919595353336
@@ -253,3 +253,31 @@ Full suite: 200 tests passed. All five Bash scripts passed syntax checks. Chromi
 Firefox and WebKit each passed nine progress scenarios and responsive smoke checks;
 Chromium offline reload passed. Nine actual product screenshots were regenerated.
 Port/deployment behavior is covered by mocks and PTYs, not a new real-Docker/VPS test.
+
+V2.0.4 FULL-WINDOW MIND MAP — 15 DECEMBER 2026
+Mind map > Open large mind map opens a viewport-sized native dialog.
+Complete labels wrap into variable-height nodes; Readable size uses full-size
+text while Fit provides an overview. Very small full-course Fit paints the
+structure for speed, retaining every logical node; zoom restores full detail.
+Close/Escape restores the existing study
+layout, using the same topic reader and browser-local progress.
+All course content, original archives, storage keys, and stable-port management
+are retained. No new container, service, volume, or server database is added.
+Current downloads and twelve actual screenshots accompany the release.
+Upgrade: bash scripts/manage.sh update --no-cache
+Then: bash scripts/manage.sh status; bash scripts/manage.sh health
+Check the served /version.json for 2.0.4, then test the large map in the browser.
+Do not request --port auto during a stable-origin update. The owner VPS has not
+been deployed by Manus. Matching release test results are in readme.md; older
+V2.0.3 and earlier results above are historical.
+
+VERIFIED V2.0.4 RELEASE — 15 DECEMBER 2026
+The final rebuilt release passed 201 core tests in 94.284 seconds.
+All five Bash syntax checks passed. Chromium, Firefox, and WebKit each passed
+10 map scenarios, nine progress scenarios, and responsive smoke suites.
+Chromium offline reload passed. All twelve actual screenshots were refreshed.
+Full structural overview and readable detail retained all 15,034 logical nodes;
+the complete FreeMind file remained byte-identical with 31,713 nodes.
+Browser tests used temporary loopback servers on Linux. Shell deployment tests
+use mocks and PTYs; no new real-Docker, owner-VPS, or physical-device test is
+claimed for 2.0.4. The earlier V2.0.3 and container records are historical.

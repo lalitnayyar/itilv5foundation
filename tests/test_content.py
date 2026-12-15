@@ -115,5 +115,11 @@ class ContentIntegrity(unittest.TestCase):
         self.assertEqual(manifest['display'],'standalone')
         self.assertIn(version,(ROOT/'dist/sw.js').read_text())
 
+    def test_large_mind_map_controls_ship_in_download(self):
+        html=(ROOT/'dist/index.html').read_text()
+        for marker in ('map-popup','map-popup-close','map-readable','Open large mind map'):
+            self.assertIn(marker,html)
+        self.assertNotIn('wrapLabel(label,33,2)',html,'Full visible labels must not use the old two-line cap')
+
 if __name__=='__main__':
     unittest.main()

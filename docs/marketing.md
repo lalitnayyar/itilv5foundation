@@ -1,7 +1,7 @@
 # Trainer — ITIL 5 Study Atlas marketing material
 
 **Product:** Trainer — ITIL 5 Study Atlas<br>
-**Edition:** Independent learning edition, version 2.0.3<br>
+**Edition:** Independent learning edition, version 2.0.4<br>
 **Repository:** https://github.com/lalitnayyar/itilv5foundation<br>
 **Owner-supplied test URL:** http://76.13.187.193:32773/
 
@@ -15,7 +15,7 @@ Trainer is a personal ITIL 5 study application that turns a 16-chapter source co
 
 ## Short product description
 
-Read a topic, connect it to the wider course, and check your understanding. Trainer combines a searchable mind map with practical examples and original study questions. Complete a topic deliberately, then continue to the next unreviewed topic. Daily goals, saved topics, notes, and a focus timer help you return to the next useful step. Your study data autosaves in your browser, and global export/import controls work from every view.
+Read a topic, connect it to the wider course, and check your understanding. Trainer combines a searchable mind map with practical examples and original study questions. Open the map in a full-window pop-up and use Readable size to read complete wrapped labels. Complete a topic deliberately, then continue to the next unreviewed topic. Daily goals, saved topics, notes, and a focus timer help you return to the next useful step. Your study data autosaves in your browser, and global export/import controls work from every view.
 
 The atlas covers all chapters of the supplied CertCrush video and all 34 practices presented in that course. It is an independent learning companion, not an official PeopleCert product or a claim to cover the entire current official syllabus.
 
@@ -184,6 +184,9 @@ Use screenshots of the shipped application. Do not replace them with aspirationa
 | --- | --- |
 | Daily goals and a clear next step | [Desktop study home](screenshots/study-home-desktop.png) |
 | Navigate the source-course tree | [Desktop mind map](screenshots/mind-map-desktop.png) |
+| Make room for the map | [Full-window desktop pop-up](screenshots/mind-map-popup-desktop.png) |
+| Read complete node labels | [Full text at readable size](screenshots/mind-map-full-text-desktop.png) |
+| Explore the map on a phone-size screen | [Mobile pop-up](screenshots/mind-map-popup-mobile.png) |
 | Read examples and keep a note | [Desktop topic detail](screenshots/topic-detail-desktop.png) |
 | Original recall questions with reasoning | [Desktop practice](screenshots/exam-practice-desktop.png) |
 | Contextual acronym recall | [Acronym cards](screenshots/abbreviations-desktop.png) |
@@ -194,14 +197,20 @@ Use screenshots of the shipped application. Do not replace them with aspirationa
 
 ## Publication guardrails
 
-Describe Trainer as an independent personal study resource. The 2.0.3 learner-facing header, title, avatar, footer, course disclaimer, mind-map root, and manifest use Trainer; source attribution and documentation contacts retain Lalit Nayyar. State full coverage of the supplied video, not universal coverage of every current official learning outcome. Do not claim official approval, accreditation, exam guarantees, automatic cross-device sync, or universal app installation.
+Describe Trainer as an independent personal study resource. The current learner-facing header, title, avatar, footer, course disclaimer, mind-map root, and manifest use Trainer; source attribution and documentation contacts retain Lalit Nayyar. State full coverage of the supplied video, not universal coverage of every current official learning outcome. Do not claim official approval, accreditation, exam guarantees, automatic cross-device sync, or universal app installation.
 
 Use the real repository and downloads. Label the owner-supplied VPS link as an unverified direct HTTP test endpoint. Publish a production HTTPS link only after the owner has deployed and verified it. Responsive screenshots show layout behaviour; they do not prove certification on every Mac, Windows PC, or mobile device.
 
-Version 2.0.3 passed 200 tests and all five Bash syntax checks. Chromium, Firefox, and WebKit each passed nine progress scenarios and responsive smoke checks; Chromium offline reload passed. These are Linux checks, not a new VPS deployment or physical-device certification. Trainer remains static: IndexedDB is browser-local, with no SQLite server, Node.js runtime, separate Docker database, volumes, or new infrastructure.
+Historical version 2.0.3 passed 200 tests and all five Bash syntax checks. Chromium, Firefox, and WebKit each passed nine progress scenarios and responsive smoke checks; Chromium offline reload passed. These are Linux checks, not a new VPS deployment or physical-device certification. Trainer remains static: IndexedDB is browser-local, with no SQLite server, Node.js runtime, separate Docker database, volumes, or new infrastructure.
 
 Credit the primary source wherever the product is introduced: **CertCrush, “ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours”**, https://www.youtube.com/watch?v=aI6ce3dwimA. Direct learners to [PeopleCert's current Foundation page](https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154) for official certification details.
 
 ## Disclaimer
 
 Prepared for **Lalit Nayyar** — **lalitnayyar@gmail.com** — **+971508320336** — **+919595353336**. This is a personal, independent study resource, not an official PeopleCert publication, course, or examination product. Added examples and original study questions are learning aids, not official exam questions. Coverage relates to the provided source video, not an assumed complete current official syllabus; no exam result is guaranteed. Source-video attribution: **CertCrush, “ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours”**, https://www.youtube.com/watch?v=aI6ce3dwimA. Check current official PeopleCert materials, syllabus, and exam rules before booking an examination.
+
+### Version 2.0.4 evidence
+
+The new screenshots show the shipped full-window map and complete wrapped labels. Readable size and branch focus support close reading; fitting the entire expanded course is an overview. Current test results are recorded in [the README](../readme.md#development-and-tests).
+
+The final version 2.0.4 passed 201 core tests and all five Bash syntax checks. Each Linux browser engine passed 10 map scenarios, nine progress scenarios, and responsive smoke checks. Chromium offline reload passed; twelve screenshots were refreshed. No new VPS deployment or physical-device certification is claimed.

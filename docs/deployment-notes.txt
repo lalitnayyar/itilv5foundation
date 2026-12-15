@@ -1,5 +1,5 @@
 Trainer — ITIL 5 Foundation Study Atlas: Docker deployment
-Current release: 2.0.3
+Current release: 2.0.4
 Prepared for Lalit Nayyar
 lalitnayyar@gmail.com | +971508320336 | +919595353336
 Independent personal study resource; not an official certification publication.
@@ -52,7 +52,7 @@ It checks dist/index.html, version.json, healthz.txt and the downloads directory
 The runtime contains static files and nginx, without Python or a server database.
 IndexedDB is in the learner's browser; no SQLite server, Node.js runtime, separate
 Docker database, application volumes or new infrastructure are needed. The final
-image is itilv5foundation:2.0.3 for VERSION 2.0.3. Each build carries OCI version/
+image is itilv5foundation:2.0.4 for VERSION 2.0.4. Each build carries OCI version/
 revision labels and an application label.
 
 LOCALHOST AND PUBLIC ACCESS
@@ -135,7 +135,7 @@ The existing patch.sh wrapper is an optional pull-and-rebuild alternative:
 
   bash scripts/patch.sh --no-cache
 
-Verify /version.json identifies 2.0.3 and check the UI after deployment. Updating
+Verify /version.json identifies 2.0.4 and check the UI after deployment. Updating
 GitHub alone does not redeploy a running VPS container.
 
 update explicitly fetches origin/main. Identical commits on main skip a needless
@@ -437,3 +437,31 @@ Firefox and WebKit each passed nine progress scenarios plus responsive smoke
 checks with no JavaScript runtime errors. Chromium offline reload passed. All
 nine actual product screenshots were refreshed. New port/recreation/cleanup tests
 use mocks and PTYs; no new real-Docker or VPS deployment was performed for 2.0.3.
+
+V2.0.4 FULL-WINDOW MIND MAP — 15 DECEMBER 2026
+Mind map > Open large mind map opens a viewport-sized native dialog.
+Complete labels wrap into variable-height nodes; Readable size uses full-size
+text while Fit provides an overview. Very small full-course Fit paints the
+structure for speed, retaining every logical node; zoom restores full detail.
+Close/Escape restores the existing study
+layout, using the same topic reader and browser-local progress.
+All course content, original archives, storage keys, and stable-port management
+are retained. No new container, service, volume, or server database is added.
+Current downloads and twelve actual screenshots accompany the release.
+Upgrade: bash scripts/manage.sh update --no-cache
+Then: bash scripts/manage.sh status; bash scripts/manage.sh health
+Check the served /version.json for 2.0.4, then test the large map in the browser.
+Do not request --port auto during a stable-origin update. The owner VPS has not
+been deployed by Manus. Matching release test results are in readme.md; older
+V2.0.3 and earlier results above are historical.
+
+VERIFIED V2.0.4 RELEASE — 15 DECEMBER 2026
+The final rebuilt release passed 201 core tests in 94.284 seconds.
+All five Bash syntax checks passed. Chromium, Firefox, and WebKit each passed
+10 map scenarios, nine progress scenarios, and responsive smoke suites.
+Chromium offline reload passed. All twelve actual screenshots were refreshed.
+Full structural overview and readable detail retained all 15,034 logical nodes;
+the complete FreeMind file remained byte-identical with 31,713 nodes.
+Browser tests used temporary loopback servers on Linux. Shell deployment tests
+use mocks and PTYs; no new real-Docker, owner-VPS, or physical-device test is
+claimed for 2.0.4. The earlier V2.0.3 and container records are historical.
