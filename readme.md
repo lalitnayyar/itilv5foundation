@@ -2,9 +2,9 @@
 
 **A personal study space for understanding the course, practising recall, and taking one clear step each day.**
 
-Trainer brings the supplied 16-chapter ITIL 5 video into a searchable, interactive learning application. Explore a mind map, read practical examples, answer original study questions, and keep your notes and progress in your own browser. Version **2.0.4** adds a full-window mind-map pop-up and complete wrapped node labels. Use **Readable size** for full-size text or **Fit** for an overview. Automatic topic completion and browser autosave remain available. The learner-facing name is Trainer; source attribution and documentation contacts remain Lalit Nayyar. Guided ports, remembered URLs, log export, and existing-Traefik HTTPS remain available.
+Trainer brings the supplied 16-chapter ITIL 5 video into a searchable, interactive learning application. Explore a mind map, read practical examples, answer original study questions, and keep your notes and progress in your own browser. Version **2.0.5** adds **Topic reader**, the selected Guided study design: a searchable topic navigator and spacious text-only learning cards. It sits between Mind map and Outline. The existing mind-map menu, pop-up, zoom, expansion, and full-label rendering remain unchanged. Automatic topic completion and browser autosave remain available. The learner-facing name is Trainer; source attribution and documentation contacts remain Lalit Nayyar. Guided ports, remembered URLs, log export, and existing-Traefik HTTPS remain available.
 
-![Full-window mind map with room to explore and read complete node labels](docs/screenshots/mind-map-popup-desktop.png)
+![Guided study Topic reader with searchable topics and a spacious text-only article](docs/screenshots/topic-reader-desktop.png)
 
 [Source course](https://www.youtube.com/watch?v=aI6ce3dwimA) · [Current downloads](downloads/) · [Step-by-step VPS guide](docs/vps-deployment-guide.md) · [Marketing copy](docs/marketing.md) · [Deployment notes](docs/deployment-notes.txt)
 
@@ -16,10 +16,11 @@ This is the test URL supplied by Lalit Nayyar. Latest read-only health/version r
 
 ## Change management
 
-**Current source release: 2.0.4 — 15 December 2026.** The release version is maintained in `VERSION`. Docker build labels, Compose defaults, the application, generated downloads, and `/version.json` use the same release. A GitHub push publishes the deployment package; running the manager's update action on the VPS installs it.
+**Current source release: 2.0.5 — 15 December 2026.** The release version is maintained in `VERSION`. Docker build labels, Compose defaults, the application, generated downloads, and `/version.json` use the same release. A GitHub push publishes the deployment package; running the manager's update action on the VPS installs it.
 
 | Version | Changes and features |
 | --- | --- |
+| **2.0.5** | Guided study Topic reader between Mind map and Outline; searchable real-topic navigation; wide text-only cards and section jumps; complete definitions, examples, exam alerts, questions, acronyms, and notes; shared completion/bookmarks/autosave; responsive seven-tab navigation; unchanged mind-map engine; refreshed screenshots, documentation, and downloads. |
 | **2.0.4** | Full-window mind-map pop-up on desktop and mobile; complete wrapped labels with variable-height nodes and matching branch geometry; Readable size control and fast structural Fit overview; close/Escape and focus restoration; same topic reader and browser progress; refreshed screenshots, map regressions, and portable downloads. |
 | **2.0.3** | Trainer learner-facing branding; automatic completion after all direct topic questions are attempted; reading-only completion and undo; immediate course/chapter progress; 0.1% course precision; global export/import; browser autosave with IndexedDB mirror/fallback and visible failure status; existing-port reuse for redeployment; storage-module backup/restore coverage; refreshed product screenshots and browser regressions. |
 | **2.0.2** | Safe already-current GitHub updates; clearer dirty-checkout diagnostics; preservation-first recovery helper; guided installation that defers runtime settings until successful deployment; synchronized downloads and VPS guidance. |
@@ -34,7 +35,7 @@ Existing topic IDs, `lalit-itil-*` storage keys, and downloadable filenames are 
 
 Normal installation/redeployment and update reuse the existing atlas port. Recreation releases the old atlas container's binding and binds the replacement to the same selected port. An explicit `auto` choice deliberately requests a new allocation. The manager does not kill unrelated processes or stop other applications to obtain a port.
 
-Before an upgrade, export browser progress and review `git status --short`. Use [Update safely from GitHub](#update-safely-from-github), then check manager status, health, and the served `/version.json`. Open Mind map → Open large mind map, check Readable size and the complete node text, then complete one topic in the browser. Do not clear site data to update the application.
+Before an upgrade, export browser progress and review `git status --short`. Use [Update safely from GitHub](#update-safely-from-github), then check manager status, health, and the served `/version.json`. Open Topic reader, select a topic, check its full text and shared progress, then confirm Mind map → Open large mind map still works as before. Do not clear site data to update the application.
 
 If a release needs to be reversed, use the [separate-worktree rollback procedure](#roll-back-without-discarding-work). Keep `.env` and browser progress backups. Rollback does not use force-reset or global Docker pruning.
 
@@ -59,6 +60,7 @@ These counts describe coverage of the **provided video**, including all its chap
 - **Study home:** resume the last topic, choose the next unreviewed topic, edit daily topic/question goals, and see course and chapter progress. The streak uses recorded study activity; opening the page alone does not earn a study day.
 - **Focused sessions:** choose 15, 25, or 45 minutes, then start, pause, or reset. Focus minutes are recorded only after a session completes while the page remains open.
 - **Mind map and outline:** choose **Open large mind map** for a full-window pop-up, with the study navigation out of the way. Complete labels wrap into variable-height nodes instead of being cut to two lines. **Readable size** shows full-size text; **Fit** shows the current overview. Expand or collapse branches, focus a branch, pan, zoom, fit the map, or pinch on touch devices. The full logical tree has 15,034 nodes, including detail branches beyond the 1,041 topic nodes. Viewport-virtualized SVG painting avoids drawing every off-screen node at once. Use the outline for a linear reading route.
+- **Guided study Topic reader:** a separate text-only tab between Mind map and Outline. Choose a topic from the searchable navigator and read its complete material in spacious cards instead of the narrow right-side inspector. Jump to Concept, Examples, Exam alert, Questions, or Notes. The reader uses the existing answers, notes, bookmarks, and reviewed state; opening it alone never completes a topic. On phones, the topic navigator can be dismissed for full-width reading.
 - **Topic details:** read definitions, key points, practical examples, source clarifications, study alerts, and common traps. Complete topic in the header or at the bottom records a reading-only review. Automatic completion requires submitted answers to every question directly attached to that topic; wrong answers count as attempts, not mastery. Opening, scrolling, or revealing content never completes a topic. Home, sidebar, and chapter reviewed totals update without closing the topic, with 0.1% precision so the first reviewed topic is visible.
 - **Active recall:** use the whole original question bank or filter by chapter, selected topic, or incorrect answers. Read the reasoning, retry questions, shuffle, and move to the next unanswered item. Stored-answer accuracy is a study measure, not an official exam prediction.
 - **Acronym recall:** search contextual expansion cards and use their meaning and memory cues. Some acronyms have several contextual cards, which explains the difference between unique acronyms and card counts.
@@ -76,7 +78,7 @@ The application is static. It has **no account system, authentication, backend, 
 | `src/progress-storage.js` | Browser-only autosave, IndexedDB mirror/fallback, and save-status module, embedded by the builder |
 | `data/chapters/ch01.json` … `ch16.json` | Structured content for all 16 chapters |
 | `scripts/build.py` | Portable Python standard-library builder and content validation |
-| `VERSION` | Source release version; currently `2.0.4` |
+| `VERSION` | Source release version; currently `2.0.5` |
 | `dist/` | Built website, version/health metadata, PWA assets, and `dist/downloads/*` |
 | `downloads/` | Exported current standalone HTML, `.mm`, and ZIP downloads |
 | `artifacts/original/` | Preserved original HTML, FreeMind `.mm`, and ZIP artifacts |
@@ -99,7 +101,7 @@ The archived edition retains the original course content; its personal attributi
 
 ### Current study artifacts
 
-Use the [interactive standalone HTML](downloads/Lalit-ITIL5-Interactive-Study-Atlas.html), [complete FreeMind mind map](downloads/Lalit-ITIL5-Complete-Mindmap.mm), or [study ZIP containing both](downloads/Lalit-ITIL5-Study-Atlas.zip). The current release is **2.0.4**; verify the served version after upgrading your VPS. The learner-facing name is Trainer, including the header, page title, avatar, footer, course disclaimer, mind-map root, and manifest. Existing download filenames and `lalit-itil-*` storage keys stay unchanged for compatibility and preserve existing progress. Archived originals remain unchanged.
+Use the [interactive standalone HTML](downloads/Lalit-ITIL5-Interactive-Study-Atlas.html), [complete FreeMind mind map](downloads/Lalit-ITIL5-Complete-Mindmap.mm), or [study ZIP containing both](downloads/Lalit-ITIL5-Study-Atlas.zip). The current release is **2.0.5**; verify the served version after upgrading your VPS. The learner-facing name is Trainer, including the header, page title, avatar, footer, course disclaimer, mind-map root, and manifest. Existing download filenames and `lalit-itil-*` storage keys stay unchanged for compatibility and preserve existing progress. Archived originals remain unchanged.
 
 To regenerate and check the current artifacts from the checked-out source, use the management script:
 
@@ -256,7 +258,7 @@ Default exports and remembered endpoint summaries are private local files under 
 | Linux/VPS | Use Docker Engine with the Compose v2 plugin, Git, and Bash. Grant Docker access only to trusted administrators. |
 | Phone or tablet | Open the hosted HTTPS address in a current browser. The app uses touch navigation, responsive topic details, and map pinch zoom. |
 
-Version 2.0.4 Chromium, Firefox, and WebKit map, smoke, and progress suites passed on Linux at desktop, tablet, and phone viewport sizes. Chromium also passed a service-worker offline reload check. These are browser-engine and responsive-layout checks, not tests on actual Mac, Windows, iPhone, or Android hardware.
+Version 2.0.5 Chromium, Firefox, and WebKit reader, map, smoke, and progress suites passed on Linux at desktop, tablet, and phone viewport sizes. Chromium also passed a service-worker offline reload check. These are browser-engine and responsive-layout checks, not tests on actual Mac, Windows, iPhone, or Android hardware.
 
 PowerShell equivalent for a Docker launch:
 
@@ -425,7 +427,7 @@ SITE_URL="http://76.13.187.193:32773"
 curl --fail --show-error "$SITE_URL/version.json"
 ```
 
-This pulls and rebuilds release 2.0.4 while retaining the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied test origin; if you use Traefik HTTPS, set `SITE_URL` to your actual saved HTTPS origin instead. The version response should identify 2.0.4. Do **not** add `--port auto` during an upgrade: a new port changes the browser origin and makes existing progress appear absent. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. Check the UI afterward; a GitHub sync alone does not deploy the running container.
+This pulls and rebuilds release 2.0.5 while retaining the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied test origin; if you use Traefik HTTPS, set `SITE_URL` to your actual saved HTTPS origin instead. The version response should identify 2.0.5. Do **not** add `--port auto` during an upgrade: a new port changes the browser origin and makes existing progress appear absent. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. Check the UI afterward; a GitHub sync alone does not deploy the running container.
 
 For the interactive route, run `bash scripts/manage.sh`, choose **6 — Update GitHub latest**, then **4 — keep existing** deployment mode/settings. At the port prompt, type **`keep`**; version 2.0.3 and later accept Enter to keep. Answer **`y`** to the no-cache build option, review the saved settings, and press **Enter** to confirm. Do not select automatic port allocation for this upgrade. Run status, health, and the version URL check afterward.
 
@@ -540,6 +542,10 @@ Use branch toggles to expand/collapse. Select a node to open its details; close 
 
 ### 4. Read, save, and review a topic
 
+Choose **Topic reader** for the Guided study layout. Its menu order is **Mind map → Topic reader → Outline**. The reader opens the selected topic where available, or offers the current chapter’s topics. Search the topic navigator, select a topic, and use Previous/Next to continue in course order. Section controls jump to the concept, practical examples, exam alert, direct questions, and notes. The article uses the main study area without a mind map or narrow right-side inspector. On a phone, open the topic chooser when needed and dismiss it to continue reading.
+
+The following completion and saving rules apply to the guided reader as well as the existing topic details:
+
 1. Open a topic and read its definition, key points, examples, study alert, common trap, and any source correction. Opening, scrolling, or revealing content does not mark it reviewed.
 2. For question-based completion, submit an answer to **every question directly attached to that topic**. Questions attached to child topics do not complete the parent. Wrong submissions count as attempted review; revisit their explanations because reviewed status is not mastery.
 3. For a deliberate reading-only finish, use **Complete topic** in the topic header or at the bottom. This also works for topics without direct questions.
@@ -580,10 +586,14 @@ An Install app control appears only when the browser provides an installation pr
 
 ## Screenshot gallery
 
-These screenshots are captured from the rebuilt version **2.0.4** application, not design mockups. The gallery includes the full-window pop-up, long wrapped text, and its mobile layout.
+These **16 screenshots** are captured from the rebuilt version **2.0.5** application, not design mockups. The new Guided study screens show the wide reader, original questions, mobile layout, and dark theme; the existing study and mind-map views are also refreshed.
 
 | View | Screenshot |
 | --- | --- |
+| Guided Topic reader | ![Desktop Guided study Topic reader](docs/screenshots/topic-reader-desktop.png) |
+| Reader questions | ![Direct questions in the wide text-only reader](docs/screenshots/topic-reader-questions-desktop.png) |
+| Mobile reader | ![Full-width Topic reader on a phone-size viewport](docs/screenshots/topic-reader-mobile.png) |
+| Dark reader | ![Guided study Topic reader in dark theme](docs/screenshots/topic-reader-dark-desktop.png) |
 | Study home | ![Desktop study home](docs/screenshots/study-home-desktop.png) |
 | Inline mind map | ![Desktop inline mind map](docs/screenshots/mind-map-desktop.png) |
 | Full-window mind map | ![Desktop full-window mind-map pop-up](docs/screenshots/mind-map-popup-desktop.png) |
@@ -599,7 +609,19 @@ These screenshots are captured from the rebuilt version **2.0.4** application, n
 
 ## Development and tests
 
-### Verified version 2.0.4 — 15 December 2026
+### Verified version 2.0.5 — 15 December 2026
+
+The finished release passed **202 core tests** and all five Bash syntax checks. Content counts, original archives, safe embedded JSON, browser storage, deployment safeguards, and versioned artifacts passed their regressions.
+
+Chromium, Firefox, and WebKit each passed **12 Guided study reader scenarios**, covering the seven-tab order, current-topic context, complete real-topic material, all-topic search/navigation, section jumps, map-state isolation, manual/automatic completion, notes/bookmark persistence and export/import, practice integration, desktop/tablet/phone layouts, dark contrast, and standalone `file://` use.
+
+Each engine also passed **10 mind-map scenarios**, **nine progress scenarios**, and the responsive smoke suite. Chromium passed service-worker offline reload. The mind-map engine block is **byte-identical to version 2.0.4**, including the pop-up, node layout, pan/zoom/fit, wrapping, and viewport painting. Full expansion preserves all **15,034 logical nodes**. The current FreeMind file remains byte-identical with **31,713 nodes**.
+
+All **16 gallery screenshots** were captured from the rebuilt version 2.0.5. The four new images show the actual Guided study reader, direct questions, phone layout, and dark theme, not the proposal mock-up. Existing course data, browser-storage keys, original archives, deployment scripts, and storage module remain unchanged.
+
+The core-suite result is from the final isolated run. An earlier concurrent run reported two mocked Compose capability-check failures. Verification used Linux browser engines and temporary loopback servers, which were stopped afterward. Deployment regressions use mocks and PTYs; version 2.0.5 was not separately deployed on a real Docker daemon or the owner's VPS, or tested on physical Mac/Windows/phone hardware. Earlier runtime records below are historical.
+
+### Historical version 2.0.4 — 15 December 2026
 
 The finished release passed **201 core tests**, including content/build integrity, browser-storage regressions, backup/restore compatibility, safe Git updates, port recovery/recreation, and app-scoped cleanup. All five Bash scripts passed syntax checks.
 
@@ -663,6 +685,16 @@ python3 tests/browser_mindmap.py --engine webkit
 
 Use `python3 tests/browser_mindmap.py --engine chromium --screenshots` to refresh the three pop-up screenshots. The smoke suite's Chromium `--screenshots` run refreshes the other nine gallery images.
 
+For Guided study reader navigation, complete topic content, shared progress, note persistence, responsive layout, and standalone HTML checks, run:
+
+```bash
+python3 tests/browser_reader.py --engine chromium
+python3 tests/browser_reader.py --engine firefox
+python3 tests/browser_reader.py --engine webkit
+```
+
+The reader suite starts and stops its own temporary loopback server. Add `--screenshots` to its Chromium run to refresh the four Guided study screenshots.
+
 Linux browser engines may also require Playwright's documented system libraries. Use `--screenshots` only when intentionally regenerating the product screenshots. `browser_smoke.py` defaults to `http://127.0.0.1:8765` if no `--url` or `ATLAS_URL` is supplied; unlike `browser_progress.py`, it does not start a server itself.
 
 Historical version 2.0.2 browser suites passed for Chromium, Firefox, and WebKit **on Linux** at `1536×1050`, `1280×720`, `768×1024`, and `390×844`. Chromium's offline service-worker reload passed. Full expansion retained all `15,034` logical nodes with viewport-limited SVG painting. All nine gallery screenshots come from the application; the dark-theme capture was taken after its colour transition settled.
@@ -696,6 +728,14 @@ Version 2.0.1 also passed real Docker tests for automatic allocation, remembered
 | Install control is absent | Use HTTPS/localhost and a supported browser. Safari installation uses browser menus where available. Public HTTP, an already installed app, or an unsupported browser may have no prompt. |
 | Deployment is unhealthy | Run `bash scripts/deploy.sh status` and `bash scripts/deploy.sh logs`; verify `.env`, available memory/disk, port mapping, and container `/healthz`. Correct the reported failure and retry. |
 | CRLF breaks shell scripts on Windows | Keep `.sh` files in LF format; use Git Bash or WSL. Do not overwrite uncommitted changes while converting line endings. |
+
+## Version 2.0.5 changes
+
+Adds the user-selected Guided study design as a separate Topic reader menu item between Mind map and Outline. A searchable real-topic navigator sits beside a wide article with section controls, complete learning material, original direct questions, and notes. The mobile layout makes the navigator collapsible so the text keeps its reading width. Light and dark themes remain available.
+
+The reader shares the existing browser-local answers, bookmarks, notes, reviewed totals, and completion rules. Opening or reading content never invents completion. The map engine, full-window pop-up, pan/zoom/fit, node expansion, and complete node labels are retained. No course data, original archive, storage key, deployment service, port default, or proxy configuration is replaced.
+
+Current downloads, sixteen actual screenshots, operator notes, and the verified release record are published together.
 
 ## Version 2.0.4 changes
 

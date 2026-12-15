@@ -4,7 +4,7 @@ Prepared for **Lalit Nayyar** — **lalitnayyar@gmail.com** — **+971508320336*
 
 **Owner-supplied test URL:** http://76.13.187.193:32773/
 
-**Current release:** 2.0.4. The learner-facing site name is Trainer; documentation contacts and source attribution remain Lalit Nayyar.
+**Current release:** 2.0.5. The learner-facing site name is Trainer; documentation contacts and source attribution remain Lalit Nayyar.
 
 This is a direct HTTP test endpoint, not production HTTPS. Latest read-only health/version requests could not connect, so current live health and release are unverified. Manus has not deployed to your VPS or altered your VPS or existing proxy.
 
@@ -68,7 +68,7 @@ cat VERSION
 bash scripts/manage.sh --help
 ```
 
-`VERSION` should show `2.0.4` for this release. Do not run `git reset --hard`, `git clean -fd`, or delete the repository to solve this error.
+`VERSION` should show `2.0.5` for this release. Do not run `git reset --hard`, `git clean -fd`, or delete the repository to solve this error.
 
 **Fresh VPS checkout only:** if the directory does not already exist, clone instead of running the recovery procedure:
 
@@ -251,7 +251,7 @@ SITE_URL="http://76.13.187.193:32773"
 curl --fail --show-error "$SITE_URL/version.json"
 ```
 
-This retains the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied HTTP test origin; for Traefik, set `SITE_URL` to your actual saved HTTPS origin instead. Verify `/version.json` identifies 2.0.4. Do not request `--port auto` or use Git reset/clean during an upgrade. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. An actual pull uses fast-forward-only safety.
+This retains the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied HTTP test origin; for Traefik, set `SITE_URL` to your actual saved HTTPS origin instead. Verify `/version.json` identifies 2.0.5. Do not request `--port auto` or use Git reset/clean during an upgrade. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. An actual pull uses fast-forward-only safety.
 
 For the interactive route, run `bash scripts/manage.sh`, choose **6 — Update GitHub latest**, then **4 — keep existing** deployment mode/settings. Type **`keep`** at the port prompt, answer **`y`** to building without Docker cache, review the saved settings, and press **Enter** to confirm. Version 2.0.3 and later accept Enter at the port prompt to keep existing; older menus treated a blank port response as auto. Run status, health, and the version URL check afterward.
 
@@ -292,4 +292,12 @@ After the safe manager update, open **Mind map → Open large mind map**. Check 
 
 This is a static UI enhancement; Docker services, volumes, port defaults, and proxy settings are unchanged. The current release verification is recorded in [the README](../readme.md#development-and-tests). No owner VPS deployment is claimed.
 
-Version 2.0.4 passed 201 core tests and all five Bash syntax checks. Chromium, Firefox, and WebKit each passed 10 map scenarios, nine progress scenarios, and responsive smoke checks. Chromium offline reload passed. All twelve screenshots were refreshed from the matching build. The tests used Linux browser engines and mocked deployment commands, not a new owner-VPS or real-Docker deployment.
+Historical version 2.0.4 passed 201 core tests and all five Bash syntax checks. Chromium, Firefox, and WebKit each passed 10 map scenarios, nine progress scenarios, and responsive smoke checks. Chromium offline reload passed. All twelve screenshots were refreshed from the matching build. The tests used Linux browser engines and mocked deployment commands, not a new owner-VPS or real-Docker deployment.
+
+## Version 2.0.5 Guided study verification
+
+Use the normal `bash scripts/manage.sh update --no-cache` upgrade; retain the saved port and deployment settings. Check `/version.json` for **2.0.5**, then open **Topic reader** between Mind map and Outline. Select a topic, inspect the full text, original questions, and notes, and check shared completion. Confirm the existing Mind map and large pop-up still work unchanged.
+
+The application remains static in the same Docker service. There is no new database, volume, port, or proxy change. Current results and sixteen actual screenshots are in [the README](../readme.md#development-and-tests). No owner-VPS deployment is claimed.
+
+The finished version 2.0.5 passed **202 core tests** and all five Bash syntax checks. Each Linux browser engine passed **12 reader scenarios**, 10 map scenarios, nine progress scenarios, and responsive smoke checks. Chromium offline reload passed. Sixteen actual screenshots were refreshed; the map engine remains byte-identical to 2.0.4. No new owner-VPS or real-Docker deployment is claimed.

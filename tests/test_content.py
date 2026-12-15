@@ -121,5 +121,10 @@ class ContentIntegrity(unittest.TestCase):
             self.assertIn(marker,html)
         self.assertNotIn('wrapLabel(label,33,2)',html,'Full visible labels must not use the old two-line cap')
 
+    def test_guided_topic_reader_controls_ship_in_download(self):
+        html=(ROOT/'dist/index.html').read_text()
+        for marker in ('Topic reader','topic-reader','reader-topic-list','reader-topic-search','reader-article','data-reader-section'):
+            self.assertIn(marker,html)
+
 if __name__=='__main__':
     unittest.main()

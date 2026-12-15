@@ -1,5 +1,5 @@
 Trainer — ITIL 5 Foundation Study Atlas: Docker deployment
-Current release: 2.0.4
+Current release: 2.0.5
 Prepared for Lalit Nayyar
 lalitnayyar@gmail.com | +971508320336 | +919595353336
 Independent personal study resource; not an official certification publication.
@@ -52,7 +52,7 @@ It checks dist/index.html, version.json, healthz.txt and the downloads directory
 The runtime contains static files and nginx, without Python or a server database.
 IndexedDB is in the learner's browser; no SQLite server, Node.js runtime, separate
 Docker database, application volumes or new infrastructure are needed. The final
-image is itilv5foundation:2.0.4 for VERSION 2.0.4. Each build carries OCI version/
+image is itilv5foundation:2.0.5 for VERSION 2.0.5. Each build carries OCI version/
 revision labels and an application label.
 
 LOCALHOST AND PUBLIC ACCESS
@@ -135,7 +135,7 @@ The existing patch.sh wrapper is an optional pull-and-rebuild alternative:
 
   bash scripts/patch.sh --no-cache
 
-Verify /version.json identifies 2.0.4 and check the UI after deployment. Updating
+Verify /version.json identifies 2.0.5 and check the UI after deployment. Updating
 GitHub alone does not redeploy a running VPS container.
 
 update explicitly fetches origin/main. Identical commits on main skip a needless
@@ -465,3 +465,26 @@ the complete FreeMind file remained byte-identical with 31,713 nodes.
 Browser tests used temporary loopback servers on Linux. Shell deployment tests
 use mocks and PTYs; no new real-Docker, owner-VPS, or physical-device test is
 claimed for 2.0.4. The earlier V2.0.3 and container records are historical.
+
+V2.0.5 GUIDED STUDY TOPIC READER — 15 DECEMBER 2026
+Adds Topic reader between Mind map and Outline, using the selected Option 2
+Guided study design. Search real topics and read spacious text-only cards for
+concepts, examples, exam alerts, original questions, and notes. Shared browser
+progress, completion, bookmarks, and autosave are retained. The map engine and
+large-map functionality are unchanged; no new Docker service or port is added.
+Normal upgrade: bash scripts/manage.sh update --no-cache
+Then run status/health and verify /version.json shows 2.0.5. Keep the saved port.
+Sixteen current screenshots and rebuilt downloads accompany the release.
+Matching test results are recorded in readme.md after verification; earlier
+V2.0.4 and lower test records are historical. No owner-VPS deployment is claimed.
+
+VERIFIED V2.0.5 RELEASE — 15 DECEMBER 2026
+The matching release passed 202 core tests in 81.628 seconds and all
+five Bash syntax checks. Each of Chromium, Firefox, and WebKit passed 12 reader,
+10 map, nine progress scenarios, and responsive smoke coverage. Chromium offline
+reload passed. All sixteen actual screenshots were refreshed from 2.0.5.
+The map engine is byte-identical to 2.0.4; all 15,034 logical nodes and 31,713
+FreeMind nodes remain. Course data, storage keys, original archives, management
+scripts, and the browser-storage module are unchanged. No new Docker or VPS
+deployment or physical-device certification is claimed; older evidence above is
+historical. Current browser results used temporary loopback servers on Linux.

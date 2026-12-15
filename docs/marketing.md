@@ -1,7 +1,7 @@
 # Trainer — ITIL 5 Study Atlas marketing material
 
 **Product:** Trainer — ITIL 5 Study Atlas<br>
-**Edition:** Independent learning edition, version 2.0.4<br>
+**Edition:** Independent learning edition, version 2.0.5<br>
 **Repository:** https://github.com/lalitnayyar/itilv5foundation<br>
 **Owner-supplied test URL:** http://76.13.187.193:32773/
 
@@ -15,7 +15,7 @@ Trainer is a personal ITIL 5 study application that turns a 16-chapter source co
 
 ## Short product description
 
-Read a topic, connect it to the wider course, and check your understanding. Trainer combines a searchable mind map with practical examples and original study questions. Open the map in a full-window pop-up and use Readable size to read complete wrapped labels. Complete a topic deliberately, then continue to the next unreviewed topic. Daily goals, saved topics, notes, and a focus timer help you return to the next useful step. Your study data autosaves in your browser, and global export/import controls work from every view.
+Read a topic in a spacious text-only study view, connect it to the wider course, and check your understanding. Trainer combines the Guided study Topic reader and a searchable mind map with practical examples and original study questions. Open the map in a full-window pop-up and use Readable size to read complete wrapped labels. Complete a topic deliberately, then continue to the next unreviewed topic. Daily goals, saved topics, notes, and a focus timer help you return to the next useful step. Your study data autosaves in your browser, and global export/import controls work from every view.
 
 The atlas covers all chapters of the supplied CertCrush video and all 34 practices presented in that course. It is an independent learning companion, not an official PeopleCert product or a claim to cover the entire current official syllabus.
 
@@ -182,6 +182,10 @@ Use screenshots of the shipped application. Do not replace them with aspirationa
 
 | Message | Actual screenshot |
 | --- | --- |
+| Spacious text-only topic study | [Guided Topic reader](screenshots/topic-reader-desktop.png) |
+| Original questions within the reader | [Reader questions](screenshots/topic-reader-questions-desktop.png) |
+| Full-width phone reading | [Mobile reader](screenshots/topic-reader-mobile.png) |
+| Comfortable dark reading | [Dark reader](screenshots/topic-reader-dark-desktop.png) |
 | Daily goals and a clear next step | [Desktop study home](screenshots/study-home-desktop.png) |
 | Navigate the source-course tree | [Desktop mind map](screenshots/mind-map-desktop.png) |
 | Make room for the map | [Full-window desktop pop-up](screenshots/mind-map-popup-desktop.png) |
@@ -209,8 +213,14 @@ Credit the primary source wherever the product is introduced: **CertCrush, “IT
 
 Prepared for **Lalit Nayyar** — **lalitnayyar@gmail.com** — **+971508320336** — **+919595353336**. This is a personal, independent study resource, not an official PeopleCert publication, course, or examination product. Added examples and original study questions are learning aids, not official exam questions. Coverage relates to the provided source video, not an assumed complete current official syllabus; no exam result is guaranteed. Source-video attribution: **CertCrush, “ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours”**, https://www.youtube.com/watch?v=aI6ce3dwimA. Check current official PeopleCert materials, syllabus, and exam rules before booking an examination.
 
-### Version 2.0.4 evidence
+### Historical version 2.0.4 evidence
 
 The new screenshots show the shipped full-window map and complete wrapped labels. Readable size and branch focus support close reading; fitting the entire expanded course is an overview. Current test results are recorded in [the README](../readme.md#development-and-tests).
 
 The final version 2.0.4 passed 201 core tests and all five Bash syntax checks. Each Linux browser engine passed 10 map scenarios, nine progress scenarios, and responsive smoke checks. Chromium offline reload passed; twelve screenshots were refreshed. No new VPS deployment or physical-device certification is claimed.
+
+### Version 2.0.5 Guided study
+
+The new Topic reader sits between Mind map and Outline. It makes space for full topic text, examples, original questions, and notes, using a searchable navigator and clear study sections. The existing mind-map experience is retained. Current evidence is recorded in [the README](../readme.md#development-and-tests); use actual application screenshots, not the design proposal, for release materials.
+
+The finished version 2.0.5 passed **202 core tests** and all five Bash syntax checks. Each Linux browser engine passed **12 reader scenarios**, 10 map scenarios, nine progress scenarios, and responsive smoke checks. Chromium offline reload passed. Sixteen actual screenshots were refreshed; the map engine remains byte-identical to 2.0.4. No new owner-VPS or real-Docker deployment is claimed.
