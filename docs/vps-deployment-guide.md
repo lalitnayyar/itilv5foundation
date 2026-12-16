@@ -4,9 +4,9 @@ Prepared for **Lalit Nayyar** — **lalitnayyar@gmail.com** — **+971508320336*
 
 **Owner-supplied test URL:** http://76.13.187.193:32773/
 
-**Current release:** 2.0.5. The learner-facing site name is Trainer; documentation contacts and source attribution remain Lalit Nayyar.
+**Current release:** 2.0.6. The learner-facing site name is Trainer; documentation contacts and source attribution remain Lalit Nayyar.
 
-This is a direct HTTP test endpoint, not production HTTPS. Latest read-only health/version requests could not connect, so current live health and release are unverified. Manus has not deployed to your VPS or altered your VPS or existing proxy.
+This is a direct HTTP test endpoint, not production HTTPS. Its live health and release have not been independently verified for v2.0.6. Manus has not deployed to your VPS or altered your VPS or existing proxy.
 
 This guide uses the checkout shown in your error, `/root/itilv5foundation`, and your already running Docker Traefik HTTPS proxy. Replace example domains, container names, network names, and SSH addresses with your own values. Run the commands on your VPS.
 
@@ -20,9 +20,9 @@ ssh root@YOUR_VPS_IP
 
 Use your existing SSH account if root SSH login is disabled. Do not change SSH policy for this application. If the checkout belongs to another account, use its actual path instead of `/root/itilv5foundation` throughout this guide.
 
-## 2. Update the existing blocked checkout safely
+## 2. Update safely and recover a historical blocked checkout if needed
 
-Your original output showed identical local and remote commits, but version 2.0.1 still attempted a pull and refused because files were dirty. Version **2.0.2** skips a needless pull when the commits match. It also prints the paths blocking an actual update. The old log does not identify which file was dirty; an ignored `.env` alone does not make the checkout dirty.
+The historical version 2.0.1 output showed identical local and remote commits, but the updater still attempted a pull and refused because files were dirty. Version **2.0.2** introduced the already-current skip and blocking-file diagnostics. The recovery instructions below are retained for older checkouts. The old log does not identify which file was dirty; an ignored `.env` alone does not make the checkout dirty.
 
 First inspect the checkout without changing it:
 
@@ -37,7 +37,10 @@ git diff --summary
 If the checkout is clean and the required tools are installed, update the existing deployment while keeping its saved mode and port:
 
 ```bash
+cd /root/itilv5foundation
 bash scripts/manage.sh update --no-cache
+bash scripts/manage.sh status
+bash scripts/manage.sh health
 ```
 
 Do not add `--port auto` for an upgrade. A new host port changes the browser origin and makes saved progress appear absent. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative.
@@ -68,7 +71,7 @@ cat VERSION
 bash scripts/manage.sh --help
 ```
 
-`VERSION` should show `2.0.5` for this release. Do not run `git reset --hard`, `git clean -fd`, or delete the repository to solve this error.
+`VERSION` should show `2.0.6` for this release. Do not run `git reset --hard`, `git clean -fd`, or delete the repository to solve this error.
 
 **Fresh VPS checkout only:** if the directory does not already exist, clone instead of running the recovery procedure:
 
@@ -90,7 +93,7 @@ docker info
 docker compose up --help | grep -- --wait
 ```
 
-The manager needs Bash and Python **3.9 or newer**. Docker needs Engine/Desktop access and a current Compose **v2** plugin with `--wait`, `--wait-timeout`, and support for the overlay's `!reset` tag. The Docker image builds the site itself. IndexedDB is in the learner's browser; it requires no SQLite server, Node.js, npm, separate Docker database, persistent application volume, or new infrastructure.
+The manager needs Bash and Python **3.9 or newer**. Docker needs Engine/Desktop access and a current Compose **v2** plugin with `--wait`, `--wait-timeout`, and support for the overlay's `!reset` tag. The Docker image builds the site itself. IndexedDB is in the learner's browser; deployment needs no SQLite server, Node.js runtime, npm, separate Docker database, persistent application volume, or new infrastructure. Node.js is a developer-test requirement for the mock engine unit tests, not a hosting dependency.
 
 Your earlier log already reached Docker and Git successfully. Do not reinstall Docker or Traefik merely to fix the Git error. If a tool is missing or too old, follow its official instructions for your VPS distribution. Preserve the existing proxy configuration while upgrading.
 
@@ -251,7 +254,7 @@ SITE_URL="http://76.13.187.193:32773"
 curl --fail --show-error "$SITE_URL/version.json"
 ```
 
-This retains the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied HTTP test origin; for Traefik, set `SITE_URL` to your actual saved HTTPS origin instead. Verify `/version.json` identifies 2.0.5. Do not request `--port auto` or use Git reset/clean during an upgrade. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. An actual pull uses fast-forward-only safety.
+This retains the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied HTTP test origin; for Traefik, set `SITE_URL` to your actual saved HTTPS origin instead. Verify `/version.json` identifies 2.0.6. Do not request `--port auto` or use Git reset/clean during an upgrade. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. An actual pull uses fast-forward-only safety.
 
 For the interactive route, run `bash scripts/manage.sh`, choose **6 — Update GitHub latest**, then **4 — keep existing** deployment mode/settings. Type **`keep`** at the port prompt, answer **`y`** to building without Docker cache, review the saved settings, and press **Enter** to confirm. Version 2.0.3 and later accept Enter at the port prompt to keep existing; older menus treated a blank port response as auto. Run status, health, and the version URL check afterward.
 
@@ -264,6 +267,8 @@ Version 2.0.3 and later build the image before recreating only the atlas applica
 Use `bash scripts/manage.sh status` to compare saved and live mappings. Inspect Docker port owners without changing them with `docker ps --format 'table {{.Names}}\t{{.Ports}}'`. Keep the saved binding and mode; if settings were lost, choose the correct binding explicitly. Configuration and remembered URLs are persisted only after healthy startup and a matching port. Confirmed clean-redeploy also builds first, then removes only this application's containers and eligible old images while retaining the replacement image.
 
 Progress and notes autosave to localStorage with an IndexedDB browser-database mirror/fallback, not Docker. The visible save status warns and offers export if both stores are unavailable. Global Export progress and Import progress work from every view. Existing `lalit-itil-*` keys and download filenames are retained; a stable browser origin preserves existing progress. Export before changing the domain, protocol, port, browser, or device. There is no account or automatic cross-device sync. HTTPS does not provide authentication; use existing access restrictions if the site should be private.
+
+Version 2.0.6 adds only `lalit-itil-mock-tests` in the unchanged browser storage/database path. Global progress backups gain optional `mockTests`; older backups without it remain compatible and leave mock history intact. Practice answers and topic completion are unaffected. Manager application snapshots include `src/mock-test.js`, `src/mock-test.css`, and `data/mock-exam.json`, but cannot capture browser-local mock attempts. Deployment and port behavior remain unchanged.
 
 In 2.0.3, submitting every question directly attached to a topic records reviewed completion, including wrong attempts; it does not indicate mastery. Opening, scrolling, or revealing content never completes a topic. Complete topic in the header/bottom provides a manual reading-only finish, followed by Continue to next unreviewed topic. Reviewed totals update on home, sidebar, and chapter views while the topic stays open, with 0.1% course precision. The completed topic’s header undo control removes current completion without erasing historical daily activity. See the README's student guide for the full steps.
 
@@ -286,7 +291,7 @@ Repository: https://github.com/lalitnayyar/itilv5foundation. The operator README
 
 Prepared for **Lalit Nayyar** — **lalitnayyar@gmail.com** — **+971508320336** — **+919595353336**. The atlas is a personal, independent study resource, not an official PeopleCert publication or examination product. This guide prepares your deployment; it is not evidence of a deployment or public certificate issuance on your VPS.
 
-## Version 2.0.4 map verification
+## Historical version 2.0.4 map verification
 
 After the safe manager update, open **Mind map → Open large mind map**. Check that the dialog fills the window, select **Readable size**, and inspect a long node label. Close the topic reader for more canvas space. Close the pop-up or press Escape to return to the existing study page. Check progress without clearing site data.
 
@@ -294,10 +299,22 @@ This is a static UI enhancement; Docker services, volumes, port defaults, and pr
 
 Historical version 2.0.4 passed 201 core tests and all five Bash syntax checks. Chromium, Firefox, and WebKit each passed 10 map scenarios, nine progress scenarios, and responsive smoke checks. Chromium offline reload passed. All twelve screenshots were refreshed from the matching build. The tests used Linux browser engines and mocked deployment commands, not a new owner-VPS or real-Docker deployment.
 
-## Version 2.0.5 Guided study verification
+## Historical version 2.0.5 Guided study verification
 
 Use the normal `bash scripts/manage.sh update --no-cache` upgrade; retain the saved port and deployment settings. Check `/version.json` for **2.0.5**, then open **Topic reader** between Mind map and Outline. Select a topic, inspect the full text, original questions, and notes, and check shared completion. Confirm the existing Mind map and large pop-up still work unchanged.
 
 The application remains static in the same Docker service. There is no new database, volume, port, or proxy change. Current results and sixteen actual screenshots are in [the README](../readme.md#development-and-tests). No owner-VPS deployment is claimed.
 
 The finished version 2.0.5 passed **202 core tests** and all five Bash syntax checks. Each Linux browser engine passed **12 reader scenarios**, 10 map scenarios, nine progress scenarios, and responsive smoke checks. Chromium offline reload passed. Sixteen actual screenshots were refreshed; the map engine remains byte-identical to 2.0.4. No new owner-VPS or real-Docker deployment is claimed.
+
+## Version 2.0.6 Mock test verification
+
+Use the normal upgrade commands in section 10 and check `/version.json` for **2.0.6**. The eight tabs are Study home, Mind map, Topic reader, Outline, Practice, Mock test, Acronyms, Coverage (`home, map, reader, outline, practice, mock, glossary, coverage`). Check that existing Practice answers and topic completion are retained.
+
+Open Mock test after Practice. Start the supplied 40-question paper and check its four-option navigation, flags, Previous/Next, and Clear answer controls. No correctness or rationale should appear during the attempt. Its 60-minute training deadline continues away from the tab and across reload; an expired attempt submits on return. Submission requires confirmation unless the timer expires.
+
+After submission, inspect score, correct/wrong/skipped counts, time, and pass/fail against the personal 80% target (32/40). There are no negative marks; unanswered questions earn zero. Open read-only review, compare selected and supplied correct answers, inspect option rationales, and try the review filters. A new attempt starts clean; the latest ten completed attempts remain in history.
+
+The bank is the user-supplied paper and answer sheet, not an official, predictive, or syllabus-weighted exam. The timer is a training setting, not an official exam guarantee. The 80% target is separate from the course's existing 65% official-reference note. Question 18 preserves paired statements; Question 28's duplicate distractors and rationale inconsistency are flagged in review.
+
+Mock JavaScript, CSS, and the bank are embedded in both website and standalone builds. The existing mind-map engine, FreeMind content, and course counts are unchanged. No backend, new database, service, or proxy change is required. The final build passed 257 core tests and all five browser suites in Chromium, Firefox, and WebKit. All 21 actual screenshots were refreshed; matching evidence is in [the README](../readme.md#development-and-tests). No owner-VPS deployment is claimed.

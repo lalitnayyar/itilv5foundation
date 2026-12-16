@@ -1,0 +1,750 @@
+{
+  "id": "attached-mock-01",
+  "title": "Mock test 1 · Scenario paper",
+  "revision": 1,
+  "durationMinutes": 60,
+  "passPercent": 80,
+  "source": {
+    "kind": "user-provided",
+    "label": "User-supplied 40-question paper",
+    "notes": [
+      "This is an independent user-supplied study paper, not an official examination paper.",
+      "No official endorsement or validation of syllabus coverage or weighting is claimed.",
+      "Question wording, statement wording, option order, answer key, and per-option rationales are retained as supplied. Historical correctness statuses and previous answer selections are excluded from this new-attempt question bank.",
+      "Question 28 retains the source's duplicated distractors and inconsistent rationales; see its sourceNote.",
+      "The later user-supplied answer sheet is the primary answer-key source. All 40 explicit answers match the original paper's correct-answer markers exactly; no answer-key changes or unresolved key ambiguities were found.",
+      "The answer sheet includes the same four statements inline in question 18; this bank keeps them separately in their original order for numbered display.",
+      "Correct-answer explanation wording differs between the two attachments in questions 2, 10, 11, 12, 18, 27, 28, 32, 34, 38. These differ in punctuation, capitalization, or phrasing/detail without changing the keyed answers; the original paper's per-option rationales are retained unchanged.",
+      "The answer-sheet heading says \"Mock Exam 3\" and includes an old attempt summary. The app title remains \"Mock test 1 · Scenario paper\" as requested; old attempt totals, statuses, and selections are not new-attempt responses."
+    ]
+  },
+  "questions": [
+    {
+      "id": "mock1-q01",
+      "number": 1,
+      "q": "A retailer subscribes to a cloud-based inventory management system. The service handles stock calculations, demand forecasting, and reorder automation. The retailer's buyers can now focus entirely on supplier relationships instead of manual data entry. Which statement BEST explains how this service enables value co-creation?",
+      "options": [
+        "The service co-creates value by replacing all human roles in the stock management process with automation.",
+        "The service provider creates value by building and operating the inventory system on behalf of the retailer.",
+        "The service enables value co-creation by removing costs and risks associated with managing stock manually, allowing the retailer to achieve better business outcomes.",
+        "Value is co-created when the retailer pays for the subscription and the provider delivers access to the system."
+      ],
+      "answer": 2,
+      "explanations": [
+        "Value co-creation is about enabling better outcomes, not about eliminating all human involvement.",
+        "Value is not created by the provider alone. Both parties must participate actively in value co-creation.",
+        "Products and services enable value co-creation by removing costs and risks the consumer would otherwise face, helping them achieve outcomes they could not easily achieve alone.",
+        "Payment and access alone do not constitute value co-creation. Value co-creation requires the consumer to actively use the service to achieve outcomes."
+      ]
+    },
+    {
+      "id": "mock1-q02",
+      "number": 2,
+      "q": "A workflow process has 18 approval steps, 9 of which involve waiting for manual sign-offs that take an average of three days each. A value stream review identifies that 80% of total cycle time is wait time. Which approach BEST reflects how workflows should be optimized when complexity is present?",
+      "options": [
+        "Replace the workflow with a new one designed entirely using PESTLE analysis.",
+        "Apply complexity thinking: use adaptive, lean approaches to reduce unnecessary controls and improve flow.",
+        "Redesign the workflow to eliminate all human involvement and automate every step.",
+        "Add more governance stages to ensure approvals are thoroughly reviewed."
+      ],
+      "answer": 1,
+      "explanations": [
+        "PESTLE is a tool for external environmental analysis. Redesigning a workflow for complexity requires lean and adaptive process thinking, not PESTLE.",
+        "When workflows involve complexity, they should be optimized using adaptive, lean approaches that reduce unnecessary controls, handoffs, and wait states. Removing redundant approval gates and improving flow through the stream is the correct approach. (QRG 5.2.1).",
+        "Eliminating all human involvement is not always appropriate or possible. The goal is to remove unnecessary wait and control steps, not to eliminate all human judgement.",
+        "Adding more governance stages would increase the wait time and complexity that are already identified as the problem. This is the opposite of the correct approach."
+      ]
+    },
+    {
+      "id": "mock1-q03",
+      "number": 3,
+      "q": "A sudden, unplanned event that causes great damage or serious loss, resulting in an organization failing to provide critical business functions for a minimum acceptable period of time is known as what?",
+      "options": [
+        "A known error.",
+        "An incident.",
+        "A disaster.",
+        "A problem."
+      ],
+      "answer": 2,
+      "explanations": [
+        "A known error is a problem that has been analyzed and documented, typically with a workaround. It is not defined by sudden damage or organizational failure.",
+        "An incident is an unplanned interruption or reduction in service quality. A disaster is the more severe event that results in critical function failure for a minimum period.",
+        "The definition given is the ITIL definition of a disaster: a sudden unplanned event causing great damage or loss that results in an organization failing to provide critical business functions for a minimum acceptable period.",
+        "A problem is a cause, or potential cause, of one or more incidents. It is not defined by organizational failure or critical function loss."
+      ]
+    },
+    {
+      "id": "mock1-q04",
+      "number": 4,
+      "q": "An IT service team has been asked to design a new change approval process. The initial proposal includes 11 approval stages, 6 notification emails, and 4 escalation paths. A senior manager reviewing the proposal asks: 'Does every one of these steps add value? What would happen if we removed them?' Which ITIL Guiding Principle is the senior manager applying?",
+      "options": [
+        "Start where you are.",
+        "Keep it simple and practical.",
+        "Progress iteratively with feedback.",
+        "Collaborate and promote visibility."
+      ],
+      "answer": 1,
+      "explanations": [
+        "'Start where you are' advises assessing what currently exists before making changes. Challenging complexity in a proposed process is 'keep it simple and practical'.",
+        "'Keep it simple and practical' challenges organizations to use the minimum number of steps needed to achieve an objective and to question whether each element adds value. Challenging every step of an overly complex approval process is a textbook application of this principle.",
+        "'Progress iteratively with feedback' is about delivering in small increments and learning from each cycle. Questioning whether steps add value is 'keep it simple and practical'.",
+        "'Collaborate and promote visibility' is about involving the right people and making work transparent. Challenging process complexity is 'keep it simple and practical'."
+      ]
+    },
+    {
+      "id": "mock1-q05",
+      "number": 5,
+      "q": "Which of the following BEST describes a service in the context of digital product and service management?",
+      "options": [
+        "A formal description of one or more capabilities designed to address the needs of a target consumer group.",
+        "A combination of an organization’s digital resources designed to offer value to consumers.",
+        "A set of specialized organizational resources for enabling value for customers.",
+        "A means of enabling value co-creation by facilitating outcomes that customers want to achieve."
+      ],
+      "answer": 3,
+      "explanations": [
+        "This describes a service offering, not a service.",
+        "This describes a digital product, not a service.",
+        "This is closer to the definition of a management practice.",
+        "A service facilitates outcomes customers want without the customer managing specific costs and risks."
+      ]
+    },
+    {
+      "id": "mock1-q06",
+      "number": 6,
+      "q": "A user submits a request through the self-service portal to have their access permissions extended to a new shared drive as part of their normal daily work. What does this represent?",
+      "options": [
+        "An incident, because the user cannot access the shared drive.",
+        "An event, because a change of state has occurred in the user's access profile.",
+        "A problem, because access permissions need to be investigated.",
+        "A service request, because it is a formal request for something as part of agreed normal service."
+      ],
+      "answer": 3,
+      "explanations": [
+        "An incident is an unplanned interruption. The user is not experiencing a failure; they are making a planned, routine request for additional access.",
+        "An event is a system-detected change of state with management significance. A user submitting a portal request is a service request.",
+        "A problem is a cause of one or more incidents. An access request through the self-service portal is not an investigation of a failure.",
+        "A service request is a formal request from a user or consumer for something that is a standard part of service delivery. Requesting access permissions through a self-service portal during normal daily work is a service request."
+      ]
+    },
+    {
+      "id": "mock1-q07",
+      "number": 7,
+      "q": "Which ITIL concept assures that a service will meet agreed requirements such as uptime, security, and backup availability?",
+      "options": [
+        "Utility.",
+        "Warranty.",
+        "Sustainability.",
+        "User experience."
+      ],
+      "answer": 1,
+      "explanations": [
+        "Utility describes fitness for purpose: whether the service does what the customer needs. It is about functionality, not assurance of performance requirements.",
+        "Warranty assures that a service is fit for use. It covers availability, capacity, security, and continuity assurances such as uptime guarantees and backup SLAs.",
+        "Sustainability relates to environmental, social, and economic responsibility, not to service performance assurances.",
+        "User experience covers the consumer's perception of the service and how easy and pleasant it is to interact with. It is not about performance assurances."
+      ]
+    },
+    {
+      "id": "mock1-q08",
+      "number": 8,
+      "q": "An organization's service management team is assessing which tools, data stores, integration platforms, and AI capabilities will be needed to support a new service. Which Four Dimensions perspective does this activity BEST reflect?",
+      "options": [
+        "Value streams and processes.",
+        "Organizations and people.",
+        "Information and technology.",
+        "Partners and suppliers."
+      ],
+      "answer": 2,
+      "explanations": [
+        "Value streams and processes covers how work is structured and performed. Tool and data architecture assessment is an information and technology activity.",
+        "Organizations and people covers culture, roles, skills, and staffing. Technology tool selection is not within this dimension.",
+        "The information and technology dimension covers the technologies, tools, data, information architecture, and AI capabilities needed to support services. Assessing these specifically is an information and technology activity.",
+        "Partners and suppliers deals with third-party relationships and external providers. Assessing internal or needed technology tools is not a partners and suppliers activity."
+      ]
+    },
+    {
+      "id": "mock1-q09",
+      "number": 9,
+      "q": "A design team creates a detailed technical blueprint specifying a new microservices architecture, data flows, integration points, and interface standards before any code is written. What is this document BEST described as?",
+      "options": [
+        "A product specification.",
+        "A product prototype.",
+        "An operating model.",
+        "A service offering."
+      ],
+      "answer": 0,
+      "explanations": [
+        "A product specification is a detailed document defining the technical requirements, architecture, and standards for a product before it is built. A blueprint of microservices architecture, data flows, and integration points created before coding begins is a product specification.",
+        "A prototype is an early working model used to test a concept. A detailed technical blueprint created before development is a specification, not a prototype.",
+        "An operating model is a conceptual representation of how an organization co-creates value. A technical design document is a product specification.",
+        "A service offering is a formal description of what will be made available to consumers. A technical design blueprint is a product specification."
+      ]
+    },
+    {
+      "id": "mock1-q10",
+      "number": 10,
+      "q": "What is a service offering?",
+      "options": [
+        "A series of steps an organization undertakes to create value for consumers.",
+        "A formal description of one or more services designed to address the needs of a target consumer group.",
+        "A set of organizational resources designed for performing work to achieve an objective.",
+        "A means of enabling value co-creation by facilitating outcomes that customers want to achieve."
+      ],
+      "answer": 1,
+      "explanations": [
+        "This is the definition of a value stream.",
+        "A service offering formally describes what is made available to a consumer group, including any combination of goods, service actions, and access to resources",
+        "This describes a management practice.",
+        "This is the definition of a service, not a service offering."
+      ]
+    },
+    {
+      "id": "mock1-q11",
+      "number": 11,
+      "q": "Which of the following BEST describes the ITIL value chain?",
+      "options": [
+        "A set of interconnected lifecycle activities that convert demand into value.",
+        "An operating model that represents how an organization co-creates value with its customers.",
+        "A formal model describing how an organization is directed and controlled.",
+        "A series of steps an organization undertakes to enable value co-creation with consumers through products and services."
+      ],
+      "answer": 0,
+      "explanations": [
+        "The ITIL value chain is the set of interconnected activities that convert demand and opportunities into value for stakeholders. It sits within the ITIL VS and enables the lifecycle activities (QRG 4.4.1).",
+        "This describes an operating model, not the value chain.",
+        "This describes governance, not the value chain.",
+        "This describes a value stream, not the value chain."
+      ]
+    },
+    {
+      "id": "mock1-q12",
+      "number": 12,
+      "q": "Why is project management considered important in the ITIL framework?",
+      "options": [
+        "Because project management replaces the need for management practices during service transitions.",
+        "Because project management defines the guiding principles that govern all service management decisions.",
+        "Because ITIL requires all improvement initiatives to be formally registered as projects with a project manager.",
+        "Because new or changed services are frequently delivered through time-bound initiatives that require structured project governance."
+      ],
+      "answer": 3,
+      "explanations": [
+        "Project management does not replace management practices. It works alongside them to govern time-bound initiatives that introduce or change services.",
+        "Guiding principles are defined within the ITIL VS, not by project management. Project management is a methodology for delivering defined, time-bound initiatives.",
+        "ITIL does not require all improvement initiatives to be registered as formal projects. Many improvements are managed as business-as-usual activities.",
+        "ITIL recognizes that new or changed services are often introduced through projects: time-bound, structured initiatives with defined scope, budget, and timeline. Project management provides the discipline needed to govern these initiatives effectively within the broader ITIL framework. (QRG 7.2.1)."
+      ]
+    },
+    {
+      "id": "mock1-q13",
+      "number": 13,
+      "q": "Which of the following BEST describes the role of a service provider in a service relationship?",
+      "options": [
+        "An organization that supplies digital products to other organizations for use in their own services.",
+        "An organization that defines the requirements for services and takes responsibility for outcomes from service consumption.",
+        "An organization that delivers services and is responsible for building and managing those services to facilitate outcomes.",
+        "An organization that authorizes the budget for service consumption within the consuming organization."
+      ],
+      "answer": 2,
+      "explanations": [
+        "Supplying digital products to other organizations for use in their own services describes the digital product vendor role.",
+        "Defining service requirements and taking responsibility for outcomes from consumption describes the customer role within the service consumer organization.",
+        "A service provider is an organization that provides services. It is responsible for building, managing, and delivering those services so that consumers can achieve desired outcomes.",
+        "Authorizing the budget is the sponsor role within the service consumer organization, not the service provider role."
+      ]
+    },
+    {
+      "id": "mock1-q14",
+      "number": 14,
+      "q": "Which of the following is a component of the ITIL Value System?",
+      "options": [
+        "Management practices.",
+        "The Four Dimensions.",
+        "PESTLE analysis.",
+        "The product and service lifecycle."
+      ],
+      "answer": 0,
+      "explanations": [
+        "The five components of the ITIL Value System are: guiding principles, governance, value chain, management practices, and continual improvement. Management practices is the only option listed that is a component of the ITIL VS.",
+        "The Four Dimensions are a separate framework perspective used alongside the ITIL VS. They are not one of its five components.",
+        "PESTLE analysis is a tool for understanding external influences on the Four Dimensions. It is not a component of the ITIL Value System.",
+        "The product and service lifecycle is a separate ITIL model. The value chain within the ITIL VS enables lifecycle activities, but the lifecycle itself is not a VS component."
+      ]
+    },
+    {
+      "id": "mock1-q15",
+      "number": 15,
+      "q": "A software team runs automated tests on every code commit. Code is always kept in a deployable state, but the product owner decides individually when each release goes to production based on business readiness. Which delivery approach does this describe?",
+      "options": [
+        "Continuous deployment, because the pipeline produces a deployable build after every commit.",
+        "Continuous integration only, because automated testing is applied to every commit.",
+        "Continuous integration and continuous deployment, because both automation and deployment are involved.",
+        "Continuous delivery, because the code is always deployable but deployment decisions are taken case by case."
+      ],
+      "answer": 3,
+      "explanations": [
+        "Continuous deployment means every passing build is automatically deployed to production without a human decision. A product owner deciding deployment timing is continuous delivery.",
+        "Continuous integration alone covers the automated merging and testing of commits. The described scenario goes further: the code is always deployable, which defines continuous delivery.",
+        "The described scenario uses continuous delivery, not continuous deployment, because a human makes each deployment decision.",
+        "Continuous delivery means the software can be deployed at any time but deployment decisions are taken case by case. The product owner deciding when each release goes live is the defining characteristic of continuous delivery rather than continuous deployment."
+      ]
+    },
+    {
+      "id": "mock1-q16",
+      "number": 16,
+      "q": "A product team runs design and build activities in parallel sprints, feeds incident data from support back into discover, and revisits design multiple times based on user testing feedback. What does this demonstrate about the ITIL Product and Service Lifecycle?",
+      "options": [
+        "The lifecycle activities form an adaptive value chain that can be used iteratively and in parallel based on need.",
+        "The lifecycle is a strict waterfall sequence where each activity must be completed before the next begins.",
+        "The lifecycle activities are used sequentially but can be repeated if a product fails quality testing.",
+        "The lifecycle only allows iteration within the build activity and not between other activities."
+      ],
+      "answer": 0,
+      "explanations": [
+        "ITIL defines the lifecycle activities as forming a value chain rather than a fixed sequence. Activities can run in parallel, be revisited, and feed into each other iteratively. The scenario demonstrates exactly this adaptive, non-linear model.",
+        "The ITIL lifecycle is explicitly not a waterfall sequence. It is designed for iterative and adaptive use, not strict sequential completion.",
+        "Iteration in the ITIL lifecycle is not limited to quality failures. It is a design feature of the framework to enable continuous learning and adaptation.",
+        "ITIL does not restrict iteration to the build activity. All lifecycle activities can be revisited and used iteratively as the situation requires."
+      ]
+    },
+    {
+      "id": "mock1-q17",
+      "number": 17,
+      "q": "A governing body has reviewed the organization's strategic portfolio and determined that the organization should prioritize digital automation over the next three years. It has formally assigned responsibility for delivery to the CTO and established a digital investment policy. Which governance activity does this represent?",
+      "options": [
+        "Monitor.",
+        "Engage stakeholders.",
+        "Direct.",
+        "Evaluate."
+      ],
+      "answer": 2,
+      "explanations": [
+        "Monitor tracks whether performance and compliance match the established direction. Setting the direction and assigning responsibility is the Direct activity.",
+        "Engage stakeholders identifies stakeholder needs and communicates values. Setting strategic direction and assigning accountability is the Direct activity.",
+        "The Direct activity is when the governing body sets or adjusts the organization's strategic direction and assigns responsibility for execution. Formally prioritizing digital automation and establishing a policy with assigned CTO accountability is the Direct governance activity.",
+        "Evaluate reviews the portfolio and environment to inform decision-making. The decision has already been made; formally establishing the direction and assigning responsibility is Direct."
+      ]
+    },
+    {
+      "id": "mock1-q18",
+      "number": 18,
+      "q": "Which TWO of the following statements correctly explain how the use of services enables value co-creation?",
+      "statements": [
+        "A service enables value co-creation by removing costs and risks the consumer would otherwise face when trying to achieve outcomes.",
+        "A service co-creates value only when the consumer accepts full ownership of the risks associated with service delivery.",
+        "A service enables value co-creation by facilitating outcomes that consumers want to achieve without them managing specific costs and risks.",
+        "Value co-creation is achieved when the service provider delivers a service and the consumer makes no contribution to the process."
+      ],
+      "options": [
+        "1 and 3",
+        "3 and 4",
+        "2 and 4",
+        "1 and 2"
+      ],
+      "answer": 0,
+      "explanations": [
+        "Statements 1 and 3 are both correct. Value co-creation is enabled by: removing costs and risks the consumer would otherwise face (statement 1); and facilitating desired outcomes without the consumer having to manage specific costs and risks (statement 3). Statement 2 is wrong because consumers do not take on full ownership of risks in co-creation. Statement 4 is wrong because value co-creation requires active participation from both parties.",
+        "Statement 4 is incorrect. Co-creation is not achieved when only one party participates. Both provider and consumer must actively contribute.",
+        "Both statements 2 and 4 are incorrect. Statement 4 contradicts the definition of co-creation, which requires active participation from both provider and consumer.",
+        "Statement 2 is incorrect. Value co-creation involves shared responsibility, not the consumer accepting full ownership of all risks."
+      ]
+    },
+    {
+      "id": "mock1-q19",
+      "number": 19,
+      "q": "A logistics company evaluates a new fleet tracking platform. The platform will track vehicle locations and delivery status in real time (functionality). It guarantees 99.8% uptime with automated failover (availability). Drivers report the mobile interface is intuitive and reduces errors on their first day (ease of use). The provider also runs its data centers on 100% renewable energy (environmental commitment). Which concept does the combination of all four considerations represent?",
+      "options": [
+        "The PESTLE factors applied to service evaluation.",
+        "The four service value concepts: utility, warranty, user experience, and sustainability.",
+        "The four ITIL Guiding Principles most relevant to service relationships.",
+        "The four components of a service offering."
+      ],
+      "answer": 1,
+      "explanations": [
+        "PESTLE factors are external environmental influences. These four considerations are internal service value concepts evaluated by the consumer.",
+        "Functionality = utility (fit for purpose); uptime guarantee = warranty (fit for use); intuitive interface = user experience; renewable energy commitment = sustainability. Together these are the four service value concepts.",
+        "Utility, warranty, user experience, and sustainability are service value concepts. They are not Guiding Principles.",
+        "The components of a service offering are goods, service actions, and access to resources. The four considerations described are value concepts, not offering components."
+      ]
+    },
+    {
+      "id": "mock1-q20",
+      "number": 20,
+      "q": "An organization's leadership team reviews how its guiding principles, governance body, management practices, value chain, and improvement program all work together to respond to market demand and deliver value. What is this review examining?",
+      "options": [
+        "The product and service lifecycle management activities.",
+        "The Four Dimensions of product and service management.",
+        "The PESTLE external factors affecting the organization.",
+        "The ITIL Value System and how all its components convert demand into value."
+      ],
+      "answer": 3,
+      "explanations": [
+        "The lifecycle activities (discover, design, build, etc.) are enabled by the value chain. The leadership review described is examining the ITIL VS, not the lifecycle.",
+        "The Four Dimensions are perspectives applied to products and services. The components described (principles, governance, practices, value chain, improvement) are components of the ITIL VS.",
+        "PESTLE factors are external environmental influences on the Four Dimensions. An internal review of how organizational components work together is examining the ITIL VS.",
+        "The ITIL Value System provides an overarching view of how an organization converts opportunity and demand into value. When leadership reviews how guiding principles, governance, practices, the value chain, and continual improvement all work together toward this goal, they are examining the ITIL VS. (QRG 4.1.2)"
+      ]
+    },
+    {
+      "id": "mock1-q21",
+      "number": 21,
+      "q": "An organization purchases standard antivirus licenses from a software vendor using a pre-defined ordering portal. There is no customization, no dedicated account management, and billing is automated. Which type of service relationship does this BEST represent?",
+      "options": [
+        "Basic.",
+        "Digital product vendor.",
+        "Collaborative (partnership).",
+        "Cooperative."
+      ],
+      "answer": 0,
+      "explanations": [
+        "A basic service relationship uses standard, off-the-shelf services with minimal interaction, standardized contracts, and no customization. Automated billing and a standard portal match this definition.",
+        "A digital product vendor is a role, not a service relationship type.",
+        "A collaborative (partnership) relationship involves strategic alignment, innovation focus, and bespoke services. A standard license purchase is entirely transactional.",
+        "A cooperative relationship involves tactical customization and structured communication. Standard portal ordering with no customization does not qualify."
+      ]
+    },
+    {
+      "id": "mock1-q22",
+      "number": 22,
+      "q": "A service team is managing an AI-powered customer service platform. The team recognizes that user behavior, query types, and system responses are highly unpredictable and cannot be controlled through detailed rules. Instead, they run small experiments, observe outcomes, and adapt their approach continuously. Which concept does this BEST reflect?",
+      "options": [
+        "Value stream mapping.",
+        "The Four Dimensions holistic approach.",
+        "Complexity thinking.",
+        "Continual improvement embedding."
+      ],
+      "answer": 2,
+      "explanations": [
+        "Value stream mapping creates a visual representation of the steps in a value stream. Managing AI platform unpredictability through experimentation is complexity thinking.",
+        "The holistic approach to the Four Dimensions means considering all four perspectives together. Running safe-to-fail experiments in an unpredictable system is complexity thinking.",
+        "Complexity thinking recognizes that some systems are inherently unpredictable and cannot be managed through control-based rules. Instead, it advocates safe-to-fail experiments, observation, and adaptation. Managing an AI platform with unpredictable interactions through ongoing experiments and adaptation is a direct application of complexity thinking.",
+        "Continual improvement embedding means integrating improvement into all levels of the organization. Experimenting in response to system unpredictability is complexity thinking."
+      ]
+    },
+    {
+      "id": "mock1-q23",
+      "number": 23,
+      "q": "Which of the following BEST explains why each of the Four Dimensions must be considered for every product and service, not just during initial design?",
+      "options": [
+        "Because each dimension influences how value is facilitated and any gap in any dimension will undermine the others.",
+        "Because ITIL certification auditors require evidence of all Four Dimensions being addressed at every stage.",
+        "Because the Four Dimensions replace management practices and must therefore be applied at every stage.",
+        "Because the Four Dimensions are sequential stages that must each be completed before moving to the next."
+      ],
+      "answer": 0,
+      "explanations": [
+        "The Four Dimensions are interdependent. Each influences how effectively value is facilitated. A gap in any one dimension creates risk and undermines the effectiveness of the others, regardless of what stage the service is in.",
+        "The reason to apply all dimensions continuously is practical effectiveness, not audit compliance.",
+        "The Four Dimensions do not replace management practices. They are complementary perspectives that must be applied alongside practices.",
+        "The Four Dimensions are not sequential stages. They are simultaneous perspectives that must be considered together at all times."
+      ]
+    },
+    {
+      "id": "mock1-q24",
+      "number": 24,
+      "q": "A development team is writing code, integrating modules, running automated regression tests, and fixing defects found during testing. Which lifecycle activity does this represent?",
+      "options": [
+        "Build.",
+        "Design.",
+        "Transition.",
+        "Operate."
+      ],
+      "answer": 0,
+      "explanations": [
+        "The build activity develops, integrates, and tests digital products, transforming design specifications into functional, tested solutions. Writing code, integrating modules, running tests, and fixing defects are all build activities.",
+        "Design creates specifications, architectures, and prototypes. Writing production code and running regression tests are build activities.",
+        "Transition introduces a completed, tested product into the live environment. Building and testing the product happens before transition.",
+        "Operate maintains and monitors live systems. The described activities are constructing and verifying the product before it is live."
+      ]
+    },
+    {
+      "id": "mock1-q25",
+      "number": 25,
+      "q": "Which of the following BEST defines AI governance?",
+      "options": [
+        "A set of automated controls that AI systems apply to manage themselves.",
+        "A framework for integrating AI tools into value stream management activities.",
+        "A model that describes how organizations can assess and develop their AI capability levels.",
+        "A human-based system by which the current and future use of AI and digital technology is directed and controlled."
+      ],
+      "answer": 3,
+      "explanations": [
+        "AI governance is a human-based system. AI systems managing themselves is autonomous operation, not AI governance.",
+        "Integrating AI into value streams is an operational consideration. AI governance is the oversight system that directs and controls AI use across the organization.",
+        "This describes the ITIL AI Capability Model, not AI governance.",
+        "AI governance is defined in ITIL as a human-based system by which the current and future use of AI and digital technology is governed. It ensures that AI is used responsibly, ethically, and in alignment with organizational objectives."
+      ]
+    },
+    {
+      "id": "mock1-q26",
+      "number": 26,
+      "q": "Which statement BEST describes the role of continual improvement within the ITIL Value System?",
+      "options": [
+        "Continual improvement is an optional add-on for organizations that have already achieved a high maturity level.",
+        "Continual improvement is a one-time project that resets the organization's service performance baseline.",
+        "Continual improvement is embedded across all components of the ITIL VS and drives ongoing enhancement at every level of the organization.",
+        "Continual improvement is an activity performed only by senior management when major service failures occur."
+      ],
+      "answer": 2,
+      "explanations": [
+        "Continual improvement is not optional and is not reserved for high-maturity organizations. ITIL describes it as essential to all organizations regardless of maturity level.",
+        "Continual improvement is not a one-time project. It is a pervasive, ongoing activity embedded across the entire ITIL VS.",
+        "Continual improvement is one of the five components of the ITIL VS and is described as being embedded across all other components. It applies at every organizational level, from individual practices to the whole value system, and is ongoing rather than periodic.",
+        "Continual improvement is not limited to senior management or to major failure responses. It applies to all levels of the organization at all times."
+      ]
+    },
+    {
+      "id": "mock1-q27",
+      "number": 27,
+      "q": "A service has suffered a major outage. The team is restoring service from backup, managing a priority incident, and opening a problem record to investigate the root cause. Which lifecycle activity are they performing?",
+      "options": [
+        "Operate.",
+        "Transition.",
+        "Deliver.",
+        "Support."
+      ],
+      "answer": 3,
+      "explanations": [
+        "Operate is proactive: maintaining and monitoring live systems to prevent failures. Responding to an active outage is the reactive support activity.",
+        "Transition introduces products into the live environment. Disaster recovery and incident management during an outage are support activities.",
+        "Deliver manages user-facing service delivery, onboarding, and satisfaction. Incident and problem management during an outage is support.",
+        "The support activity identifies and resolves incidents, Fulfills disaster recovery procedures, and captures learnings through problem management. Restoring from backup, managing a priority incident, and opening a problem record are all support activities."
+      ]
+    },
+    {
+      "id": "mock1-q28",
+      "number": 28,
+      "q": "Which of the following correctly lists the steps of the ITIL Continual Improvement Model in the right order?",
+      "options": [
+        "What is the vision? > Where do we want to be? > Where are we now? > How do we get there? > Take action > Did we get there? > Keep the momentum going",
+        "Where are we now? > What is the vision? > Where do we want to be? > How do we get there? > Take action > Did we get there? > Keep the momentum going",
+        "Where are we now? > What is the vision? > Where do we want to be? > How do we get there? > Take action > Did we get there? > Keep the momentum going",
+        "What is the vision? > Where are we now? > Where do we want to be? > How do we get there? > Take action > Did we get there? > Keep the momentum going"
+      ],
+      "answer": 3,
+      "explanations": [
+        "Where do we want to be?' (target-setting) must come before 'How do we get there?' (planning). Planning requires a defined target.",
+        "The baseline assessment ('Where are we now?') must come before setting targets ('Where do we want to be?'). You cannot define a meaningful target without first knowing the current state.",
+        "The model begins with 'What is the vision?' not 'Where are we now?' The vision step provides the direction that all subsequent steps work toward.",
+        "The seven steps of the ITIL Continual Improvement Model in order are: (1) What is the vision? (2) Where are we now? (3) Where do we want to be? (4) How do we get there? (5) Take action (6) Did we get there? (7) Keep the momentum going."
+      ],
+      "sourceNote": "The supplied source has duplicated distractors (options 2 and 3) and rationale inconsistency: the explanations for options 1 and 2 do not identify the ordering errors in those options. The supplied options, per-option explanations, and marked answer are retained unchanged; no official validation is claimed."
+    },
+    {
+      "id": "mock1-q29",
+      "number": 29,
+      "q": "Which lifecycle activity is responsible for researching market trends, identifying opportunities, and understanding consumer needs in order to shape future products and services?",
+      "options": [
+        "Acquire.",
+        "Design.",
+        "Discover.",
+        "Build."
+      ],
+      "answer": 2,
+      "explanations": [
+        "Acquire secures and allocates the resources and capabilities needed to deliver a product or service. It does not identify opportunities or research consumer needs.",
+        "Design creates specifications, prototypes, and architectures for products and services based on what discover has surfaced. It does not conduct market research.",
+        "The discover activity researches market trends, identifies opportunities, and explores consumer and stakeholder needs to inform the direction of future digital products and services.",
+        "Build develops, integrates, and tests digital products. It operates after design and does not research market trends."
+      ]
+    },
+    {
+      "id": "mock1-q30",
+      "number": 30,
+      "q": "What is the MAIN difference between a cooperative and a collaborative (partnership) service relationship?",
+      "options": [
+        "A cooperative relationship involves digital product vendors; a collaborative relationship involves service providers only.",
+        "A cooperative relationship is always more expensive than a collaborative relationship.",
+        "A cooperative relationship involves tactical customization and structured communication; a collaborative relationship focuses on strategic alignment, innovation, and mutual trust.",
+        "A cooperative relationship is informal; a collaborative relationship is governed by a formal contract."
+      ],
+      "answer": 2,
+      "explanations": [
+        "Digital product vendors can participate in any type of service relationship. The distinction is not about which parties are involved.",
+        "Cost is not the differentiating factor between relationship types in ITIL.",
+        "Cooperative relationships are characterized by tactical customization and regular structured communication. Collaborative (partnership) relationships go further with strategic alignment, shared goals, bespoke services, and high mutual trust, often without a formal contract.",
+        "ITIL does not define the distinction as formal vs informal contract. Collaborative relationships often operate without a formal agreement."
+      ]
+    },
+    {
+      "id": "mock1-q31",
+      "number": 31,
+      "q": "Which of the following BEST defines governance in the context of the ITIL Value System?",
+      "options": [
+        "A set of specialized organizational resources for enabling value for customers.",
+        "A means by which an organization is directed and controlled.",
+        "A structured set of activities that create and deliver products and services.",
+        "A human-based system by which the current and future use of digital technology is governed."
+      ],
+      "answer": 1,
+      "explanations": [
+        "This describes a management practice.",
+        "Governance is defined in ITIL as the means by which an organization is directed and controlled. It ensures accountability and that the organization pursues its objectives in an appropriate way.",
+        "This describes the value chain, not governance.",
+        "This is the definition of AI governance specifically, not governance in general."
+      ]
+    },
+    {
+      "id": "mock1-q32",
+      "number": 32,
+      "q": "Which of the following correctly lists all seven ITIL Guiding Principles?",
+      "options": [
+        "Focus on value; Start where you are; Progress iteratively with feedback; Collaborate and promote visibility; Think and work holistically; Eliminate waste; Optimize and automate",
+        "Focus on value; Start where you are; Progress iteratively with feedback; Collaborate and promote visibility; Think and work holistically; Keep it simple and practical; Optimize and automate",
+        "Focus on value; Start where you are; Progress iteratively with feedback; Govern and manage risk; Think and work holistically; Keep it simple and practical; Optimize and automate",
+        "Focus on value; Understand the consumer; Progress iteratively with feedback; Collaborate and promote visibility; Think and work holistically; Keep it simple and practical; Optimize and automate"
+      ],
+      "answer": 1,
+      "explanations": [
+        "'Eliminate waste' is not a Guiding Principle. The correct sixth principle is 'Keep it simple and practical'.",
+        "The seven ITIL Guiding Principles are: Focus on value; Start where you are; Progress iteratively with feedback; Collaborate and promote visibility; Think and work holistically; Keep it simple and practical; Optimize and automate.",
+        "'Govern and manage risk' is not a Guiding Principle. The correct fourth principle is 'Collaborate and promote visibility'.",
+        "'Understand the consumer' is not a Guiding Principle. The correct second principle is 'Start where you are'."
+      ]
+    },
+    {
+      "id": "mock1-q33",
+      "number": 33,
+      "q": "Which of the following BEST describes a benefit of the ITIL Official Practice Guides?",
+      "options": [
+        "They prescribe a single mandatory implementation for each practice that all organizations must follow.",
+        "They provide structured, practical guidance that organizations can adapt to their specific context and maturity.",
+        "They replace the need for organizations to perform their own process design.",
+        "They guarantee that any organization following them will achieve a defined level of service performance."
+      ],
+      "answer": 1,
+      "explanations": [
+        "Practice Guides do not prescribe a single mandatory implementation. ITIL is deliberately flexible and organizations are expected to adapt guidance to their context.",
+        "ITIL Practice Guides provide rich, structured guidance covering all aspects of each practice. A key benefit is that they are flexible and adaptable, allowing organizations to select and tailor the guidance that best fits their context, maturity, and objectives.",
+        "Practice Guides support and inform process design but do not replace it. Organizations must apply judgement in how they implement practices.",
+        "Practice Guides cannot guarantee performance outcomes. They provide guidance; the results depend on how well guidance is applied in the specific organizational context."
+      ]
+    },
+    {
+      "id": "mock1-q34",
+      "number": 34,
+      "q": "Which of the following is NOT correct about how the ITIL Guiding Principles interact?",
+      "options": [
+        "Guiding principles are universally applicable and relevant to all levels of the organization.",
+        "Guiding principles should be selected based on which organizational team is responsible for the activity.",
+        "No single guiding principle is more important than the others in all situations.",
+        "All seven guiding principles should be considered when applying any one of them."
+      ],
+      "answer": 1,
+      "explanations": [
+        "This statement IS correct. The guiding principles are described as universally applicable across all situations, all practices, and all levels of the organization.",
+        "The statement that guiding principles should be selected based on which team is responsible is NOT correct. ITIL states that all seven principles are potentially relevant to any decision or activity regardless of who is performing it. Principles are selected based on the situation and context, not on organizational ownership.",
+        "This statement IS correct. ITIL explicitly states there is no hierarchy among the guiding principles; no single principle always takes precedence.",
+        "This statement IS correct. When applying any guiding principle, all seven should be considered to understand their potential relevance."
+      ]
+    },
+    {
+      "id": "mock1-q35",
+      "number": 35,
+      "q": "An organization is redesigning its service desk. The program manager focuses entirely on technology and workflow tools and does not address team structure, skill gaps, or cultural change. Which Four Dimensions perspective has been neglected?",
+      "options": [
+        "Information and technology.",
+        "Value streams and processes.",
+        "Partners and suppliers.",
+        "Organizations and people."
+      ],
+      "answer": 3,
+      "explanations": [
+        "Information and technology is addressed through the technology tools focus. The neglected dimension is the human one.",
+        "Value streams and processes is addressed through the workflow redesign mentioned. The gap is in the human and cultural dimension.",
+        "Partners and suppliers addresses external relationships and third-party contributions. The issue described is internal and human, not related to external parties.",
+        "The organizations and people dimension covers roles, responsibilities, culture, leadership, and skills. Neglecting team structure, skill gaps, and cultural change is a failure to address this dimension."
+      ]
+    },
+    {
+      "id": "mock1-q36",
+      "number": 36,
+      "q": "A service management team identifies that analysts spend three hours per week manually compiling reports that could be generated automatically. The team implements a reporting tool that generates these reports instantly from live data. Which ITIL Guiding Principle does this BEST reflect?",
+      "options": [
+        "Think and work holistically.",
+        "Focus on value.",
+        "Keep it simple and practical.",
+        "Optimize and automate."
+      ],
+      "answer": 3,
+      "explanations": [
+        "'Think and work holistically' considers the whole system and all its interdependencies. Automating a specific reporting task is 'optimize and automate'.",
+        "'Focus on value' ensures all activities link to stakeholder value. While related, the specific action of automating manual work is the 'optimize and automate' principle.",
+        "'Keep it simple and practical' challenges unnecessary complexity. Implementing an automation tool is specifically 'optimize and automate'.",
+        "'Optimize and automate' encourages organizations to maximize the value of human and technical resources by automating routine, repetitive tasks wherever possible. Replacing three hours of manual report compilation with an automated tool is a direct application of this principle."
+      ]
+    },
+    {
+      "id": "mock1-q37",
+      "number": 37,
+      "q": "A monitoring system automatically detects that an authentication service has consumed 94% of its allocated memory and raises an alert before any user impact occurs. What does this alert BEST represent?",
+      "options": [
+        "A service request.",
+        "An event.",
+        "An incident.",
+        "A known error."
+      ],
+      "answer": 1,
+      "explanations": [
+        "A service request is a formal user request for something as part of normal service delivery. An automated system alert is an event, not a request.",
+        "An event is any change of state that has significance for the management of a product, service, or CI. An automated detection of high memory consumption before any user impact is a system event. It may trigger incident management, but the alert itself is an event.",
+        "An incident is an unplanned interruption or reduction in service quality. High memory consumption detected before user impact is not yet an interruption; it is an event.",
+        "A known error is a documented problem with an identified root cause and a workaround. An automated monitoring alert is an event."
+      ]
+    },
+    {
+      "id": "mock1-q38",
+      "number": 38,
+      "q": "Which of the following BEST describes value co-creation in a service relationship?",
+      "options": [
+        "The service consumer creates value internally and the service provider acts as a passive supplier.",
+        "Value is created through the active collaboration of service providers and service consumers during service consumption.",
+        "The service provider creates value independently and then transfers it to the consumer.",
+        "Value is determined entirely by the price paid by the consumer for the service."
+      ],
+      "answer": 1,
+      "explanations": [
+        "The service provider is an active participant in value co-creation, not a passive supplier.",
+        "ITIL defines value co-creation as value being created through active collaboration between provider and consumer. Neither party creates it alone",
+        "Value is not created by the provider alone and then handed over. Co-creation requires participation from both sides.",
+        "Price is a cost metric, not the definition of value. Value is about outcomes, not price paid."
+      ]
+    },
+    {
+      "id": "mock1-q39",
+      "number": 39,
+      "q": "A project team delivers a working software application to a customer. As a result, the customer processes transactions 40% faster than before. What are the software application and the speed improvement respectively?",
+      "options": [
+        "Both are outcomes, because both were experienced by the customer.",
+        "Both are outputs, because both are results of the project.",
+        "The software application is an outcome; the speed improvement is an output.",
+        "The software application is an output; the speed improvement is an outcome."
+      ],
+      "answer": 3,
+      "explanations": [
+        "The software application is a deliverable, not a result for a stakeholder. Only the speed improvement qualifies as an outcome.",
+        "A speed improvement is not a deliverable. It is a result enabled by the deliverable, making it an outcome.",
+        "The software application is a deliverable produced by the team, which is an output. The speed improvement is the result experienced by the customer, which is an outcome.",
+        "An output is a tangible or intangible deliverable of an activity. An outcome is a result for a stakeholder enabled by outputs. The application is the deliverable (output); the speed gain is the result experienced by the customer (outcome)."
+      ]
+    },
+    {
+      "id": "mock1-q40",
+      "number": 40,
+      "q": "A service management team performs an environmental scan of external factors. They identify: a new government policy requiring data to be stored within national borders; rising contractor costs due to market competition; and new automation technologies becoming available. Which PESTLE categories do these three factors represent?",
+      "options": [
+        "Political; Economic; Technological.",
+        "Legal; Environmental; Technological.",
+        "Political; Social; Technological.",
+        "Legal; Economic; Technological."
+      ],
+      "answer": 3,
+      "explanations": [
+        "Data residency requirements are Legal, not Political. They arise from regulatory and compliance obligations rather than political positioning.",
+        "Rising contractor costs reflect market and competitive conditions, making them Economic, not Environmental. Environmental factors relate to ecological and sustainability concerns.",
+        "The data residency policy is a Legal requirement, not a Political one. Political factors relate to government stability and policy direction, not specific regulatory obligations.",
+        "Data residency requirements from government are Legal factors. Rising contractor costs from market competition are Economic factors. New automation technologies are Technological factors."
+      ]
+    }
+  ]
+}

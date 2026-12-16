@@ -1,13 +1,13 @@
 ITIL 5 FOUNDATION APPLICATION MANAGER
-Current release: 2.0.5; learner-facing site name: Trainer
+Current release: 2.0.6; learner-facing site name: Trainer
 Author: Lalit Nayyar
 Email: lalitnayyar@gmail.com
 Phones: +971508320336 and +919595353336
 Personal learning and revision resource, not an official PeopleCert publication.
 
 Owner-supplied test URL remains http://76.13.187.193:32773/ (direct public HTTP).
-Latest read-only health/version requests could not connect; current live health
-and release are unverified. Manus has not deployed to or changed the owner's VPS.
+Live health and release have not been independently verified for v2.0.6.
+Manus has not deployed to or changed the owner's VPS.
 
 FILES AND OWNERSHIP
 scripts/manage.sh is the Bash manager. scripts/preview.py is its temporary stdlib
@@ -18,6 +18,8 @@ scripts/traefik.sh; it does not implement another Docker deployment or replace T
 REQUIREMENTS AND PLATFORMS
 Bash 3.2+ and Python 3.9+ are supported. Source operations do not require Docker.
 Git is needed for Git status, rollback and deployment updates, not help or build.
+Node.js is required for the mock engine unit tests (CI uses Node 22), not the
+portable build or static runtime. Playwright remains an optional browser-test tool.
 Docker actions require Docker Engine/Desktop and Docker Compose v2, including the
 Compose wait support checked by deploy.sh. No dependencies are installed, no sudo
 is run, and no Docker socket permissions or remote SSH settings are changed.
@@ -168,8 +170,9 @@ evaluation, dependency installation, global Git change, commit or push is perfor
 BACKUP AND RESTORE SCOPE
 Private timestamped snapshots under backups/ contain existing .env, VERSION,
 source commit metadata, dist, data/chapters, src/atlas.html, src/progress-storage.js
-when present, artifacts and downloads. Older snapshots without the module still
-restore their listed files and leave a newer local module untouched.
+when present, artifacts and downloads. V2.0.6 adds data/mock-exam.json,
+src/mock-test.js and src/mock-test.css to the backup/restore allowlist and diagnostics.
+Older snapshots restore listed files and leave newer unlisted modules untouched.
 No .git history, unrelated applications, system paths, home files, Docker containers/
 images/volumes or browser storage. Directories use 700, files 600 where supported.
 Manifest records app identity, creation time, version, commit and allowed scope.
@@ -304,3 +307,44 @@ FreeMind nodes remain. Course data, storage keys, original archives, management
 scripts, and the browser-storage module are unchanged. No new Docker or VPS
 deployment or physical-device certification is claimed; older evidence above is
 historical. Current browser results used temporary loopback servers on Linux.
+
+V2.0.6 MOCK TEST — VERIFIED 16 DECEMBER 2026
+Adds Mock test immediately after Practice. Eight-tab order: home, map, reader,
+outline, practice, mock, glossary, coverage. The separate user-supplied paper and
+answer sheet contain 40 questions with four options each. Its timer is a 60-minute
+training setting, not a guarantee of official exam conditions. The personal 80%
+benchmark is 32/40, distinct from the course's existing 65% official-reference note.
+The bank is not official, predictive or syllabus-weighted. Q18 retains paired
+statements; review discloses Q28's duplicate distractors and rationale inconsistency.
+
+Flags, navigator, Previous/Next and Clear answer support the attempt. No correctness
+or rationale is shown before confirmed submission or expiry. The timer continues
+away/reload, with expired attempts submitted on return. No negative marks;
+unanswered questions earn zero. Results include correct/wrong/skipped, score, time
+and personal-benchmark pass/fail. Full read-only review compares user and supplied
+correct answers, with option rationales and filters. New attempts start clean;
+the latest ten completed attempts remain. Practice answers and completion are kept.
+
+Adds one key, lalit-itil-mock-tests, through the unchanged localStorage/IndexedDB
+database. Global export/import gains optional mockTests. Older backups without it
+remain compatible and do not erase mock history. Manager snapshots include the
+mock source and bank, not browser attempts. Deployment/port behavior is unchanged;
+no backend, database service, container, volume or proxy change is introduced.
+The builder embeds mock JS, CSS and bank in website and standalone HTML. Existing
+course counts, mind-map engine and FreeMind content remain unchanged.
+
+VPS upgrade commands (keep the saved mode, binding and port):
+  cd /root/itilv5foundation
+  bash scripts/manage.sh update --no-cache
+  bash scripts/manage.sh status
+  bash scripts/manage.sh health
+Verify served /version.json identifies 2.0.6; do not add --port auto. The supplied
+http://76.13.187.193:32773/ remains unverified; no owner-VPS deployment is claimed.
+
+Final isolated suite: 257 core tests passed in 87.276s; all five Bash scripts
+and three embedded JavaScript programs passed syntax checks. Each engine
+(Chromium/Firefox/WebKit) passed 15 mock, 12 reader, 10 map, nine progress scenarios
+and responsive smoke; Chromium offline reload passed. All 21 actual screenshots
+were captured from the final build. Artifact/JSON/ZIP/version/immutable-source/link
+checks passed. Detailed evidence is in readme.md, Development and tests. All prior
+VERIFIED V2.0.5 and earlier entries remain historical records, not 2.0.6 results.

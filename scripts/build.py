@@ -63,6 +63,23 @@ for name in practice_names:
     if not any(name.lower() in title for title in ch9_titles):
         errors.append('Chapter 9 practice absent: ' + name)
 
+# This separate supplied paper never enters the original topic/practice bank or mind map.
+mock_exam = json.loads((BASE / 'data' / 'mock-exam.json').read_text())
+mock_questions = mock_exam.get('questions', [])
+if (mock_exam.get('id') != 'attached-mock-01' or mock_exam.get('revision') != 1
+        or mock_exam.get('passPercent') != 80 or mock_exam.get('durationMinutes') != 60
+        or len(mock_questions) != 40):
+    errors.append('Mock exam must retain the supplied 40-question paper, 60-minute duration and 80% benchmark')
+for i, question in enumerate(mock_questions, 1):
+    if (question.get('id') != f'mock1-q{i:02d}' or question.get('number') != i
+            or not isinstance(question.get('q'), str) or not question['q'].strip()
+            or type(question.get('answer')) is not int or question['answer'] not in range(4)
+            or not isinstance(question.get('options'), list) or len(question['options']) != 4
+            or not all(isinstance(value, str) and value.strip() for value in question['options'])
+            or not isinstance(question.get('explanations'), list) or len(question['explanations']) != 4
+            or not all(isinstance(value, str) and value.strip() for value in question['explanations'])):
+        errors.append(f'Invalid supplied mock exam question {i}')
+
 stats = {'chapters':len(chapters), 'topicNodes':len(topics), 'examples':sum(len(t['examples']) for _,t in topics),
          'questions':sum(len(t['exam']['questions']) for _,t in topics),
          'videoSelfChecks':sum(len(ch.get('videoQuestions', [])) for ch in chapters),
@@ -181,14 +198,22 @@ sources = [{'label':'Source video · CertCrush', 'url':'https://www.youtube.com/
             'supports':'Official public learning areas, four dimensions, value co-creation, ITIL value system, lifecycle thinking, value stream mapping, and exam essentials: 40 questions, 60 minutes, closed book, 65% pass.'},
            {'label':'ITIL · Understanding the evolution of ITIL', 'url':'https://www.itil.com/Itil-News-and-Announcements/itil-version-5-explained',
             'supports':'Version 5 broadens the framework to digital product-centric, AI-enabled work, experience, responsible adoption and an end-to-end lifecycle; it builds on existing ITIL knowledge.'}]
-data = {'title':'ITIL 5 Foundation · Complete Study Atlas','version':VERSION,'date':'15 December 2026','disclaimer':DISCLAIMER,
-        'video':'https://www.youtube.com/watch?v=aI6ce3dwimA','chapters':chapters,'sources':sources,'stats':stats,'mm':mm}
+data = {'title':'ITIL 5 Foundation · Complete Study Atlas','version':VERSION,'date':'16 December 2026','disclaimer':DISCLAIMER,
+        'video':'https://www.youtube.com/watch?v=aI6ce3dwimA','chapters':chapters,'sources':sources,'stats':stats,'mm':mm,'mockExam':mock_exam}
 payload = json.dumps(data, ensure_ascii=False, separators=(',',':')).replace('<', '\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
 template = (BASE / 'src' / 'atlas.html').read_text()
 assert template.count('__ATLAS_DATA__') == 1
 storage = (BASE / 'src' / 'progress-storage.js').read_text()
 assert template.count('__ATLAS_STORAGE__') == 1
-html = template.replace('__ATLAS_DATA__', payload).replace('__APP_VERSION__', VERSION).replace('__ATLAS_STORAGE__', storage)
+mock_js = (BASE / 'src' / 'mock-test.js').read_text()
+mock_css = (BASE / 'src' / 'mock-test.css').read_text()
+assert template.count('__ATLAS_MOCK__') == 1
+assert template.count('__ATLAS_MOCK_CSS__') == 1
+assert '</script' not in mock_js.lower(), 'Embedded JavaScript must not close its script element'
+assert '</style' not in mock_css.lower(), 'Embedded CSS must not close its style element'
+html = (template.replace('__ATLAS_DATA__', payload).replace('__APP_VERSION__', VERSION)
+        .replace('__ATLAS_STORAGE__', storage).replace('__ATLAS_MOCK__', mock_js)
+        .replace('__ATLAS_MOCK_CSS__', mock_css))
 html_path = OUT / 'Lalit-ITIL5-Interactive-Study-Atlas.html'
 html_path.write_text(html)
 assert '__ATLAS_DATA__' not in html
@@ -208,7 +233,7 @@ site_downloads.mkdir(exist_ok=True)
 for artifact in OUT.iterdir():
     if artifact.is_file():
         shutil.copy2(artifact, site_downloads / artifact.name)
-(DIST / 'version.json').write_text(json.dumps({'version':VERSION,'name':'ITIL 5 Study Atlas','author':'Trainer','content':stats},indent=2)+'\n')
+(DIST / 'version.json').write_text(json.dumps({'version':VERSION,'name':'ITIL 5 Study Atlas','author':'Trainer','content':stats,'mockTest':{'questions':40,'minutes':60,'passPercent':80}},indent=2)+'\n')
 (DIST / 'healthz.txt').write_text('ok\n')
 (DIST / 'manifest.webmanifest').write_text(json.dumps({'id':'./','name':"Trainer’s ITIL 5 Study Atlas",'short_name':'ITIL 5 Atlas','start_url':'./','scope':'./','display':'standalone','background_color':'#f4f7f6','theme_color':'#132d35','description':'All 16 source-video chapters, 34 practices and personal revision tools.','icons':[{'src':'icon.svg','sizes':'any','type':'image/svg+xml','purpose':'any maskable'}]},indent=2)+'\n')
 (DIST / 'icon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><!-- Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336. Independent study aid. --><rect width="192" height="192" rx="40" fill="#132d35"/><g fill="none" stroke="#a5dcc5" stroke-width="9"><path d="M54 52h42v43h42M96 95v43M54 52v86"/></g><g fill="#a5dcc5"><circle cx="54" cy="52" r="12"/><circle cx="54" cy="138" r="10"/><circle cx="96" cy="95" r="12"/><circle cx="138" cy="95" r="10"/><circle cx="96" cy="138" r="10"/></g></svg>\n')

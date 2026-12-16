@@ -116,7 +116,7 @@ import datetime, ipaddress, json, os, re, shutil, stat, subprocess, sys, tempfil
 from pathlib import Path
 root = Path(sys.argv[1]).resolve()
 op, *args = sys.argv[2:]
-allowed = ('.env', 'VERSION', 'data/chapters', 'src/atlas.html', 'src/progress-storage.js', 'dist', 'artifacts', 'downloads')
+allowed = ('.env', 'VERSION', 'data/chapters', 'data/mock-exam.json', 'src/atlas.html', 'src/progress-storage.js', 'src/mock-test.js', 'src/mock-test.css', 'dist', 'artifacts', 'downloads')
 
 def safe(path):
     if not path.is_relative_to(root):
@@ -189,7 +189,7 @@ def snapshot(name):
         src = safe(path / entry)
         if not src.exists():
             raise ValueError('Backup is incomplete: ' + entry)
-        if (entry in ('.env', 'VERSION', 'src/atlas.html', 'src/progress-storage.js')) != src.is_file():
+        if (entry in ('.env', 'VERSION', 'data/mock-exam.json', 'src/atlas.html', 'src/progress-storage.js', 'src/mock-test.js', 'src/mock-test.css')) != src.is_file():
             raise ValueError('Invalid backup entry type')
         safe(root / entry)
     return path, entries
@@ -207,6 +207,16 @@ try:
         template = safe(root / 'src/atlas.html').read_text()
         if template.count('__ATLAS_DATA__') != 1:
             raise ValueError('Template must contain exactly one __ATLAS_DATA__ placeholder')
+        if '__ATLAS_MOCK__' in template or '__ATLAS_MOCK_CSS__' in template:
+            if template.count('__ATLAS_MOCK__') != 1 or template.count('__ATLAS_MOCK_CSS__') != 1:
+                raise ValueError('Mock-test template placeholders must each appear exactly once')
+            for entry in ('src/mock-test.js', 'src/mock-test.css', 'data/mock-exam.json'):
+                if not safe(root / entry).is_file():
+                    raise ValueError('Missing mock-test source: ' + entry)
+            paper = json.loads(safe(root / 'data/mock-exam.json').read_text())
+            if (not isinstance(paper, dict) or len(paper.get('questions', [])) != 40
+                    or paper.get('passPercent') != 80 or paper.get('durationMinutes') != 60):
+                raise ValueError('Invalid mock-test paper: expected 40 questions, 60 minutes and 80% benchmark')
         print('Source JSON and template valid. Full content-contract validation also runs during build.')
     elif op == 'check-bind':
         port, bind = values(*args)
@@ -489,7 +499,7 @@ diagnostics() {
     for tool in python3 git docker; do
         if command -v "$tool" >/dev/null 2>&1; then "$tool" --version; else printf '%s: missing\n' "$tool"; fi
     done
-    for path in VERSION compose.yaml Dockerfile scripts/build.py scripts/deploy.sh src/atlas.html src/progress-storage.js data/chapters dist; do
+    for path in VERSION compose.yaml Dockerfile scripts/build.py scripts/deploy.sh src/atlas.html src/progress-storage.js src/mock-test.js src/mock-test.css data/mock-exam.json data/chapters dist; do
         if [ -e "$ROOT/$path" ] && [ ! -L "$ROOT/$path" ]; then printf 'present: %s\n' "$path"; else printf 'missing or symlink: %s\n' "$path"; fi
     done
     if command -v git >/dev/null 2>&1; then

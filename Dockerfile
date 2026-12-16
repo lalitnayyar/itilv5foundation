@@ -2,7 +2,7 @@
 # Personal study resource, not an official certification publication.
 FROM python:3.13-alpine AS builder
 WORKDIR /build
-ARG APP_VERSION=2.0.5
+ARG APP_VERSION=2.0.6
 COPY . .
 RUN --network=none python3 -c "from pathlib import Path; import os; assert Path('VERSION').read_text().strip() == os.environ['APP_VERSION'], 'VERSION/build argument mismatch'" \
     && python3 scripts/build.py \
@@ -13,7 +13,7 @@ RUN --network=none python3 -c "from pathlib import Path; import os; assert Path(
 
 # Current upstream registry (not the retired nginxinc Docker Hub namespace).
 FROM nginx/nginx-unprivileged:stable-alpine AS runtime
-ARG APP_VERSION=2.0.5
+ARG APP_VERSION=2.0.6
 ARG VCS_REF=unknown
 LABEL org.opencontainers.image.title="ITIL 5 Foundation Study Atlas" \
       org.opencontainers.image.description="Independent personal study resource prepared for Lalit Nayyar" \

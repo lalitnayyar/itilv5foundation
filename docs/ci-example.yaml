@@ -1,5 +1,6 @@
 # Prepared for Lalit Nayyar; lalitnayyar@gmail.com; +971508320336; +919595353336.
 # Independent personal-study resource, not an official PeopleCert publication.
+# Inactive documentation example for v2.0.6; not an installed GitHub workflow.
 name: Study atlas checks
 on:
   push:
@@ -20,6 +21,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Build portable study artifacts
         run: python3 scripts/build.py
       - name: Test content and administrative scripts
@@ -73,6 +77,7 @@ jobs:
           python3 tests/browser_progress.py --engine ${{ matrix.engine }}
           python3 tests/browser_mindmap.py --engine ${{ matrix.engine }}
           python3 tests/browser_reader.py --engine ${{ matrix.engine }}
+          python3 tests/browser_mock.py --engine ${{ matrix.engine }}
       - name: Upload browser test results
         if: always()
         uses: actions/upload-artifact@v4
@@ -83,4 +88,5 @@ jobs:
             dist/progress-*-results.json
             dist/mindmap-*-results.json
             dist/reader-*-results.json
+            dist/mock-*-results.json
           if-no-files-found: ignore

@@ -126,5 +126,25 @@ class ContentIntegrity(unittest.TestCase):
         for marker in ('Topic reader','topic-reader','reader-topic-list','reader-topic-search','reader-article','data-reader-section'):
             self.assertIn(marker,html)
 
+    def test_mock_test_assets_ship_in_standalone_download(self):
+        html=(ROOT/'downloads/Lalit-ITIL5-Interactive-Study-Atlas.html').read_text()
+        self.assertEqual(html,(ROOT/'dist/index.html').read_text())
+        for marker in ('ATLAS_MOCK','mock-test','Mock test','lalit-itil-mock-tests','mockTests:mockTest.exportState()'):
+            self.assertIn(marker,html)
+        for marker in ('__ATLAS_MOCK__','__ATLAS_MOCK_CSS__'):
+            self.assertNotIn(marker,html)
+
+    def test_mock_paper_embedded_separately_from_original_course(self):
+        html=(ROOT/'dist/index.html').read_text()
+        payload=html.split('<script id="atlas-data" type="application/json">',1)[1].split('</script>',1)[0]
+        data=json.loads(payload)
+        self.assertEqual(data['mockExam'],json.loads((ROOT/'data/mock-exam.json').read_text()))
+        self.assertEqual(len(data['mockExam']['questions']),40)
+        self.assertEqual(data['mockExam']['passPercent'],80)
+        self.assertEqual(data['mockExam']['durationMinutes'],60)
+        self.assertEqual(sum(len(t['exam']['questions']) for t in topics(data['chapters'])),1279)
+        metadata=json.loads((ROOT/'dist/version.json').read_text())
+        self.assertEqual(metadata['mockTest'],{'questions':40,'minutes':60,'passPercent':80})
+
 if __name__=='__main__':
     unittest.main()

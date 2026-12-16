@@ -14,7 +14,7 @@ new scenarios at 82 seconds and interrupts an outstanding operation at 86 second
 Screenshots are actual app views, opt-in, and Chromium-only.
 
 Selector contract (parent may adapt fallback selectors after UI integration):
-  #tabs > [data-tab]: home,map,reader,outline,practice,glossary,coverage
+  #tabs > [data-tab]: home,map,reader,outline,practice,mock,glossary,coverage
   #topic-reader, #reader-topic-list, #reader-topic-search, #reader-article
   Navigator buttons/options: [data-reader-topic="<real topic id>"]
   Section jump buttons: [data-reader-section=concept|examples|exam|questions|notes]
@@ -54,7 +54,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
 DESKTOP = {'width': 1536, 'height': 1050}
-NAV = ['home', 'map', 'reader', 'outline', 'practice', 'glossary', 'coverage']
+NAV = ['home', 'map', 'reader', 'outline', 'practice', 'mock', 'glossary', 'coverage']
 SECTIONS = ['concept', 'examples', 'exam', 'questions', 'notes']
 CHAPTER_SELECTORS = [
     '#reader-chapter-filter', '#reader-chapter', '#reader-chapter-select',
@@ -120,7 +120,7 @@ GEOMETRY = r"""() => {
     for (const e of [document.documentElement,document.body,root,a])
         if(e.scrollWidth>e.clientWidth+1) throw Error('Horizontal overflow: '+(e.id||e.tagName));
     const nav=[...document.querySelectorAll('#tabs [data-tab]')];
-    if(nav.length!==7) throw Error('Expected exactly seven primary navigation controls');
+    if(nav.length!==8) throw Error('Expected exactly eight primary navigation controls');
     for(const b of nav) { const n=b.getBoundingClientRect(), s=getComputedStyle(b);
         if(n.width<=0 || n.height<=0 || n.left< -1 || n.right>innerWidth+1 ||
            n.top< -1 || n.bottom>innerHeight+1 || s.visibility==='hidden' || s.display==='none')
@@ -402,7 +402,7 @@ def main():
                         ctx.close()
 
             def nav_follow(pg):
-                assert pg.locator('#tabs [data-tab]').evaluate_all('(els)=>els.map(e=>e.dataset.tab)') == NAV, 'Incorrect seven-tab order'
+                assert pg.locator('#tabs [data-tab]').evaluate_all('(els)=>els.map(e=>e.dataset.tab)') == NAV, 'Incorrect eight-tab order'
                 assert pg.evaluate('allTopics.length') == 1041, 'Real dataset does not contain all 1041 topics'
                 assert pg.evaluate('ATLAS_TEST.topics') == pg.evaluate('allTopics.length')
                 before = pg.evaluate(STUDY_STATE)
@@ -427,7 +427,7 @@ def main():
                 assert pg.evaluate(STUDY_STATE) == before
                 results['measurements']['reader_state'] = pg.evaluate(READER_STATE)
 
-            scenario('01 seven-tab order; real 1041-topic dataset; reader follows map selection and persisted last topic without completion', nav_follow)
+            scenario('01 eight-tab order; real 1041-topic dataset; reader follows map selection and persisted last topic without completion', nav_follow)
 
             def full_article(pg):
                 open_reader(pg)
@@ -727,11 +727,11 @@ def main():
                     assert button.is_visible() and button.is_enabled()
                 assert pg.evaluate('[...reviewed]') == []
 
-            scenario('08 compact desktop 1280x720: usable full-size article, seven accessible tabs, full long title and zero horizontal overflow',
+            scenario('08 compact desktop 1280x720: usable full-size article, eight accessible tabs, full long title and zero horizontal overflow',
                      lambda pg: responsive(pg, 'desktop_1280'), viewport={'width': 1280, 'height': 720})
-            scenario('09 tablet 768x1024: reader index opens and dismisses on selection, readable article and all seven accessible tabs without overflow',
+            scenario('09 tablet 768x1024: reader index opens and dismisses on selection, readable article and all eight accessible tabs without overflow',
                      lambda pg: responsive(pg, 'tablet_768'), viewport={'width': 768, 'height': 1024})
-            scenario('10 mobile 390x844: topic picker opens/selects/dismisses; usable >=17px article, full title, seven accessible tabs and no overflow',
+            scenario('10 mobile 390x844: topic picker opens/selects/dismisses; usable >=17px article, full title, eight accessible tabs and no overflow',
                      lambda pg: responsive(pg, 'mobile_390', capture=True), viewport={'width': 390, 'height': 844})
 
             def dark(pg):

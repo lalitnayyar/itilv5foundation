@@ -407,6 +407,62 @@ elif 'ps' in args and '--quiet' in args:
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('Invalid backup entry type', result.stderr)
 
+    def test_backup_includes_and_restores_mock_sources_and_question_paper(self):
+        sources = {'src/mock-test.js': 'const mock = 1;\n',
+                   'src/mock-test.css': '.mock{display:block}\n',
+                   'data/mock-exam.json': '{"questions":[]}\n'}
+        for name, value in sources.items():
+            (self.root / name).write_text(value)
+        target = self.make_backup()
+        meta = json.loads((target / 'manifest.json').read_text())
+        for name, value in sources.items():
+            self.assertIn(name, meta['entries'])
+            self.assertEqual((target / name).read_text(), value)
+            self.assertEqual(stat.S_IMODE((target / name).stat().st_mode), 0o600)
+            (self.root / name).write_text('changed\n')
+        result = self.run_manager('restore', target.name, '--yes')
+        self.successful(result)
+        for name, value in sources.items():
+            self.assertEqual((self.root / name).read_text(), value)
+        diagnostics = self.run_manager('diagnostics')
+        self.successful(diagnostics)
+        for name in sources:
+            self.assertIn('present: ' + name, diagnostics.stdout)
+        self.assertFalse(self.records('deploy'))
+        bad = target / 'data/mock-exam.json'
+        bad.unlink()
+        bad.mkdir()
+        result = self.run_manager('restore', target.name, '--yes')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Invalid backup entry type', result.stderr)
+
+    def test_legacy_snapshot_without_mock_sources_preserves_current_mock_files(self):
+        target = self.make_backup()
+        sources = ('src/mock-test.js', 'src/mock-test.css', 'data/mock-exam.json')
+        for name in sources:
+            (self.root / name).write_text('new source absent from old snapshot\n')
+        result = self.run_manager('restore', target.name, '--yes')
+        self.successful(result)
+        for name in sources:
+            self.assertEqual((self.root / name).read_text(), 'new source absent from old snapshot\n')
+        self.assertFalse(self.records('deploy'))
+
+    def test_validate_requires_complete_mock_sources_for_new_template(self):
+        (self.root / 'src/atlas.html').write_text('__ATLAS_DATA__ __ATLAS_MOCK__ __ATLAS_MOCK_CSS__\n')
+        result = self.run_manager('validate')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Missing mock-test source', result.stderr)
+        (self.root / 'src/mock-test.js').write_text('const mock = 1;\n')
+        (self.root / 'src/mock-test.css').write_text('.mock{}\n')
+        paper = {'questions': [{}] * 40, 'passPercent': 80, 'durationMinutes': 60}
+        (self.root / 'data/mock-exam.json').write_text(json.dumps(paper))
+        self.successful(self.run_manager('validate'))
+        paper['passPercent'] = 65
+        (self.root / 'data/mock-exam.json').write_text(json.dumps(paper))
+        result = self.run_manager('validate')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('80% benchmark', result.stderr)
+
     def test_legacy_snapshot_without_progress_storage_module_still_restores(self):
         target = self.make_backup()
         meta = json.loads((target / 'manifest.json').read_text())

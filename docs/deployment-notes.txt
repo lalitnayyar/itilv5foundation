@@ -1,5 +1,5 @@
 Trainer — ITIL 5 Foundation Study Atlas: Docker deployment
-Current release: 2.0.5
+Current release: 2.0.6
 Prepared for Lalit Nayyar
 lalitnayyar@gmail.com | +971508320336 | +919595353336
 Independent personal study resource; not an official certification publication.
@@ -9,8 +9,8 @@ CURRENT OWNER-SUPPLIED TEST ADDRESS
   http://76.13.187.193:32773/
 
 This is a direct public HTTP test endpoint, not a Traefik HTTPS hostname or a
-fixed default port. Latest read-only health/version requests could not connect;
-current live health and release are unverified. No VPS deployment or proxy change
+fixed default port. Live health and release have not been independently verified
+for v2.0.6. No VPS deployment or proxy change
 was performed by Manus. Keep the saved port when upgrading. Export browser progress
 before moving to a different hostname, protocol or port. Use your existing HTTPS
 proxy for regular access; the atlas has no application authentication.
@@ -52,7 +52,7 @@ It checks dist/index.html, version.json, healthz.txt and the downloads directory
 The runtime contains static files and nginx, without Python or a server database.
 IndexedDB is in the learner's browser; no SQLite server, Node.js runtime, separate
 Docker database, application volumes or new infrastructure are needed. The final
-image is itilv5foundation:2.0.5 for VERSION 2.0.5. Each build carries OCI version/
+image is itilv5foundation:2.0.6 for VERSION 2.0.6. Each build carries OCI version/
 revision labels and an application label.
 
 LOCALHOST AND PUBLIC ACCESS
@@ -123,6 +123,7 @@ not at this HTTP-only nginx service.
 
 VERSION AND UPDATE PROCEDURE
 
+  cd /root/itilv5foundation
   git status --short
   bash scripts/manage.sh update --no-cache
   bash scripts/manage.sh status
@@ -135,7 +136,7 @@ The existing patch.sh wrapper is an optional pull-and-rebuild alternative:
 
   bash scripts/patch.sh --no-cache
 
-Verify /version.json identifies 2.0.5 and check the UI after deployment. Updating
+Verify /version.json identifies 2.0.6 and check the UI after deployment. Updating
 GitHub alone does not redeploy a running VPS container.
 
 update explicitly fetches origin/main. Identical commits on main skip a needless
@@ -321,7 +322,8 @@ source rollback may use newer base security fixes unless a digest was pinned.
 
 TESTS AND GITHUB CI RECOMMENDATIONS
 
-Local checks (Python standard library; no test dependencies):
+Local checks (Python standard library plus Node.js for mock-engine unit tests;
+Node 22 is used by the inactive CI example; neither is a new runtime service):
 
   bash scripts/manage.sh build
   bash scripts/manage.sh validate
@@ -351,6 +353,10 @@ Inspect the runtime user, read-only root filesystem and dropped capabilities.
 Run shell tests on macOS; add Windows Git Bash/WSL smoke tests if available.
 Scan the image and inspect pinned/moving base tags before publishing a release.
 Do not include .env, credentials or secrets in CI artifacts or image layers.
+
+docs/ci-example.yaml remains inactive documentation, not an installed workflow.
+It sets up Node 22 before the core tests, runs tests/browser_mock.py --engine for
+each browser engine, and retains dist/mock-*-results.json with existing results.
 
 HISTORICAL SANDBOX VALIDATION RECORD (14 DECEMBER 2026)
 
@@ -488,3 +494,54 @@ FreeMind nodes remain. Course data, storage keys, original archives, management
 scripts, and the browser-storage module are unchanged. No new Docker or VPS
 deployment or physical-device certification is claimed; older evidence above is
 historical. Current browser results used temporary loopback servers on Linux.
+
+V2.0.6 MOCK TEST — VERIFIED 16 DECEMBER 2026
+
+Adds the separate Mock test after Practice. Eight-tab order: home, map, reader,
+outline, practice, mock, glossary, coverage. The supplied paper and answer sheet
+form a separate bank of 40 four-option questions; existing 1,041 topics, 1,279
+Practice questions, 1,298 examples and 34 practices are unaffected.
+
+The training timer is 60 minutes and continues away from the tab and across reload;
+an expired attempt submits on return. This setting does not guarantee official
+exam conditions. Correctness and rationales stay hidden until confirmed submission
+or expiry. Flags, question navigation, Previous/Next and Clear answer remain usable
+during the attempt. No negative marks; wrong/unanswered questions earn zero.
+Results show correct/wrong/skipped counts, score, time and personal-benchmark
+pass/fail at 80% (32/40). The target is separate from the course's existing 65%
+official-reference note. Read-only review compares user and supplied correct
+answers with option rationales and filters. New attempts start clean; history
+retains the latest ten completed attempts. Practice answers and topic completion
+are unchanged. The bank is not official, predictive or syllabus-weighted. Q18
+preserves paired statements; Q28's duplicate distractors and rationale inconsistency
+are transparently flagged in review.
+
+src/mock-test.js, src/mock-test.css and data/mock-exam.json are embedded in both
+website and standalone builds. The mind-map engine and FreeMind content remain
+unchanged. Manager backup/restore scope and diagnostics include these mock files;
+deployment/port behavior is unchanged. No backend, new database, service, volume,
+container, or proxy change is required.
+
+Only lalit-itil-mock-tests is added to browser storage through the unchanged
+localStorage/IndexedDB database. Global export/import gains optional mockTests;
+older backups without it remain compatible and do not erase mock history. Browser
+attempts are not captured by Docker or manager application snapshots. Export from
+the app before changing origin or devices; do not clear site data for an update.
+
+Normal VPS upgrade:
+  cd /root/itilv5foundation
+  bash scripts/manage.sh update --no-cache
+  bash scripts/manage.sh status
+  bash scripts/manage.sh health
+Check /version.json for 2.0.6 and retain saved mode/binding/port; no --port auto.
+The owner-supplied http://76.13.187.193:32773/ remains unverified. No owner-VPS
+deployment was performed or is claimed by this release documentation.
+
+Final isolated core suite: 257 tests passed in 87.276s. All five Bash scripts
+and all three embedded JavaScript programs passed syntax checks. Each of Chromium,
+Firefox and WebKit passed 15 mock, 12 reader, 10 mind-map and nine progress
+scenarios plus responsive smoke. Chromium offline reload passed; no browser runtime
+errors were reported. All 21 actual screenshots were refreshed from the final
+build. Safe JSON, ZIP/download equality, version defaults, immutable source/map/mm
+and relative documentation links passed. Full matching evidence is recorded in
+readme.md, Development and tests. All V2.0.5 and earlier evidence remains historical.

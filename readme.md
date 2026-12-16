@@ -2,7 +2,7 @@
 
 **A personal study space for understanding the course, practising recall, and taking one clear step each day.**
 
-Trainer brings the supplied 16-chapter ITIL 5 video into a searchable, interactive learning application. Explore a mind map, read practical examples, answer original study questions, and keep your notes and progress in your own browser. Version **2.0.5** adds **Topic reader**, the selected Guided study design: a searchable topic navigator and spacious text-only learning cards. It sits between Mind map and Outline. The existing mind-map menu, pop-up, zoom, expansion, and full-label rendering remain unchanged. Automatic topic completion and browser autosave remain available. The learner-facing name is Trainer; source attribution and documentation contacts remain Lalit Nayyar. Guided ports, remembered URLs, log export, and existing-Traefik HTTPS remain available.
+Trainer brings the supplied 16-chapter ITIL 5 video into a searchable, interactive learning application. Version **2.0.6** adds a separate **Mock test** after Practice, using the user-supplied question paper and answer sheet. Take a timed attempt, then review the supplied answers and option rationales after submission. Topic reader, the existing mind-map engine, Practice answers, topic completion, and browser autosave are retained. The learner-facing name is Trainer; source attribution and documentation contacts remain Lalit Nayyar. Guided ports, remembered URLs, log export, and existing-Traefik HTTPS remain available.
 
 ![Guided study Topic reader with searchable topics and a spacious text-only article](docs/screenshots/topic-reader-desktop.png)
 
@@ -12,14 +12,15 @@ Trainer brings the supplied 16-chapter ITIL 5 video into a searchable, interacti
 
 The owner-supplied test address remains **[http://76.13.187.193:32773/](http://76.13.187.193:32773/)**.
 
-This is the test URL supplied by Lalit Nayyar. Latest read-only health/version requests could not connect; current live health and release are unverified. No VPS deployment or proxy change was performed by Manus. It uses public HTTP without authentication; use an HTTPS domain through your existing Traefik proxy for regular access. Keep the saved port during upgrades; requesting a new automatic port changes the browser origin. Export browser progress before moving to a different address.
+This is the test URL supplied by Lalit Nayyar; its live health and release have not been independently verified for v2.0.6. No VPS deployment or proxy change was performed by Manus. It uses public HTTP without authentication; use an HTTPS domain through your existing Traefik proxy for regular access. Keep the saved port during upgrades; requesting a new automatic port changes the browser origin. Export browser progress before moving to a different address.
 
 ## Change management
 
-**Current source release: 2.0.5 — 15 December 2026.** The release version is maintained in `VERSION`. Docker build labels, Compose defaults, the application, generated downloads, and `/version.json` use the same release. A GitHub push publishes the deployment package; running the manager's update action on the VPS installs it.
+**Current source release: 2.0.6 — Mock test.** The release version is maintained in `VERSION`. Docker build labels, Compose defaults, the application, generated downloads, and `/version.json` use the same release. A GitHub push publishes the deployment package; running the manager's update action on the VPS installs it. Matching release verification is recorded in [Development and tests](#development-and-tests).
 
 | Version | Changes and features |
 | --- | --- |
+| **2.0.6** | Separate Mock test after Practice; supplied 40-question paper and answer sheet; persistent 60-minute attempt timer; personal 80% benchmark; marking only after confirmed submission or expiry; read-only answer/rationale review and filters; latest ten completed attempts; compatible browser-progress backup; unchanged Practice, completion, mind-map engine, and FreeMind content. |
 | **2.0.5** | Guided study Topic reader between Mind map and Outline; searchable real-topic navigation; wide text-only cards and section jumps; complete definitions, examples, exam alerts, questions, acronyms, and notes; shared completion/bookmarks/autosave; responsive seven-tab navigation; unchanged mind-map engine; refreshed screenshots, documentation, and downloads. |
 | **2.0.4** | Full-window mind-map pop-up on desktop and mobile; complete wrapped labels with variable-height nodes and matching branch geometry; Readable size control and fast structural Fit overview; close/Escape and focus restoration; same topic reader and browser progress; refreshed screenshots, map regressions, and portable downloads. |
 | **2.0.3** | Trainer learner-facing branding; automatic completion after all direct topic questions are attempted; reading-only completion and undo; immediate course/chapter progress; 0.1% course precision; global export/import; browser autosave with IndexedDB mirror/fallback and visible failure status; existing-port reuse for redeployment; storage-module backup/restore coverage; refreshed product screenshots and browser regressions. |
@@ -31,11 +32,11 @@ This is the test URL supplied by Lalit Nayyar. Latest read-only health/version r
 
 The application still serves static files from the same nginx container. IndexedDB is a local database in the learner's browser; this release adds no server database, application volume, student account, or cloud synchronization.
 
-Existing topic IDs, `lalit-itil-*` storage keys, and downloadable filenames are retained. Same-origin upgrades preserve browser progress. The archived originals remain unchanged, and all existing course content stays included.
+Existing topic IDs, storage keys, and downloadable filenames are retained. Mock test adds one key, `lalit-itil-mock-tests`, through the existing localStorage/IndexedDB storage path and unchanged browser database. Global progress exports gain optional `mockTests`; importing an older backup without that field leaves mock history intact. Same-origin upgrades preserve Practice answers and topic completion. The archived originals and existing course content remain unchanged.
 
 Normal installation/redeployment and update reuse the existing atlas port. Recreation releases the old atlas container's binding and binds the replacement to the same selected port. An explicit `auto` choice deliberately requests a new allocation. The manager does not kill unrelated processes or stop other applications to obtain a port.
 
-Before an upgrade, export browser progress and review `git status --short`. Use [Update safely from GitHub](#update-safely-from-github), then check manager status, health, and the served `/version.json`. Open Topic reader, select a topic, check its full text and shared progress, then confirm Mind map → Open large mind map still works as before. Do not clear site data to update the application.
+Before an upgrade, export browser progress and review `git status --short`. Use [Update safely from GitHub](#update-safely-from-github), then check manager status, health, and the served `/version.json`. Check Mock test after Practice, reload an attempt to confirm its timer continues, and review a completed result. Confirm existing Practice answers, topic completion, Topic reader, and Mind map → Open large mind map remain available. Do not clear site data to update the application.
 
 If a release needs to be reversed, use the [separate-worktree rollback procedure](#roll-back-without-discarding-work). Keep `.env` and browser progress backups. Rollback does not use force-reset or global Docker pruning.
 
@@ -48,14 +49,17 @@ If a release needs to be reversed, use the [separate-worktree rollback procedure
 | Topic nodes | 1,041 |
 | Practical examples | 1,298 |
 | Original multiple-choice study questions | 1,279 |
+| Separate supplied Mock test questions | 40 |
 | Unique acronyms | 55 |
 | Global contextual acronym cards | 64 |
 | Complete enumeration sets | 477 |
 | Source-video questions and reflections | 48 |
 
-These counts describe coverage of the **provided video**, including all its chapters and named practices. They do not assert complete coverage of the current official PeopleCert syllabus. The Coverage view separates source material, added study aids, and corrections to course advice. Consult the official sources below for certification requirements.
+The course counts describe coverage of the **provided video**, including its chapters and named practices. The separate Mock test row comes from the user-supplied paper and answer sheet. These counts do not assert complete coverage of the current official PeopleCert syllabus. The Coverage view separates source material, added study aids, and corrections to course advice. Consult the official sources below for certification requirements.
 
 ## What the application does
+
+The eight tabs are **Study home → Mind map → Topic reader → Outline → Practice → Mock test → Acronyms → Coverage**. Their internal order is `home, map, reader, outline, practice, mock, glossary, coverage`.
 
 - **Study home:** resume the last topic, choose the next unreviewed topic, edit daily topic/question goals, and see course and chapter progress. The streak uses recorded study activity; opening the page alone does not earn a study day.
 - **Focused sessions:** choose 15, 25, or 45 minutes, then start, pause, or reset. Focus minutes are recorded only after a session completes while the page remains open.
@@ -63,6 +67,7 @@ These counts describe coverage of the **provided video**, including all its chap
 - **Guided study Topic reader:** a separate text-only tab between Mind map and Outline. Choose a topic from the searchable navigator and read its complete material in spacious cards instead of the narrow right-side inspector. Jump to Concept, Examples, Exam alert, Questions, or Notes. The reader uses the existing answers, notes, bookmarks, and reviewed state; opening it alone never completes a topic. On phones, the topic navigator can be dismissed for full-width reading.
 - **Topic details:** read definitions, key points, practical examples, source clarifications, study alerts, and common traps. Complete topic in the header or at the bottom records a reading-only review. Automatic completion requires submitted answers to every question directly attached to that topic; wrong answers count as attempts, not mastery. Opening, scrolling, or revealing content never completes a topic. Home, sidebar, and chapter reviewed totals update without closing the topic, with 0.1% precision so the first reviewed topic is visible.
 - **Active recall:** use the whole original question bank or filter by chapter, selected topic, or incorrect answers. Read the reasoning, retry questions, shuffle, and move to the next unanswered item. Stored-answer accuracy is a study measure, not an official exam prediction.
+- **Mock test:** take the separate supplied paper with four options per question and a 60-minute timer. Answers stay unmarked until confirmed submission or expiry. Review the result and option rationales afterward; retain the latest ten completed attempts without changing Practice answers or topic completion. The personal benchmark is 80% (32/40), not an exam guarantee.
 - **Acronym recall:** search contextual expansion cards and use their meaning and memory cues. Some acronyms have several contextual cards, which explains the difference between unique acronyms and card counts.
 - **Coverage and sources:** inspect chapter inventories, complete named sets, source questions/reflections, corrections, and attributed reference links.
 - **Everyday use:** light/dark theme starts from the system preference; `/` focuses search and `Escape` clears search or closes topic/menu overlays. Touch navigation and responsive layouts support narrow screens.
@@ -76,9 +81,11 @@ The application is static. It has **no account system, authentication, backend, 
 | --- | --- |
 | `src/atlas.html` | Editable application HTML, CSS, and JavaScript template |
 | `src/progress-storage.js` | Browser-only autosave, IndexedDB mirror/fallback, and save-status module, embedded by the builder |
+| `src/mock-test.js`, `src/mock-test.css` | Separate timed-attempt engine, result/review UI, and styles |
+| `data/mock-exam.json` | Supplied 40-question Mock test bank, answer key, option rationales, and source caveats |
 | `data/chapters/ch01.json` … `ch16.json` | Structured content for all 16 chapters |
 | `scripts/build.py` | Portable Python standard-library builder and content validation |
-| `VERSION` | Source release version; currently `2.0.5` |
+| `VERSION` | Source release version; currently `2.0.6` |
 | `dist/` | Built website, version/health metadata, PWA assets, and `dist/downloads/*` |
 | `downloads/` | Exported current standalone HTML, `.mm`, and ZIP downloads |
 | `artifacts/original/` | Preserved original HTML, FreeMind `.mm`, and ZIP artifacts |
@@ -91,6 +98,7 @@ The application is static. It has **no account system, authentication, backend, 
 | `scripts/traefik.sh`, `compose.traefik*.yaml` | Existing-proxy HTTPS setup, optional certificate resolver and HTTP redirect |
 | `.runtime/`, `.logs/` | Private remembered endpoints and exported diagnostics; never committed |
 | `tests/` | Content/build and deployment checks; optional browser smoke tests |
+| `tests/test_mock_data.py`, `tests/test_mock_engine.py`, `tests/browser_mock.py` | Mock paper integrity, Node-backed engine regressions, and browser attempt/review checks |
 | `requirements-dev.txt` | Pinned optional Playwright test dependency; not needed for builds or runtime |
 | `docs/ci-example.yaml` | Ready-to-enable content, shell, Docker-health, and browser-matrix CI example |
 | `docs/screenshots/` | Screenshots of the actual application |
@@ -101,7 +109,7 @@ The archived edition retains the original course content; its personal attributi
 
 ### Current study artifacts
 
-Use the [interactive standalone HTML](downloads/Lalit-ITIL5-Interactive-Study-Atlas.html), [complete FreeMind mind map](downloads/Lalit-ITIL5-Complete-Mindmap.mm), or [study ZIP containing both](downloads/Lalit-ITIL5-Study-Atlas.zip). The current release is **2.0.5**; verify the served version after upgrading your VPS. The learner-facing name is Trainer, including the header, page title, avatar, footer, course disclaimer, mind-map root, and manifest. Existing download filenames and `lalit-itil-*` storage keys stay unchanged for compatibility and preserve existing progress. Archived originals remain unchanged.
+Use the [interactive standalone HTML](downloads/Lalit-ITIL5-Interactive-Study-Atlas.html), [complete FreeMind mind map](downloads/Lalit-ITIL5-Complete-Mindmap.mm), or [study ZIP containing both](downloads/Lalit-ITIL5-Study-Atlas.zip). The current release is **2.0.6**; verify the served version after upgrading your VPS. The builder embeds the Mock test JavaScript, CSS, and question bank in both the website and standalone HTML. The existing mind-map engine, FreeMind content, download filenames, and previous storage keys are retained. Mock test adds only `lalit-itil-mock-tests`; archived originals remain unchanged.
 
 To regenerate and check the current artifacts from the checked-out source, use the management script:
 
@@ -162,7 +170,7 @@ With automatic publishing, run `docker compose port atlas 8080` to discover the 
 
 ### Build without Docker
 
-Local builds require **Python 3 only** and use its standard library. Node.js, npm, a database, and Python package installation are not required.
+Local builds require **Python 3 only** and use its standard library. Node.js, npm, a database, and Python package installation are not required for builds or runtime. The core test suite also requires Node.js for `tests/test_mock_engine.py`; the CI example uses Node 22.
 
 ```bash
 python3 scripts/build.py
@@ -258,7 +266,7 @@ Default exports and remembered endpoint summaries are private local files under 
 | Linux/VPS | Use Docker Engine with the Compose v2 plugin, Git, and Bash. Grant Docker access only to trusted administrators. |
 | Phone or tablet | Open the hosted HTTPS address in a current browser. The app uses touch navigation, responsive topic details, and map pinch zoom. |
 
-Version 2.0.5 Chromium, Firefox, and WebKit reader, map, smoke, and progress suites passed on Linux at desktop, tablet, and phone viewport sizes. Chromium also passed a service-worker offline reload check. These are browser-engine and responsive-layout checks, not tests on actual Mac, Windows, iPhone, or Android hardware.
+Historical version 2.0.5 Chromium, Firefox, and WebKit reader, map, smoke, and progress suites passed on Linux at desktop, tablet, and phone viewport sizes. Chromium also passed a service-worker offline reload check. These are browser-engine and responsive-layout checks, not tests on actual Mac, Windows, iPhone, or Android hardware. Version 2.0.6 passed its own three-engine checks; matching evidence is in [Development and tests](#development-and-tests).
 
 PowerShell equivalent for a Docker launch:
 
@@ -427,7 +435,7 @@ SITE_URL="http://76.13.187.193:32773"
 curl --fail --show-error "$SITE_URL/version.json"
 ```
 
-This pulls and rebuilds release 2.0.5 while retaining the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied test origin; if you use Traefik HTTPS, set `SITE_URL` to your actual saved HTTPS origin instead. The version response should identify 2.0.5. Do **not** add `--port auto` during an upgrade: a new port changes the browser origin and makes existing progress appear absent. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. Check the UI afterward; a GitHub sync alone does not deploy the running container.
+This pulls and rebuilds release 2.0.6 while retaining the saved deployment mode, binding, and port. The URL is the unchanged owner-supplied test origin; if you use Traefik HTTPS, set `SITE_URL` to your actual saved HTTPS origin instead. The version response should identify 2.0.6. Do **not** add `--port auto` during an upgrade: a new port changes the browser origin and makes existing progress appear absent. The existing `bash scripts/patch.sh --no-cache` wrapper is an optional pull-and-rebuild alternative. Check the UI afterward; a GitHub sync alone does not deploy the running container.
 
 For the interactive route, run `bash scripts/manage.sh`, choose **6 — Update GitHub latest**, then **4 — keep existing** deployment mode/settings. At the port prompt, type **`keep`**; version 2.0.3 and later accept Enter to keep. Answer **`y`** to the no-cache build option, review the saved settings, and press **Enter** to confirm. Do not select automatic port allocation for this upgrade. Run status, health, and the version URL check afterward.
 
@@ -456,7 +464,7 @@ Replace the repository path if yours differs. Check mode makes no working-tree c
 
 There are two separate backups:
 
-- **Study backup:** use the application's Export progress action in every browser that holds important work. The export includes reviewed topics, answers, notes, saved topics, daily activity/goals, and the resume topic. Keep it private.
+- **Study backup:** use the application's Export progress action in every browser that holds important work. The export includes reviewed topics, answers, notes, saved topics, daily activity/goals, the resume topic, and optional `mockTests` state. Keep it private. Older backups without `mockTests` remain compatible and do not erase destination mock history.
 - **Application backup:** retain `.env`, intended source changes, and source/original artifacts outside the checkout. Git records committed source, not browser progress. An administrator's file backup cannot capture users' localStorage or IndexedDB study data.
 
 The manager can create a timestamped private snapshot under `backups/`:
@@ -467,7 +475,7 @@ bash scripts/manage.sh backups
 bash scripts/manage.sh restore BACKUP_NAME
 ```
 
-Replace `BACKUP_NAME` with a listed snapshot name, not a filesystem path. The snapshot includes existing `.env`, `VERSION`, chapter data, the source template and `src/progress-storage.js`, `dist/`, `artifacts/`, and `downloads/`. Older snapshots without the storage module still restore their listed files and leave a newer local module untouched. It excludes browser data, Docker state, and Git history. Do not commit or publish `backups/`, `.env`, or `.envbackup`.
+Replace `BACKUP_NAME` with a listed snapshot name, not a filesystem path. The snapshot includes existing `.env`, `VERSION`, chapter data, the source template and `src/progress-storage.js`, `dist/`, `artifacts/`, and `downloads/`. Version 2.0.6 also includes `src/mock-test.js`, `src/mock-test.css`, and `data/mock-exam.json` in the manager's backup/restore allowlist. Older snapshots restore their listed files and leave newer unlisted modules untouched. It excludes browser data, Docker state, and Git history. Do not commit or publish `backups/`, `.env`, or `.envbackup`.
 
 Restore displays its allowed application-file scope and requires confirmation. It makes a safety snapshot first, then overwrites matching saved files and merges saved directories without deleting newer files. Review the restored source, validate/build, and run `install` **without `--pull`**. Restoring files alone does not redeploy containers. For a complete older source state, use the worktree rollback below rather than assuming a merged snapshot is a release rollback.
 
@@ -560,23 +568,35 @@ Choose Practice, or select Practice topic in a topic detail. Pick the whole cour
 
 Shuffle changes order. Reset this set clears stored answers for the current set; it does not remove the questions. Accuracy reflects currently stored answers. The bank is for active recall, not a weighted official mock exam or an exam-pass guarantee.
 
-### 6. Recall acronyms and inspect coverage
+### 6. Take and review a Mock test
+
+Open **Mock test**, immediately after Practice, and start a new attempt. The supplied paper has 40 questions with four options each. The app uses a 60-minute training timer, not a guarantee of official exam conditions. The personal benchmark is **80% (32/40)**. It is separate from the existing 65% official-reference note in the course material; consult that note's linked sources for certification rules.
+
+Select one option per question. Use the question navigator, Previous/Next, flags, or Clear answer to revisit your choices. Correctness and rationales stay hidden throughout the attempt. Switching tabs, leaving the page, or reloading does not pause the timer. On return, an expired attempt is submitted automatically.
+
+Choose **Finish test**, then **Submit and see results** when ready; **Keep working** dismisses confirmation and keeps the attempt open. Marking happens only after confirmed submission or expiry. Correct answers earn one mark, wrong and unanswered questions earn zero, and there are no negative marks. Results show correct, wrong, and skipped counts, score, time taken, and pass/fail against your personal benchmark.
+
+Open the full read-only review to compare your answer with the supplied correct answer and read each option's rationale. Use the review filters to focus on questions to revisit. Start a new attempt for clean answers, flags, and timing; the latest ten completed attempts remain in history. Mock attempts do not overwrite Practice answers or mark course topics complete.
+
+The bank comes from the user-supplied question paper and answer sheet, separate from the original Practice bank. It is not official, predictive, or syllabus-weighted. Question 18 retains its paired-statement format. Question 28 retains the supplied duplicate distractors; review flags their rationale inconsistency rather than silently correcting the source.
+
+### 7. Recall acronyms and inspect coverage
 
 Open Acronyms to search the cards. Try recalling an expansion before revealing it, then read the context and memory cue. The same acronym can appear in more than one context.
 
 Open Coverage for chapter totals, enumeration sets, corrections, and source links. Read the source-video questions and reflections alongside their chapter material. Use current official resources when confirming syllabus scope or exam rules.
 
-### 7. Choose a theme and mobile layout
+### 8. Choose a theme and mobile layout
 
 The initial light/dark theme follows your system preference. Use the theme control to save your choice in this browser. On narrow screens, use the touch bottom navigation and menu to move between views. Topic details adapt to the available screen width.
 
-### 8. Export, import, and move devices
+### 9. Export, import, and move devices
 
-Use the global **Export progress** control from any view, including an open topic, and save the JSON file somewhere private. In the destination browser, use the global **Import progress** control and select that JSON. Import replaces the destination's saved study state with the imported state, so export that browser first if it has work to keep.
+Use the global **Export progress** control from any view, including an open topic or Mock test, and save the JSON file somewhere private. In the destination browser, use **Import progress** and select that JSON. Import replaces the included study state, so export that browser first if it has work to keep. The optional `mockTests` field carries mock state; an older backup without it leaves destination mock history untouched.
 
 Progress belongs to a **browser and origin**: protocol, hostname, and port. Stable-origin updates reuse existing `lalit-itil-*` keys and preserve saved progress. Changing from HTTP to HTTPS, changing domains, or changing ports creates a different storage origin. Export **before** changing the VPS address or switching browser/device. There is no account or automatic cross-device synchronisation. Clearing browser site data can erase both localStorage and IndexedDB.
 
-### 9. Download or install for offline study
+### 10. Download or install for offline study
 
 Download the standalone HTML to study without a server. Download the `.mm` file for FreeMind or Freeplane; XMind can import the mind-map format where its version supports that import. The ZIP groups the downloadable study artifacts. External source videos and reference pages still need internet access.
 
@@ -586,10 +606,15 @@ An Install app control appears only when the browser provides an installation pr
 
 ## Screenshot gallery
 
-These **16 screenshots** are captured from the rebuilt version **2.0.5** application, not design mockups. The new Guided study screens show the wide reader, original questions, mobile layout, and dark theme; the existing study and mind-map views are also refreshed.
+The v2.0.6 gallery contains **21 actual screenshots**, all captured from the final release build: five Mock test views and sixteen refreshed study views. The matching three-engine test evidence is recorded below. These are application captures, not design proposals or physical-device certification.
 
 | View | Screenshot |
 | --- | --- |
+| Mock test attempt, desktop | [Timed Mock test attempt](docs/screenshots/mock-test-desktop.png) |
+| Mock test result, desktop | [Completed-attempt score and personal benchmark](docs/screenshots/mock-test-result-desktop.png) |
+| Mock test review, desktop | [Read-only answers and option rationales](docs/screenshots/mock-test-review-desktop.png) |
+| Mock test, phone-size viewport | [Narrow-screen Mock test layout](docs/screenshots/mock-test-mobile.png) |
+| Mock test, dark theme | [Dark-theme Mock test layout](docs/screenshots/mock-test-dark-desktop.png) |
 | Guided Topic reader | ![Desktop Guided study Topic reader](docs/screenshots/topic-reader-desktop.png) |
 | Reader questions | ![Direct questions in the wide text-only reader](docs/screenshots/topic-reader-questions-desktop.png) |
 | Mobile reader | ![Full-width Topic reader on a phone-size viewport](docs/screenshots/topic-reader-mobile.png) |
@@ -609,7 +634,25 @@ These **16 screenshots** are captured from the rebuilt version **2.0.5** applica
 
 ## Development and tests
 
-### Verified version 2.0.5 — 15 December 2026
+### Verified current version 2.0.6 — 16 December 2026
+
+The final isolated run passed **257 core tests** in **87.276 seconds**. All five Bash scripts and all three embedded JavaScript programs passed syntax checks. The core suite includes 13 supplied-paper/answer-sheet checks, 37 deterministic exam-engine checks, and private backup/restore coverage for all new exam sources.
+
+Chromium, Firefox, and WebKit each passed **15 Mock test scenarios**, **12 Guided study reader scenarios**, **10 mind-map scenarios**, **nine progress scenarios**, and the responsive smoke suite. The mock suite verifies no marking or rationale in the active DOM, confirmed or timed submission, **32/40 = 80% passing** and **31/40 = 77.5% not passing**, complete 40-question/160-option review, all review filters, fresh attempts and latest-ten history, shuffled identity and wall-clock deadline persistence, IndexedDB fallback, unavailable-storage export, transactional import validation, keyboard controls, standalone `file://` use, and desktop/tablet/360px/390px layouts. Chromium also passed service-worker offline reload. No browser runtime errors were reported.
+
+All **21 gallery screenshots** were captured from the final version 2.0.6 build. The five new captures show the actual timed paper, submitted result, read-only answer review, phone layout, and dark theme. Original course data retains 1,041 topics, 1,279 Practice questions, 1,298 examples, and all 34 practices; the separate mock bank adds 40 supplied questions. All 40 keyed answers match the user's later answer sheet. Q18's four statements are retained; Q28's duplicate distractors and rationale inconsistency are disclosed in review.
+
+The mind-map engine is **byte-identical to version 2.0.5** (SHA-256 `f6f73f29333908ffb1e078ca6dd97e4717ecb9b1e81d766400ee2c55b73f7ab6`). The FreeMind file remains byte-identical with 31,713 nodes; full logical map expansion still retains 15,034 nodes. The original archives, source chapters, storage adapter, and deployment/port scripts are unchanged. The manager's narrow changes cover new-source backup/restore, source validation, and diagnostics only.
+
+The standalone HTML equals the built website. ZIP members and served download copies match their source artifacts; embedded JSON is safe, version defaults agree, relative documentation links exist, and every screenshot is newer than the final build. The existing browser database is reused with one separate mock-state key; no server database or new service was added.
+
+These checks used Linux browser engines and temporary loopback servers, all stopped afterward. Deployment tests use mocks and PTYs. Version 2.0.6 was not deployed on a real Docker daemon or the owner's VPS, nor tested on physical Mac, Windows, iPhone, or Android hardware. Earlier real-container evidence remains historical.
+
+The older release records below remain historical; their results are not substituted for the v2.0.6 checks above.
+
+The Mock test checks are `tests/test_mock_data.py`, `tests/test_mock_engine.py`, and `tests/browser_mock.py`. The engine unit tests require Node.js; Node 22 is configured in the inactive CI example. Build and runtime remain Python-standard-library/static nginx respectively, without a Node service.
+
+### Historical verified version 2.0.5 — 15 December 2026
 
 The finished release passed **202 core tests** and all five Bash syntax checks. Content counts, original archives, safe embedded JSON, browser storage, deployment safeguards, and versioned artifacts passed their regressions.
 
@@ -695,6 +738,16 @@ python3 tests/browser_reader.py --engine webkit
 
 The reader suite starts and stops its own temporary loopback server. Add `--screenshots` to its Chromium run to refresh the four Guided study screenshots.
 
+For Mock test attempt, submission/expiry, result/review, persistence, responsive layout, and standalone checks, run:
+
+```bash
+python3 tests/browser_mock.py --engine chromium
+python3 tests/browser_mock.py --engine firefox
+python3 tests/browser_mock.py --engine webkit
+```
+
+Use the Chromium suite's `--screenshots` option to refresh the five Mock test images. Together with the existing suites, the release gallery contains 21 images. Running these commands is separate from recording verified release evidence above.
+
 Linux browser engines may also require Playwright's documented system libraries. Use `--screenshots` only when intentionally regenerating the product screenshots. `browser_smoke.py` defaults to `http://127.0.0.1:8765` if no `--url` or `ATLAS_URL` is supplied; unlike `browser_progress.py`, it does not start a server itself.
 
 Historical version 2.0.2 browser suites passed for Chromium, Firefox, and WebKit **on Linux** at `1536×1050`, `1280×720`, `768×1024`, and `390×844`. Chromium's offline service-worker reload passed. Full expansion retained all `15,034` logical nodes with viewport-limited SVG painting. All nine gallery screenshots come from the application; the dark-theme capture was taken after its colour transition settled.
@@ -729,7 +782,15 @@ Version 2.0.1 also passed real Docker tests for automatic allocation, remembered
 | Deployment is unhealthy | Run `bash scripts/deploy.sh status` and `bash scripts/deploy.sh logs`; verify `.env`, available memory/disk, port mapping, and container `/healthz`. Correct the reported failure and retry. |
 | CRLF breaks shell scripts on Windows | Keep `.sh` files in LF format; use Git Bash or WSL. Do not overwrite uncommitted changes while converting line endings. |
 
-## Version 2.0.5 changes
+## Version 2.0.6 changes
+
+Adds a separate Mock test after Practice in the eight-tab navigation. Its supplied paper uses a persistent 60-minute deadline, confirmed submission or expiry before marking, and a personal 80% benchmark. Results and filtered read-only review expose supplied correct answers and option rationales only after the attempt ends. Clean new attempts and the latest ten completed attempts are separate from Practice and topic completion.
+
+The existing course still contains 1,041 topics and 1,279 Practice questions, with 1,298 examples and 34 practices. The 40 Mock test questions form a separate bank. Both website and standalone builds embed its JavaScript, CSS, and JSON; the existing mind-map engine and FreeMind content are unchanged.
+
+One new browser key, `lalit-itil-mock-tests`, uses the unchanged localStorage/IndexedDB database. Optional `mockTests` in global progress backups preserves compatibility with older files; an absent field leaves mock history intact. No backend, database service, container, port, or proxy change is added. Matching test and screenshot evidence is recorded in [Development and tests](#development-and-tests).
+
+## Historical version 2.0.5 changes
 
 Adds the user-selected Guided study design as a separate Topic reader menu item between Mind map and Outline. A searchable real-topic navigator sits beside a wide article with section controls, complete learning material, original direct questions, and notes. The mobile layout makes the navigator collapsible so the text keeps its reading width. Light and dark themes remain available.
 
@@ -778,6 +839,8 @@ The atlas remains a personal, source-video-based learning resource. Question pra
 ## Source attribution and official references
 
 The primary source is **CertCrush, “ITIL 5 Foundation Full Course: All 16 Chapters in 3 Hours”**: https://www.youtube.com/watch?v=aI6ce3dwimA. Source-video examples and self-checks are identified separately from added examples and original multiple-choice study questions. The atlas records corrections and qualifications rather than treating every piece of course advice as official guidance.
+
+The separate Mock test is transcribed from the user-supplied question paper and answer sheet. It is not an official PeopleCert paper, a predictive score model, or a syllabus-weighted bank. Its 60-minute training setting and personal 80% benchmark describe this supplied study exercise. Question 18 preserves paired statements; Question 28's duplicate distractors and rationale inconsistency are disclosed in review.
 
 Use these official resources for current certification information:
 
